@@ -8,7 +8,7 @@ Subject & Papers & Manuscript numbers (prefix M omitted)\\
 \midrule
 Puzzles, games and tours & 9 & \mbox{001--005}, \mbox{022}, \mbox{027--028}, \mbox{038}\\[2pt]
 Enumeration and designs & 11 & \mbox{006--011}, \mbox{023--024}, \mbox{032}, \mbox{037}, \mbox{053}\\[2pt]
-Graph structure and bounds & 19 & \mbox{012}, \mbox{015--020}, \mbox{026}, \mbox{031}, \mbox{035}, \mbox{041}, \mbox{045}, \mbox{048}, \mbox{050}, \mbox{052}, \mbox{054}, \mbox{059}, \mbox{062}, \mbox{072}\\[2pt]
+Graph structure and bounds & 20 & \mbox{012}, \mbox{015--020}, \mbox{026}, \mbox{031}, \mbox{035}, \mbox{041}, \mbox{045}, \mbox{048}, \mbox{050}, \mbox{052}, \mbox{054}, \mbox{059}, \mbox{062}, \mbox{072}, \mbox{088}\\[2pt]
 Geometry, orders and representations & 6 & \mbox{013}, \mbox{025}, \mbox{030}, \mbox{033--034}, \mbox{036}\\[2pt]
 Colouring and labelling & 14 & \mbox{014}, \mbox{021}, \mbox{029}, \mbox{039--040}, \mbox{046--047}, \mbox{056}, \mbox{060--061}, \mbox{073}, \mbox{075}, \mbox{079}, \mbox{087}\\[2pt]
 Domination and distance & 11 & \mbox{042--044}, \mbox{057--058}, \mbox{070--071}, \mbox{074}, \mbox{080--082}\\[2pt]
@@ -32,3 +32,9 @@ A graph is a threshold graph if its vertices admit real weights such that two di
 
 \paragraph{Forest cuts (M069, pp.~254--256).}
 Start with $n$ isolated vertices and add the edges of the complete graph in uniformly random order. A forest cut is a vertex set inducing a forest whose removal leaves at least two nonempty components. With probability tending to one as $n\to\infty$, the last forest cut disappears at the very step when the open neighbourhood of every vertex first contains a cycle.
+
+\paragraph{Clique partitions just above Mantel's bound (M088, pp.~305--316).}
+In a clique partition, each edge belongs to exactly one of the chosen cliques. Let $f(n,k)$ be the largest possible minimum number of such cliques over all graphs with $n$ vertices and $k$ edges. In 1971, Erd\H{o}s asked how the bound $f(n,k)\le T=\lfloor n^2/4\rfloor$ improves when $k>T$. For $m/n\to\infty$ and $m/n^2\to0$, M088 answers a question of Plasma AI by proving that
+\[
+ f(n,T+m)=T-m+\left(\frac{2}{9}+o(1)\right)\frac{m^2}{n^2}.
+\]

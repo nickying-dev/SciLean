@@ -86,3 +86,4 @@ M084,TreeExchanges,Edge Exchanges in Shortest-Path and Search-Tree Graphs,296,29
 M085,WeakClosure,Computing Weak Closure in Linear Time at Fixed Degeneracy,299,300,2,WeakClosure/WeakClosure.pdf,WeakClosure/WeakClosure.tex,
 M086,BicliqueMoves,Reconfiguring Bicliques with Variable Part Sizes,301,302,2,BicliqueMoves/BicliqueMoves.pdf,BicliqueMoves/BicliqueMoves.tex,
 M087,ListPacking,Computing the Integral List Packing Number at Bounded Treewidth,303,304,2,ListPacking/ListPacking.pdf,ListPacking/ListPacking.tex,
+M088,CliquePartitions1017,Clique Partitions Just Above Mantel's Bound,305,316,12,CliquePartitions1017/CliquePartitions1017.pdf,CliquePartitions1017/CliquePartitions1017.tex,

@@ -2,7 +2,7 @@
 
 [SciLean](../README.md) · [Complete volume](Supplementary-Manuscripts.pdf) · [Table of contents](Contents.csv) · [Offline index](Index.html)
 
-The volume contains 87 mathematical manuscripts. Each directory contains the individual PDF, its self-contained LaTeX source and any accompanying checks. The manuscript identifiers and volume pages below match Appendix G of SciLean. Page numbers in the individual PDFs start at one.
+The volume contains 88 mathematical manuscripts. Each directory contains the individual PDF, its self-contained LaTeX source and any accompanying checks. The manuscript identifiers and volume pages below match Appendix G of SciLean. Page numbers in the individual PDFs start at one.
 
 To compile an individual paper, run pdfLaTeX twice on its source with shell escape disabled. The [volume builder](build_volume.py) combines the PDFs and links the contents to their first pages. It uses Python 3.12, pypdf 6.21 and ReportLab 4.4.
 
@@ -59,6 +59,7 @@ To compile an individual paper, run pdfLaTeX twice on its source with shell esca
 | M059 | [Equal Triameters of Complementary Graphs](Triameter/Triameter.pdf) | 234 | [TeX](Triameter/Triameter.tex) | — |
 | M062 | [Recognizing Full Clique Expansions of Bipartite Graphs](CliqueExpansions/CliqueExpansions.pdf) | 238 | [TeX](CliqueExpansions/CliqueExpansions.tex) | — |
 | M072 | [Optimal Metric Tournaments Can Require Cycles of Length Five](MetricTournament/MetricTournament.pdf) | 261–262 | [TeX](MetricTournament/MetricTournament.tex) | — |
+| M088 | [Clique Partitions Just Above Mantel's Bound](CliquePartitions1017/CliquePartitions1017.pdf) | 305–316 | [TeX](CliquePartitions1017/CliquePartitions1017.tex) | — |
 
 ## Geometry, orders and representations
 
@@ -153,4 +154,4 @@ The following checks accompany finite arguments.
 
 SimultaneousMapColorings invokes the Four Color Theorem. The other companion programs test examples and identities in the proofs. The [file index](Contents.csv) gives the corresponding page ranges and verification files.
 
-The last manuscript, ListPacking, gives a direct dynamic programming proof of an existing theorem of Kashima, Maezawa and Zhu.
+M087 (ListPacking) gives a direct dynamic programming proof of an existing theorem of Kashima, Maezawa and Zhu.

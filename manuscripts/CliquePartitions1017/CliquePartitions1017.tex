@@ -1,0 +1,791 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+
+\newcommand{\cp}{\operatorname{cp}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ce}[1]{\left\lceil #1\right\rceil}
+\newcommand{\N}{\mathbb N}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\mc}{\mathcal}
+\newcommand{\R}{\mathcal R}
+\newcommand{\bh}{\mathbf h}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bz}{\mathbf z}
+\newcommand{\bt}{\mathbf t}
+\newcommand{\Sq}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\defect}{\mathcal D}
+\hypersetup{pdftitle={Clique Partitions Just Above Mantel's Bound}}
+\begin{document}
+\paperheading{Clique Partitions Just Above Mantel's Bound}
+\paperabstract{Let \(f(n,k)\) be the maximum, over all graphs with \(n\) vertices and \(k\) edges, of the minimum number of cliques partitioning the edge set, and let \(T=\lfloor n^2/4\rfloor\). In 1971, Erd\H{o}s asked how the bound \(f(n,k)\le T\) can be improved for \(k>T\). We determine \(f(n,T+m)\) exactly by a maximization over two integers when \(n\ll m=o(n^2)\). In particular,
+\(f(n,T+m)=T-m+(\frac29+o(1))m^2/n^2\), answering a question of Plasma AI. In this range we determine the error in their asymptotic formula up to \(o(m/n)\). We also determine, for all sufficiently large \(n\), the least \(m\) for which \(f(n,T+m)>T-m\). When \(n\ll m=o(n^2)\), every extremal graph can be changed into the join of a complete bipartite graph and a clique by fewer than \(n/2\) edge changes. This bound is asymptotically best possible. The proof reduces the problem to packing edge-disjoint cliques subject to upper bounds on the number of cliques containing each vertex.}{clique partition, Mantel's theorem, edge-disjoint triangles, Erd\H{o}s Problem 1017}
+
+\section{Introduction}
+All graphs considered in this paper are finite and simple. A \emph{clique partition} of a graph \(G\) is a family of cliques of order at least two whose edge sets partition \(E(G)\). Let \(\cp(G)\) denote the minimum cardinality of a clique partition of \(G\). For \(0\le k\le\binom n2\), let
+\[
+ f(n,k)=\max\{\cp(G): |V(G)|=n,\ e(G)=k\}.
+\]
+Throughout this paper, let \(T(n)=\lfloor n^2/4\rfloor\) and write \(T=T(n)\). Taking a subgraph of the complete bipartite graph with parts of orders \(\lfloor n/2\rfloor\) and \(\lceil n/2\rceil\), we see that \(f(n,k)=k\) for \(k\le T\).
+
+In 1966, Erd\H{o}s, Goodman and P\'osa~\cite{EGP} proved that every graph of order \(n\) admits a clique partition of cardinality at most \(T\). In 1971, Erd\H{o}s~\cite[Problem 11, p.~101]{Er} asked how this bound can be improved if the number of edges is prescribed and exceeds \(T\). This is Problem 1017 in Bloom's collection~\cite{Bloom}. In the corresponding problem on intersection numbers, an edge may belong to more than one clique. Here, once a clique is chosen, none of its edges is available for the remaining cliques.
+
+Let \(k=T+m\). If \(G\) contains \(m\) edge-disjoint triangles, then taking these triangles and all the remaining edges gives \(\cp(G)\le T-m\). The results of Gy\H{o}ri~\cite{Gy88,Gy91,Gy92} give the bound \(T-m\) in a linear range of \(m\) and the bound \(T-m+O(m^2/n^2)\) for \(m=o(n^2)\). On the other hand, adding \(m\) edges inside the smaller part of a balanced complete bipartite graph gives the lower bound \(T-m\) whenever there is room for these edges. Indeed, a clique containing \(j\) vertices of this part contains at most \(j\) crossing edges and uses \(\binom j2\ge j-1\) added edges.
+
+For the related problem of packing triangles, Bai, He, Ma and Yan~\cite{BHMY} proved that, when \(m/n\to\infty\) and \(m=o(n^2)\), the minimum possible maximum number of edge-disjoint triangles is \(m-(\frac49+o(1))m^2/n^2\). Their proof for edge-disjoint cliques of a fixed order reduces the rounding problem to a graph on \(O(m/n)\) vertices. Using their triangle bound and taking all uncovered edges separately gives the coefficient \(8/9\) in the upper bound for \(f(n,T+m)-(T-m)\). Larger cliques can improve this coefficient.
+
+In 2026, Plasma AI~\cite{Plasma} obtained a function \(B\) such that \(f(n,k)=n^2B(k/n^2)+o(n^2)\) uniformly for \(T\le k\le\binom n2\). They asked whether the error term in Gy\H{o}ri's estimate is \((\frac29+o(1))m^2/n^2\) for \(n\ll m=o(n^2)\). Here and below, \(n\ll m\) means that \(m/n\) tends to infinity. Since \(m^2/n^2=o(n^2)\), the uniform estimate alone does not answer this question.
+
+We first give an exact formula. For nonnegative integers \(a,b,c\) with \(a+b+c=n\) and \(a\le b\), let
+\[
+ d=b-a,\qquad r=c-1-d,\qquad E=ab+c(a+b)+\binom c2.
+\]
+Thus \(E\) is the number of edges in the graph obtained from \(K_{a,b}\) and \(K_c\) by joining every vertex of \(K_c\) to every vertex of \(K_{a,b}\). Write \(x_+=\max\{x,0\}\).
+
+\begin{theorem}\label{thm:exact}
+There is an absolute constant \(C_0>0\) such that if \(C_0n\le m\le n^2/C_0\) and \(k=T+m\), then
+\[
+ f(n,k)=T-m+
+ \max\left\{\ce{\frac{cr-(E-k)_+}{3}}-\fl{\frac{(c-d)^2}{2}}\right\},
+\]
+where the maximum is taken over all \(a,b,c\) as above satisfying
+\(0\le r\le a\), \((E-k)_+\le cr\) and \((k-E)_+\le\binom a2\).
+\end{theorem}
+
+For each \(b\), it suffices to test at most two values of \(a\). Indeed \(r=n-1-2b\) and \(c-d=n-2b\) are fixed. Write \(M=\binom n2-k-\binom b2\). We need \(0\le r\le a\le b\), \(M\ge0\) and
+\[
+ N(a)=(n-b-a)r-\left(M-\binom a2\right)_+\ge0.
+\]
+On either side of the first integer \(a\in[r,b]\) with \(\binom a2\ge M\), the successive differences of \(N(a)\) are \(a-r\) and \(-r\), respectively. Thus we need only test that integer and its predecessor in the interval, or \(b\) if no such integer exists. In particular the maximum requires only \(O(n)\) evaluations.
+
+The two cases \(E\le k\) and \(E>k\) have a simple interpretation. In the former case we add edges inside the part of order \(a\). In the latter case we delete edges between this part and \(K_c\).
+
+\begin{corollary}\label{cor:second}
+If \(n\ll m=o(n^2)\), then
+\[
+ f(n,T+m)=T-m+\left(\frac29+o(1)\right)\frac{m^2}{n^2}.
+\]
+\end{corollary}
+
+\Needspace{7\baselineskip}
+Plasma AI~\cite{Plasma} also asked for the order of the error in their asymptotic formula. We determine this order near Mantel's bound. Section~\ref{sec:rate} gives the dependence on the rounding of the part sizes.
+\begin{theorem}\label{thm:limit}
+As \(n\ll m=o(n^2)\) and \(k=T+m\), the set of all possible limits of
+\[
+ \frac{n^2B(k/n^2)-f(n,k)}{2m/n}
+\]
+is \([1/3,4/9]\). If in addition \(m/n^{5/3}\to\infty\), then the ratio tends to \(1/3\).
+\end{theorem}
+
+For smaller values of \(m\), the first departure from \(T-m\) occurs at the following point.
+\begin{theorem}\label{thm:first}
+Let \(0<\eps<\frac12\) be fixed and let
+\[
+ L(n)=\begin{cases}
+ \frac{7n}{2}-22,&\text{if \(n\) is even},\\
+ \frac{7n-41}{2},&\text{if \(n\) is odd}.
+ \end{cases}
+\]
+For all sufficiently large \(n\) and \(0\le m\le (4-\eps)n\),
+\[
+ f(n,T+m)=
+ \begin{cases}
+ T-m,&\text{if \(m<L(n)\)},\\
+ T-m+1,&\text{if \(m\ge L(n)\)}.
+ \end{cases}
+\]
+\end{theorem}
+
+Plasma AI~\cite{Plasma} also asked whether graphs with clique partition number close to \(f(n,k)\) are close to their constructions. The following result answers this question near Mantel's bound. We count each addition or deletion of an edge as one change.
+
+\begin{theorem}\label{thm:stable}
+Suppose that \(n\ll m=o(n^2)\), \(k=T+m\), and \(G\) has order \(n\) and size \(k\). If \(\cp(G)\ge f(n,k)-o(m^2/n^2)\), then \(G\) can be changed into the join of \(K_{a,b}\) and \(K_c\) by \(o(m)\) edge changes, where \(c\sim 2m/n\) and \(b-a\sim 2c/3\). If \(\cp(G)=f(n,k)\), then fewer than \(n/2\) changes suffice for all sufficiently large \(n\). The constant \(1/2\) is best possible.
+\end{theorem}
+
+We briefly describe the proof. Consider a maximum cut of \(G\). If fewer than \(m\) edge-disjoint triangles can be found, then both parts have order \(n/2+o(n)\) and only \(O(m)\) edges lie inside the parts. Our first aim is to put each such edge in a triangle with its third vertex in the other part. A vertex incident with nearly \(n/2\) edges inside its own part may have too few unused edges across the cut. We collect these vertices in a set \(C\) and denote the two remaining parts, after a further deletion, by \(A\) and \(B\).
+
+For \(v\in C\), a matching between its neighbors in \(A\) and \(B\) gives edge-disjoint triangles containing \(v\). If \(v\) has more neighbors in \(B\) than in \(A\), we can use the excess edges from \(v\) to \(B\) to extend cliques of \(G[C]\). This gives an upper bound on the number of cliques containing \(v\) that can be extended in this way. We show that the resulting packing problem gives the exact extremal value. For \(n\ll m=o(n^2)\), we solve the packing problem by constructing edge-disjoint triangles with prescribed numbers of occurrences at the vertices.
+
+\section{Packing cliques with prescribed upper bounds}\label{sec:packing}
+
+For a graph \(G\) of order \(n\), put \(D(G)=\cp(G)+e(G)-2T(n)\). For a graph \(H\) on \(C\) and a vector \(\ell=(\ell_i:i\in C)\) of nonnegative integers, let
+\[
+ W(H,\ell)=e(H)-\max_{\Sq}\sum_{Q\in\Sq}(|Q|-1),
+\]
+where \(\Sq\) ranges over families of edge-disjoint cliques of \(H\) of order at least two such that each \(i\in C\) belongs to at most \(\ell_i\) members of \(\Sq\). We call the number of members containing \(i\) its \emph{load}. Write \(W(H,d)\) if every \(\ell_i=d\).
+
+We also need a version with two families. Given integers \(z_i\), let \(W^*(H,\bz)\) be defined in the same way, where the cliques are assigned to two families \(\Sq_A,\Sq_B\), with load bounds \((-z_i)_+\) and \((z_i)_+\), respectively. All the cliques in their union must be edge-disjoint. In particular, \(W^*(H,\bz)\le W(H,((z_i)_+)_{i\in C})\), with equality if all \(z_i\ge0\).
+
+Deleting an edge of \(H\) cannot increase \(W\) or \(W^*\). Indeed, if the edge is in a chosen clique, we delete one end from this clique, discarding the clique if only one vertex remains. The sum decreases by at most one. The same operation shows that decreasing a load bound by one increases \(W\) or \(W^*\) by at most one. Consequently changing one \(z_i\) by one changes \(W^*\) by at most one.
+
+Suppose that \(A,B,C\) partition \(V(G)\), with orders \(a\le b\) and \(c\), respectively. Let \(H=G[C]\). For \(i\in C\), write
+\[
+ a_i=|N(i)\cap A|,\quad b_i=|N(i)\cap B|,\quad
+ \alpha_i=a-a_i,\quad\beta_i=b-b_i,\quad z_i=b_i-a_i,\quad
+ \Delta_i=b-\max\{a_i,b_i\}.
+\]
+The identity \(2b(a+c)-2T(n)=-\lfloor(c-d)^2/2\rfloor\) will be used repeatedly. Put
+\[
+ \Phi=W^*(H,\bz)-\fl{\frac{(c-d)^2}{2}}-2\sum_{i\in C}\Delta_i.
+\]
+
+\begin{lemma}\label{lem:template}
+Suppose that every edge between \(A\) and \(B\) is present and \(B\) is independent. If \(A\) is independent or \(a_i\le b_i\) for every \(i\in C\), then \(D(G)\ge\Phi\).
+\end{lemma}
+\begin{proof}
+Let \(\mathcal P\) be a minimum clique partition. Relative to taking all edges separately, a clique \(P\) saves \(\binom{|P|}2-1\) cliques. Put \(h=|P\cap C|\). We first subtract \(\binom h2\) from this saving for each \(P\), which subtracts \(e(H)\) in total.
+
+Suppose first that both \(A\) and \(B\) are independent. The remaining saving is \(2h\) if \(P\) meets both parts, \(h-1\) if it meets exactly one part, and \(-1\) otherwise. For each \(i\in C\), let \(t_i\) count the cliques containing \(i\) and meeting both parts. The cliques meeting just one part give, on restriction to \(C\), two families with loads \(a_i-t_i\) and \(b_i-t_i\), where singletons are temporarily counted with value zero and discarded before evaluating the packing. To meet the load bounds defining \(W^*\), it suffices to delete \(\min\{a_i,b_i\}-t_i\) occurrences of \(i\) in each family. Each deletion costs at most one. Hence the total saving is at most
+\[
+ e(H)+2\sum_i t_i+e(H)-W^*(H,\bz)+2\sum_i(\min\{a_i,b_i\}-t_i).
+\]
+Subtracting this from \(2e(G)-2T(n)\) gives the desired lower bound on \(D(G)\).
+
+Now suppose that \(a_i\le b_i\) for all \(i\), and allow edges inside \(A\). Write \(j=|P\cap A|\) and \(s=|P\cap B|\le1\). If \(j\ge1\), then
+\[
+ \binom{j+s}2-1+h(j+s)\le 2\binom j2+2hj-h(j-s),
+\]
+since \(\binom{j+s}2-1\le 2\binom j2\). The cliques with \(j=0\) and \(s=1\) give a family in \(H\) of value \(\sum(h-1)\). Its load at \(i\) exceeds \(b_i-a_i\) by precisely \(\sum_{P\ni i,\,j\ge1}(j-s)\), as the edges from \(i\) to the two parts occur exactly once. The negative terms \(-h(j-s)\) therefore pay for all the deletions needed to meet the load bounds. The total saving is at most \(2e(H)-W(H,\bz)+2e(G[A])+2\sum_i a_i\), which again gives \(D(G)\ge\Phi\).
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+Let \(0\le k\le\binom n2\). For every triple \(a,b,c\) satisfying the three feasibility conditions of Theorem~\ref{thm:exact}, irrespective of the range of \(m\), there is an \(n\)-vertex graph \(G\) with \(k\) edges such that
+\[
+ D(G)\ge\ce{\frac{cr-(E-k)_+}{3}}-\fl{\frac{(c-d)^2}{2}}.
+\]
+\end{lemma}
+\begin{proof}
+Take the join of \(K_{a,b}\) and \(K_c\). If \(E\le k\), add \(k-E\) edges inside \(A\). Otherwise delete \(E-k\) edges between \(A\) and \(C\), at most \(r\) at each vertex of \(C\). This is possible since \(r\le a\) and \(E-k\le cr\). Here \(\Delta_i=0\) and \(z_i=d+\alpha_i\).
+
+Consider a packing attaining \(W(K_c,\bz)\), and let \(u\) be the number of edges it leaves uncovered. A clique of order \(j\) uses \(j\) occurrences in place of \(j(j-1)\) for its separate edges. Since \(j(j-2)\le 3\binom{j-1}2\) for \(j\ge2\), we have
+\[
+ cr-(E-k)_+=\sum_i(c-1-z_i)
+ \le 2u+\sum_{Q\in\Sq}|Q|(|Q|-2)
+ \le 3\left(u+\sum_{Q\in\Sq}\binom{|Q|-1}2\right)
+ =3W(K_c,\bz).
+\]
+The result follows from Lemma~\ref{lem:template} and integrality.
+\end{proof}
+
+\section{The reduction to a packing problem}
+
+Write \(W_p\) and \(W_p^*\) for the corresponding functions when only cliques of order at most \(p\) are allowed. The monotonicity properties in Section~\ref{sec:packing} still hold. The restriction on the order will ensure that the vertices of each chosen clique have a common neighbor in the required part.
+
+\begin{lemma}\label{lem:reduction}
+Let \(m=o(n^2)\), \(k=T+m\), and let \(G\) be an \(n\)-vertex graph with \(k\) edges and \(D(G)>0\). Fix \(p\ge4\). There is a partition \(S,A,B,C\) of \(V(G)\) with \(a=|A|\le b=|B|\), \(c=|C|\le(2+o(1))m/n\), and \(s=|S|\), such that, in the notation of Section~\ref{sec:packing},
+\begin{equation}\label{eq:cut}
+ D(G)\le W_p^*(H,\bz)-\fl{\frac{(c-d)^2}{2}}-2\sum_i\Delta_i-2q-L,
+\end{equation}
+where \(q=ab-e_G(A,B)\), \(L\ge0\), and \(L/(s(c+1))\to\infty\) whenever \(s>0\). Moreover, \(a,b,a_i,b_i=n/2+o(n)\) uniformly and
+\begin{equation}\label{eq:s}
+ T(n)-T(n-s)-\big(e(G)-e(G-S)\big)\le L/2.
+\end{equation}
+In particular, if \(m=O(n)\), then \(S=\varnothing\), and \(p\) can be chosen so that \(W_p^*=W^*\).
+\end{lemma}
+
+\begin{proof}
+A maximum family of edge-disjoint triangles has fewer than \(m\) members, since otherwise \(D(G)\le0\). Deleting their edges leaves a triangle-free graph \(J\) with at least \(T-2m\) edges. Let \(X\) be the neighborhood of a vertex of maximum degree in \(J\), and put \(Y=V(J)\setminus X\). Since \(X\) is independent,
+\[
+ e(J)+e(J[Y])=\sum_{y\in Y}d_J(y)\le |X||Y|\le T.
+\]
+It follows that a maximum cut \(U,V\) of \(G\) contains at least \(T-4m\) edges. Thus the part sizes differ from \(n/2\) by \(O(\sqrt m+1)\), at most \(4m\) crossing edges are missing and at most \(5m\) edges are internal. At each vertex the internal degree is at most the crossing degree, since moving the vertex to the other part cannot increase the cut.
+
+Put \(\eta=((m+1)/n^2)^{1/10}\), \(\delta=\eta^2\) and \(\gamma=\eta\). Let \(S\) consist of the vertices missing at least \(\delta n\) neighbors in the opposite part. Of the remaining vertices, put in \(C\) those of internal degree at least \((1/2-\gamma)n\). The remaining two sets are denoted by \(A,B\), with \(a\le b\). Counting missing and internal edges gives
+\[
+ s=O(m/(\delta n)),\qquad c=O(m/n),\qquad
+ s+c+\sqrt m+1=o(\delta n).
+\]
+In particular \(a,b=n/2+o(\delta n)\) and \(a_i,b_i=n/2+O(\gamma n)\).
+
+For each \(v\in S\), in any order, take a maximal matching of unused edges between \(N(v)\cap A\) and \(N(v)\cap B\), and form a triangle with \(v\) on each of its \(t_v\) edges. If the numbers of unmatched neighbors on the two sides are \(u,w\), then \(uw\le 4m+sn\). Indeed, every edge between these two sets is missing or used by an earlier matching. Thus \(\min\{u,w\}\le\sqrt{4m+sn}=O(\eta^4 n)=o(\delta n)\). Both the crossing and internal degrees of \(v\) are at most \(n/2-\delta n+o(\delta n)\). Writing \(e_S=e(G)-e(G-S)\), we obtain
+\[
+ e_S-\sum_{v\in S}t_v\le e(G[S])+sc+
+ s\big(n/2-\delta n+o(\delta n)\big).
+\]
+Consequently \(L=2(T(n)-T(n-s)-e_S+\sum_{v\in S} t_v)\ge s\delta n\) for large \(n\), and \eqref{eq:s} follows. All edges incident with \(S\) outside the chosen triangles will be taken separately.
+
+Choose families attaining \(W_p^*(H,\bz)\). Extend each \(Q\in\Sq_B\) to a clique by adding a vertex of \(B\) adjacent to all its vertices, using different vertices of \(B\) for cliques meeting at a vertex of \(C\). This can be done greedily. Indeed, at most \(p\,O(\gamma n)=o(n)\) vertices fail adjacency, and each \(i\in Q\) occurs in at most \(c-1\) cliques, so at most \(p(c-1)=o(n)\) further choices are excluded. Do the same for \(\Sq_A\) in \(A\).
+
+For each edge \(ij\) of \(H\) outside the chosen cliques take a \(K_4\) on \(i,j,x,y\) with \(x\in A\) and \(y\in B\), using only unused edges. At \(i\), each earlier extension or \(K_4\) used at most one neighbor in either part and at least one distinct edge of \(H\) incident with \(i\). Thus at most \(d_H(i)\le c-1\) neighbors in each part have been used, and the same holds at \(j\). Thus there are \(n/2-o(n)\) choices on each side, and only \(O(m)+sn+c^2=o(n^2)\) edges between the sides are missing or already used. This proves that all the choices are possible.
+
+For each \(i\in C\) in turn, match its remaining neighbors in \(A\) and \(B\) by unused crossing edges, saturating the smaller set, and form the corresponding triangles. At this stage each vertex in \(A\cup B\) has lost at most \(\delta n+s+2c=o(n)\) possible neighbors in the other part. Indeed, each matching for \(S\) or for an earlier vertex of \(C\) uses it at most once, and each \(K_4\) using it uses an incident edge to \(C\). Both sets to be matched have order \(n/2-o(n)\). After restricting the larger set to the size of the smaller one, the minimum degree is more than half the common size, so Hall's theorem applies. As the extensions of \(\Sq_A,\Sq_B\) used only the excess neighbors, the number of these triangles together with the number of chosen \(K_4\)'s containing \(i\) is exactly \(\min\{a_i,b_i\}\).
+
+It remains to put each edge inside \(A\) or \(B\) in a triangle using two unused crossing edges. Call a vertex of \(A\cup B\) large if its degree inside its own set is at least \(\delta n\). There are \(O(m/(\delta n))=o(\delta n)\) large vertices. Process the internal edges in decreasing order of the number of large ends. Never use a large vertex as the third vertex of a triangle, and do not use any vertex in this role more than \(\lceil\delta n\rceil\) times. The number of vertices at this limit is \(O(m/(\delta n))=o(\delta n)\).
+
+For an edge with two large ends, each end has previously been an end of only \(o(\delta n)\) processed edges, since these all join large vertices. A nonlarge end loses at most \(\delta n+2\lceil\delta n\rceil\) crossing edges during this procedure. For an edge with exactly one large end, this end loses at most \((1/2-\gamma)n\) crossing edges during the procedure, by the choice of \(C\). Since initially at most \(\delta n+s+2c\) choices were missing at either end and \(\delta=o(\gamma)\), there is an available third vertex in each case.
+
+Take all remaining edges separately. Each triangle saves two cliques. A \(K_4\) saves five, of which four have been counted at its two vertices in \(C\). An extended clique \(Q\) saves \(\binom{|Q|}2+|Q|-1\). Thus, besides \(2\sum_{v\in S}t_v\) and \(2e(G[A])+2e(G[B])\), the saving is
+\[
+ 2\sum_i\min\{a_i,b_i\}+e(H)+\sum_{Q\in\Sq_A\cup\Sq_B}(|Q|-1).
+\]
+Subtracting these savings from \(2k-2T(n)\) and using \(2b(a+c)-2T(n-s)=-\lfloor(c-d)^2/2\rfloor\) gives \eqref{eq:cut}.
+
+Since \(D(G)>0\) and \(W_p^*\le\binom c2\), we have \(c\ge2\), \(d=O(c)\), and \(q+L=O(c^2)\). In particular \(s=0\) if \(m=O(n)\). Finally, using \eqref{eq:s} and \(ab=((n-s-c)^2-d^2)/4\), we get
+\[
+ m\ge ab-q+\sum_i(a_i+b_i)-T(n-s)-L/2
+ \ge cn/2-O(\gamma cn+c^2).
+\]
+This gives the asserted bound on \(c\).
+\end{proof}
+
+\subsection{Prescribing the number of edges}
+
+Call \(a,b,c,H,(\alpha_i),(\beta_i)\) \emph{admissible} if \(a+b+c=n\), \(a\le b\), \(H\) has order \(c\), \(0\le\alpha_i\le a\), \(0\le\beta_i\le b\), and, writing \(M=\binom c2-e(H)\),
+\begin{equation}\label{eq:admit}
+ \sum_i(\alpha_i+\beta_i)=(E-M-k)_+,\qquad
+ (k-E+M)_+\le\binom a2.
+\end{equation}
+All parameters are integers. These data give a graph as in Lemma~\ref{lem:template}. Start with all edges between the three parts and the edges of \(H\). Delete the prescribed numbers of edges to the two parts at each \(i\in C\), or add the required number of edges inside \(A\). Write \(\Phi_p\) for \(\Phi\) with \(W_p^*\) in place of \(W^*\).
+
+\begin{lemma}\label{lem:adjust}
+Suppose \(m=o(n^2)\) and \(f(n,k)>T-m\). For any fixed \(p\ge4\) there are admissible data with \(c\le(2+o(1))m/n\), \(d=O(c)\), \(a_i,b_i=n/2+o(n)\) and
+\[
+ f(n,k)-(T-m)\le\Phi_p.
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:reduction} to an extremal graph. Keep \(H,\alpha_i,\beta_i\), and increase \(a,b\) by \(\lfloor s/2\rfloor,\lceil s/2\rceil\), respectively. The difference \(d\) increases by at most one. Thus \(\Phi_p\) decreases by at most \(O((c+1)s)\), since each \(z_i\) and \(\Delta_i\) changes by at most one and \(d=O(c)\).
+
+Let \(k_0\) be the number of edges specified by these data, with all edges between \(A\) and \(B\) present and neither part containing edges. Before the increase in the part sizes, this number was at most \(e(G-S)+q\). Since
+\[
+ E=\frac{n^2}{4}+\frac{cn}{2}-\frac{c^2+d^2}{4}-\frac c2,
+\]
+the increase is at most \(T(n)-T(n-s)+O((c+1)s)\). By \eqref{eq:s},
+\[
+ k_0-k\le q+L/2+O((c+1)s).
+\]
+If \(k_0>k\), delete \(k_0-k\) edges, each from a vertex of \(C\) to the part in which it currently has fewer neighbors, breaking ties arbitrarily. Each deletion leaves \(\Delta_i\) unchanged and decreases \(\Phi_p\) by at most one. As \(q+L=O(c^2)\), we can distribute the deletions with \(O(c)\) at each vertex, which has \(n/2+o(n)\) neighbors in either part.
+
+If \(k_0<k\), first restore missing edges from \(C\) to \(A\cup B\). This cannot decrease \(\Phi_p\). Indeed, if the maximum of the two degrees increases, the gain of two compensates for a change of at most one in \(W_p^*\). Otherwise a load bound decreases. Once all such edges are present, any remaining edges may be added inside \(A\), since \(k-E+M=o(n^2)\) and \(a=n/2+o(n)\).
+
+We have obtained \eqref{eq:admit}. The total decrease in \(\Phi_p\) is at most \(q+L/2+O((c+1)s)\le 2q+L\) by Lemma~\ref{lem:reduction}. Now \eqref{eq:cut} proves the assertion.
+\end{proof}
+
+For completeness, this already gives a finite formula throughout the linear range.
+\begin{corollary}\label{cor:linear}
+For each fixed \(K>0\), all sufficiently large \(n\) and \(0\le m\le Kn\), we have
+\[
+ f(n,T+m)=T-m+\max\Phi,
+\]
+where the maximum is over admissible data with \(c\le\lfloor 2K\rfloor\).
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:template} gives the lower bound, including \(\Phi=0\) by taking \(c=0\) and \(b-a\le1\). For the upper bound it suffices to consider \(f(n,k)>T-m\). Take \(p>2K+4\) in Lemma~\ref{lem:adjust}. Then \(c\le\lfloor2K\rfloor\) for large \(n\), and hence \(\Phi_p=\Phi\).
+\end{proof}
+
+\section{The size and structure of the remaining graph}
+
+In the rest of the proof of Theorem~\ref{thm:exact} we assume that \(n\ll m=o(n^2)\). Put \(x=2m/n\). Choose \(c=\lfloor x\rfloor\) and choose \(d\) nearest to \(2c/3\) subject to \(c+d\equiv n\pmod2\). Then \(E\le k\) and \(k-E=O(n+c^2)=o(n^2)\). Lemma~\ref{lem:lower} gives
+\begin{equation}\label{eq:benchmark}
+ f(n,k)-(T-m)\ge \frac{c(c-1-d)}3-\frac{(c-d)^2}{2}
+ =\frac{c^2}{18}-\frac c3-\frac12\left(d-\frac{2c}3\right)^2
+ =\left(\frac1{18}+o(1)\right)x^2 .
+\end{equation}
+We apply Lemma~\ref{lem:adjust} with \(p=4\). In what follows \(a,b,c,H,\alpha_i,\beta_i\) refer to the resulting data.
+
+\begin{lemma}\label{lem:degree}
+For integers \(v\ge2\) and \(0\le j\le(v-1)/2\), there are edge-disjoint triangles in \(K_v\) such that every vertex belongs to between \(j-O(\log v)\) and \(j\) triangles.
+\end{lemma}
+\begin{proof}
+For bounded \(v\) we can use the empty family. Otherwise take the least odd integer \(h\ge v/3\) and add \(3h-v\le5\) new vertices. Label the vertices of three equal parts by \(\mathbb Z_h\). For each of \(\min\{h,j\}\) distinct values of \(t\in\mathbb Z_h\), take the \(h\) triples
+\[
+ (u,u+t,u+2t),\qquad u\in\mathbb Z_h,
+\]
+in the respective parts. Each pair from different parts determines \(u,t\) uniquely since \(h\) is odd. If \(j>h\), repeat the construction inside each part with \(j-h\le(h-1)/2\). Delete the triples meeting new vertices. Each old vertex loses at most five occurrences at this stage, since no pair is repeated. There are \(O(\log v)\) stages.
+\end{proof}
+
+\begin{lemma}\label{lem:locate}
+We have \(c=(1+o(1))x\) and \(d=(\frac23+o(1))c\).
+\end{lemma}
+\begin{proof}
+As \(W_4^*\le\binom c2\), \eqref{eq:benchmark} implies \(c=\Omega(x)\). Since \((d-(z_i)_+)_+\le\min\{d,\beta_i\}\le\Delta_i\), the monotonicity properties give
+\begin{equation}\label{eq:universal}
+ \Phi_4\le W_4(H,d)-\fl{\frac{(c-d)^2}{2}}-\sum_i\Delta_i
+ \le W_4(K_c,d)-\fl{\frac{(c-d)^2}{2}}.
+\end{equation}
+If \(d\ge c-1\), taking all pairs gives \(W_4(K_c,d)=0\), which is impossible. Write \(\lambda=d/c\).
+
+If \(d\le(c-1)/2\), take the triangles of Lemma~\ref{lem:degree} with \(j=d\). Their value is \(2cd/3-O(c\log c)\). If \(d>(c-1)/2\), take the triangles with \(j=r=c-1-d\), and take all remaining edges as pairs. Each vertex has load at most \(d+O(\log c)\). Deleting \(O(c\log c)\) occurrences suffices to meet the bounds. Since each triangle costs one unit of \(W_4\) compared with using its three edges separately, we get \(W_4(K_c,d)\le cr/3+O(c\log c)\). Substituting into \eqref{eq:universal} gives
+\[
+ \frac{\Phi_4}{c^2}\le\frac1{18}-
+ \begin{cases}
+ \frac12(\lambda-\frac13)^2,&d\le(c-1)/2,\\
+ \frac12(\lambda-\frac23)^2,&d>(c-1)/2
+ \end{cases}
+ +o(1).
+\]
+By \eqref{eq:benchmark} and \(c\le(1+o(1))x\), we have \(c\sim x\), and the only possible limit points of \(\lambda\) are \(1/3\) and \(2/3\).
+
+To exclude \(1/3\), take four disjoint sets of order \(h\), where \(h\le c/4\) is the largest odd integer. Label each by \(\mathbb Z_h\) and take the \(h^2\) cliques of order four given by
+\((u,v,u+v,u+2v)\) for \(u,v\in\mathbb Z_h\). Again any two coordinates determine \(u,v\). Repeat this construction once inside each of the four sets. The load is at most \(5c/16\) and the total value is
+\[
+ 3\left(\frac{c^2}{16}+4\frac{c^2}{256}\right)+O(c)
+ =\frac{15}{64}c^2+O(c).
+\]
+If \(\lambda\to1/3\) along a subsequence, this packing is admissible and its value exceeds \(2cd/3\) by \(\Omega(c^2)\), contradicting \eqref{eq:benchmark}. This proves the lemma.
+\end{proof}
+
+Equations \eqref{eq:benchmark} and \eqref{eq:universal} and the proof of Lemma~\ref{lem:locate} already prove Corollary~\ref{cor:second}. To obtain the exact formula, we need more information about the missing edges.
+
+\begin{lemma}\label{lem:holes}
+We may assume that all \(\beta_i=0\), while retaining the upper bound \(f(n,k)-(T-m)\le \Phi_4\). Moreover,
+\[
+ M=o(c^2)\qquad\text{and}\qquad \sum_i\min\{\alpha_i,c\}=o(c^2).
+\]
+\end{lemma}
+\begin{proof}
+Replace \((\alpha_i,\beta_i)\) by \((\alpha_i+\beta_i,0)\) at each vertex. This is possible since both deficits are \(o(n)\). To compare the old and new values, first ignore \(\Sq_A\), which can only increase \(W_4^*\). If \(b_i\ge a_i\), the load bound in \(\Sq_B\) increases by \(2\beta_i=2\Delta_i\). If \(b_i<a_i\), the effective increase is at most \(c-1\), since a vertex is in at most \(c-1\) edge-disjoint cliques. In this case \(2\Delta_i\ge 2d\ge c-1\) by Lemma~\ref{lem:locate}. Thus the decrease of \(W_4^*\) is at most \(2\sum_i\Delta_i\), which is precisely the term removed from \(\Phi_4\).
+
+We now have \(\Phi_4=W_4(H,(d+\alpha_i)_i)-\lfloor(c-d)^2/2\rfloor\). Consider the packing of \(K_c\) by triangles and pairs in the second case of Lemma~\ref{lem:locate}, after the excess occurrences have been deleted. It has \(\Theta(c^2)\) triangles and its value differs from \(\binom c2-cr/3\) by \(o(c^2)\). These statements remain true under any permutation of \(C\). By \eqref{eq:benchmark} and Lemma~\ref{lem:locate}, an improvement of order \(c^2\) in the resulting upper bound on \(W_4(H,(d+\alpha_i)_i)\) is impossible.
+
+Suppose \(M=\Omega(c^2)\) along a subsequence. If \(u_i=c-1-d_H(i)\), then \(\sum_i\binom{u_i}2=\Omega(c^3)\) by convexity. In particular, \(\Omega(c^3)\) triples contain at least two missing edges, since a triple is counted at most three times. Averaging over permutations, some copy of the packing has \(\Omega(c^2)\) such triangles. Replace a triangle with a missing edge by one of its remaining edges, if any, and discard missing pairs. A triangle with at least two missing edges loses at most one unit of value per missing edge, with a saving of at least one unit in total compared with this allowance. Indeed, with two missing edges its value drops from two to one, and with three it drops from two to zero. Thus the total loss is at most \(M-\Omega(c^2)\), a contradiction.
+
+If the second assertion fails, there are a constant \(\rho>0\) and a set of at least \(\rho c\) vertices with \(\alpha_i\ge\rho c\) along a subsequence. Choose \(\lfloor\rho c\rfloor\) of them. By averaging again, some copy has \(\Omega(c^2)\) triangles inside this set. Replace each of these triangles by its three pairs. This increases the load at each vertex by at most \(\rho c\), and the value by \(\Omega(c^2)\). Passing to \(H\) costs at most \(M\) units of value, again a contradiction.
+\end{proof}
+
+\section{Edge-disjoint triangles with prescribed degrees}
+
+We next show how to prescribe the number of triangles containing each vertex. We use \(o(v)\) uniformly over the vertices under consideration.
+
+\begin{lemma}\label{lem:small}
+Let \(J\) have order \(v\) and minimum degree \(v-o(v)\). Fix \(0<\xi<1/30\). Suppose that the nonnegative integers \(t_i\), \(i\in V(J)\), satisfy \(t_i=\xi v+o(v)\) and that \(\sum_i t_i\) is divisible by three. For all sufficiently large \(v\), there are edge-disjoint triangles in \(J\) such that \(i\) belongs to exactly \(t_i\) of them.
+\end{lemma}
+\begin{proof}
+Put \(N=\sum_i t_i/3\). List \(t_i\) copies of each vertex consecutively, and group positions \(j,j+N,j+2N\) for \(1\le j\le N\). As \(\max_i t_i<N\), the vertices of each triple are distinct. Among all such groupings into triples of distinct vertices with the given multiplicities, minimize the number of occurrences of nonedges plus the number of occurrences of pairs beyond the first.
+
+Suppose a triple \(xyz\) has a pair \(xy\) which is a nonedge or occurs more than once. Exclude \(x,y,z\), their nonneighbors, and all vertices occurring with any of them in a triple. At most \(6\xi v+o(v)\) vertices are excluded. They meet at most \(6\xi^2v^2+o(v^2)<N\) triples. Choose a triple disjoint from this set and interchange one of its vertices with \(x\). Every new pair is an edge which did not occur before, and the four new pairs are distinct. Removing the occurrence of \(xy\) therefore gives a strict decrease, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:ordinary}
+Let \(J\) have order \(v\) and minimum degree \(v-o(v)\). Suppose \(t_i=v/3+o(v)\) are integers with \(\sum_i t_i\equiv0\pmod3\). For all sufficiently large \(v\), there are edge-disjoint triangles in \(J\) such that \(i\) belongs to exactly \(t_i\) of them.
+\end{lemma}
+\begin{proof}
+Fix \(\theta=1/1000\). As in Lemma~\ref{lem:degree}, add at most five vertices, divide the vertices into three equal parts of odd order \(h\), and take \(\ell=\lfloor v/3-\theta v\rfloor\) layers of triples \((u,u+t,u+2t)\). Delete all triples containing a new vertex or a nonedge of \(J\). Only \(o(v^2)\) triples are deleted. Denote the three parts after removal of the new vertices by \(X,Y,Z\).
+
+For each old vertex \(i\), let \(l_i\) be the number of its deleted triples. As \(\sum_i l_i=o(v^2)\), there is a set \(U\) of \(o(v)\) vertices outside which \(l_i=o(v)\) uniformly. For example, take the vertices with \(l_i>\sqrt{\sum_j l_j}\). We restore \(l_i\) occurrences at each \(i\in U\), using no other vertex of \(U\) in these triangles.
+
+Consider \(i\in U\cap X\), the other two cases being the same. In each of \(Y\setminus U\) and \(Z\setminus U\) there are at least \(l_i+\theta v-o(v)\) vertices joined to \(i\) by unused edges. Indeed, the surviving triples used \(\ell-l_i\) edges from \(i\) to each part, and earlier restorations avoided \(i\). Choose \(\lfloor l_i/2\rfloor\) disjoint pairs in the first set of neighbors and \(\lceil l_i/2\rceil\) in the second, each pair joined by an unused edge. These choices can be made greedily, since no internal edges were used in the original layers and each earlier vertex of \(U\) used a matching within either part. Even at the last choice there are \(\theta v-o(v)\) candidates and only \(o(v)\) forbidden partners at each vertex. Adjoin \(i\) to the chosen pairs.
+
+Every vertex now needs \(\theta v+o(v)\) more occurrences. Indeed, a vertex outside \(U\) gained at most \(|U|\) occurrences in the restorations. The unused graph in each part has minimum degree equal to its order minus \(o(v)\). Also each vertex has at least \(\theta v-o(v)\) unused neighbors in each other part, since each vertex in \(U\) has used at most \(\ell-l_i+2\lceil l_i/2\rceil\le\ell+1\) edges into either other part and every vertex outside \(U\) has used at most \(\ell+|U|\).
+
+Let \(s_X,s_Y,s_Z\) denote the sums of the remaining requirements in the three parts. Choose \(j_X,j_Y\in\{0,1,2\}\) with \(2j_X\equiv s_X\) and \(2j_Y\equiv s_Y\pmod3\). Take \(j_X\) triangles with two vertices in \(X\) and one in \(Z\), and \(j_Y\) with two in \(Y\) and one in \(Z\), all vertex-disjoint. This is possible since a vertex of \(Z\) has linearly many unused neighbors in each of \(X,Y\), and only \(o(v)\) partners are forbidden within either part. The sums in all three parts are now divisible by three, since their total is. Apply Lemma~\ref{lem:small} in each part with \(\xi=3\theta\).
+\end{proof}
+
+\begin{lemma}\label{lem:prescribe}
+Let \(H\) have order \(c\), and let \(t_i\ge0\) be integers. Suppose that, outside a set of \(o(c)\) vertices, \(d_H(i)=c-o(c)\) and \(t_i=c/3+o(c)\). Suppose further that \(d_H(i)\ge2t_i+c/5\) at every vertex. Then, for all sufficiently large \(c\),
+\[
+ W_4(H,(d_H(i)-t_i)_i)\le\ce{\frac{\sum_i t_i}{3}}.
+\]
+\end{lemma}
+\begin{proof}
+Increase the requirement of one nonexceptional vertex by at most two so that the sum is divisible by three. For each exceptional vertex \(i\), take \(t_i\) triangles through it, with both other vertices nonexceptional. There are at least \(2t_i+c/5-o(c)\) nonexceptional neighbors to choose from. Each previous exceptional vertex used only a matching among them, and each has \(o(c)\) nonneighbors there. We can therefore take \(t_i\) disjoint pairs greedily. Each nonexceptional vertex has been used \(o(c)\) times. The remaining requirements on the nonexceptional vertices sum to a multiple of three, so Lemma~\ref{lem:ordinary} applies to their unused graph. Take all uncovered edges as pairs. The load at each vertex is its degree minus its number of triangles, and the number of triangles is exactly the claimed upper bound on \(W_4\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:exact}}\label{sec:exact}
+
+It suffices to prove the formula along every sequence with \(m/n\to\infty\) and \(m/n^2\to0\). Indeed, if no \(C_0\) exists, taking a counterexample for each positive integer \(C_0\to\infty\) gives such a sequence. The lower bound is Lemma~\ref{lem:lower}.
+
+Take the data from Lemmas~\ref{lem:locate} and~\ref{lem:holes}. Thus \(d\sim 2c/3\), \(r=c-1-d\sim c/3\), and \(\beta_i=0\) for all \(i\). Put \(u_i=c-1-d_H(i)\). We first remove the vertices at which the allowed load exceeds the degree in \(H\). Let
+\[
+ P=\{i\in C:u_i+\alpha_i>r\}.
+\]
+By Lemma~\ref{lem:holes}, \(|P|=o(c)\). Move \(P\) to \(A\), retaining the graph and denoting the new parameters by primes. Thus
+\[
+ c'=c-|P|,\quad d'=d-|P|,\quad r'=r,\qquad
+ u_i'+\alpha_i'=u_i+\alpha_i\quad(i\in C\setminus P).
+\]
+In particular \(d'>0\) for large \(n\). Each \(i\in P\) satisfies \(d+\alpha_i\ge d_H(i)\). For \(i\notin P\), we have \(d'+\alpha_i'=d+\alpha_i-|N_H(i)\cap P|\). Consequently any packing on \(H'=H-P\) with these new bounds can be extended by taking all edges incident with \(P\) in \(H\) as pairs. The value increases by precisely the number of added pairs. As \(c'-d'=c-d\), we conclude that
+\begin{equation}\label{eq:peel}
+ f(n,k)-(T-m)\le W_4(H',(d'+\alpha_i')_i)-\fl{\frac{(c'-d')^2}{2}}.
+\end{equation}
+
+Let \(t_i=d_{H'}(i)-d'-\alpha_i'=r'-u_i'-\alpha_i'\ge0\). Except at \(o(c')\) vertices, \(u_i'+\alpha_i'=o(c')\), by Lemma~\ref{lem:holes} and the displayed identities. Thus \(t_i=c'/3+o(c')\) and \(d_{H'}(i)=c'-o(c')\) outside this exceptional set. At every vertex we have
+\[
+ d_{H'}(i)-2t_i=d'+\alpha_i'-t_i\ge d'-r'\ge c'/5
+\]
+for large \(n\). Lemma~\ref{lem:prescribe} now applies.
+
+Let \(M'=\binom{c'}2-e(H')\), and define \(E'\) using \(a',b',c'\). After moving \(P\), the only edges outside the prescribed join can be inside \(A\cup P\), and the only missing edges of the join are those in \(C\setminus P\) or from this set to \(A\cup P\). It follows that
+\[
+ (E'-k)_+\le M'+\sum_i\alpha_i',\qquad
+ (k-E')_+\le\binom{a'}2.
+\]
+Moreover,
+\[
+ 0\le\sum_i t_i=c'r'-2M'-\sum_i\alpha_i'
+ \le c'r'-(E'-k)_+.
+\]
+Since \(0\le r'\le a'\), the triple \(a',b',c'\) is admitted in Theorem~\ref{thm:exact}. Substituting the last inequality and Lemma~\ref{lem:prescribe} into \eqref{eq:peel} proves the upper bound. \hfill\(\square\)
+
+\section{The structure of extremal graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stable}]
+First suppose \(\cp(G)\ge f(n,k)-o(x^2)\), where \(x=2m/n\). Apply Lemma~\ref{lem:reduction} with \(p=4\). The proof of Lemma~\ref{lem:locate} uses only the upper bound on \(c\), the lower bound \((\frac1{18}+o(1))x^2\) on the right side of \eqref{eq:cut}, and the load bounds. Thus \(c\sim x\) and \(d\sim 2c/3\) also hold for this partition before any adjustment. With \(\delta\) as in the proof of Lemma~\ref{lem:reduction}, \(s\delta n\le L=O(c^2)\) and \(c=o(\delta n)\). Thus \(s=o(c)\) and \(sn=o(m)\). Put the vertices of \(S\) in \(A\). There are at most
+\[
+ sn+q+\binom c2+\sum_i(\alpha_i+\beta_i)=o(m)
+\]
+missing edges of the join, since the deficits are uniformly \(o(n)\). The difference of the two part sizes is still \((\frac23+o(1))c\), as \(s=o(c)\). The join has \(T+cn/2+O(c^2)=k+o(m)\) edges. Thus the number of edges to be deleted is also \(o(m)\).
+
+Now let \(G\) be extremal. We record where equality is necessary in the preceding argument. First \(s=q=0\). Indeed, the proof of Lemma~\ref{lem:adjust} gives data with \(\Phi_4\) at least
+\[
+ D(G)+q+L/2-O((c+1)s).
+\]
+If \(s>0\) or \(q>0\), this is strictly greater than \(D(G)\). The proof of Theorem~\ref{thm:exact} bounds this same \(\Phi_4\) from above by a term of its maximum, a contradiction.
+
+Return to the original partition \(A,B,C\). Keep the edges inside both \(A\) and \(B\) for the edge count. Apply the replacement in Lemma~\ref{lem:holes}, writing \(\bar\alpha_i=\alpha_i+\beta_i\) for the new deficit. Its proof only uses \eqref{eq:cut} and the estimates on \(c,d\), so \(M=o(c^2)\) and \(\sum_i\min\{\bar\alpha_i,c\}=o(c^2)\). As in Section~\ref{sec:exact}, move the vertices with \(u_i+\bar\alpha_i>r\) to \(A\). The internal edges in the two parts only enter the estimates \((E'-k)_+\le M'+\sum_i\bar\alpha_i'\) and \((k-E')_+\le\binom{a'}2\). The former holds by counting and the latter follows from \(k-E'=o(n^2)\) and \(a'\sim n/2\). Writing \(\Phi_4^{\,*}\) for the value after the replacement and \(U'\) for the term in Theorem~\ref{thm:exact} corresponding to the new triple, we have
+\[
+ D(G)\le\Phi_4\le\Phi_4^{\,*}
+ \le W_4(H',(d'+\bar\alpha_i')_i)-\fl{\frac{(c'-d')^2}{2}}
+ \le U'\le D(G).
+\]
+Here the last inequality uses the extremality of the original graph \(G\). Thus all the inequalities are equalities.
+
+In particular, every moved vertex has \(\beta_i=0\) in the original graph. To see this, note first that \(b_i<a_i\) would give \(2\Delta_i\ge 2d>c-1\), a strict saving in Lemma~\ref{lem:holes}. If \(b_i\ge a_i\) and \(\beta_i>0\), the increase of the load bound from \(b_i-a_i\) to \(d+\bar\alpha_i\) is \(2\beta_i\). For a moved vertex the latter bound strictly exceeds \(d_H(i)\). Capping both bounds at \(d_H(i)\) therefore makes the effective increase strictly less than \(2\beta_i\), again a contradiction.
+
+For a vertex \(i\) remaining in \(C\), the new deficit \(\bar\alpha_i'\) equals \(\alpha_i+\beta_i+|P\setminus N_H(i)|\), where \(P\) is the set moved to \(A\). Thus it counts precisely the missing edges from \(i\) to the two new parts in the original graph.
+
+Drop the primes. In the original graph the enlarged \(A\) is completely joined to \(B\). Let \(J\) be the join on the new parts. Write \(F=|E(J)\setminus E(G)|\) and \(I=|E(G)\setminus E(J)|\). Then \(F=M+\sum_i\bar\alpha_i\) and \(E-k=F-I\). The upper bound in Lemma~\ref{lem:prescribe} and the corresponding term of Theorem~\ref{thm:exact} must agree. Hence
+\[
+ \ce{\frac{cr-M-F}{3}}=\ce{\frac{cr-(E-k)_+}{3}}.
+\]
+It follows that \(M+\min\{F,I\}\le2\). In particular \(F+I\le |E-k|+4\).
+
+It remains to bound \(|E-k|\) for this maximizing triple. If \(k-E\ge a-1\), replace \((a,b,c)\) by \((a-1,b,c+1)\). The new edge count is \(E+a-1\), both \(r\) and \(c-d\) are unchanged, and the numerator inside the ceiling increases by \(r\). This is impossible since \(r\sim c/3\to\infty\). If \(E-k\ge r+3\), use \((a+1,b,c-1)\) instead. Its edge count is \(E-a\), so the numerator increases by \(\min\{a,E-k\}-r\ge3\). Both replacements satisfy the constraints in Theorem~\ref{thm:exact} in the respective cases since \(d\sim2c/3\), \(c=o(n)\), and \(k-E=o(n^2)\). Hence
+\[
+ F+I\le\max\{a+2,r+6\}<n/2.
+\]
+
+To see sharpness, take \(j=\lfloor n^{1/5}\rfloor\) and \(m=\lfloor(j+1)n/2-n^{3/4}\rfloor\). Take the maximizing triple above, with \(c\sim j\), \(d\sim2c/3\). Since \(E-k\le r+2\) and \(E=T+cn/2+O(j^2)\), we have \(c\le j\). Thus \(k-E\ge n/2-o(n)\). As \(k-E<a-1\), we may add a path of \(k-E\) edges inside \(A\) in Lemma~\ref{lem:lower}. The resulting graph is extremal. Any join with at most \(j\) vertices in its clique part has at most \(T+jn/2+1\) edges, so at least \(n/2-o(n)\) edits are needed. A join with more than \(j\) vertices in its clique part makes at least one vertex outside our \(C\) universal. Its degree in our graph is at most \(n/2+o(n)\), which again requires at least \(n/2-o(n)\) edits.
+\end{proof}
+
+\section{The first change in the extremal value}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first}]
+Put
+\[
+ L=\begin{cases}
+ \frac{7n}{2}-22,&\text{if \(n\) is even},\\[2pt]
+ \frac{7n-41}{2},&\text{if \(n\) is odd}.
+ \end{cases}
+\]
+Let \(0\le m\le (4-\varepsilon)n\) and \(k=T+m\).
+Starting with a balanced complete bipartite graph, add \(m\) edges inside
+one part. If a clique contains \(s\) vertices of this part, then it
+contains at most \(s\le 1+\binom{s}{2}\) edges of the cut. Summing over
+the cliques in a partition gives \(T\le \operatorname{cp}(G)+m\) for a
+minimum partition of the resulting graph \(G\).
+
+For the upper bound, let \(G\) be any graph with \(n\) vertices and \(k\)
+edges for which \(D=\operatorname{cp}(G)+k-2T>0\).
+By Lemma~\ref{lem:reduction} with \(p=10\), we have \(c\le 2m/n+o(1)\le 8-2\varepsilon+o(1)\),
+and hence \(c\le 7\). Write
+\(\ell_i=(b_i-a_i)_+\) and \(\Delta_i=b-\max\{a_i,b_i\}\) for \(i\in C\).
+By the monotonicity properties of Section~\ref{sec:packing} and the inequality
+\[
+ (d-\ell_i)_+\le \min\{d,\beta_i\}
+ \le \min\{d+\alpha_i,\beta_i\}=\Delta_i,
+\]
+we obtain
+\begin{equation}\label{eq:first-W}
+ D\le W(K_c,d)-\left\lfloor\frac{(c-d)^2}{2}\right\rfloor
+       -2q-\sum_{i\in C}\Delta_i .
+\end{equation}
+
+We show that \(W(K_c,d)\le\lfloor(c-d)^2/2\rfloor\) unless
+\((c,d)=(7,5)\) or \((7,4)\), in which cases the bound increases by at
+most one. If \(r=c-1-d\le 0\), we take all edges as pairs. For \(d=0\)
+the empty packing suffices, and for \(d=1\) and \(c\ge 2\) we take the
+whole clique, giving \(W(K_c,1)\le\binom{c-1}{2}\).
+We may therefore assume that \(d\ge 2\) and \(1\le r\le 4\).
+
+In a packing consisting of triangles and pairs, each triangle reduces
+the load at each of its vertices by one compared with taking all edges
+as pairs. Each omitted edge also reduces the load at both ends by one.
+Thus it suffices that each vertex belong to at least \(r\) triangles or
+omitted edges in total. The number of triangles plus the number of
+omitted edges is then an upper bound on \(W(K_c,d)\).
+We use the notation \(ijk\) for the triangle on \(i,j,k\).
+
+If \(r=1\), take \(\lfloor c/3\rfloor\) vertex-disjoint triangles.
+If one or two vertices remain, omit one edge containing all remaining
+vertices. Taking every other uncovered edge as a pair gives
+\(W(K_c,d)\le\lceil c/3\rceil\), which exceeds \(2\) only for \(c=7\).
+
+If \(r=2\), then \(5\le c\le 7\). For \(c=5\), take \(123,145\) and
+the pairs \(24,35\). For \(c=6\), take
+\(123,145,246,356\), and for \(c=7\), take
+\(123,145,167,246,357\). In the latter two cases each vertex belongs
+to at least two triangles, so we take the remaining edges as pairs.
+The resulting bounds on \(W(K_c,d)\) are \(4,4,5\), respectively.
+
+If \(r=3\), then \(c=6\) or \(7\). For \(c=6\), take just the four
+triangles above. For \(c=7\), take the seven lines of the Fano plane.
+In both cases \(W(K_c,d)\le 7<8\).
+Finally, if \(r=4\), then \(c=7\) and \(d=2\).
+Identify the vertices of \(K_7\) with the edges of a \(5\)-cycle with
+two chords. The five sets of edges incident with the respective vertices
+of this graph give five cliques in \(K_7\). Any two of these sets meet
+in at most one edge, and each edge is in two sets. The packing has
+value \(14-5=9\), giving \(W(K_7,2)\le 12\), as required.
+
+It follows from \eqref{eq:first-W} that \(D=1\), \(q=0\), and
+\(\Delta_i=0\) for every \(i\in C\). In both remaining cases \(d>0\),
+so \(\beta_i=0\) and \(\ell_i=d+\alpha_i\) for every \(i\in C\).
+In particular,
+\[
+ E-k=\binom{7}{2}-e(H)+\sum_{i\in C}\alpha_i-e(G[A])-e(G[B]).
+\]
+We determine how many edges can be missing while \(D>0\).
+
+Suppose first that \(d=5\). If \(\alpha_u\ge 1\) for some \(u\),
+take two disjoint triangles covering \(C\setminus\{u\}\) in \(K_7\)
+and all remaining edges as pairs. Only \(u\) has load six.
+If \(uv\) is missing from \(H\), the same construction in \(K_7-uv\)
+has maximum load five. In either case, by monotonicity,
+\(W(H,\ell)\le 2\), contrary to Lemma~\ref{lem:reduction}.
+Hence \(k\ge E\).
+
+Suppose next that \(d=4\). If \(\alpha_u\ge 2\), take the four
+triangles used for \(c=6\) on \(C\setminus\{u\}\) and all remaining
+edges of \(K_7\) as pairs. The load is six at \(u\) and four elsewhere.
+If \(\alpha_u,\alpha_v\ge 1\) for distinct \(u,v\), split one vertex
+of the same four triangles into \(u,v\), assigning one of its two
+triangles to each. Taking all remaining edges as pairs gives load
+five at \(u,v\) and four elsewhere. If \(uv\) is missing from \(H\),
+the latter construction in \(K_7-uv\) has load four everywhere.
+In all three cases \(W(H,\ell)\le 4\), again a contradiction.
+Hence \(k\ge E-1\).
+
+Since \(n=2a+c+d\), the case \(d=5\) occurs for even \(n\) and the
+case \(d=4\) for odd \(n\). Substitution gives \(E-T=L\) in the first
+case and \(E-T=L+1\) in the second. Thus \(D>0\) implies \(m\ge L\).
+Conversely, for \(m\ge L\), choose \(c=7\) and \(d=5\) or \(4\)
+according to the parity of \(n\). Here \((k-E)_+=O(n)\le\binom{a}{2}\)
+for sufficiently large \(n\). In the even case Lemma~\ref{lem:lower}
+gives a graph with \(D\ge\lceil 7/3\rceil-2=1\).
+In the odd case \((E-k)_+\le 1\), so the same lemma gives
+\(D\ge\lceil(14-1)/3\rceil-4=1\). This proves the theorem.
+\end{proof}
+
+\section{The error in the asymptotic formula}\label{sec:rate}
+
+We now compare the exact value with the function \(B\) of Plasma AI. We use the normalization
+\[
+ x=\frac{2(k-n^2/4)}n,
+\]
+which differs from \(2m/n\) by at most \(1/(2n)\). For \(0\le d\le2x\), put
+\[
+ C(d)=n-\sqrt{n^2-2nx-d^2},\qquad
+ F(c,d)=\frac{c^2}{18}-\frac12\left(d-\frac{2c}3\right)^2,\qquad
+ H(d)=F(C(d),d).
+\]
+Here \(c,d\) are real variables. The equation defining \(C(d)\) is obtained from \(E=k\) by omitting the term \(-c/2\) in \(E\).
+
+\begin{lemma}\label{lem:continuous}
+For \(0<x/n\) sufficiently small, \(H\) has a unique maximum at an interior point \(d_*\) of \([0,2x]\). Moreover,
+\[
+ n^2B(k/n^2)=n^2/2-k+H(d_*).
+\]
+\end{lemma}
+\begin{proof}
+Throughout the interval,
+\[
+ C(d)=x+O(x^2/n),\qquad C'(d)=\frac{d}{n-C(d)},\qquad C''(d)=O(1/n).
+\]
+Thus \(H'(d)=2x/3-d+O(x^2/n)\) and \(H''(d)=-1+O(x/n)\). In particular \(d_*=2x/3+O(x^2/n)\).
+
+First suppose that Theorem~\ref{thm:exact} applies. For an admissible triple in that theorem set \(\pi=(E-k)_+\). Up to an additive \(O(1)\), its contribution to \(f(n,k)-(n^2/2-k)\) is
+\begin{equation}\label{eq:ratevalue}
+ F(c,d)-c/3-\pi/3.
+\end{equation}
+We claim that \(c\le x+O(x^2/n)\). Indeed, writing \(z=d/c\in[0,1]\), the conditions \(E-k\le cr\) and \(r\le a\) give
+\[
+ 2nx\ge (2n+2)c-(5-4z+z^2)c^2,\qquad
+ (3-z)c\le n+2.
+\]
+Since \(2(3-z)-(5-4z+z^2)\ge1\), we first obtain \(2nx\ge(n-4)c/3\). Substitution of \(c=O(x)\) in the first inequality proves the claim. In particular \(0\le d\le 2x\).
+
+If \(c\le C(d)\) and \(d\ge C(d)/2\), then \(F(c,d)\le H(d)\), since \(F_c=(2d-c)/3\). If \(c\le C(d)\) and \(d<C(d)/2\), then
+\[
+ F(c,d)\le F(2d,d)=d^2/6\le C(d)^2/24<H(d_*),
+\]
+where \(H(d_*)\ge H(2x/3)\ge x^2/18\) for small \(x/n\).
+If \(c>C(d)\), the identity
+\[
+ E-k=\frac{(2n-c-C(d))(c-C(d))}{4}-\frac c2
+\]
+gives \(c-C(d)=O((\pi+x)/n)\). As \(F_c=O(x)\) here, for sufficiently small \(x/n\) we have
+\begin{equation}\label{eq:ratepen}
+ F(c,d)-\pi/3\le H(d)+O(x^2/n)-\pi/6 .
+\end{equation}
+These bounds give \(f(n,k)\le n^2/2-k+H(d_*)+O(x+1)\).
+
+Conversely take \(c=\lfloor C(d_*)\rfloor\) and round \(d_*\) up to the least integer \(d\ge d_*\) with \(c+d\equiv n\pmod2\). Then \(c\le C(d)\), so \(E\le k\). For \(x\) sufficiently large and \(x/n\) sufficiently small we have \(0\le r\le a\) and \(k-E=O(n)\le\binom a2\), since \(d_*=2x/3+O(x^2/n)\) and both part sizes are \(n/2+O(x)\). This gives the reverse bound with error \(O(x+1)\).
+
+Finally replace \(n,k\) by \(ln,l^2k\) for positive integers \(l\to\infty\). For fixed sufficiently small \(x/n>0\), Theorem~\ref{thm:exact} applies for all sufficiently large \(l\). Under this substitution \(x,d_*,C(d_*)\) are multiplied by \(l\) and \(H(d_*)\) by \(l^2\). Dividing the two bounds by \(l^2\) and taking limits proves the identity by the asymptotic formula in~\cite{Plasma}.
+\end{proof}
+
+We use \(\{t\}=t-\lfloor t\rfloor\) for the fractional part of a real number. The next formula describes the effect of choosing an integral value of \(c\). Put
+\[
+ c_*=C(d_*),\qquad \alpha=\{c_*\},\qquad \rho=\sqrt{x}\,C'(d_*).
+\]
+\begin{theorem}\label{thm:osc}
+If \(n\ll m=o(n^2)\), then
+\begin{equation}\label{eq:rate}
+ \frac{n^2 B(k/n^2)-f(n,k)}{x}
+ =\frac13+\min_{y\in\mathbb R}\left(\frac{y^2}{2}+\frac{\{\alpha+\rho y\}}9\right)+o(1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Consider first a maximizing triple in Theorem~\ref{thm:exact}. The preceding proof and \(F(c,d)\le c^2/18\) give \(c\sim x\) and \(d\sim 2x/3\), since \(H(d_*)\sim x^2/18\). In particular \(d>C(d)/2\). For \(c>C(d)\), \eqref{eq:ratepen} gives \(\pi=O(x)\) and \(c-C(d)=O(x/n)\). For \(c\le C(d)\), we have \(F_c\sim x/9\) between \(c\) and \(C(d)\), so \(C(d)-c=O(1)\). In both cases \(H(d_*)-H(d)=O(x)\), whence \(d-d_*=O(\sqrt x)\) by the estimate on \(H''\).
+
+Write \(y=(d-d_*)/\sqrt x\) and \(w=C(d)-c\). For bounded \(y,w\), Taylor's formula gives
+\begin{align}
+ w&=c_*+\rho y-c+O(x/n),\label{eq:rw}\\
+ \frac{H(d_*)-F(c,d)}{x}
+ &=\frac{y^2}{2}+\frac{w}{9}+o(1).\label{eq:rh}
+\end{align}
+Indeed \(H'(d_*)=0\), \(H''=-1+o(1)\), \(C''=O(1/n)\) and \(F_c\sim x/9\). For the maximizing triple, \(w\ge-O(x/n)\). Since \(\rho\sim2x^{3/2}/(3n)\), we may increase \(y\) by \(O(1/\sqrt x)\) to \(y'\) so that \(c_*+\rho y'\ge c\). Thus
+\[
+ \{\alpha+\rho y'\}\le c_*+\rho y'-c=w+o(1).
+\]
+Using \eqref{eq:ratevalue}, \eqref{eq:rh}, \(\pi\ge0\) and \(c/x\to1\) proves the lower bound in \eqref{eq:rate}.
+
+Conversely, choose \(y\) attaining the minimum in \eqref{eq:rate}. It exists since the function is lower semicontinuous and tends to infinity as \(|y|\to\infty\). Testing \(y=0\) gives \(y^2/2\le1/9\). Take \(c=\lfloor c_*+\rho y\rfloor\) and round \(d_*+\sqrt x\,y\) up to the least integer \(d\) for which \(c+d\equiv n\pmod2\). As \(C\) is increasing and convex on the interval,
+\[
+ C(d)\ge C(d_*+\sqrt x\,y)\ge c_*+\rho y\ge c.
+\]
+Hence \(\pi=0\). By \eqref{eq:rw} and \(C'=O(x/n)\), we have \(C(d)-c=\{\alpha+\rho y\}+o(1)\). As before \(k-E=O(n)\), \(0\le r\le a\), and the triple is admissible. The change in \(y\) caused by rounding is \(O(1/\sqrt x)\). Now \eqref{eq:rh} and Theorem~\ref{thm:exact} give the reverse bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+The minimum in \eqref{eq:rate} is between zero and \(1/9\). If \(m/n^{5/3}\to\infty\), then \(\rho\to\infty\). Taking \(y=(1-\alpha)/\rho\) shows that the minimum tends to zero.
+
+To obtain all the limits, let \(n=2h^4\) and \(m=\lfloor(h+\theta)n/2\rfloor\), where \(h\) tends to infinity through integers and \(1/h\le\theta\le1-1/h\). Then \(c_*=h+\theta+O(h^{-2})\) and \(\rho=O(h^{-5/2})\). Thus \(\{\alpha+\rho y\}=\theta+o(1)\) uniformly for \(|y|\le1\). The minimum is \(\theta/9+o(1)\). Letting \(\theta\) tend to any prescribed number in \([0,1]\) gives the assertion.
+\end{proof}
+
+\section{The range of the formula}
+
+The right side of Theorem~\ref{thm:exact} need not be the extremal value at higher densities. In fact, its error can be quadratic. We first record a way to keep track of the cliques through an independent set.
+
+Let \(B\) be an independent set in \(G\) and \(H=G-B\). For each \(v\in B\) take a family \(\mathcal Q_v\) of vertex-disjoint cliques of order at least two in \(H[N_G(v)]\), requiring that all these cliques be edge-disjoint over all \(v\). Write \(H'\) for the graph obtained from \(H\) by deleting their edges. Then
+\[
+ \cp(G)=\sum_{v\in B}d_G(v)-
+ \max\left\{\sum_{v\in B}\sum_{Q\in\mathcal Q_v}(|Q|-1)-\cp(H')\right\}.
+\]
+Indeed, in a clique partition every clique meeting \(B\) contains exactly one vertex \(v\) of \(B\). Removing \(v\) from each such clique and discarding singletons gives the indicated families. Conversely each \(Q\in\mathcal Q_v\) can be enlarged by \(v\), saving \(|Q|-1\) cliques compared with taking the corresponding edges at \(v\) separately. It remains to partition \(H'\).
+
+\begin{proposition}
+Let \(n\) be divisible by eight and let \(k=\binom n2-\binom{3n/8}2\). The maximum term added to \(T-m\) in Theorem~\ref{thm:exact} is at most \(n^2/96+O(n)\), whereas
+\[
+ f(n,k)-(T-m)\ge \frac{n^2}{48}-\frac{5n}{24}.
+\]
+\end{proposition}
+\begin{proof}
+The triple \(a=n/4-1\), \(b=3n/8\), \(c=3n/8+1\) is feasible. For any feasible triple, \(r\le a\) gives \(c\le b+1\). Putting \(y=c-d=n-2b\), we see that the term in the maximum is at most
+\[
+ \frac{(n-y+2)(y-1)}6-\frac{y^2}2+2
+ \le\frac{(n+3)^2}{96}-\frac{n+2}6+2.
+\]
+For the lower bound take a clique \(U\) of order \(5n/8\) completely joined to an independent set \(B\) of order \(3n/8\). Give weight \(2/3\) to each edge between the sets and \(-1/3\) to each edge of \(U\). A clique meeting \(B\) and containing \(i\) vertices of \(U\) has weight \(i(5-i)/6\le1\). A clique inside \(U\) has nonpositive weight. Consequently
+\[
+ \cp(G)\ge\frac23|B||U|-\frac13\binom{|U|}{2}.
+\]
+Adding \(k-2T\) gives the assertion.
+\end{proof}
+
+The equality condition in this last weight bound explains a difficulty in extending the proof. Every clique in a partition attaining the bound must meet \(B\) and contain two or three vertices of \(U\). Hence, for every \(v\in B\), the pairs and triples in \(\mathcal Q_v\) must partition \(U\), and over all \(v\) their edges must partition \(E(G[U])\). Conversely, any such families give equality. In the terminology of Rees~\cite{Rees}, these families form a \((1,2)\)-factorization of \(K_{|U|}\) with \(|B|\) factors. For instance, when \(n=48l\), the existence theorem of Rees applies with \(|U|=30l\) and \(|B|=18l\). Indeed \(15l\le18l\le30l-1\), the required number \(30l(12l-1)/3\) of triangles is even, and neither exceptional order occurs. Thus the weight bound is attained by this graph at these orders. In the proof of Lemma~\ref{lem:reduction} the cliques of the smaller graph can be assigned to vertices of \(B\) greedily because \(c=o(n)\). The same argument does not provide these vertex partitions.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{BHMY}
+H. Bai, J. He, F. Ma and J. Yan, Edge-disjoint cliques above the Tur\'an number, \href{https://arxiv.org/abs/2610.41371}{arXiv:2610.41371} (2026).
+
+\bibitem{Bloom}
+T.~F. Bloom, Erd\H{o}s Problem 1017, \url{https://www.erdosproblems.com/1017}.
+
+\bibitem{Er}
+P. Erd\H{o}s, Some unsolved problems in graph theory and combinatorial analysis, in \emph{Combinatorial Mathematics and its Applications} (Oxford, 1969), Academic Press, London, 1971, 97--109.
+
+\bibitem{EGP}
+P. Erd\H{o}s, A.~W. Goodman and L. P\'osa, The representation of a graph by set intersections, \emph{Canad. J. Math.} \textbf{18} (1966), 106--112.
+
+\bibitem{Gy88}
+E. Gy\H{o}ri, On the number of edge-disjoint triangles in graphs of given size, in \emph{Combinatorics} (Eger, 1987), Colloq. Math. Soc. J\'anos Bolyai \textbf{52}, North-Holland, Amsterdam, 1988, 267--276.
+
+\bibitem{Gy91}
+E. Gy\H{o}ri, On the number of edge disjoint cliques in graphs of given size, \emph{Combinatorica} \textbf{11} (1991), 231--243.
+
+\bibitem{Gy92}
+E. Gy\H{o}ri, Edge disjoint cliques in graphs, in \emph{Sets, Graphs and Numbers} (Budapest, 1991), Colloq. Math. Soc. J\'anos Bolyai \textbf{60}, North-Holland, Amsterdam, 1992, 357--363.
+
+\bibitem{Plasma}
+Plasma AI, An asymptotic formula for clique partitions above the Tur\'an threshold, 2026, \href{https://github.com/plasma-ai/erdos-1017/blob/main/paper/clique_partitions.pdf}{manuscript}, section \emph{Lower-order terms and open questions}.
+\bibitem{Rees}
+R. Rees, The existence of restricted resolvable designs I: \((1,2)\)-factorizations of \(K_{2n}\), \emph{Discrete Math.} \textbf{81} (1990), 49--80, \href{https://doi.org/10.1016/0012-365X(90)90179-L}{doi:10.1016/0012-365X(90)90179-L}.
+\end{thebibliography}
+
+\end{document}

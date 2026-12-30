@@ -2,7 +2,7 @@
 
 **Structure-Aware Proof Search in Lean and Applications to Numerous Open Problems in Graph Theory and Combinatorics**
 
-[Read the paper](SciLean.pdf) · [LaTeX source](paper/SciLean.tex) · [Browse the 87 manuscripts](manuscripts/README.md) · [Download the complete volume](manuscripts/Supplementary-Manuscripts.pdf) · [Reproduce the statistics](experiments/README.md)
+[Read the paper](SciLean.pdf) · [LaTeX source](paper/SciLean.tex) · [Browse the 88 manuscripts](manuscripts/README.md) · [Download the complete volume](manuscripts/Supplementary-Manuscripts.pdf) · [Reproduce the statistics](experiments/README.md)
 
 A useful lemma may supply a fact missing from an otherwise relevant list. SciLean scores candidate lemmas and takes account of the functions and relations in the goal that the selected lemmas have yet to cover. The paper studies the effects of this choice on proof search in Lean and describes how a similar question guides work on open problems.
 
@@ -48,9 +48,9 @@ The example uses Lean alone. In a Mathlib project the unfolding template can als
 
 ## Graph theory and combinatorics
 
-The [subject index](manuscripts/README.md) lists M001–M087 with links to the individual papers, LaTeX sources and accompanying checks. The [offline index](manuscripts/Index.html) and the [volume](manuscripts/Supplementary-Manuscripts.pdf) also give the page ranges. Each manuscript contains its own argument, references and disclosure of AI assistance.
+The [subject index](manuscripts/README.md) lists M001–M088 with links to the individual papers, LaTeX sources and accompanying checks. The [offline index](manuscripts/Index.html) and the [volume](manuscripts/Supplementary-Manuscripts.pdf) also give the page ranges. Each manuscript contains its own argument, references and disclosure of AI assistance.
 
-Section 4 uses an eight-vertex example to illustrate the question about clique covers studied in [M016](manuscripts/IndependentEdges/IndependentEdges.pdf). Appendix G also discusses [the inverse problem of Tait](manuscripts/Tait/Tait.pdf), [one-factorizations of cubic graphs](manuscripts/KotzigGraphs/KotzigGraphs.pdf), [threshold covers and partitions](manuscripts/ThresholdOrders/ThresholdOrders.pdf) and [forest cuts](manuscripts/ForestCuts/ForestCuts.pdf). These papers are separate mathematical contributions. The automated proof experiments use two different collections of Lean statements.
+Section 4 uses an eight-vertex example to illustrate the question about clique covers studied in [M016](manuscripts/IndependentEdges/IndependentEdges.pdf). Appendix G also discusses [the inverse problem of Tait](manuscripts/Tait/Tait.pdf), [one-factorizations of cubic graphs](manuscripts/KotzigGraphs/KotzigGraphs.pdf), [threshold covers and partitions](manuscripts/ThresholdOrders/ThresholdOrders.pdf), [forest cuts](manuscripts/ForestCuts/ForestCuts.pdf) and [clique partitions above Mantel’s bound](manuscripts/CliquePartitions1017/CliquePartitions1017.pdf). These papers are separate mathematical contributions. The automated proof experiments use two different collections of Lean statements.
 
 ## Paper and figures
 
