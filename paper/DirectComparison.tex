@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Solve rates under the strict audit.} A requests one draft from the masked statement alone for every target. B first tries preliminary tactics and, if they fail, requests one draft with earlier declarations. H retrieves using Lean feedback. S keeps a fixed list of local lemmas. The final panel excludes the 401 original targets used directly during development.}
+\label{tab:abhs}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Solve rate (\%)} & \multicolumn{2}{c}{Difference (pp)}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Set ($N$) & Generator & A & B & H & S & S $-$ A & 95\% interval\\
+\midrule
+Original (1,000) & DeepSeek & 10.20 & 23.70 & 25.20 & 26.25 & $+16.05$ & $[12.70,\,19.30]$\\
+ & Goedel & 4.90 & 21.60 & 23.70 & 24.95 & $+20.05$ & $[16.99,\,23.16]$\\
+ & Qwen & 5.30 & 21.20 & 22.80 & 23.55 & $+18.25$ & $[15.31,\,21.46]$\\
+\addlinespace[2pt]
+ & \emph{Mean} & 6.80 & 22.17 & 23.90 & 24.92 & $+18.12$ & $[15.41,\,20.94]$\\
+\midrule
+Transfer (500) & DeepSeek & 36.60 & 61.60 & 62.60 & 63.20 & $+26.60$ & $[21.41,\,32.19]$\\
+ & Goedel & 26.20 & 58.80 & 60.80 & 60.60 & $+34.40$ & $[29.54,\,39.26]$\\
+ & Qwen & 42.80 & 57.20 & 59.20 & 59.00 & $+16.20$ & $[12.99,\,19.58]$\\
+\addlinespace[2pt]
+ & \emph{Mean} & 35.20 & 59.20 & 60.87 & 60.93 & $+25.73$ & $[22.56,\,29.18]$\\
+\midrule
+Original (599) & DeepSeek & 12.02 & 25.38 & 27.88 & 28.13 & $+16.11$ & $[11.74,\,20.59]$\\
+ & Goedel & 6.51 & 23.71 & 25.54 & 27.05 & $+20.53$ & $[16.85,\,24.11]$\\
+ & Qwen & 7.18 & 22.70 & 24.04 & 24.62 & $+17.45$ & $[14.23,\,21.30]$\\
+\addlinespace[2pt]
+ & \emph{Mean} & 8.57 & 23.93 & 25.82 & 26.60 & $+18.03$ & $[14.84,\,21.34]$\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\small
+We pair S and A only within the same generator, statement and round. Positive differences favor SciLean. Each rate pools both rounds. Means give the three generators equal weight. The pointwise 95\% percentile intervals use 10,000 bootstrap draws of directories on the original set and papers on transfer. For each mean we resample the same groups across generators.
+\end{minipage}
+\end{table}

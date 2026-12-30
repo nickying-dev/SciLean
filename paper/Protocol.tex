@@ -1,0 +1,83 @@
+\section{Experimental protocol}\label{app:protocol}\pdfbookmark[0]{Experimental protocol}{navprotocol}
+
+\subsection{Paper groups and evaluation sets}
+
+We drew the development statements from the Google DeepMind \emph{formal-papers} collection, restricting the sample to papers in the HyperLean training split~\citep{bench}. To sample multi-step proofs, we set quotas using the joint distribution of proof dependency depth and premise count in HyperLean's 24,000-example pilot index. We selected the statements ourselves. The resulting selector dataset contains 1,999 statements from 107 papers.
+
+We sorted the 107 development paper identifiers by the SHA-256 digests of their UTF-8 encodings.
+The first 11 groups supplied 212 validation statements and the other 96 supplied 1,787 training statements for the selector.
+The original benchmark comprises all 1,000 declarations in the HyperLean \code{test\_balanced\_1000} manifest~\citep{bench,hyperv3}, spanning 379 files, 63 directory groups and ten mathematical domains.
+For the benchmark we group files by the first three path components within the source tree. A directory can contain results from several articles. We use these groups as resampling units. We found no shared group identifier, source path or normalised statement between the selector data and the test set.
+For this check we removed declaration modifiers, kind and name, converted Unicode text to Normalization Form C (NFC) and stripped whitespace.
+Mathematically equivalent statements and exposure during pretraining remain possible.
+
+\paragraph{Earlier use of the benchmark.}
+We matched archived tasks to benchmark declarations by identifier and file, checking prefix hashes where available. Three pilot studies together had used 400 distinct targets. An earlier ranking and replay record added one more, declaration 2266060. Of the other 599 statements, 267 occur in a file used during development, 320 in a different file of a previously used directory, and 12 in other directories. These categories describe development of the search procedure. They are separate from the split used to fit the selector. We retain the full benchmark for paired comparisons. Resampling by directory cannot remove the effect of having seen a problem before.
+
+\paragraph{Declaration boundaries.}
+A source range in an index can extend beyond the command that proves the theorem. For example, the next lemma might begin before the recorded end of a proof. We used Lean's command boundary and checked the remaining text separately. In 58 cases this text contained a later declaration. We also found 27 proofs given directly by reflexivity, four entries covered by published corrections and three discrepancies in short names. The categories overlap. Their union consists of 66 targets, in agreement with a separate inspection of the source records. A flag alone does not show that an argument is invalid.
+
+\paragraph{Transfer to other papers.}
+We selected a second set of 500 statements from 33 papers. We used the arXiv identifiers in the source paths of the formalised papers in the full HyperLean test split~\citep{bench}. We excluded the 674 papers used in an earlier survey of proof structure, as well as known overlaps with development data, pilot studies, annotated examples and the original benchmark. We checked for duplicates using declaration identifiers, normalised headers and type hashes. These tests cannot detect every pair of equivalent statements.
+
+We fixed the order of papers by hashing each identifier with the seed 410500. For each paper we considered a self-contained file importing only Lean or its mathematical library, Mathlib. We interleaved declarations from three difficulty groups, combining the two most difficult levels, and used a fixed hash order within each group. A paper contributed at most 17 declarations among the first 20 papers and at most 16 thereafter. We required at least five per paper. We passed to the next eligible paper whenever a file failed verification or supplied too few declarations. No search outcome entered the selection.
+
+For example, suppose that a proof of $b$ uses $a$ through a helper $c$. Reserving $a$ for evaluation while giving the prover $c$ by name would leave the answer accessible indirectly. We traced the dependencies of the elaborated proofs and did not select both $a$ and $b$ for the transfer set. We also screened out $c$ when forming the candidate lists. A second Lean process replayed the source proofs and collected the declarations available before each target. The final set contains 241 statements labelled easy, 190 medium, 55 hard and 14 very hard. We separately checked the elaborated types and proofs of all 500 statements. None depended on another selected declaration. The earlier declarations still require screening. In 309 cases at least one available declaration depended indirectly on a reserved statement.
+
+The restriction to self-contained files favours results that require few local imports. Both sets come from the same formalisation ecosystem, and either may have appeared in model pretraining.
+
+\paragraph{Acceptance in the paired retrieval experiment.}
+A generated proof must elaborate at the original position of the declaration. A successful check in a batch is followed by an isolated check. We bind each certificate to the exact prefix, declaration header, name and proof. We compare the elaborated type with the reference type, trace dependencies through generated auxiliary declarations and reject a proof that relies on an excluded statement. We allow only \code{propext}, \code{Quot.sound} and \code{Classical.choice} as axioms. A missing record is an incomplete trial and carries no verdict.
+
+\paragraph{Which dependencies affect the score?}
+A dependence in the reference argument need not occur in a different proof of the same theorem. In the original set, the proof terms of 196 reference theorems depend on another test declaration. For 39 of these 196 targets the type itself depends on another test declaration. No proof of that exact type passes our exclusion rule. For each of the remaining targets a different proof can earn credit if it avoids the reserved declarations. We retain all 1,000 statements in the denominator, with the same rule for every method, and examine the effect of removing flagged statements separately.
+
+A dependency path can also go through a declaration introduced along with a reserved theorem. We record these auxiliary declarations when elaborating the reference file. When checking a new proof, we follow the constants in its value and the types and values of any auxiliary declarations generated by that proof. We withhold credit if a path reaches an excluded declaration or if the replay and the original check disagree on the axioms. The final audit can invalidate a provisional success. It does not reopen the search or restore an attempt.
+
+One source file needed a higher limit during reconstruction of the dependency graph. We allowed 3,200,000 heartbeats (Lean units of computational work) for the offline elaboration of \code{PolyhedralLens.lean}. The exception is bound to a digest of the entire request, which contains neither evaluation targets nor proposed proofs. All candidate checks retain their original limits.
+
+\subsection{Selector training and validation}
+
+For each target, we matched preceding theorem and lemma headers in its file to Lean declarations, accounting for namespaces and private names.
+We excluded ambiguous matches, duplicates and declarations reserved for evaluation.
+A positive label denotes a direct reference recovered from source offsets in the recorded proof.
+A lemma with a negative label may still occur in a different proof.
+
+The 1,785 nonempty training pools contained 80,386 statement--lemma pairs, including 4,180 positives.
+The selector used 32-dimensional hidden states and three rounds of mean aggregation on the incidence graph.
+Binary cross-entropy assigned weight 20 to positives and one to negatives. We averaged first over candidates within each pool and then over nonempty pools.
+We trained for 12 epochs with AdamW, batches of 48 graphs, learning rate \(0.003\) and weight decay \(0.01\).
+Seeds \(463725\) and \(603259\) varied the initial weights and batch order.
+For the primary comparison we use the earliest epoch maximising the number of validation references among the four largest scores. The MLP has hidden widths 46, 44, 44 and 45. It uses the same loss function, data split, optimiser settings, batch schedule and epoch selection rule as the GNN. The MLP checkpoints occur at epochs 6 and 3, the GNN checkpoints at epochs 9 and 10. Selecting on references recovered with coverage instead gives epochs 8 and 7 for the MLP and leaves both GNN choices unchanged. Under that alternative the MLP with coverage recovers 230 and 231 references. The validation data serve both selection and description.
+
+\subsection{Holding the model output fixed}
+We test whether supplying lemmas to the tactics before generation changes the outcome. We hold the fallback fixed within each generator, statement and round. In this comparison the generator cannot see which list the tactics tried. Appendix~\ref{app:search} describes the separate lexical prompt. The subsequent paired experiment feeds the selected statements to the generator, so the draft can change with the method.
+
+Let $z_{ij}$ indicate success before generation on statement $i$ under rule $j$. Let $g_i$ indicate success of the fixed draft and let $b_i$ count all its input and output tokens, including any repeated text. Where a complete pair is available, the corresponding proof indicator and token count are
+\[
+ z_{ij}+(1-z_{ij})g_i,\qquad (1-z_{ij})b_i.
+\]
+Hence an additional tactic proof increases the final count only if the fixed draft would fail. It saves the model call in either case. The calculation does not measure elapsed time. In particular, it takes no account of the cost of a failed tactic or of changes in batch composition.
+
+For this diagnostic only, the fixed DeepSeek draft comes from a model with a low-rank adaptation (LoRA) module~\citep{lora} trained for one epoch on 3,998 examples from the 1,999 development statements, including the selector validation split. Half the examples include a numbered choice of a lemma. We make no cross-generator comparison based on these draft outcomes. The paired retrieval comparison instead uses the released weights for every generator.
+
+The archive lacked a draft for each statement that the original list tactics had already proved. For each generator we supplied the 26 missing drafts in the first run and the 25 missing drafts in the second, using the corresponding generation settings. This gives 153 additional drafts in all. Each rule is evaluated on exactly the same 789 fallback opportunities per run. Token counts include the selection prompt, where applicable, the input to proof generation and the generated tokens. Table~\ref{tab:fixed41} retains the original eligibility rule for both tactics and drafts. Combining audited tactic outcomes with unaudited drafts would give the two routes different acceptance criteria.
+
+
+\clearpage
+\subsection{Attribution of the savings}
+For each of the eight selection rules we reuse the same 4,581 archived drafts and 153 supplementary drafts, one per generator, run and statement ($3\cdot2\cdot789$). We count the unpadded input and output tokens the procedure would request, including any separate selection step. We apply no cache discount and exclude the cost of constructing the archive.
+
+Pooling both runs under the original checks, DeepSeek proves 516 statements with preliminary tactics and a fallback draft, or 558 when it also tries the selected list. The corresponding totals are 1,563,386 and 1,509,982 tokens. The relative saving per proof is
+\[
+ 1-\frac{1{,}509{,}982\cdot516}{1{,}563{,}386\cdot558}\approx 0.10686.
+\]
+Holding the GNN fixed, coverage reduces tokens per proof by 2.63\%, 2.74\% and 2.89\% for DeepSeek, Goedel and Qwen, respectively. In each run the five extra tactic successes required supplementary drafts in the comparison without coverage. All three generators failed the original checks on these drafts, so each gains the same five successes.
+
+\paragraph{Reproducibility.}
+The archive includes deidentified development graphs, trial outcomes and costs. Run \texttt{python -B reproduce.py} with NumPy to reproduce the comparisons, paired intervals and sensitivity analyses. A separate PyTorch script refits the selectors. New proof generation and verification require model weights and Lean projects outside the archive.
+
+\input{FixedDraft41}
+\clearpage
+
+\input{DetailMatched41}

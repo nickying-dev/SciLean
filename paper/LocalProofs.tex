@@ -1,0 +1,135 @@
+\section{Compatibility of local proofs}\label{app:tables}\pdfbookmark[0]{Compatibility of local proofs}{navtables}
+\subsection{Shared variables after a lemma application}\label{sec:locality}
+An application can leave several subgoals sharing an unknown term. For instance, proofs of $a\le x$ and $x\le b$ require a common value of $x$ (Section~\ref{app:example}). The hypergraph here describes these dependencies after the application, whereas the one in Section~\ref{sec:learn} describes constants before selection.
+
+Let \(s\) denote the state of the proof in Lean. It consists of the ordered goals, their local contexts, the assignments made so far and the constraints still to be checked. We try a tactic \(a\) on a copy of \(s\). We discard the copy if the tactic fails. If it closes all goals, we check the proof. Otherwise let \(s_a\) denote the resulting state.
+
+For example, suppose that a lemma reduces a goal to
+\begin{equation}\label{eq:chain}
+               P(x,y),\qquad Q(y,z),\qquad R(z,w).
+\end{equation}
+A proof of \(P(u,v)\) restricts our next choice for \(y\) to \(v\). The proof of \(R\) need not know \(u\) or \(v\). It needs the choice of \(z\) made in proving \(Q\). Figure~\ref{fig:two} compares the record of a proof of the lemma with the information we need after applying it.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.97\linewidth]{Figure5.pdf}
+\caption{\textbf{Two hypergraphs associated with the same lemma.} (a) A recorded proof uses \(b\) and \(c\) to establish \(a\). (b) Applying \(a\) to a new goal leaves three obligations. Each shaded region shows the unknowns on which one obligation depends, called its scope. (c) For the displayed candidate sets, agreement on \(y\) forces the middle row \((1,0)\), which also agrees with the rightmost row on \(z\). The values chosen for \(x,w\) remain local.}
+\label{fig:two}\end{figure}
+
+A variable for which Lean still has to supply a term is called a \emph{metavariable}. We consider those for which we can specify finite, nonempty lists of candidate terms. Let \(X_a\) be the set of these variables. Two variables of the same type may have different values, so we distinguish them by their identities in Lean.
+
+For each subgoal \(g_i\), let \(U_i\subseteq X_a\) consist of the variables whose values can affect the check of its proof. We call \(U_i\) the \emph{scope} of this check. If a constraint must be checked separately, we also include it among the \(g_i\), with its own scope. A goal asking for the value of a variable in \(X_a\) is discharged by the assignment itself. The resulting hypergraph is
+\[
+                  \mathcal H_a=(X_a,(U_i)_{i=1}^m).
+\]
+In \eqref{eq:chain} its three edges are \(\{x,y\}\), \(\{y,z\}\) and \(\{z,w\}\). Two subgoals can have the same scope, and a scope can be empty. The edges of \(\mathcal H_a\) describe what remains to be proved after the application. These edges need not occur in any proof of the lemma we have just applied.
+
+We first substitute the terms already assigned. We trace the remaining variables through the target, the types and values of the local declarations used by the check and the types of the variables themselves. If a tactic inspects the whole context, we include the whole context in this calculation. Every candidate term must be well typed in its fixed local context and contain no unresolved variable.
+
+For a separate check to be valid, the values on \(U_i\) must determine the checking problem for \(g_i\). No proof term still to be found may occur in the type of another such term, and a local check may make no change to the remaining state. In particular, we must account for every unification, universe or type-class constraint linking two checks. If we cannot establish these conditions, we keep the goals together and continue the search in Lean.
+
+Let \(D_x\) be the list of candidate terms for \(x\in X_a\), and put \(D(U)=\prod_{x\in U}D_x\). Thus \(D(\varnothing)\) consists of the empty assignment. We index candidates by their positions in the lists. In particular, the same index for a shared variable denotes the same term in all the checks.
+
+For each \(i\) and each \(u\in D(U_i)\) we substitute the values in \(u\). If \(g_i\) is a proposition, we try a prescribed finite list of tactics and retain the row \(u\) together with a checked proof term whenever one of them succeeds. For a separate constraint we retain \(u\) if the instantiated constraint passes its check. Write \(R_i\) for the set of rows retained.
+
+Can we choose one row from each \(R_i\) so that the rows agree on every common variable? Equivalently, is the following set nonempty?
+\begin{equation}\label{eq:join}
+ \mathcal J_a=\{\sigma\in D(X_a):\ \sigma|_{U_i}\in R_i\text{ for every } i\}.
+\end{equation}
+Indeed, a member of \(\mathcal J_a\) gives the required rows by restriction. Conversely, rows agreeing on all intersections define an assignment on their union, which we may extend arbitrarily to any remaining variables. In database terminology \(\mathcal J_a\) is the natural join of the local tables, with the domains of unused variables included.
+
+Given such an assignment, we restore \(s_a\), insert the chosen terms and the stored local proofs, and replay the script from \(s\). The Lean kernel must accept the final declaration. If \(\mathcal J_a\) is empty, the prescribed attempts have supplied no compatible proofs. Other choices of terms or other tactics may succeed. If a check is interrupted, the untested rows remain unknown.
+
+\paragraph{Compatibility on a tree decomposition.}
+For the hypergraph \(\mathcal H_a\) define a simple graph \(G_a\) on \(X_a\) by joining two distinct variables when some \(U_i\) contains both. This is the \emph{primal graph} of \(\mathcal H_a\). Each \(U_i\) induces a clique in \(G_a\). For example, the primal graph in \eqref{eq:chain} is the path \(xyzw\).
+
+A \emph{tree decomposition} of \(G_a\) consists of a tree \(T\) and a set \(B_t\subseteq X_a\), called a bag, for each \(t\in V(T)\). Every vertex belongs to a bag, the ends of every edge belong to a common bag, and the bags containing any given vertex induce a connected subtree. The width of the decomposition is \(\max_t |B_t|-1\). The \emph{treewidth} of \(G_a\) is the minimum of this number over all its tree decompositions. For the above path the three scopes, taken in order, give a decomposition of width one.
+
+For \(P(x,y)\) and \(Q(y,z)\), a value of \(y\) must occur in a successful row of each table. Once we have such a value, we can take \(x\) from the first row and \(z\) from the second. More generally, divide the obligations into two families with variable sets \(U\) and \(V\). Write \(J_U,J_V\) for the sets of assignments satisfying the respective families. Write \(J_U\bowtie J_V\) for their natural join, the assignments on \(U\cup V\) satisfying both. Then
+\begin{equation}\label{eq:separator}
+     J_U\bowtie J_V\ne\varnothing
+     \quad\Longleftrightarrow\quad
+     \pi_{U\cap V}J_U\ \cap\ \pi_{U\cap V}J_V\ne\varnothing ,
+\end{equation}
+where \(\pi_S\) denotes projection onto \(S\). A joint assignment restricts to both families. Conversely, take the first assignment on \(U\) and the second on \(V\setminus U\). Agreement on \(U\cap V\) preserves every local check. We formalise this argument in \code{Separator.lean} for predicates on total assignments whose truth depends only on the indicated coordinates.
+
+In \eqref{eq:chain}, it suffices to keep a row of the middle table whose \(y\)-value occurs in the first table and whose \(z\)-value occurs in the last. We now give the corresponding calculation for a tree decomposition of \(G_a\)~\citep{freuder,factor}. Each \(U_i\) lies in a bag. Indeed, the subtrees corresponding to its vertices meet pairwise, since \(U_i\) is a clique, and pairwise intersecting subtrees of a tree have a common vertex.
+
+\begin{theorem}\label{thm:width}
+Let \((T,(B_t)_{t\in V(T)})\) be a given tree decomposition of the primal graph \(G_a\) of width \(w\geq0\), and suppose \(1\leq |D_x|\leq d\) for each \(x\in X_a\). Root \(T\) and assign each \(i\) to a vertex \(t(i)\) with \(U_i\subseteq B_{t(i)}\). With indexed tables, deciding whether \(\mathcal J_a\) is empty and finding a member when it is nonempty require at most
+\begin{equation}\label{eq:cost}
+   \sum_i |D(U_i)|\,c_i
+   +O\!\left((w+1)(|V(T)|+m)d^{w+1}\right)
+\end{equation}
+work after the decomposition is given. Here \(c_i\) bounds the work to construct and index a row, including unsuccessful attempts. The second term counts elementary operations, including the construction of indices, on a random-access machine with constant-time word operations and directly addressable tables. Final replay is separate.
+\end{theorem}
+
+\begin{proof}
+Let \(S_t=B_t\cap B_{\mathrm{par}(t)}\) for a nonroot vertex and let \(S_t=\varnothing\) at the root. For \(\rho\in D(S_t)\) compute the Boolean message
+\begin{equation}\label{eq:message}
+ M_t(\rho)=
+ \bigvee_{\substack{u\in D(B_t)\\u|_{S_t}=\rho}}
+  \left(
+    \bigwedge_{i:t(i)=t} [u|_{U_i}\in R_i]\ \land\
+    \bigwedge_{v\text{ child of }t} M_v(u|_{S_v})
+  \right).
+\end{equation}
+At a leaf this tests exactly the obligations assigned to the leaf. Inductively, any solution in the subtree of \(t\) supplies a bag assignment and one positive message from each child. Conversely, choose such a bag assignment. By connectedness, a variable appearing in a child subtree and outside it occurs in the separator of that child. The child solutions therefore agree with the bag assignment and with each other on every overlap. Equation~\eqref{eq:separator} combines them. The root message is true precisely when a joint assignment exists.
+
+Enumerate the assignments of each bag once, updating the relevant entry of \(M_t\) and storing the first successful extension. Each assignment makes one test per local obligation and child. Forming each index costs \(O(w+1)\) operations. Summing the numbers of assigned obligations and children gives \(m+|V(T)|-1\). Backtracking the stored choices yields a witness within the stated bound.
+\end{proof}
+
+Taking a decomposition of minimum width gives \(w=\operatorname{tw}(G_a)\). Finding such a decomposition is a separate problem. For a chain of \(m\) binary conditions on \(m+1\) variables with at most \(d\) choices each, exhaustive enumeration visits up to \(d^{m+1}\) assignments. A path of bags has width one, and its local tables together have at most \(md^2\) rows. This is a bound on a finite search. It predicts little saving when a single wide obligation determines the width, when many partial choices fail immediately, or when a tactic already solves the entire goal.
+
+\paragraph{What local information misses.}
+Let \(k\geq3\) be odd. Put one Boolean choice at each vertex of a graph and require different colours at the ends of every edge. Consider \(C_{2k}\) and \(C_k\cup C_k\). Both incidence graphs have \(2k\) variable nodes and \(2k\) constraint nodes. Every node has two neighbours of the other type. In a message-passing network with common initial features within each type, unlabelled incidences and permutation-invariant aggregation, all nodes of each type receive identical messages in the two graphs, by induction on the layers. Any readout depending only on the multiset of final features gives the same answer. Yet the first graph admits a proper two-colouring and the second does not. Both have treewidth two. Thus an exact calculation of small width distinguishes instances that this class of networks cannot distinguish~\citep{gin}. Figure~\ref{fig:cycle} gives the smallest example. This argument concerns anonymous inputs. Additional features can distinguish particular instances.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\linewidth]{Figure6.pdf}
+\caption{\textbf{Agreement around a cycle.} An edge requires unlike colours. In a six-cycle a colour chosen at the start is consistent on return. Each triangle forces a contradiction. Each individual edge has exactly the same two legal assignments in both examples.}
+\label{fig:cycle}\end{figure}
+
+\paragraph{Shared variables in Lean proofs.}
+We examined two collections of proof states in Lean~4.36.0. Here we measured the scopes of open propositions before restricting the variables to finite lists. We recorded the unassigned expression metavariables in each target and its local context, including dependencies through the types and values of local declarations and the types of the metavariables. We say that a state has a \emph{shared variable} if the same unassigned data metavariable belongs to at least two such scopes. A fixed graph \(G\) occurring in several propositions does not qualify. We also exclude proof metavariables and universe levels. For a state with a shared variable we compute the treewidth of the primal graph of these scopes.
+
+We first examined the states that occur in completed proofs. We sampled twelve files from different papers in the training set, taking four files from each of the strata with 1--5, 6--10 and 11--15 eligible statements per file. We cycled through the strata in decreasing order of size range, taking the first unused paper in a fixed hash ordering of file paths. We replayed all 98 selected proofs. From the elaboration trees we took nonempty states after tactics with original source positions. Within a declaration we identified snapshots with the same ordered goal identifiers and recorded scopes. The 3,212 source nodes gave 1,032 distinct open snapshots, including 84 with several goals. None of these 84 states had a shared variable. A single file accounted for 52 of the 84. Including macro expansions gave 182 multiple-goal snapshots among 1,263 open snapshots. The additional dependencies from elaborating \code{have} referred to a pending proof. Treating these as shared data would change the meaning of the measurement.
+
+A different picture emerges when we try applying lemmas to new goals. For 1,999 development statements from 107 paper groups we examined 92,088 recorded attempts to apply earlier local lemmas to the initial goal. These attempts used \code{apply}, followed by assumption and reflexivity on pending goals. Of 335 nonfailed attempts, 11 closed the goal, 144 left one goal and 180 left several. We reconstructed all 180 multiple-goal states in their original file prefixes. Of these, 169 had at least two propositional obligations. We computed the treewidth exactly by enumerating elimination orders on the data variables occurring in proposition scopes. At most five variables occurred in any shared state. Several applications to the same statement may leave a shared variable. We therefore count both applications and distinct statements in Table~\ref{tab:scope}.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Shared variables after applying a lemma.}}\label{tab:scope}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & &\multicolumn{4}{c}{Applications} & \multicolumn{2}{c}{Statements}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Set & Targets & Tried & Multiple goals & Shared & \(w\leq3\) & Shared & \(w\leq3\)\\
+\midrule
+Training & 1,787 & 81,529 & 157 & 59 & 58 & 34 & 33\\
+Validation & 212 & 10,559 & 23 & 14 & 14 & 8 & 8\\
+\midrule
+\textbf{Total} & 1,999 & 92,088 & 180 & 73 & 72 & 42 & 41\\
+\bottomrule
+\end{tabular*}
+\tabnote{The width columns count only states with a shared variable and primal graph of treewidth at most three. In the last two columns we count a statement once if at least one application has the indicated property.}
+\end{table}
+
+The 73 states with a shared variable had treewidth \(0,1,2,4\) with frequencies \(54,17,1,1\), respectively. Thus 72 of the 180 applications leaving several goals gave a shared variable and treewidth at most three. Only 41 of the 1,999 statements admitted such an application. A state may have treewidth zero even if several subgoals share one variable. In that case the graph can consist of a single vertex.
+
+Does small treewidth suffice to save work? In 72 of the 73 states some scope contained \emph{all} the active data variables. For such a scope \(U_i=X_a\), forming \(R_i\) by exhaustive enumeration already requires checking \(\prod_{x\in X_a}|D_x|\) assignments. At most one of the 73 states could therefore pass the first test for decomposition below.
+
+
+\paragraph{An optional search for compatible assignments.}
+The following extension uses Theorem~\ref{thm:width} and is separate from the benchmark procedure. If an application leaves several goals with a shared variable, we save the resulting state. We consider only instances with no scope covering all active variables and with a certified local check as in Section~\ref{sec:locality}. For an unresolved witness take well-typed local terms in binder order, then closed instantiations obtained by matching the retrieved types to the residual goals in list order. Retain the first four distinct terms free of unresolved metavariables. For each row try a local assumption, reflexivity, \code{simp}, \code{omega}, and an exact application of each of the first four selected lemmas in order. Each trial must close the entire assigned obligation in isolation. Stop the row at its first checked term. A goal with no shared choice still requires a successful row.
+
+Form \(G_a\) as in Section~\ref{sec:locality}. Eliminate a vertex adding the fewest missing edges among its remaining neighbours, breaking ties by first occurrence. Its bag consists of the vertex and its remaining neighbours after filling those edges. Attach it to the bag of its earliest eliminated later neighbour, or to an empty root if none exists. Every scope lies in the bag of its first eliminated member, with empty scopes assigned to the root. The later neighbours form a clique, so every still needed variable persists along the path to its own bag. This proves the connectedness condition in Theorem~\ref{thm:width}. Use the width of this decomposition, which may exceed the minimum width.
+
+Use the tables only when the local checks are certified, all domains are nonempty, the computed width is at most three and the local tables require at most 64 candidate rows in total, that is, \(\sum_i |D(U_i)|\leq64\). Otherwise retain the joint state. For unequal or singleton domains the width test alone need not imply a saving. We therefore also require fewer bag assignments in total than a full enumeration of assignments to the active variables. This sufficient screening rule compares counts, without assuming equal elaboration costs.
+
+\subsection{A shared choice in the degree bound}\label{app:example}
+Let $G$ be a finite simple graph on $n\ge1$ vertices and put $M=|E(G)|$. Suppose we prove the inequality in Section~\ref{sec:intro} by transitivity. This leaves two obligations with a shared term $x$,
+\[
+      2M\le x,\qquad x\le n\Delta(G).
+\]
+Taking $x=2M$ closes the first by reflexivity and taking $x=n\Delta(G)$ closes the second. These two local choices do not establish a joint solution. With $x=\sum_{v\in V(G)}d(v)$, the degree-sum identity gives the first inequality with equality, and summing $d(v)\le\Delta(G)$ over all vertices gives the second. The degree function connects the two lemmas even though it is absent from the final inequality.
+
+Suppose the only choice is which of these three expressions to use for $x$. The primal graph of Appendix~\ref{app:tables} has one vertex, representing $x$, and treewidth zero. Each obligation still depends on the entire set of variables, namely $\{x\}$. Thus small width alone says little about how many candidate assignments a local check can avoid.

@@ -1,0 +1,30 @@
+\section{The search procedure in detail}\label{app:search}\pdfbookmark[0]{The search procedure in detail}{navsearch}
+Given a theorem, SciLean first tries to prove it by tactics in Lean. If the preliminary attempts fail, it tries the lemmas chosen by \eqref{eq:marginal} together. It asks the model to write a proof only if these attempts also fail. We first describe the preliminary search used by B, H and S. We then specify how to test the choice of lemmas while holding the draft fixed.
+
+We try assumption, reflexivity, simplification and arithmetic. For lexical search we keep the first twelve distinct terms after filtering the target query. We first list declarations matching all these terms, then the remaining declarations matching at least one. Within each list we use BM25, a text ranking rule that accounts for term frequencies and document length. Ties follow source order.
+
+We take the first two eligible headers that fit the budget of 540 tokens. We then fill any vacant positions in a list of length three, subject to the same total budget. Among the headers that still fit, we choose one maximising
+\[
+  \frac{1}{d(a)}
+     \left(\frac{1+|Q\cap E_a|}{1+|Q\cup E_a|}\right)^2 ,
+\]
+where \(d(a)\) is the distance in the sequence of declarations from the last use of \(a\), or from its declaration if it has not yet been used. Thus, of two lemmas with equal overlap scores, the more recently used one comes first. We also keep any third BM25 match displaced by this rule for the tactic attempts.
+
+For each of the resulting four or fewer lemmas we try applying it, following it by a second application, and rewriting in either direction. We use the elementary tactics above to finish the proof whenever possible. If the first application leaves a subgoal, we put its conclusion before the original query and look for a second lemma, excluding the first. We try at most four such lemmas. This second search uses the new goal. The set \(Q\) in \eqref{eq:marginal} always comes from the original statement. We also try simplification with equivalences or local definitions, \code{grind} and extensionality. Some local definitions express a property of a function as a conjunction of conditions, such as continuity and integrability. For these definitions we also try to prove closure under the indicated operation, for example addition, one conjunct at a time.
+
+\paragraph{Non-neural selection rules.}
+We use the same pool as the two networks in Table~\ref{tab:symbolic}. For the random rule we sort by a hash of the run seed, target identifier and lemma name, taking at most four. The lexical rule takes the first two BM25 hits. It fills the list up to three by the recency score above and then takes the first unused name among the first three BM25 hits, falling back to recency. Here the distance is measured within the candidate pool and there is no token limit on the list. Both rules omit duplicates.
+
+\paragraph{List ablations.} Let \(L\) be the ordered list proposed by a selection rule. We try four scripts in order. In the empty-list control the same tactics receive no additional lemma names. The preliminary-only condition skips this step.
+\begin{enumerate}[label=(\roman*),leftmargin=2.6em,itemsep=1pt,topsep=3pt]
+\item Simplify the hypotheses and the goal using \(L\), then try arithmetic or \code{grind}.
+\item Run \code{solve\_by\_elim} with \(L\) to depth four.
+\item Run \code{grind} with \(L\).
+\item Simplify using \(L\) and up to four local definitions occurring in the context. Try ring normalisation, linear arithmetic or \code{grind}.
+\end{enumerate}
+For each \(a\in L\) we try two more scripts. The first applies \(a\) and tries elimination to depth three with \(L\) or \code{grind}. The second rewrites with \(a\) alone before simplifying the context or using \code{grind}. In all we try at most \(4+2|L|\leq12\) scripts. Each starts from the same saved state. An unavailable tactic, a rejected term or a trial reaching its limit counts as an attempt.
+
+\paragraph{Replay of identical lists.}
+If two rules choose the same ordered list for a given statement, the tactic receives identical input. We use one result for that list, including a matching recorded trial when available. The 11,022 assignments of a non-skipped list across the two runs give 5,754 distinct pairs of a statement and an ordered list. Of these, 4,617 required new tactic trials. We independently check the returned proofs. We do not use this reuse of trials to estimate running time.
+
+\paragraph{Fixed draft for the ablations.} If these attempts fail, we return to the original goal. We give the generator up to three whole headers in BM25 order, skipping those that would exceed a total of 540 header tokens. Each header has a one-digit index. Among these digits we select the one with the largest score from the model for the next token. The proof prompt retains the numbered list and the selected digit. We identify the chosen lemma and include at most three of its earlier direct dependencies in reverse source order, allowing 295 tokens for their headers. We measure both limits for all three generators with the DeepSeek tokenizer, which divides the prompt into the units read by the model. We also check the length of the prompt in the tokenizer of the generator in use. For Goedel and Qwen we remove the last candidate, as often as necessary, until every possible choice leaves room for a 512-token proof. If the list is empty we omit the choice and give the generator the goal alone. We request a single proof. This last query uses the lexical list independently of the set \(L\) used in the preceding tactics.

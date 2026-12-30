@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering\small\renewcommand{\arraystretch}{1.10}
+\caption{\textbf{Cost of adding coverage with fixed drafts.} We switch coverage off and on with the same tactics and fitted scores. Counts pool two runs on the same 1,000 statements under the original checks. Costs include failed drafts.}
+\label{tab:fixedmain}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Proofs out of 2,000}&\multicolumn{2}{c}{Total tokens}&\multicolumn{2}{c}{Tokens saved (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Generator & Encoder & Off & On & Off & On & Total & Per proof\\
+\midrule
+DeepSeek & MLP & 544 & 554 & 1,525,056 & 1,512,390 & 0.83 & \textbf{2.62}\\
+ & GNN & 548 & 558 & 1,522,930 & 1,509,982 & 0.85 & \textbf{2.63}\\
+\addlinespace[3pt]
+Goedel & MLP & 513 & 523 & 1,834,553 & 1,818,925 & 0.85 & \textbf{2.75}\\
+ & GNN & 517 & 527 & 1,831,909 & 1,816,128 & 0.86 & \textbf{2.74}\\
+\addlinespace[3pt]
+Qwen & MLP & 479 & 489 & 1,533,089 & 1,519,955 & 0.86 & \textbf{2.88}\\
+ & GNN & 483 & 493 & 1,531,103 & 1,517,654 & 0.88 & \textbf{2.89}\\
+\bottomrule
+\end{tabular*}
+\end{table*}

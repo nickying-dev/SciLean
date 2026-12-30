@@ -1,0 +1,31 @@
+\section{Ablation Studies and Search Efficiency}\label{sec:evaluation}\pdfbookmark[0]{Ablation Studies and Search Efficiency}{navevaluation}
+
+We first test the choice of lemmas with the other steps held fixed. We then compare direct generation with proof search and examine the cost of revising proofs.
+
+\input{CoverageResults}
+\input{FixedSummary}
+\paragraph{Data and controls.}
+We fit each encoder twice with different initial weights and batch orders. Training uses 1,787 statements from 96 papers and validation uses 212 from eleven others. Of the 80,386 training pairs of a target and a candidate, 4,180 have a recorded citation (Appendix~\ref{app:features}).
+
+We use all 1,000 statements of the balanced HyperLean benchmark~\citep{bench,hyperv3}. None matched the encoder data by directory, path or normalised statement. We had used 401 in developing the search procedure. Before seeing outcomes we also selected 500 statements from 33 other papers in the same formalisation project for interactive search. We report the original and transfer sets separately (Appendix~\ref{app:protocol}).
+
+\subsection{Testing the selection rule}\label{sec:generators}
+For each fitted encoder, we hold the candidates, scores, list size and tactics fixed. We compare the top scores alone with the choices made by \eqref{eq:marginal}. Our original checks require Lean acceptance and replay. For Table~\ref{tab:symbolic} we also audit dependencies. All intervals here resample directories, retaining both runs in each sample (Appendix~\ref{app:estimates}).
+
+\input{Symbolic41}
+
+\input{Macro}
+\input{PairedPlot}
+\subsection{Generation costs with fixed drafts}\label{sec:fixed}
+
+If tactics fail, every rule uses the same recorded draft for that statement, generator and run. Its prompt ranks lemmas by text matches and hides the tactic list. We use DeepSeek-Prover-V2-7B, Goedel-Prover-V2-8B and the language component of Qwen3.5-9B, abbreviated to DeepSeek, Goedel and Qwen. Only this experiment uses a fine-tuned DeepSeek (Appendix~\ref{app:protocol}).
+
+We apply the original checks to both tactics and drafts. We count input and output tokens for all requested drafts, including failures. This replay gives no timing estimate.
+
+\paragraph{Effect of coverage.}
+Adding coverage saves five drafts per run for either encoder. Each of these drafts would have failed. The ten additional proofs in each column pair of Table~\ref{tab:fixedmain} therefore come from the tactics. With the GNN, total tokens fall by 0.85--0.88\% and tokens per proof by 2.63--2.89\% (Table~\ref{tab:fixedmain}). Shared drafts have identical lengths.
+
+\paragraph{Effect of the full procedure.}
+After preliminary search, 789 targets need a draft in each run. Trying the GNN list with coverage first saves 26 and 25 drafts. Five of the first 26 would have succeeded with DeepSeek, leaving 21 extra proofs. Across generators, solve rates rise by 2.1--2.3 percentage points and tokens per proof fall by 10.7--12.4\%. Total tokens fall by about 3.4\%. These figures include the effect of additional tactics (Table~\ref{tab:fixedpolicy}).
+
+\input{MethodsMatched41}

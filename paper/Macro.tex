@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Proof rates and search costs under the strict audit.} A generates one proof directly. B first tries Lean tactics. H and S allow revisions. The last three columns compare S with H under matched limits. We pool both rounds within each generator and give the three generators equal weight. Intervals in brackets are paired 95\% bootstrap intervals.}
+\label{tab:macro}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrcrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Solve rate (\%)}&\multicolumn{1}{c}{Gain over A (pp)}&\multicolumn{3}{c}{Reduction relative to H (\%)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(l){7-9}
+Set & A & B & H & \textbf{S} & S $-$ A & Tokens/target & Tokens/proof & Time/proof\\
+\midrule
+Original & 6.80 & 22.17 & 23.90 & \textbf{24.92} & $+18.12\;[15.41,\,20.94]$ & 9.79 & 13.46 & 8.41\\
+Transfer & 35.20 & 59.20 & 60.87 & \textbf{60.93} & $+25.73\;[22.56,\,29.18]$ & 9.26 & 9.34 & 3.16\\
+\bottomrule
+\end{tabular*}
+\end{table*}

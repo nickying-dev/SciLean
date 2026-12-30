@@ -1,0 +1,13 @@
+\section{Applications in graph theory and combinatorics}\label{sec:research}\pdfbookmark[0]{Applications in graph theory and combinatorics}{navresearch}
+
+When we work on an open problem, the lemma we need may still be unknown. The question behind our selection rule remains useful. \emph{Given what we have already proved, which additional fact would complete the argument?}
+
+\input{CaseMap}
+
+\paragraph{Finding the missing step.}
+We work forward from the hypotheses and backward from the conclusion. Where the two arguments fail to meet, we ask a language model to suggest a theorem, an intermediate claim or a construction. For each suggestion, we ask two questions (Figure~\ref{fig:research}). Do the available hypotheses suffice to prove the claim? Would the claim in turn justify the next step?
+
+\paragraph{Checking the argument.}
+For a known theorem we check each hypothesis. For a new claim we supply a proof or seek a counterexample. A counterexample may invalidate only the proposed claim. We then retain the steps that still hold and ask which weaker claim would suffice. If the example also satisfies the original hypotheses and violates the conclusion, it settles the original question.
+
+\input{ResearchResults}

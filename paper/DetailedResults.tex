@@ -1,0 +1,4 @@
+\section{Interpreting the tactic comparisons}\label{app:estimates}
+A short proof illustrates the difference between the two diagnostics. Suppose that an invocation of \code{simp} with the selected list $L$ closes a goal, and the proof term contains $a\in L$. Removing $a$ may still leave another simplification rule with the same effect. Conversely, a tactic using an elimination rule may construct a term whose dependency on a supplied lemma is indirect. We therefore report direct references, replay with the supplied list withheld, and the number of additional verified proofs separately.
+
+\input{SymbolicPairs41}

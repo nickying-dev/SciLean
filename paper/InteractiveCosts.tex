@@ -1,0 +1,58 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Absolute costs in the interactive comparison. All denominators pool both rounds. Every cost includes failures. The last column reports the difference in solve rate in percentage points and its paired 95\% interval. Table~\ref{tab:onratios} gives the cost ratios.}
+\label{tab:absolute}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrrrr@{}}
+\toprule
+& & Proved & Tokens & \multicolumn{2}{c}{Per proof}&\multicolumn{2}{c}{Difference (pp)}\\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Generator & Policy & (\%) & per target & Tokens & Seconds &\multicolumn{2}{r}{S $-$ H [95\% interval]}\\
+\midrule\multicolumn{8}{@{}l}{\itshape Original}\\[2pt]
+DeepSeek & B & 23.70 & 920.9 & 3886 & 20.99 & \multicolumn{2}{r}{}\\
+ & H & 25.20 & 6049.4 & 24005 & 77.95 & \multicolumn{2}{r}{}\\
+ & S & 26.25 & 5428.7 & 20681 & 70.36 & \multicolumn{2}{r}{$+1.05\,[-0.50,2.62]$}\\
+\addlinespace[2pt]
+Goedel & B & 21.60 & 1046.1 & 4843 & 22.78 & \multicolumn{2}{r}{}\\
+ & H & 23.70 & 6600.0 & 27848 & 92.71 & \multicolumn{2}{r}{}\\
+ & S & 24.95 & 5973.1 & 23940 & 85.04 & \multicolumn{2}{r}{$+1.25\,[-0.44,2.92]$}\\
+\addlinespace[2pt]
+Qwen & B & 21.20 & 902.4 & 4257 & 22.26 & \multicolumn{2}{r}{}\\
+ & H & 22.80 & 6094.3 & 26729 & 92.40 & \multicolumn{2}{r}{}\\
+ & S & 23.55 & 5508.6 & 23391 & 85.72 & \multicolumn{2}{r}{$+0.75\,[-0.65,2.16]$}\\
+\midrule\multicolumn{8}{@{}l}{\itshape Transfer}\\[2pt]
+DeepSeek & B & 61.60 & 488.5 & 793 & 4.41 & \multicolumn{2}{r}{}\\
+ & H & 62.60 & 3074.9 & 4912 & 12.68 & \multicolumn{2}{r}{}\\
+ & S & 63.20 & 2739.3 & 4334 & 12.30 & \multicolumn{2}{r}{$+0.60\,[-1.22,2.31]$}\\
+\addlinespace[2pt]
+Goedel & B & 58.80 & 551.9 & 939 & 4.70 & \multicolumn{2}{r}{}\\
+ & H & 60.80 & 3335.2 & 5485 & 15.24 & \multicolumn{2}{r}{}\\
+ & S & 60.60 & 3087.7 & 5095 & 14.83 & \multicolumn{2}{r}{$-0.20\,[-1.40,1.00]$}\\
+\addlinespace[2pt]
+Qwen & B & 57.20 & 472.9 & 827 & 4.36 & \multicolumn{2}{r}{}\\
+ & H & 59.20 & 3184.4 & 5379 & 14.23 & \multicolumn{2}{r}{}\\
+ & S & 59.00 & 2883.6 & 4887 & 13.70 & \multicolumn{2}{r}{$-0.20\,[-2.05,1.56]$}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\begin{table}[htbp]
+\centering\small
+\caption{Number of drafts and tokens per generated draft across both rounds. Inputs include earlier declarations, retrieved text and feedback when present. We divide the input and output totals separately by the number of drafts, including failed ones.}
+\label{tab:bydraft}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Drafts}&\multicolumn{2}{c}{Input per draft}&\multicolumn{2}{c}{Output per draft}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Set & Generator & H & S & H & S & H & S\\
+\midrule
+Original & DeepSeek & 6096 & 6013 & 1814.8 & 1641.5 & 169.9 & 164.2\\
+ & Goedel & 6188 & 6089 & 1769.7 & 1604.2 & 363.4 & 357.8\\
+ & Qwen & 6246 & 6164 & 1735.2 & 1577.5 & 216.2 & 209.8\\
+\addlinespace
+Transfer & DeepSeek & 1560 & 1540 & 1788.5 & 1599.4 & 182.6 & 179.3\\
+ & Goedel & 1622 & 1619 & 1706.9 & 1541.8 & 349.4 & 365.4\\
+ & Qwen & 1676 & 1665 & 1674.1 & 1509.7 & 225.9 & 222.2\\
+\bottomrule
+\end{tabular*}
+\end{table}

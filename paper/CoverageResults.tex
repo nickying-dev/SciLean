@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering\small\renewcommand{\arraystretch}{1.12}
+\caption{\textbf{Effect of coverage on proofs by tactics alone.} We report audited proof counts and changes in percentage points (pp) with paired 95\% bootstrap intervals. The second block excludes 401 targets used during development.}
+\label{tab:symbolic}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Relevance alone}&\multicolumn{2}{c}{\textbf{With coverage}}&\multicolumn{2}{c}{Net gain}&\multicolumn{2}{c}{Paired change (pp)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Statements & Encoder & Run 1 & Run 2 & Run 1 & Run 2 & Run 1 & Run 2 & Mean & 95\% interval\\
+\midrule
+All 1,000 & MLP & 209 & 209 & 214 & 214 & $+5$ & $+5$ & \textbf{+0.50} & $[0.15,\,0.99]$\\
+ & GNN & 210 & 210 & 215 & 215 & $+5$ & $+5$ & \textbf{+0.50} & $[0.15,\,0.97]$\\
+\midrule
+Remaining 599 & MLP & 134 & 134 & 138 & 137 & $+4$ & $+3$ & \textbf{+0.58} & $[0.10,\,1.35]$\\
+ & GNN & 136 & 136 & 140 & 139 & $+4$ & $+3$ & \textbf{+0.58} & $[0.10,\,1.35]$\\
+\bottomrule
+\end{tabular*}
+\end{table*}

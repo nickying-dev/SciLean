@@ -1,0 +1,68 @@
+\begin{table}[htbp]
+\caption{\textbf{All eight rules for tactic proofs.} Both runs use the same 1,000 statements. BM25 ranks headers by text matches. Recency favours recently used lemmas. The first two columns record the original checks. The last two retain only proofs that also pass the dependency audit. No generator is called.}
+\label{tab:syall}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Original}&\multicolumn{2}{c}{After audit}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Choice of lemmas & Run 1 & Run 2 & Run 1 & Run 2\\
+\midrule
+Preliminary search only & 211 & 211 & 192 & 192\\
+Empty list & 213 & 213 & 194 & 194\\
+Random & 217 & 218 & 197 & 199\\
+BM25 and recency & 223 & 223 & 203 & 203\\
+\addlinespace
+MLP & 230 & 230 & 209 & 209\\
+MLP with coverage & 235 & 235 & 214 & 214\\
+\addlinespace
+GNN & 232 & 231 & 210 & 210\\
+GNN with coverage & 237 & 236 & \textbf{215} & \textbf{215}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Paired comparisons of the audited tactic proofs. A win counts a statement proved only by the first rule and a loss one proved only by the second. Each pair of counts covers 1,000 statements. The last two columns give the mean difference in percentage points over the two runs and a 95\% interval.}
+\label{tab:pairlist}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Run 1}&\multicolumn{2}{c}{Run 2}&\multicolumn{2}{c}{Both runs}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+First rule & Second rule & Wins & Losses & Wins & Losses & Difference & Interval\\
+\midrule
+MLP with coverage & MLP & 5 & 0 & 5 & 0 & 0.50 & $[0.15,\,0.99]$\\
+GNN with coverage & GNN & 5 & 0 & 5 & 0 & 0.50 & $[0.15,\,0.97]$\\
+\addlinespace
+GNN & MLP & 2 & 1 & 2 & 1 & 0.10 & $[-0.23,\,0.52]$\\
+GNN with coverage & MLP with coverage & 2 & 1 & 3 & 2 & 0.10 & $[-0.24,\,0.52]$\\
+GNN with coverage & BM25 and recency & 15 & 3 & 14 & 2 & 1.20 & $[0.43,\,2.12]$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Coverage after excluding earlier development targets.}
+For the post hoc comparison in Table~\ref{tab:symbolic} we resample the 45 remaining directories 10,000 times, retaining both runs and all selection rules for each target. The gains for both encoders occur on \code{t0010}, \code{t0306}, \code{t0474} and \code{t0626}, each in a different directory. Three targets contribute in both runs and \code{t0474} only in the first. Each encoder therefore gains $7$ proofs across $2\cdot599$ attempts. The two encoders agree on these changes and do not provide independent replications.
+
+Under the null hypothesis of exchangeable labels within each directory, flip the sign of each directory difference independently. All four nonzero differences are positive. Two of the $2^4$ assignments attain the observed absolute sum, giving $p=0.125$ (two-sided). This test conditions on the observed magnitudes, whereas the bootstrap resamples directories. Retained targets can still share files with pilot targets.
+
+\paragraph{Dependency audit.}
+The eight procedures in Table~\ref{tab:syall} give 16,000 outcomes across two runs. Several procedures can return the same proof, particularly when the preliminary search succeeds. The 3,595 provisional successes correspond to 301 distinct proofs when the statement, prefix and proof text are held fixed. We matched 248 of these to previous replay records and checked the other 53 separately. We excluded 31 distinct proofs on 23 statements, affecting 325 outcomes. Of the excluded proofs, 30 had a path to a reserved declaration, 18 concerned a statement whose type already had such a dependency, and 17 involved an auxiliary declaration introduced by a reserved command. These categories overlap. The audit is a sensitivity analysis of the original search. It does not predict what another search would find on the excluded statements.
+
+\paragraph{What the successful tactics used.}
+Before the dependency audit, the GNN with coverage yielded 26 additional proofs in the first run and 25 in the second. Of these, 13 and 11, respectively, contained no direct reference to a selected name. To test whether the supplied list could be omitted, we removed those names from the bracketed arguments of the successful tactic and checked the resulting script again. Two scripts still succeeded in each run. The operation was inapplicable to three and two scripts, respectively, for instance when the script began by applying a selected lemma. A failed check after removal concerns that particular script. It does not rule out a different proof without the lemma.
+
+\paragraph{A successful list without a direct reference.}
+Consider statement \code{t0669} of the original benchmark. Fix one argument of a Green kernel at a point $z$ of an interval $I$. The resulting function $f$ has diagonal value $f(z)$. The goal is to show that this value is its supremum on $I$. Two facts fit together here. One gives a pointwise upper bound by the diagonal value. The other turns an attained upper bound into a statement about a supremum. In ordinary notation, if $z\in I$, the second step takes the form
+\[
+    (\forall x\in I,\ f(x)\le f(z))\ \Longrightarrow\
+    \sup_{x\in I} f(x)=f(z).
+\]
+The archived \code{grind} call lists four lemmas, including the bound and the supremum rule. Both encoders with coverage select a list leading to this same proof in both runs. Neither succeeds without coverage on this statement.
+
+Removing the supplied names from the call makes it fail, although none of the four appears as a direct reference in the proof term, the expression checked by Lean. This distinction matters for learning from citations. The comparison tells us that the list affects the tactic. It does not tell us which of the four lemmas we could omit or whether a different tactic would succeed.
+
+\paragraph{Sampling uncertainty.}
+The entries in Table~\ref{tab:pairlist} use 10,000 common bootstrap draws from the 63 directory groups across both runs, with seed 20261218. Each draw retains the complete set of paired outcomes for every statement in a sampled directory. We divide the net gain across the two runs by twice the number of sampled statements. The intervals are pointwise and conditional on the fitted scores. A difference of five statements on a benchmark used in development warrants caution even when its interval excludes zero. In particular, the two fits do not constitute independent replications on new statements.

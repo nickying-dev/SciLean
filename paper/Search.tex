@@ -1,0 +1,113 @@
+\section{Structure-Aware Lemma Selection and Proof Search}\label{sec:structure}\pdfbookmark[0]{Structure-Aware Lemma Selection and Proof Search}{navstructure}
+\subsection{A hypergraph of local lemmas}\label{sec:learn}
+The input is a target statement and the part of its Lean file preceding it. A declaration header gives the name and type before the proof. Let $A$ consist of earlier lemmas and theorems whose headers match Lean declarations unambiguously. We account for namespaces and private names and exclude duplicates and declarations reserved for evaluation. We select up to four members of $A$ for the tactics to use together and, if needed, for the proof generator.
+
+Let $Q$ be the constants in the elaborated type of the target and $E_a$ those in the type of $a\in A$. Elaboration translates the statement into Lean's internal representation and fills in implicit arguments. The local variable $G$ itself contributes no such vertex. We form
+\[
+  \mathcal H=\bigl(Q\cup\textstyle\bigcup_{a\in A}E_a,\;(E_a)_{a\in A}\bigr)
+\]
+and mark the vertices of $Q$, which we call \emph{target constants}. A hyperedge retains the whole set of constants that occur together in a single type. Two lemmas with identical sets remain distinct candidates.
+
+\paragraph{What the corpus shows.}
+We call a candidate \emph{cited} if the recorded proof refers to it directly. Write $R_a=E_a\cap Q$. Two candidates can have the same nonempty $R_a$. Another pair can have incomparable sets, each containing a target constant absent from the other. Both patterns occur for 1,860 of the 1,999 development statements. Among the 1,420 statements with at least two cited candidates, 1,013 have a cited pair with incomparable sets. A cited lemma may still be dispensable (Appendix~\ref{app:features}).
+
+\subsection{Why GNN?}\label{sec:encoder}
+In the degree example, the bound for a single vertex mentions the marked maximum degree and shares the unmarked degree function with the first identity. We would like the score of a lemma to be able to depend on such connections.
+
+We use a graph neural network (GNN) on the \emph{incidence graph}. It has one node per lemma and one per constant, with $a$ adjacent to $v$ exactly when $v\in E_a$. At least two candidates share a target constant in 1,987 of the 1,999 statements. Such overlap can be as routine as sharing the same arithmetic operation. We therefore record how often each constant occurs and whether it belongs to $Q$. Lemma features include overlap with $Q$, position and properties of the header (Appendix~\ref{app:features}).
+
+An affine map followed by $\operatorname{ReLU}(x)=\max\{x,0\}$ applied coordinatewise gives a 32-dimensional vector $h_i^0$ at node $i$. At each layer the node receives the mean of the vectors of its neighbours $N(i)$. For $t=0,1,2$, with $\Vert$ denoting concatenation, we set
+\begin{equation}\label{eq:gnn}
+\begin{aligned}
+ m_i^t&=\frac{\sum_{j\in N(i)} h_j^t}{\max\{1,|N(i)|\}},\\
+ h_i^{t+1}&=\operatorname{ReLU}\!\left(W_{t+1}[h_i^t\Vert m_i^t]+b_{t+1}\right).
+\end{aligned}
+\end{equation}
+Two steps suffice for one lemma to receive information from another through a shared constant. The relevance score of $a$ is $p_a=\operatorname{sigmoid}(w^\top h_a^3+b)$.
+
+We give cited candidates positive labels. Uncited lemmas may also work. We minimise binary cross-entropy with weight 20 on positive labels, averaging first within each nonempty candidate set and then over targets. We use $p_a$ for ranking. It need not estimate the probability that a proof attempt succeeds.
+
+We compare the GNN with a multilayer perceptron (MLP) trained on the same ten lemma features. We call these two models the \emph{encoders}. The MLP sees each lemma's overlap with the target but receives no information from its neighbours. Both encoders have 6,625 parameters and use the same loss and data split. We select the training epoch that recovers the most validation references among the four highest scores per target. Either can supply the scores in the next step.
+
+\subsection{Why select complementary lemmas?}\label{sec:selection}
+In the degree example, reversing the identity adds no new target constant. The bound on a single degree introduces $\Delta$. Yet two lemmas that mention the same constants can express different facts. We therefore keep the learned relevance score of every candidate and give it additional credit for each target constant it would cover for the first time.
+
+For this selection problem write $n=|A|$, $k=\min\{4,n\}$ and $d_v=|\{a\in A:v\in E_a\}|$. For a marked vertex $v$ put
+\[
+ b_v=1+\log\frac{n+1}{d_v+1},\qquad
+ w_v=\frac{b_v}{\sum_{u\in Q}b_u}.
+\]
+The more candidates contain $v$, the less its occurrence distinguishes one candidate from another. The logarithm dampens the effect of rarity. Normalisation gives coverage a total weight of one, the upper bound on a single relevance score. An empty $Q$ gives zero coverage.
+
+The constants covered by $S$ form $C(S)=Q\cap\bigcup_{a\in S} E_a$. The problem is to choose $S\subseteq A$ of size at most $k$ maximising
+\begin{equation}\label{eq:cover}
+ F(S)=\sum_{a\in S}p_a+\sum_{v\in C(S)}w_v .
+\end{equation}
+The first sum measures relevance. The second is the \emph{coverage term}. Once a constant is covered it earns no further credit. Starting from $S=\varnothing$, we choose a remaining lemma $a$ for which the increase
+\begin{equation}\label{eq:marginal}
+ F(S\cup\{a\})-F(S)=p_a+\!\!\sum_{v\in(E_a\cap Q)\setminus C(S)}\!\! w_v
+\end{equation}
+is largest. We break ties by fully qualified name, add $a$ to $S$ and continue until $|S|=k$. The network runs only once. When $v$ is covered for the first time, we can subtract $w_v$ from the gain of every remaining lemma containing $v$.
+
+\input{CoverageFigure}
+
+Figure~\ref{fig:cover} illustrates the first two choices using just three target concepts. Let $u,v,w$ denote the edge count, vertex set and maximum degree. The identity $a$ and its reverse $b$ cover $u,v$. The bound $c$ covers $v,w$. Initially $a$ has the largest gain. Once we choose it, $b$ retains a relevance advantage of $0.15$ over $c$, but only $c$ earns the weight of $w$, about $0.425$. Thus $c$ comes next. Actual Lean types also include arithmetic and type-class constants.
+
+More generally, a candidate with lower relevance has the larger gain exactly when its advantage in newly covered weight exceeds its deficit in relevance. In this example, the choice between $b$ and $c$ changes as soon as $a$ covers both $u$ and $v$. The relevance scores themselves never change.
+
+\paragraph{What the rule guarantees.}
+The gain in \eqref{eq:marginal} is nonnegative and cannot increase as $S$ grows. Thus $F$ is monotone and submodular. We apply the standard bound of \citet{nwf}. Let $O$ be optimal and $S_j$ the first $j$ choices. For $k>0$,
+\begin{align*}
+ F(O)-F(S_j)
+ &\le \sum_{a\in O\setminus S_j}\!\big(F(S_j\cup\{a\})-F(S_j)\big)\\
+ &\le k\big(F(S_{j+1})-F(S_j)\big).
+\end{align*}
+Thus each choice removes at least a $\frac{1}{k}$ fraction of the remaining gap. Induction gives
+$F(S_k)\ge [1-(1-\frac{1}{k})^k]F(O)$.
+\looseness=-1 This approximation guarantee concerns only $F$. It implies no bound on proof success, elapsed time or tokens saved. In particular, a useful intermediate term may be absent from $Q$.
+
+
+\paragraph{Cost of selecting the list.}
+Once the scores and sets $R_a$ are available, put $m=\sum_{a\in A}|R_a|$. For each target constant store the candidates containing it. Initialising gains and these lists takes $O(n+|Q|+m)$ operations on indexed constants. We visit each list at most once, when its constant is first covered. Updating all gains therefore takes $O(m)$ time in total. Scanning the candidates at each of the $k$ choices gives an overall bound of $O(n+|Q|+m+kn)$. This counts selection only.
+
+\begin{algorithm}[t]
+\caption{SciLean with a fixed list of local lemmas. A final audit checks for forbidden references.}\label{alg:search}
+\begin{algorithmic}[1]
+\REQUIRE Goal $s$, eligible lemmas $A$, target constants $Q$
+\STATE Try the preliminary tactics on $s$
+\IF{a preliminary proof passes the online checks}
+  \STATE \textbf{return} this proof for the dependency audit
+\ENDIF
+\STATE Compute relevance scores $p_a$ and weights $w_v$
+\STATE $L\gets [\,]$, $U\gets Q$
+\FOR{$j=1,\ldots,\min\{4,|A|\}$}
+  \STATE Choose an unused $a$ maximising $p_a+\sum_{v\in E_a\cap U}w_v$
+  \STATE Append $a$ to $L$ and set $U\gets U\setminus E_a$
+\ENDFOR
+\STATE Introduce variables and try assumption or reflexivity
+\FOR{$r=1,\ldots,4$ while the goal remains open}
+  \IF{$r=1$}
+    \STATE Try tactics with $L$, jointly and individually
+  \ELSIF{$r\leq 3$}
+    \STATE Check the first steps of a draft or apply a lemma
+  \ENDIF
+  \IF{the goal remains open}
+    \STATE Draft and check a proof using $L$ and Lean feedback
+  \ENDIF
+\ENDFOR
+\STATE \textbf{return} a candidate for independent checking, or failure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Tactics and proof generation}\label{sec:procedure}
+\looseness=-1 SciLean starts with a preliminary search. We try assumption, reflexivity, simplification and arithmetic. We also search earlier headers for terms in the goal. This \emph{lexical search} suggests lemmas to apply or use as rewriting rules. If an application leaves a subgoal, we can use its conclusion to look for a second lemma. None of these steps uses the network.
+
+\paragraph{Using the list.}
+\looseness=-1 After preliminary search, we form the ordered list $L$ once for each remaining statement. For instance, a single call to \code{simp\_all} can simplify a hypothesis with one member of $L$ and then use another to finish the proof. We also try recursive lemma applications to depth four, Lean's automated tactic \code{grind}, and simplification followed by arithmetic. We try individual applications and rewrites if the joint attempts fail. A branch succeeds only when it closes every goal. Appendix~\ref{app:search} gives the order of the attempts.
+
+\paragraph{Using feedback.}
+If the tactics fail, the generator receives the statement, earlier declarations, the selected lemmas and feedback from Lean. It proposes a proof of the original theorem. When the proof fails, the next attempt can use the error and any remaining goals. Checking just the first steps of a draft can reveal a missing hypothesis. The list $L$ stays fixed through these revisions. The comparison in Section~\ref{sec:matched} allows a second procedure to retrieve new lemmas at each turn.
+
+We check a proof in its original file and replay it in isolation. A final \emph{dependency audit} rejects direct or indirect use of reserved declarations. A proof rejected after search stops earns no credit and incurs its full cost.
+
+All subgoals remain in Lean's joint proof state. For example, proofs of $a\le x$ and $x\le b$ must agree on $x$. Appendix~\ref{app:tables} examines when one can check such subgoals separately.

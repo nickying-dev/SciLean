@@ -1,0 +1,62 @@
+{
+  "id": "t0669",
+  "name": "sSup_profileGreenKernel_Icc_eq_diag",
+  "path": "PaperLib/Analysis/FractionalCalculus/DirichletGreen.lean",
+  "proof": "by\n  grind [_root_.ODE.profileGreenKernel_le_diag, _root_.ODE.sSup_image_eq_of_le, _root_.ODE.profileGreenKernel_nonneg, _root_.ODE.profileGreenKernel_le_diag_of_le]",
+  "cells": [
+    [
+      1,
+      "A5",
+      4
+    ],
+    [
+      1,
+      "A7",
+      4
+    ],
+    [
+      2,
+      "A5",
+      4
+    ],
+    [
+      2,
+      "A7",
+      4
+    ]
+  ],
+  "diagnostics": [
+    {
+      "round": "1",
+      "arm": "A5",
+      "job": "4",
+      "archived_round": "1",
+      "directly_selected": "0",
+      "stripped": "compile_error"
+    },
+    {
+      "round": "1",
+      "arm": "A7",
+      "job": "4",
+      "archived_round": "1",
+      "directly_selected": "0",
+      "stripped": "compile_error"
+    },
+    {
+      "round": "2",
+      "arm": "A5",
+      "job": "4",
+      "archived_round": "1",
+      "directly_selected": "0",
+      "stripped": "compile_error"
+    },
+    {
+      "round": "2",
+      "arm": "A7",
+      "job": "4",
+      "archived_round": "1",
+      "directly_selected": "0",
+      "stripped": "compile_error"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+split,n,nonempty,pairs,pos,shared,shared_nonuniv,anytwo,anyequal,anyincomp,anyboth,citedtwo,citedequal,citedincomp,citedboth
+fit,1787,1785,80386,4180,1775,1754,1777,1716,1712,1661,1258,223,899,124
+validation,212,212,10043,506,212,210,212,208,203,199,162,38,114,17
+all,1999,1997,90429,4686,1987,1964,1989,1924,1915,1860,1420,261,1013,141

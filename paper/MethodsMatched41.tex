@@ -1,0 +1,39 @@
+\subsection{From a single draft to interactive search}\label{sec:matched}
+We use the released weights of each generator without further training. We test all four procedures on the same statements. Only proofs passing independent replay and the strict dependency audit count.
+
+\paragraph{A. Direct generation.}
+Given only the theorem statement, the generator writes a single proof, which Lean checks.
+
+\paragraph{B. Preliminary search and one draft.}
+B, H and S start with the same preliminary tactics. If these fail, B requests one draft with the statement and an excerpt of earlier declarations.
+
+\paragraph{H. Retrieval guided by subgoals.}
+We reconstruct selected retrieval operations from HyperLean~\citep[Section~4.4]{hyperv3}. H searches earlier declarations, tactic sketches and imported theorems using the statement and Lean feedback. It can follow references in earlier results. We use our own index, generators and budget. We do not evaluate the trained HyperLean prover.
+
+\paragraph{S. SciLean.}
+S keeps its selected lemmas as the proof changes. H and S use the same tactics and allow four search turns and eight submissions to Lean, including at most four drafts of up to 512 new tokens each. Both reserve the same prompt space for retrieval. The sources and lengths of the material can differ.
+
+\paragraph{Paired analysis.}
+We pair outcomes by generator, statement and round. In round two we reverse the order of B, H and S and switch fitted selectors in S. We ran A separately. For procedure $a$, let $Y_{ira}$ indicate a confirmed proof of statement $i$ in round $r$, and $C_{ira}$ the cost of that trial. For $N$ statements the solve rate, mean cost per statement and cost per proof are
+\[
+ \hat p_a=\frac{\sum_{i,r}Y_{ira}}{2N},\quad
+ \bar C_a=\frac{\sum_{i,r} C_{ira}}{2N},\quad
+ K_a=\frac{\sum_{i,r} C_{ira}}{\sum_{i,r} Y_{ira}}.
+\]
+Costs include failures. We count unpadded input and output tokens and time search, generation, online checks and replay, excluding the subsequent audit.
+
+We draw 10,000 paired bootstrap samples of 63 directories or 33 transfer papers, keeping each group intact. We report pointwise 95\% percentile intervals. Table~\ref{tab:macro} averages rates and relative savings such as $100(1-K_S/K_H)$ across generators.
+
+\paragraph{What does search add?}
+The mean differences in solve rate (S minus A) are +18.12 and +25.73 percentage points on the original and transfer sets (Table~\ref{tab:abhs}). The gains reflect the entire procedure, including tactics, context and revision. S uses 2.45 to 8.42 times as many tokens per proof as A. Relative to B, the gains are 2.75 and 1.73 points, also at higher cost.
+
+\paragraph{Comparing the two interactive searches.}
+S and H have comparable observed solve rates (Figure~\ref{fig:paired}). The differences range from $-0.20$ to $+1.25$ percentage points. All six intervals contain zero (Table~\ref{tab:absolute}). We did not specify a noninferiority margin or test equivalence. In the first DeepSeek round on the original set, S alone succeeds on 36 statements and H alone on 24.
+
+S uses 7.1--14.0\% fewer tokens per confirmed proof. All six intervals for the reduction lie above zero. Elapsed time per proof falls by 2.7--9.7\% in the point estimates. Four intervals exclude zero, with the exceptions of DeepSeek and Goedel on transfer. Appendix~\ref{app:matched} gives counts, costs and intervals.
+
+\paragraph{Where the savings arise.}
+S requests only 0.2--1.6\% fewer drafts than H but uses 158--189 fewer input tokens per draft on average across the six comparisons. With Goedel on transfer, S generates 24,949 more output tokens but saves 272,421 input tokens. The main difference lies in the prompts. This comparison cannot separate the effect of list reuse from differences in the material retrieved.
+
+\paragraph{Excluding development targets.}
+On the remaining 599 statements the S minus H differences for DeepSeek, Goedel and Qwen are $+0.25$, $+1.50$ and $+0.58$ percentage points. All three intervals include zero (Table~\ref{tab:onsens}). These statements can share files with earlier targets. The transfer papers provide a separate comparison.

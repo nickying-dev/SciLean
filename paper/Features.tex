@@ -1,0 +1,53 @@
+\section{Features and training objective}\label{app:features}\pdfbookmark[0]{Features and training objective}{navfeatures}
+The graph for a single target contains one node per eligible lemma and one per distinct constant. A lemma node and a constant node are adjacent if the constant occurs in the elaborated type of the lemma. We construct a new graph for each target.
+
+Number the \(m\) extracted declarations in the file prefix in source order, beginning at one. This order includes definitions used during search as well as the lemmas in \(A\). For a lemma \(a\) in row \(j\), put \(n_a=|E_a|\), \(k_a=|E_a\cap Q|\), and let \(u_a\) and \(\ell_a\) count the recorded inputs and the characters of the header, respectively. Here an input is a reference extracted from the source. The references we recover need not include every dependency of the elaborated term. Write \(e_a=1\) if the header contains the equivalence symbol and \(e_a=0\) otherwise. The two kinds of nodes have features
+\[
+\begin{aligned}
+x_a={}&\left(1,0,\frac{\log(1+n_a)}{5},\frac{k_a}{|E_a\cup Q|},
+  \frac{k_a}{n_a},\frac{k_a}{|Q|},
+  \frac{\log(1+m-j)}{6},\right.\\
+ &\hspace{29mm}\left.\frac{\log(1+u_a)}{4},\frac{\log(1+\ell_a)}{7},e_a\right),\\
+x_v={}&\left(0,1,\frac{\log(1+d_v)}{6},{\bf 1}_{v\in Q},
+  \frac{d_v}{|A|},0,0,0,0,0\right).
+\end{aligned}
+\]
+We set a fraction with zero denominator to zero. We always measure \(m-j\) within the current file, so the order in which we test the theorems has no effect on this feature.
+
+In \eqref{eq:gnn}, the initial representation is \(h_i^0=\operatorname{ReLU}(W_0x_i+b_0)\). Here \(\|\) denotes concatenation and \(N(i)\) is empty for an isolated vertex. Each hidden vector has dimension 32. Write \(p_a=\operatorname{sigmoid}(w^\top h_a^3+b)\). We use the recorded direct references of a development proof as supervision. A label \(y_a=1\) means that a reference to the eligible lemma was recovered from the recorded declaration offsets. A zero can include useful alternatives omitted by that proof. For each nonempty set of candidates the loss is
+\begin{equation}\label{eq:loss}
+ -\frac{1}{|A|}\sum_{a\in A}\bigl(20y_a\log p_a+(1-y_a)\log(1-p_a)\bigr).
+\end{equation}
+We minimise the mean of this loss over the nonempty sets of candidates. The factor 20 gives greater weight to the few lemmas cited in the recorded proofs. We use \(p_a\) as a ranking score. It is not a calibrated probability of completing a proof.
+
+\paragraph{Incidence statistics.}
+For each target we compare the sets $R_a=Q\cap E_a$ after discarding multiplicities within each type. A repeated set must be nonempty. Incomparability requires $R_a\setminus R_b\ne\varnothing$ and $R_b\setminus R_a\ne\varnothing$. The two pairs witnessing these properties may differ. Of the 1,787 training and 212 validation statements, 1,661 and 199, respectively, exhibit both properties. Restricting the candidates to recorded references leaves at least two candidates for 1,258 training and 162 validation statements. Among these, 899 and 114 admit an incomparable pair. The counts include no test statements. We use them to describe the representation, without treating them as estimates of an effect on proof search.
+
+\subsection{Citation recovery on validation statements}\label{sec:development}
+We trained the selector on 1,787 statements from 96 papers and used 212 statements from eleven other papers to select checkpoints. Of 80,386 training pairs of a statement and a candidate, 4,180 contained a recorded reference. Each of the two fits used a different initialisation and batch order.
+
+To test whether passing messages between lemmas and constants helps, we fit a multilayer perceptron (MLP) to each lemma's ten features. It sees the overlap with the goal, but no messages from other candidates. Both models have 6,625 parameters. For each encoder we compare selecting the four highest scores with making up to four choices by \eqref{eq:marginal}. The Jaccard similarity of $E_a$ and $Q$ is the size of their intersection divided by the size of their union. Ranking by this feature alone provides a reference without training.
+
+\begin{table}[htbp]
+\caption{Validation results. A hit means that at least one selected lemma was cited. Of 212 targets, 196 had eligible references, with 506 references in all. Each column gives the count for one fit. Both rules for a network use the same checkpoint, selected without coverage.}
+\label{tab:dev}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Hits / 196}&\multicolumn{2}{c}{References / 506}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Selection rule & Fit 1 & Fit 2 & Fit 1 & Fit 2\\
+\midrule
+Jaccard similarity &144&144&190&190\\
+\addlinespace
+MLP &158&159&224&226\\
+MLP with coverage &158&157&228&228\\
+\addlinespace
+GNN &159&\textbf{162}&228&233\\
+GNN with coverage &\textbf{161}&161&\textbf{234}&\textbf{234}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In Table~\ref{tab:dev}, coverage adds four and two references for the MLP, and six and one for the GNN. It can also reduce the number of targets with a hit. On the second GNN fit, it recovers one more reference but hits one fewer target. These counts describe the data used to select the checkpoints. They leave open whether the selected lemmas help to prove new statements.
+

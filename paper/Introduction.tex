@@ -1,0 +1,37 @@
+\begin{abstract}
+A proof may require both an identity to rewrite an expression and an inequality to bound it, yet ranking lemmas individually by relevance can return two forms of the identity and omit the inequality.
+Motivated by this observation, we introduce SciLean, a framework for automated theorem proving in Lean that learns from existing proofs how relevant each lemma is to a given theorem.
+SciLean selects lemmas one at a time, favouring relevant lemmas that mention a function or relation in the theorem absent from the current selection.
+It first tries to prove the theorem in Lean, using the selected lemmas as needed, and calls on a language model to draft and revise a proof only if these attempts fail.
+Compared with giving each of three language models the theorem statement and a single proof attempt, SciLean raises the mean solve rate from 6.80\% to 24.92\% on 1,000 theorems and from 35.20\% to 60.93\% on a further 500.
+Under matched search budgets, SciLean uses 7.1--14.0\% fewer tokens per verified proof than our reconstruction of selected retrieval steps from HyperLean, with comparable observed solve rates.
+\input{ResearchAbstract}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}\pdfbookmark[0]{Introduction}{navintro}
+Let $G$ be a finite simple graph with vertex set $V(G)$ of size $n\ge 1$ and edge set $E(G)$. Write $d(x)$ for the degree of a vertex $x$ and $\Delta(G)$ for the maximum degree. To prove $2|E(G)|\le n\Delta(G)$, one might first retrieve the degree-sum identity
+\[
+  2|E(G)|=\sum_{x\in V(G)}d(x).
+\]
+The reverse equality would also rank highly. Yet after we have used the identity, the useful next step is to bound each summand by $\Delta(G)$. The identity and the bound share the degree function, even though the target inequality does not mention it.
+
+Suppose a prover can use only a few lemmas. \emph{Given the lemmas already selected, what can the next one contribute?} If we rank each lemma independently, selecting one cannot change the order of the others. We study how to choose a set of lemmas that work well together.
+
+\input{Workflow}
+\paragraph{From a library to a short list.}
+In Lean~\citep{lean}, the type of a lemma records its hypotheses and conclusion. A \emph{constant} is a named declaration, such as the definition of maximum degree. Here a \emph{local lemma} is an earlier lemma in the same file. SciLean represents each local lemma by the set of constants in its type. These sets form the edges of a hypergraph. Two lemmas can thus share a vertex even if neither cites the other.
+
+We learn how relevant each lemma is from citations in completed proofs. A list \emph{covers} a target constant if it occurs in the type of a listed lemma. SciLean scores a set by adding the relevance of its members and the weights of the target constants they cover, counting each constant once. This rule lets a lemma move ahead of a more highly ranked candidate when earlier choices already cover the latter's contribution. Coverage is a proxy for complementarity. Only a proof check can establish sufficiency.
+
+\paragraph{From a list to a proof.}
+A Lean tactic is a command that can prove a goal or reduce it to simpler goals, called subgoals. We isolate the effect of coverage by changing which lemmas the same tactics can use. We then measure how often a tactic proof avoids a call to a language model, the \emph{proof generator}. Finally we compare two ways of supplying lemmas as the generator revises its proof (Figure~\ref{fig:flow}).
+
+Each choice changes which constants remain uncovered. Once we have selected up to four lemmas, we reuse them throughout the search. This saves repeated retrieval but can miss a lemma needed for a later subgoal.
+
+\paragraph{Relation to prior work.}
+ReProver retrieves lemmas given the current goals and hypotheses, together called the proof state~\citep{dojo}. Graphs of declarations and expressions support proof search~\citep{graphsearch,nazrin}. \citet{miao} use structural matches to rerank candidates for a given query. DAPS learns from groups of premises and their dependencies~\citep{daps}. In SciLean, each relevance score stays fixed while the value of covering a particular constant depends on which lemmas we have already chosen. HyperTree Proof Search and Aesop organise alternative steps and the subgoals they create~\citep{htps,aesop}. LeanTree and Reap study dependencies among goals~\citep{leantree,reap}.
+
+A closely related framework is HyperLean~\citep{hyperv1,hyperv3}. We refer to version~3 of 14 December 2026 \href{https://arxiv.org/abs/2612.15368v3}{[arXiv:2612.15368v3]} for its retrieval procedure. Its hyperedges $P\to a$ record the premises $P$ used to prove a declaration $a$. HyperLean also indexes mathematical symbols. It can use the symbols in a new subgoal to retrieve lemmas as a proof develops~\citep[Sections~3.1 and~4.4]{hyperv3}. In SciLean each hyperedge describes a single lemma. We use the symbols it shares with the original theorem to update the value of the next choice. Once selected, the list stays fixed while the proof changes.
+
+\paragraph{From an existing lemma to a new one.}
+For an open problem, we may have to prove the very lemma we are looking for. Section~\ref{sec:research} explains how we use a partial argument to decide which statement to seek next.

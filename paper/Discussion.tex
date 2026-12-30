@@ -1,0 +1,8 @@
+\clearpage
+\section{Discussion}\label{sec:discussion}\pdfbookmark[0]{Discussion}{navdiscussion}
+
+Our interest in how lemmas complement one another grew out of graph theory. In September 2026 we began to record which facts a proposed proof required and which were still missing. This line of inquiry arose independently of HyperLean.
+
+In our early experiments we represented proof dependencies by an AND--OR hypergraph, following HyperLean~\citep{hyperv1}. A dependency records which lemmas a proof used together. In SciLean we have to make that choice before we know the proof. The hyperedges in Section~\ref{sec:structure} record the constants in each candidate statement. At each choice, we combine the learned relevance of a candidate with the additional target constants it covers.
+
+HyperLean also informed the sampling of our development data. We used its balanced benchmark and selected the transfer set from other papers in its test split (Appendix~\ref{app:protocol}). For procedure H, we reconstructed selected retrieval steps from \citet[Section~4.4]{hyperv3}. H can query the index again when Lean returns a new subgoal. This comparison concerns retrieval under a common search budget. It does not evaluate HyperLean's training procedure.

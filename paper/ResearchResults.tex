@@ -1,0 +1,11 @@
+\paragraph{How many cliques cover the edges?}
+A clique is a set of pairwise adjacent vertices. Mark as many edges of a graph as possible subject to the condition that no clique contains two marked edges. If we mark $a$ edges, at least $a$ cliques are needed to cover all the edges. In 1968 Havel asked how the minimum number $b$ of cliques in a cover depends on $a$ (M016, Section~1).
+
+Consider four pairs of vertices, with two vertices adjacent precisely when they belong to different pairs. We may mark the four edges between the first two pairs. Each maximal clique chooses one vertex from each pair. There are $16$ such cliques, and each edge belongs to four of them. Since no two marked edges can occur in the same clique, $a=4$.
+
+To see why four cliques do not suffice, enlarge each clique to a maximal one and label the vertices in each pair $0$ and $1$. Each clique gives a row of four bits. A cover must display all four binary pairs in every two columns. If there were four rows, we could label the vertices so that the first row consisted of zeros. Each column would then need two ones in the last three rows. This gives only three different columns, whereas all four must be distinct. The all-ones row and the four rows with a single one give a cover of size five.
+
+The two counts answer different questions. The first bounds how many edges we can mark. The second tests whether the choices for all six pairs of columns can be made simultaneously. The eight-vertex example illustrates the counting argument in M016, Section~2. The paper goes on to determine all possible positive pairs $(a,b)$ and to realise each pair by graphs of arbitrarily high connectivity.
+
+\paragraph{Scope.}
+The 87 papers in \emph{Supplementary Manuscripts} include constructions, counterexamples, algorithms and new proofs of known results. Appendix~\ref{app:mathematics} gives an index and selected statements. Each paper supplies its own argument and describes the assistance it received from ChatGPT. The Lean experiments in Section~\ref{sec:evaluation} evaluate proof search on separate benchmarks.

@@ -1,0 +1,61 @@
+\pdfminorversion=7
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2027}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,xcolor}
+\definecolor{SLblue}{HTML}{20568C}
+\definecolor{SLgreen}{HTML}{007469}
+\definecolor{SLbonus}{HTML}{E6A146}
+\definecolor{SLgold}{HTML}{A04717}
+\definecolor{SLink}{HTML}{283F54}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\tabnote}[1]{\par\smallskip\begin{minipage}{\linewidth}\small #1\end{minipage}}
+\icmltitlerunning{SciLean: Proof Search in Lean and Applications to Numerous Open Problems}
+\makeatletter
+\renewcommand{\printAffiliationsAndNotice}[1]{\global\icml@noticeprintedtrue}
+\makeatother
+\begin{document}
+\twocolumn[
+\icmltitle{SciLean: Structure-Aware Proof Search in Lean and Applications\texorpdfstring{\\}{ }to Numerous Open Problems in Graph Theory and Combinatorics}
+\icmlsetsymbol{equal}{*}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{}
+\end{icmlauthorlist}
+\icmlkeywords{Automated theorem proving, Lean, premise selection, hypergraphs, graph neural networks, graph theory, combinatorics}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\hypersetup{pdfsubject={Automated theorem proving and graph theory},pdfauthor={Anonymous Authors},pdftitle={SciLean: Structure-Aware Proof Search in Lean and Applications to Numerous Open Problems in Graph Theory and Combinatorics}}
+\input{Introduction}
+\input{Search}
+\input{Experiments}
+\input{Applications}
+\input{Discussion}
+\label{lastmain}
+
+\section*{Impact Statement}\pdfbookmark[0]{Impact and AI disclosure}{navimpact}
+Lean checks a formal statement under specified axioms. An error in translating a mathematical claim can survive this check. Readers should compare the formal statement and its assumptions with the intended claim. The cost of proof search also depends on the hardware and the budget per theorem.
+
+\section*{AI Disclosure Statement}
+We used ChatGPT and Codex to assist with the literature review, the development of the SciLean framework and its theoretical foundations, mathematical reasoning, experimental design, implementation, data analysis and interpretation of the results. These tools also assisted in drafting and revising the manuscript and preparing the figures and tables.
+
+The use of language models for formal theorem proving is described in Section~\ref{sec:evaluation}. The generated formal proofs were checked by Lean, and the reported experimental results were verified against the original experimental records. Section~\ref{sec:research} describes how language models assist in identifying intermediate lemmas and proposing constructions and counterexamples, together with the procedures for checking the resulting mathematical arguments.
+
+\bibliographystyle{icml2027}
+\pdfbookmark[0]{References}{navrefs}
+\bibliography{scilean}
+\clearpage
+\appendix
+\onecolumn
+\input{Features}
+\input{LocalProofs}
+\input{Tactics}
+\input{Protocol}
+\input{DetailedResults}
+\input{MathematicalResults}
+
+\end{document}

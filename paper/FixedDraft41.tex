@@ -1,0 +1,52 @@
+\begin{table}[!htbp]
+\centering\small\renewcommand{\arraystretch}{1.02}
+\caption{\textbf{Fixed drafts by selection rule and run.} For each generator we report proofs out of 1,000 and total input and output tokens, including failed attempts. All rules use the same draft only if tactics fail. We use the original checks.}
+\label{tab:fixed41}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{DeepSeek}&\multicolumn{2}{c}{Goedel}&\multicolumn{2}{c}{Qwen}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Run & Selection rule & Proofs & Tokens & Proofs & Tokens & Proofs & Tokens\\
+\midrule
+1 & Preliminary search only & 259 & 781,379 & 241 & 939,964 & 223 & 785,996\\
+ & Empty list & 261 & 780,136 & 242 & 938,641 & 224 & 784,956\\
+ & Random & 265 & 777,756 & 246 & 935,484 & 228 & 782,452\\
+ & BM25 and recency & 267 & 768,941 & 251 & 923,972 & 233 & 774,008\\
+\addlinespace[2pt]
+ & MLP & 273 & 762,218 & 257 & 916,900 & 239 & 766,826\\
+ & MLP with coverage & 278 & 755,091 & 262 & 908,353 & 244 & 759,446\\
+\addlinespace[2pt]
+ & GNN & 275 & 761,642 & 259 & 915,873 & 241 & 766,125\\
+ & GNN with coverage & 280 & 754,515 & 264 & 907,326 & 246 & 758,745\\
+\midrule
+2 & Preliminary search only & 257 & 782,007 & 240 & 940,757 & 224 & 785,459\\
+ & Empty list & 259 & 780,764 & 241 & 939,394 & 225 & 784,410\\
+ & Random & 264 & 776,989 & 246 & 934,942 & 230 & 780,980\\
+ & BM25 and recency & 265 & 769,569 & 250 & 924,725 & 234 & 773,428\\
+\addlinespace[2pt]
+ & MLP & 271 & 762,838 & 256 & 917,653 & 240 & 766,263\\
+ & MLP with coverage & 276 & 757,299 & 261 & 910,572 & 245 & 760,509\\
+\addlinespace[2pt]
+ & GNN & 273 & 761,288 & 258 & 916,036 & 242 & 764,978\\
+ & GNN with coverage & 278 & 755,467 & 263 & 908,802 & 247 & 758,909\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{The effect of adding the full list procedure.} Both runs are pooled. P tries preliminary tactics before using the fixed draft. P + list also tries the GNN list with coverage before using that draft. Savings are relative to P.}
+\label{tab:fixedpolicy}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Proved (\%)}&\multicolumn{2}{c}{Tokens saved (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Generator & P & P + list & Total & Per proof\\
+\midrule
+DeepSeek & 25.80 & 27.90 & 3.42 & 10.69\\
+Goedel & 24.05 & 26.35 & 3.43 & 11.86\\
+Qwen & 22.35 & 24.65 & 3.42 & 12.43\\
+\bottomrule
+\end{tabular*}
+\end{table}
