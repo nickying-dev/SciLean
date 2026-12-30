@@ -1,0 +1,328 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdftitle={The Distribution of the Slater Index of a Tournament},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\gap}{\boldsymbol a}
+\newcommand{\bvec}{\boldsymbol b}
+\newcommand{\unit}{\boldsymbol e}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\paperheading{The Distribution of the Slater Index of a Tournament}
+
+\paperabstract{The Slater index of a tournament is the minimum number of arcs whose reversal makes it transitive. In 1961, Slater determined the frequency of each index at most three in a schedule of paired comparisons and raised the problem of finding a general formula. We give such a formula. For every $k\ge 1$, the number of labeled tournaments of order $n$ and index $k$, divided by $n!$, is a polynomial in $n$ of degree $2k$ for $n\ge 2k$. The same holds for the number of isomorphism classes. Both polynomials have leading coefficient $1/(2^k k!)$. We also obtain the joint distribution of the number of optimal orders and the order of the automorphism group, and asymptotic formulas when $k/n$ has a finite limit.}{Tournament, Slater index, paired comparisons, feedback arc set}
+
+\section{Introduction}
+
+In a schedule of paired comparisons, each pair of objects is compared once. If there are no ties, the schedule gives a tournament $T$, in which $xy$ is an arc if $x$ is preferred to $y$. An arc is \emph{backward} in a linear order of $V(T)$ if its head precedes its tail. The \emph{Slater index} $i(T)$ is the least number of backward arcs in a linear order of $V(T)$. Equivalently, it is the minimum number of arcs whose reversal makes $T$ transitive. An order attaining this minimum is called a \emph{Slater order}.
+
+Let $f_n(k)$ denote the number of tournaments on $[n]=\{1,\ldots,n\}$ with Slater index $k$. In 1961, Slater~\cite[pp.~305--306]{S} considered the frequency distribution of the number of inconsistencies in a schedule of paired comparisons. He pointed out that a general algebraic expression for $f_n(k)$ was missing and gave expressions for $k=0,1,2,3$. For example, $f_n(0)=n!$ and $f_n(1)=n!(3n^2-13n+14)/6$ for $n\ge2$. These four cases also appear in Moon~\cite[Section~8, Exercise~6]{M}. In Section~29, Exercise~7 of the same book, Moon asked for the number of nonisomorphic tournaments of Slater index one. Let $u_n(k)$ denote the number of isomorphism classes for any given $k$.
+
+The tournaments of index at most $k$ form a hereditary class. Balogh, Bollob\'as and Morris~\cite{BBM} determined, up to a constant factor, the number of isomorphism classes of each order in a hereditary class of tournaments of polynomial growth. We determine the exact counts for every $n$ and $k$. For fixed $k$ we obtain the following result.
+
+\begin{theorem}\label{thm:fixed}
+For each $k\ge1$ and $n\ge 2k$, both $f_n(k)/n!$ and $u_n(k)$ are polynomials in $n$ of degree $2k$. Their two leading terms are given by
+\begin{align*}
+ \frac{f_n(k)}{n!}&=\frac{1}{2^k k!}
+ \left(n^{2k}-\frac{13k}{3}n^{2k-1}\right)+O_k(n^{2k-2}),\\
+ u_n(k)&=\frac{1}{2^k k!}
+ \left(n^{2k}-3kn^{2k-1}\right)+O_k(n^{2k-2}).
+\end{align*}
+\end{theorem}
+
+In fact, our formula only uses tournaments on at most $4k$ vertices, and also counts the tournaments with a prescribed number of Slater orders and a prescribed order of the automorphism group. To prove this, we fix a Slater order and mark the ends of the backward arcs. We then vary the numbers of unmarked vertices between successive marked vertices. The main point is that a mixed difference can be nonzero only when these numbers have sum at most $2k$. We prove this by considering intervals on which the order can be changed without increasing the number of backward arcs.
+
+We also consider indices growing with $n$. Put $N=\binom n2$.
+\begin{theorem}\label{thm:linear}
+If $k=k(n)\ge0$ and $k/n\to a$ for some $0\le a<\infty$, then
+\[
+ \frac{f_n(k)}{n!\binom Nk}\ \longrightarrow\ e^{-10a/3},
+ \qquad
+ \frac{u_n(k)}{\binom Nk}\ \longrightarrow\
+ \exp\left(-2a-\frac{4a}{3}(1-e^{-6a})\right).
+\]
+\end{theorem}
+
+\section{Counting tournaments with a specified Slater order}\label{sec:count}
+
+Write $p(T)$ for the number of Slater orders of $T$ and $h(T)=|\Aut(T)|$. Since an automorphism fixing a linear order is the identity, $\Aut(T)$ acts freely on the Slater orders. In particular, $h(T)\le p(T)$. For any function $w$ of two positive integers, put
+\[
+ F_w(n,k)=\frac1{n!}\sum_{T:i(T)=k}w(p(T),h(T)),
+\]
+where the sum is over tournaments on $[n]$. Taking $w(p,h)=1$ gives $f_n(k)/n!$, while $w(p,h)=h$ gives $u_n(k)$, since the isomorphism class of $T$ contains $n!/h(T)$ labeled tournaments.
+
+For $E\subseteq\binom{[n]}2$, let $T(E)$ be the tournament obtained from the transitive tournament in the natural order by reversing the arcs corresponding to $E$. Put
+\[
+ W(E)=
+ \begin{cases}
+  w(p(T(E)),h(T(E)))/p(T(E)),&\text{if the natural order is a Slater order},\\
+  0,&\text{otherwise}.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{eq:weight}
+ F_w(n,k)=\sum_{|E|=k} W(E).
+\end{equation}
+Indeed, give each pair consisting of a labeled tournament $T$ of index $k$ and one of its Slater orders weight $w(p(T),h(T))/p(T)$. Summing first over the orders of each $T$ gives $n!F_w(n,k)$. On the other hand, the total weight is the same for each of the $n!$ linear orders, and for the natural order it is the right-hand side of~\eqref{eq:weight}.
+
+Suppose $k\ge1$. Call the vertices occurring in pairs of $E$ marked. Write them as $x_1<\cdots<x_s$, where $2\le s\le 2k$, and put
+\[
+ B=\{\{i,j\}:\{x_i,x_j\}\in E\},\qquad
+ a_i=x_{i+1}-x_i-1\quad(1\le i<s).
+\]
+Thus $B$ is the edge set of a graph on $[s]$ with $k$ edges and no isolated vertices. Write $\mathcal B_{s,k}$ for the set of all such $B$. The unmarked vertices before $x_1$ must occur first in their natural order in every Slater order, as moving them there corrects every backward arc incident with them and changes no other comparison. They are fixed by every automorphism, since the first one is the unique source and the others are successive sources after deletion. The analogous assertions hold after $x_s$. Thus $W(E)$ depends only on $B$ and $\gap=(a_1,\ldots,a_{s-1})$. Denote it by $W_B(\gap)$.
+
+Let $\unit_i$ be the $i$th unit vector and put $|\gap|=\sum_i a_i$. Extend $W_B$ by zero when some coordinate is negative. Define
+\[
+ \Delta W_B(\gap)=\sum_{I\subseteq [s-1]}(-1)^{|I|}
+ W_B\left(\gap-\sum_{i\in I}\unit_i\right).
+\]
+
+\begin{theorem}\label{thm:formula}
+For every $k\ge1$ and $n\ge1$,
+\begin{equation}\label{eq:count}
+ F_w(n,k)=\sum_{s=2}^{2k}\ \sum_{B\in\mathcal B_{s,k}}\
+ \sum_{\substack{\gap\in\mathbb Z_{\ge0}^{s-1}\\|\gap|\le 2k}}
+ \Delta W_B(\gap)\binom{n-|\gap|}{s},
+\end{equation}
+where $\binom ms=0$ for $m<s$.
+\end{theorem}
+
+\begin{proof}
+Repeated telescoping gives $W_B(\bvec)=\sum_{0\le\gap\le\bvec}\Delta W_B(\gap)$, where inequalities are coordinatewise. For a fixed $\gap$, the number of ways to place the $s$ marked vertices on $[n]$ with at least $a_i$ unmarked vertices in the $i$th gap is $\binom{n-|\gap|}{s}$. Indeed, subtract $\sum_{j<i}a_j$ from the position of $x_i$ for each $i$. Thus~\eqref{eq:weight} gives~\eqref{eq:count} with no restriction on $|\gap|$. The restriction follows from Lemma~\ref{lem:difference} below.
+\end{proof}
+
+Since $s+|\gap|\le 4k$, the formula involves only tournaments of order at most $4k$. If $n\ge2k$, then $n-|\gap|\ge0$ and every binomial coefficient is given by its usual polynomial. In particular, every $F_w(n,k)$ is a polynomial of degree at most $2k$ on this range. Taking $w$ to be the indicator of any given pair $(p,h)$ yields the corresponding joint count divided by $n!$.
+
+For fixed $k$, all the coefficients in~\eqref{eq:count} for the labeled and unlabeled counts can be obtained with $k^{O(k)}$ arithmetic operations. Indeed, there are at most $\binom{\binom{2k}{2}}k$ choices of $B$ for each $s$, at most $\binom{4k}{2k}$ gap vectors, and at most $2^{2k}$ terms in each difference. Each pair $(p,h)$ can be determined by testing at most $(4k)!$ permutations. Thus no enumeration of tournaments of unbounded order is required.
+
+\section{A bound on the sum of the gaps}
+
+Consider a linear order $\sigma$ of an interval of the natural order in $T(E)$. Let $I(\sigma)$ be its set of inversions, that is, the pairs which occur in opposite orders in $\sigma$ and the natural order. The change in the number of backward arcs is
+\begin{equation}\label{eq:cost}
+ |I(\sigma)|-2|E\cap I(\sigma)|.
+\end{equation}
+The components of the graph with edge set $I(\sigma)$ are intervals of the natural order. Indeed, if $a<b<c$ and $\{a,c\}$ is an inversion, then at least one of $\{a,b\},\{b,c\}$ is an inversion. It follows that each component can be reordered separately, and the changes in~\eqref{eq:cost} add over the components.
+
+\begin{lemma}\label{lem:onegap}
+Suppose that $\bvec\ge0$ and $W_B(\bvec)\ne W_B(\bvec+\unit_i)$. In the tournament with gaps $\bvec$ there is an interval $J=[x_l,x_r]$, where $l\le i<r$, and a linear order of $J$ satisfying the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The inversion graph of the order on $J$ is connected.
+\item Its change in~\eqref{eq:cost} is nonpositive, while the change for its restriction to any proper subinterval of $J$ is nonnegative.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Insert an unmarked vertex immediately after $x_i$. All its incident arcs are forward in the natural order. If the natural order was optimal before the insertion, it remains optimal. Moreover, deleting the inserted vertex from any optimal order leaves an optimal order of the original tournament and removes no backward arc. Thus the new optimal orders correspond precisely to the old optimal orders which keep all vertices up to $x_i$ before every vertex after $x_i$.
+
+First suppose the natural order was optimal before the insertion. If all optimal orders preserved this division, every automorphism of the original tournament would preserve both sides, since it takes the natural order to an optimal one. It would therefore extend by fixing the inserted vertex. Conversely, every automorphism after the insertion fixes that vertex, since it is in the same position in all optimal orders. Both $p$ and $h$ would be unchanged, contrary to the hypothesis. Hence some optimal order has an inversion across the division. Take the component $J$ of its inversion graph containing this inversion. The change on each component is nonnegative by optimality of the natural order, so all these changes are zero. The restriction to any subinterval of $J$ has nonnegative change for the same reason.
+
+Now suppose the natural order was not optimal before the insertion. Since the weight changes, it is optimal afterwards. Choose a shortest interval $J$ on which the natural order can be improved, and an improving order on it. The interval must cross the division after $x_i$, since otherwise the improvement would still be possible after the insertion. Every proper subinterval has nonnegative change. Thus the inversion graph is connected, as otherwise some smaller component would give an improvement.
+
+In both cases the first and last vertices of $J$ are marked. In fact, if the first were unmarked, all inversions incident with it would increase the cost, and there is at least one such inversion by connectedness. Deleting it would give a negative change on a proper subinterval. The same argument applies to the last vertex. Since $J$ crosses the division, its ends are $x_l,x_r$ with $l\le i<r$.
+\end{proof}
+
+\begin{lemma}\label{lem:difference}
+If $\Delta W_B(\gap)\ne0$, then $|\gap|\le2k$.
+\end{lemma}
+
+\begin{proof}
+For every $i$ with $a_i>0$, pair the terms in $\Delta W_B(\gap)$ according as $i$ belongs to the indexing set or not. At least one pair has different values of $W_B$. Thus Lemma~\ref{lem:onegap} gives an interval of marked indices $[l,r]$ with $l\le i<r$ in a tournament with gaps $\bvec$ satisfying $b_j\ge a_j-1$ for all $j$. The vectors $\bvec$ may be different for different $i$.
+
+For such an interval and any $l\le t<r$, let $B[l,t]$ denote the edges of $B$ with both ends in $[l,t]$. We claim that
+\begin{equation}\label{eq:charge}
+ \sum_{j=t}^{r-1}a_j\le 2|B[l,r]\setminus B[l,t]|.
+\end{equation}
+Indeed, consider the order supplied by Lemma~\ref{lem:onegap}. Contract the vertices of $[x_l,x_t]$ in its inversion graph to a single vertex. Since the graph is connected, at least $x_r-x_t$ inversion edges have at least one end after $x_t$. The contribution of these edges to~\eqref{eq:cost} is nonpositive, since the total change is nonpositive and the change on $[x_l,x_t]$ is nonnegative. Thus at least half of these edges are backward in the natural order. They correspond to distinct elements of $B[l,r]\setminus B[l,t]$. This proves~\eqref{eq:charge}, since
+\[
+ x_r-x_t=\sum_{j=t}^{r-1}(b_j+1)\ge\sum_{j=t}^{r-1}a_j.
+\]
+
+List the chosen intervals in nondecreasing order of their left ends. If $R$ is the largest right end already seen, discard the next interval $[l,r]$ when $r\le R$. Otherwise apply~\eqref{eq:charge} with $t=\max\{l,R\}$, taking $R=0$ initially. The left-hand side counts precisely the gaps newly covered. Every edge on the right has its larger end greater than $R$, so no edge is counted twice. Since the intervals cover all positive gaps, summing gives $|\gap|\le 2|B|=2k$.
+\end{proof}
+
+\section{The leading coefficients and the range of polynomiality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Set $A=w(1,1)$ and $D=w(3,3)$. To determine the coefficient of $n^{2k}$ in~\eqref{eq:count}, we need only the terms with $s=2k$. To determine the next coefficient, we need also those with $s=2k-1$.
+
+Fix $B\in\mathcal B_{s,k}$. If all gaps exceed $2k$, the natural order is the unique Slater order. Indeed, any other order of no greater cost has a nontrivial component of its inversion graph with nonpositive change. This component has at most $2k$ inversions by~\eqref{eq:cost}, and hence at most $2k+1$ vertices by connectedness. It must contain a backward pair, which is impossible since the component is an interval. Thus $p=h=1$ and telescoping gives
+\begin{equation}\label{eq:zero}
+ \sum_{\gap\ge0}\Delta W_B(\gap)=A.
+\end{equation}
+
+Now let $s=2k$, so $B$ is a perfect matching. Fix $i$ and take all gaps other than the $i$th greater than $2k$. Write $w_i(t)$ for the weight when the $i$th gap is $t$. By the same argument, the only possible backward pair within a component of nonpositive change is $\{x_i,x_{i+1}\}$. If $\{i,i+1\}\notin B$, then $w_i(t)=A$ for all $t$. Otherwise such a component has at most two inversions, so $w_i(t)=A$ for $t\ge2$. We have $w_i(0)=0$, since interchanging two consecutive vertices joined by a backward arc improves the order. If $t=1$, the three vertices from $x_i$ to $x_{i+1}$ form a directed triangle. There are three Slater orders, since each optimal order differs from the natural order only within this triangle. Moreover, its cyclic rotations are automorphisms, as neither marked end is incident with any other backward pair. Hence $w_i(1)=D/3$.
+
+By telescoping in the other coordinates, and using Lemma~\ref{lem:difference}, we obtain
+\[
+ \sum_{\gap\ge0} a_i\Delta W_B(\gap)
+ =\sum_{t\ge0}\big(A-w_i(t)\big)
+ =\begin{cases}
+ 2A-D/3,&\{i,i+1\}\in B,\\
+ 0,&\{i,i+1\}\notin B.
+ \end{cases}
+\]
+For the first equality, the sum over the other coordinates gives $w_i(t)-w_i(t-1)$ at $a_i=t$, with $w_i(-1)=0$, and $w_i(t)=A$ for all sufficiently large $t$.
+
+Put $M_k=(2k)!/(2^k k!)$. There are $M_k$ perfect matchings on $[2k]$. Each of the $2k-1$ consecutive pairs belongs to $M_k/(2k-1)$ of them. Further, $|\mathcal B_{2k-1,k}|=(k-1)M_k$. Indeed, for $k\ge2$ there is one vertex of degree two and all other vertices have degree one. Choosing that vertex, its neighbors and the remaining matching gives $(2k-1)\binom{2k-2}{2}M_{k-2}=(k-1)M_k$. For $k=1$ the set is empty.
+
+The two highest coefficients of $\binom{n-j}{s}$ are $1/s!$ and $-(j+(s-1)/2)/(s-1)!$. Hence~\eqref{eq:count} and~\eqref{eq:zero} give
+\[
+ F_w(n,k)=\frac{1}{2^k k!}
+ \left(An^{2k}+\left(\frac{2kD}{3}-5kA\right)n^{2k-1}\right)
+ +O_{k,w}(n^{2k-2}).
+\]
+Taking $w(p,h)=1$ and $w(p,h)=h$ proves the theorem.
+\end{proof}
+
+For $k=1$, the preceding calculation gives the full formula. With just one gap, the weights at $0,1$ and all larger values are $0,D/3$ and $A$, respectively. Thus for $n\ge2$,
+\[
+ F_w(n,1)=\frac D3\binom{n-1}{2}+\left(A-\frac D3\right)\binom{n-2}{2}.
+\]
+This gives Slater's formula for $f_n(1)$ and answers Moon's question with $u_n(1)=\binom{n-1}{2}$.
+
+As an illustration, the first case beyond Slater's three positive indices is $k=4$. In the basis $\binom{n-8}{j}$, $0\le j\le8$, formula~\eqref{eq:count} gives the following coefficients for $n\ge8$.
+\[
+\begin{array}{c|rrrrrrrrr}
+ j&0&1&2&3&4&5&6&7&8\\ \hline
+ f_n(4)/n! &\frac{6833}{5}&\frac{81488}{15}&\frac{182431}{15}&\frac{771802}{45}&
+ \frac{1302085}{81}&\frac{272395}{27}&4100&980&105\\[2pt]
+ u_n(4)&1429&5718&13045&18828&17973&11355&4560&1050&105
+\end{array}
+\]
+For example, $f_8(4)=55\,101\,312$, in agreement with~\cite[Table~1]{S}. To compute the table, first sum $W_B(\gap)$ for each fixed $s$ and each $|\gap|\le8$. Multiplying the resulting polynomial in $z$, with exponent $|\gap|$, by $(1-z)^{s-1}$ and keeping degrees at most eight gives the corresponding sums of $\Delta W_B(\gap)$. Substitution in~\eqref{eq:count} at $n=8,\ldots,16$ followed by ordinary forward differences gives the entries.
+
+We next show that the bound $n\ge2k$ cannot be reduced uniformly for the joint counts in Theorem~\ref{thm:formula}.
+
+\begin{theorem}\label{thm:orders}
+Every tournament of index $k$ has at most $3^k$ Slater orders. Equality holds precisely when the vertices can be partitioned into $k$ directed triangles and a number of singletons, with all arcs between different parts directed according to a linear order of the parts.
+\end{theorem}
+
+\begin{proof}
+The result is immediate for $k=0$. Suppose $k\ge1$ and choose a directed triangle $Q$. Every Slater order has at least one backward arc of $Q$. If an arc $e$ of $Q$ is backward in some Slater order, reversing it gives a tournament $T_e$ of index $k-1$, since a reversal changes the cost of every order by one. The Slater orders of $T_e$ are exactly the Slater orders of $T$ in which $e$ is backward. Indeed, an order of cost $k-1$ in $T_e$ must have cost $k$ in $T$. The upper bound follows by induction, summing over the three choices of $e$.
+
+Suppose that equality holds. For every directed triangle, each of its three arcs is backward in some Slater order and no two are backward in the same Slater order. Also, each $T_e$ has $3^{k-1}$ Slater orders. If a second directed triangle shares an arc $f$ with $Q$, reverse an arc $e$ of $Q$ other than $f$. The second triangle remains in $T_e$, so by equality in $T_e$ there is a Slater order of $T_e$ with $f$ backward. This is a Slater order of $T$ with both $e$ and $f$ backward, a contradiction.
+
+It follows that every vertex outside a directed triangle either dominates the entire triangle or is dominated by it. Otherwise a second directed triangle shares an arc with the first one. In particular, two directed triangles cannot meet in just one vertex, since the other two vertices of either triangle would then form a directed triangle with each vertex of the other. Thus all directed triangles are disjoint, and the arcs between any two parts consisting of these triangles and the remaining singletons have a common direction. The tournament on the parts is transitive, since a directed triangle of parts would give a further directed triangle. Conversely, for such a partition a Slater order must respect the order of the parts, and each triangle contributes one backward arc and three choices of order. This also shows that the number of triangles is $k$.
+\end{proof}
+
+In the equality case $h(T)=3^k$, since each triangle can be rotated independently. For $n\ge 3k$ the number of isomorphism classes attaining equality is $\binom{n-2k}{k}$, by choosing the positions of the triangles among the $n-2k$ parts. This polynomial gives zero also for $2k\le n<3k$, as required. At $n=2k-1$, its polynomial value is $(-1)^k$, whereas the count is zero.
+
+\section{When the index grows linearly}\label{sec:linear}
+
+Take $E$ uniformly among the $k$-subsets of $\binom{[n]}2$, where $k/n\to a<\infty$. Let $X$ count the pairs $\{i,i+1\}$ in $E$. For each pair $\{i,i+2\}\in E$, consider the triple $\{i,i+1,i+2\}$. Let $Y_0$ count such triples for which no other pair in $E$ meets the triple, and let $Y_1$ count the remaining triples.
+
+\begin{lemma}\label{lem:rare}
+With probability tending to one, the natural order is a Slater order if and only if $X=0$. On the same event, if $X=0$, then
+\[
+ p(T(E))=3^{Y_0+Y_1},\qquad h(T(E))=3^{Y_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $(x)_j=x(x-1)\cdots(x-j+1)$. The probability that $j$ specified pairs are in $E$ is $(k)_j/(N)_j\le(k/N)^j$ for $j\le N$. We first exclude intervals which admit an order of nonpositive change with connected inversion graph and at least three inversions. If there are $b$ inversions, the interval contains at most $b+1$ vertices. Hence there are at most $n(b+1)$ choices for the interval. For an interval of length $s\le b+1$, the numbers of earlier vertices inverted with each successive vertex determine the order by successive insertion. These numbers sum to $b$, so there are at most $\binom{b+s-1}{b}\le4^b$ orders. By~\eqref{eq:cost}, at least $\lceil b/2\rceil$ of the inversions must belong to $E$, and there are at most $2^b$ choices for such a subset. The probability of any such interval is therefore at most
+\[
+ \sum_{b=3}^{N} n(b+1)8^b\left(\frac{k}{N}\right)^{\lceil b/2\rceil}
+ =O(1/n).
+\]
+Indeed, the terms for $b=3,4$ are $O(1/n)$, and on increasing $b$ by two the ratio is $O(1/n)$.
+
+We may also assume that the triples counted by $Y_0+Y_1$ are disjoint, since the probability of an overlap is $O(n(k/N)^2)$. No edge of $E$ joins two such triples, except with probability $O(n^2(k/N)^3)$. Finally, there is no vertex outside one of these triples joined by pairs of $E$ to all three of its vertices, except with probability $O(n^2(k/N)^4)$.
+
+Consider a choice of $E$ avoiding all the excluded events. If $X>0$, a consecutive interchange improves the order. Suppose $X=0$. A connected inversion graph with one inversion gives a positive change. With two inversions it must be on three consecutive vertices, and the order has nonpositive change precisely when the pair of ends belongs to $E$. In that case the change is zero, and the two possible orders are the two nonidentity rotations of the triple. Thus no component has negative change, and all optimal orders are obtained by independently rotating the indicated triples.
+
+Every automorphism takes the natural order to one of these orders. Its action can therefore only rotate the triples. Each triple counted by $Y_0$ can be rotated independently. For a triple counted by $Y_1$, some vertex outside the triple is incident with at least one but fewer than three reversed pairs to the triple. This vertex belongs to no other indicated triple and hence is fixed by every automorphism. Since its adjacency to the triple is not uniform, no nonidentity rotation of this triple is possible. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:poisson}
+The variables $X,Y_0,Y_1$ converge jointly in distribution to independent Poisson variables with respective means
+\[
+ 2a,\qquad 2ae^{-6a},\qquad 2a(1-e^{-6a}).
+\]
+\end{lemma}
+
+\begin{proof}
+If $a=0$, the expectation of $X+Y_0+Y_1$ tends to zero. Suppose $a>0$. Fix nonnegative integers $i,j,l$ and put $s=i+j+l$. To compute $\mathbb E[(X)_i(Y_0)_j(Y_1)_l]$, choose in order $i$ consecutive pairs and $j+l$ triples. Terms with a triple chosen in both groups vanish. Of the remaining choices, $n^s+O_s(n^{s-1})$ have all the pairs and triples vertex-disjoint. The others contribute $O_s(n^{s-1}(k/N)^s)=O_s(1/n)$, since each choice requires $s$ distinct pairs in $E$.
+
+For a disjoint choice the probability that the $s$ specified pairs belong to $E$ is $(k)_s/(N)_s$. Conditional on these pairs, the probability that $t$ specified triples have no further incident pair is
+\[
+ \frac{\binom{N-s-b_t}{k-s}}{\binom{N-s}{k-s}},
+ \qquad b_t=N-\binom{n-3t}{2}-t=3tn+O_s(1).
+\]
+Here $b_t$ counts the forbidden pairs, excluding the $t$ already specified pairs on the triples. The ratio tends to $e^{-6at}$, since its logarithm is
+\[
+ \sum_{m=0}^{k-s-1}\log\left(1-\frac{b_t}{N-s-m}\right)
+ =-\frac{(k-s)b_t}{N}+O_s(1/n).
+\]
+By inclusion-exclusion over the last $l$ triples, the probability of the required classification, conditional on the $s$ pairs, tends to $e^{-6aj}(1-e^{-6a})^l$. As $n^s(k)_s/(N)_s\to(2a)^s$, the asserted joint factorial moments follow. These moments determine the independent Poisson laws, so the result follows by the method of moments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+By~\eqref{eq:weight}, the two ratios are the expectations of $W(E)$ for $w(p,h)=1$ and $w(p,h)=h$, respectively. Both weights lie in $[0,1]$. Hence, by Lemma~\ref{lem:rare}, the two expectations differ by $o(1)$ from
+\[
+ \mathbb E\bigl[\mathbf1_{\{X=0\}}3^{-Y_0-Y_1}\bigr]
+ \quad\text{and}\quad
+ \mathbb E\bigl[\mathbf1_{\{X=0\}}3^{-Y_1}\bigr],
+\]
+respectively. Apply Lemma~\ref{lem:poisson} and use $\mathbb E[3^{-Y}]=e^{-2\mu/3}$ for a Poisson variable $Y$ of mean $\mu$. This gives the two limits.
+\end{proof}
+
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BBM}
+J. Balogh, B. Bollob\'as and R. Morris, \emph{Hereditary properties of tournaments}, Electron. J. Combin. 14 (2007), R60.
+
+\bibitem{M}
+J. W. Moon, \emph{Topics on Tournaments}, Holt, Rinehart and Winston, New York, 1968. \href{https://www.gutenberg.org/ebooks/42833}{Electronic edition}.
+
+\bibitem{S}
+P. Slater, \href{https://doi.org/10.1093/biomet/48.3-4.303}{\emph{Inconsistencies in a schedule of paired comparisons}}, Biometrika 48 (1961), 303--312.
+
+\end{thebibliography}
+\end{document}

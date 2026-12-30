@@ -1,0 +1,429 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\hypersetup{pdftitle={One-Factorizations and Edge Reductions of Strongly Hamiltonian Cubic Graphs}}
+\begin{document}
+\paperheading{One-Factorizations and Edge Reductions of Strongly Hamiltonian Cubic Graphs}
+
+\paperabstract{A cubic graph is strongly Hamiltonian if it admits a one-factorization in which the union of any two factors is a Hamiltonian cycle. Answering a question posed by Kotzig and Labelle in 1979, we prove that the maximum number of one-factorizations of such a graph on $2m$ vertices is $\frac{2^m+4}{6}$ for odd $m$ and $\frac{2^{m-1}+4}{6}$ for even $m$. We characterize the extremal graphs and determine which of their edges can be reduced while preserving a perfect one-factorization. We also construct infinite families of planar graphs and of bipartite graphs in which no edge has this property. This answers a question posed by Kotzig in 1962.}{cubic graph, one-factorization, Tait coloring, edge reduction}
+
+\section{Introduction}
+
+All graphs are finite and simple unless otherwise stated. A \emph{one-factorization} of a cubic graph $G$ is a partition of $E(G)$ into three perfect matchings. It is \emph{perfect} if the union of any two of them is a Hamiltonian cycle. Following Kotzig and Labelle \cite{KL}, we call $G$ \emph{strongly Hamiltonian} if it admits a perfect one-factorization and denote by $\delta(G)$ the number of all one-factorizations of $G$. In particular, a one-factorization counted by $\delta(G)$ need not be perfect.
+
+In 1979, Kotzig and Labelle \cite[Problem 3]{KL} asked for the maximum of $\delta(G)$ for cubic graphs of a given order. They asked the same question for strongly Hamiltonian cubic graphs and for two more restricted classes, the purely Hamiltonian graphs and the symmetric strongly Hamiltonian graphs. We answer the question for strongly Hamiltonian cubic graphs.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge 2$. Among all strongly Hamiltonian cubic graphs $G$ on $2m$ vertices, the maximum of $\delta(G)$ is
+\[
+ \begin{cases}
+ \frac{2^m+4}{6},&\text{if $m$ is odd},\\[2pt]
+ \frac{2^{m-1}+4}{6},&\text{if $m$ is even}.
+ \end{cases}
+\]
+The extremal graph is unique up to isomorphism. It is $K_4$ for $m=2$, the M\"obius ladder on $2m$ vertices for odd $m$, and the graph obtained from the M\"obius ladder on $2m-2$ vertices by replacing one vertex by a triangle for even $m\ge4$.
+\end{theorem}
+
+We next consider an earlier problem of Kotzig. Let $G$ be a simple cubic graph and $e=xy\in E(G)$. Denote the two neighbors of $x$ other than $y$ by $x_1,x_2$, and define $y_1,y_2$ similarly. Following Kotzig \cite[p.~151]{K}, the \emph{$\sigma$-reduction} of $G$ at $e$ is the graph $\sigma_e(G)$ obtained from $G-\{x,y\}$ by adding the two edges $x_1x_2$ and $y_1y_2$. We retain parallel edges if they arise and regard two parallel edges as a cycle of length two. Let
+\[
+ R(G)=\{e\in E(G)\colon \sigma_e(G)\text{ admits a perfect one-factorization}\}.
+\]
+
+In 1962, Kotzig \cite{K} gave a construction of all cubic graphs admitting a perfect one-factorization by means of two operations. On pp.~162--163 he asked whether there exists such a graph $G$ with more than two vertices and $R(G)=\varnothing$. He also pointed out the interest of the problem for planar graphs. We answer both questions in the affirmative.
+
+\begin{theorem}\label{thm:red}
+If $G$ is the Heawood graph or the dodecahedral graph, then $G$ admits a perfect one-factorization and $R(G)=\varnothing$. Moreover, there exists a simple cubic graph $G$ admitting a perfect one-factorization with $R(G)=\varnothing$ in each of the following cases.
+\begin{enumerate}[label={\rm(\roman*)}]
+\item $G$ is planar and has order $n$, for every even $n\geq 182$.
+\item $G$ is bipartite and has order $n$, for every $n\geq 62$ with $n\equiv 2\pmod 4$.
+\end{enumerate}
+\end{theorem}
+
+The congruence in {\rm(ii)} is necessary. Indeed, a perfect matching between two parts of size $m$ may be regarded as a permutation of $[m]$. If the union of two such matchings is a Hamiltonian cycle, the quotient of their permutations is an $m$-cycle. Among three permutations two have the same sign, so $m$ is odd.
+
+\begin{theorem}\label{thm:link}
+Let $G$ be the extremal graph on $2m$ vertices in Theorem~\ref{thm:main}. Then
+\[
+ |R(G)|=
+ \begin{cases}
+  6,&m=2,\\
+  9,&m=3,4,\\
+  2m,&m\ge5\text{ odd},\\
+  2m-1,&m\ge6\text{ even}.
+ \end{cases}
+\]
+\end{theorem}
+
+In particular, every extremal graph has an edge whose $\sigma$-reduction preserves a perfect one-factorization. We shall use the same decomposition along a $3$-edge cut to count one-factorizations and to determine the set $R(G)$.
+
+A \emph{Tait coloring} of $G$ is a proper edge-coloring of $G$ with colors $0,1,2$. Let $c(G)$ be the number of Tait colorings of $G$. Clearly, $c(G)=6\delta(G)$. For a cubic graph or multigraph on $2m$ vertices, let $w(G)=c(G)/2^m$. This normalization will allow us to use the same formula for edge cuts of sizes two and three.
+
+A ladder with $p$ rungs consists of two disjoint paths $u_1\ldots u_p$ and $v_1\ldots v_p$, together with the edges $u_iv_i$ for $1\le i\le p$. The $p$ edges $u_iv_i$ are its \emph{rungs}. Adding $u_pu_1$ and $v_pv_1$ gives the prism $P_p$, and adding $u_pv_1$ and $v_pu_1$ gives the M\"obius ladder $M_p$. We call these graphs \emph{closed ladders}, where $p\ge 3$ for $P_p$ and $p\ge 2$ for $M_p$. In particular, $M_2=K_4$, $M_3=K_{3,3}$ and $P_4$ is the cube. For $p\ge 3$, each pair of consecutive rungs, taken cyclically, gives a $4$-cycle. We will often use the fact that each edge and each vertex belongs to at most two of these $p$ cycles.
+
+Bessy and Havet \cite[Conjecture 13]{BH} conjectured that among connected cubic graphs of order $2m$, the maximum of $c(G)$ is attained by $P_m$ for even $m\ge 4$ and by $M_m$ for odd $m$. Ivanov \cite[Theorem 3.1]{I} proved their conjecture by establishing the following bound.
+
+\begin{theorem}[Ivanov {\cite{I}}]\label{thm:ivanov}
+If $G$ is a connected cubic graph other than a closed ladder, then $w(G)\le\frac34$.
+\end{theorem}
+
+We recall the counts for the two families \cite{KL,BH,I},
+\begin{equation}\label{eq:ladder}
+ c(P_p)=
+ \begin{cases}2^p+8,&p\text{ even},\\2^p-2,&p\text{ odd},\end{cases}
+ \qquad
+ c(M_p)=
+ \begin{cases}2^p+2,&p\text{ even},\\2^p+4,&p\text{ odd}.\end{cases}
+\end{equation}
+Thus $w(G)\le\frac32$ for every connected cubic graph $G$, with equality if and only if $G\in\mathcal Q=\{K_4,K_{3,3},P_4\}$. The unrestricted case of the question of Kotzig and Labelle follows as well. Indeed, the number of components is at most $\lfloor m/2\rfloor$ and $w$ is multiplicative over components. Equality in $w(G)\le(3/2)^{\lfloor m/2\rfloor}$ is attained by taking copies of $K_4$ and, when $m$ is odd, one copy of $K_{3,3}$.
+
+For odd $m$, the usual one-factorization of $M_m$ is perfect \cite[Exercise 2]{KL}. For even $m\ge4$, neither $P_m$ nor $M_m$ is strongly Hamiltonian. To obtain the bound in Theorem~\ref{thm:main} in this case, we first prove the following result.
+
+\begin{theorem}\label{thm:girth}
+If $G$ is a connected cubic graph of girth at least five, then $w(G)\le\frac{15}{32}$. This bound is attained by a graph on $16$ vertices.
+\end{theorem}
+
+The main difficulty is that deleting two adjacent vertices and joining their remaining neighbors in pairs may create $4$-cycles. For a minimum counterexample of girth at least six and order at least $18$, we show that if a resulting graph $H$ has a $4$-cycle and $w(H)>\frac{15}{32}$, then one of the two ways of reducing this cycle gives a closed ladder. We use the positions of the two added edges to obtain a contradiction.
+
+\section{Cuts and four-cycles}
+
+For a set $S$ of vertices in a cubic graph with a Tait coloring, the number of edges of each color leaving $S$ has the same parity as $|S|$, since each color class is a perfect matching. In particular, there is no bridge. The edges of a $2$-edge cut have the same color, and the edges of a $3$-edge cut have distinct colors.
+
+If two vertices $x,y$ of a connected cubic multigraph are joined by two parallel edges, delete $x,y$ and join their other neighbors by an edge. We refer to this operation as suppressing a double edge. Throughout the paper we use it only in colorable multigraphs. The two edges leaving $\{x,y\}$ have the same color, so their other ends are distinct. Each coloring of the resulting graph extends in two ways, according to the order of the two remaining colors on the parallel edges. Thus suppressing a double edge preserves $w$. The graph on two vertices joined by three edges will be denoted by $D$.
+
+\begin{lemma}\label{lem:cut}
+Let $G$ be a connected cubic graph admitting a Tait coloring. Suppose that $G$ has a $2$-edge cut, or that $G$ is $3$-edge-connected and has a $3$-edge cut with at least two vertices on each side. Then there are connected simple cubic graphs $G_1,G_2$ such that
+\[
+ w(G)=\frac{w(G_1)w(G_2)}{3}.
+\]
+For a $2$-edge cut, each side contains $G_i$ with one edge deleted. For a $3$-edge cut, each side is $G_i$ with one vertex deleted.
+\end{lemma}
+
+\begin{proof}
+Since the cut is minimum, both sides are connected. Its edges have distinct ends on each side. Otherwise, moving a vertex incident with two cut edges to the other side gives a smaller cut.
+
+For a $2$-edge cut, join the two ends on each side by a new edge to obtain $J_1,J_2$. By parity and symmetry of the three colors, $c(G)=c(J_1)c(J_2)/3$. In each $J_i$, mark the new edge. Any double edge contains the marked edge, and after suppressing such a double edge we mark the new edge. Thus the unmarked edges always form a simple graph and the process cannot end in $D$. Let $G_i$ be the resulting simple graph. Then $w(J_i)=w(G_i)$ and $G_i$ with the marked edge deleted is a subgraph of the original side. Since $|V(J_1)|+|V(J_2)|=|V(G)|$, the result follows.
+
+For a $3$-edge cut, add a vertex adjacent to the three ends on each side to obtain $G_1,G_2$. Each of the six orders of the three colors at the new vertex occurs equally often. Thus $c(G)=c(G_1)c(G_2)/6$. Now $|V(G_1)|+|V(G_2)|=|V(G)|+2$, giving the same formula for $w$.
+\end{proof}
+
+We need the following refinement for the operation inverse to the decomposition along a $3$-edge cut. Let $G_1,G_2$ be disjoint simple cubic graphs, and let $x_i\in V(G_i)$ for $i=1,2$. Delete $x_1,x_2$ and join their two sets of neighbors by a perfect matching of three edges. Following Kotzig and Labelle \cite{KL}, we call the resulting graph $G$ a \emph{marriage} of $G_1$ and $G_2$. Let $E_{G_i}(x_i)$ be the set of edges incident with $x_i$.
+
+\begin{lemma}\label{lem:join}
+The graph $G$ admits a perfect one-factorization if and only if both $G_1$ and $G_2$ do. In this case
+\[
+ R(G)=\big(R(G_1)\setminus E_{G_1}(x_1)\big)
+ \cup\big(R(G_2)\setminus E_{G_2}(x_2)\big).
+\]
+\end{lemma}
+
+\begin{proof}
+Recall first that a cubic graph with a cut of size three admits a perfect one-factorization if and only if both graphs obtained by contracting one side of the cut to a vertex and deleting loops admit perfect one-factorizations \cite[Remark~4]{KL}. Indeed, each side has odd order, so each of the three perfect matchings uses exactly one edge of the cut. The union of any two matchings therefore restricts to a spanning path on each side. Contracting either side gives the required factorization. Conversely, permute the three matchings in one factorization so that they agree with the other factorization on the cut. For each pair of matchings the two spanning paths now join to form a Hamiltonian cycle. This argument also applies when parallel edges occur.
+
+Now suppose that both $G_1$ and $G_2$ admit perfect one-factorizations. If $e$ is one of the three joining edges, then $\sigma_e(G)$ has a cut of size two, since both neighbors of each end of $e$ other than the opposite end lie on the same side. Such a graph cannot admit a perfect one-factorization. Indeed, each Hamiltonian cycle would have to use both edges of this cut, whereas each edge belongs to only two of the three unions of two matchings.
+
+Now let $e$ be an edge of $G_1-x_1$. After reducing $e$, the two sides are still joined by three edges. If an end of $e$ was incident with a joining edge, suppressing it merely moves the end of that joining edge to its remaining neighbor in $G_1-x_1$. Contracting the two sides in turn therefore gives $G_2$ and $\sigma_e(G_1)$. By the preceding argument, $e\in R(G)$ if and only if $e\in R(G_1)$. The same holds for edges of $G_2-x_2$.
+\end{proof}
+
+In what follows, by a nontrivial $3$-edge cut we mean one with at least two vertices on each side. If $G$ is $3$-edge-connected of order at least eight and has no nontrivial $3$-edge cut, then $G$ is triangle-free. Moreover, the four vertices of a $4$-cycle $C$ have distinct neighbors outside $C$. Indeed, if two opposite vertices had a common neighbor outside $C$, the five vertices would give a nontrivial $3$-edge cut. Also $G-V(C)$ is connected, since otherwise some component would have at most two edges to $C$.
+
+Let $x_1,x_2,x_3,x_4$ be the neighbors outside $C$, in the cyclic order of their neighbors on $C$. Form $J_1,J_2$ from $G-V(C)$ by adding $x_1x_2,x_3x_4$ and $x_1x_4,x_2x_3$, respectively. Then
+\begin{equation}\label{eq:square}
+ c(G)=c(J_1)+c(J_2),\qquad w(G)=\frac{w(J_1)+w(J_2)}4.
+\end{equation}
+Indeed, fix a coloring outside $C$, including the four edges to $C$. If these four colors are equal, there are two extensions to $C$. If two distinct colors occur in two consecutive pairs, there is a unique extension, since the edges of $C$ between different pairs must receive the third color. In the alternating case those four edges would all receive the third color. By parity these are all possibilities, and the two pairings count each coloring with the required multiplicity.
+
+\begin{lemma}\label{lem:strip}
+Let $G$ be a $3$-edge-connected cubic graph of order at least eight with no nontrivial $3$-edge cut. Suppose that one of the graphs $J_i$ in \eqref{eq:square} admits a Tait coloring. Suppress double edges in $J_i$ until a simple graph $L$ or $D$ remains. If $D$ remains, then $G$ is a closed ladder. Otherwise, $G$ is obtained from $L$ by deleting two independent edges $ab,cd$ and adding a ladder with $k\ge2$ rungs, joining its first rung to $a,b$ and its last rung to $c,d$ by two edges at each end.
+\end{lemma}
+
+\begin{proof}
+Initially mark the two added edges. Thus $G$ is obtained by replacing them with a ladder with two rungs, namely $C$. As long as the two marked edges are independent, any double edge consists of a marked edge and an unmarked edge. Suppressing it and marking the new edge adds one rung to the ladder in the description of $G$. The unmarked edges are still original edges of $G$.
+
+If the two marked edges first have a common end $z$ and there are at least four vertices left, the ladder together with $z$ has at most three edges to the remaining vertices of $G$. Since at least three vertices lie outside this set, this contradicts the assumptions on $G$. Thus the two marked edges remain independent until the process stops, except possibly when only two vertices remain. In the latter case the last unmarked edge is one more rung joining the two ends of the ladder in $G$, so $G$ is a closed ladder.
+\end{proof}
+
+\section{Graphs of girth at least five}
+
+We first consider the $4$-cycles that may arise after deleting two adjacent vertices from a graph of girth at least six.
+
+\begin{lemma}\label{lem:two}
+Let $H$ be a connected triangle-free cubic graph on $2h\ge16$ vertices containing a $4$-cycle. If deleting two edges of $H$ gives a graph of girth at least six, then $w(H)\le\frac{15}{32}$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $w(H)>\frac{15}{32}$ and let $X$ consist of the two edges. Since two edges meet at most four of the $h$ cycles formed by consecutive rungs of a closed ladder, $H$ is not a closed ladder.
+
+Suppose first that Lemma~\ref{lem:cut} applies. As each $w(G_i)\le\frac32$, we have $w(G_i)>\frac{15}{16}$ for $i=1,2$. By Theorem~\ref{thm:ivanov}, each $G_i$ is a closed ladder. Each side of the cut contains a cycle of length at most four, since deleting one edge or vertex from a closed ladder leaves such a cycle. Thus each side contains one edge of $X$. If $G_i$ has $p\ge5$ rungs, the deletion of one vertex or edge and one more edge leaves at least $p-4$ of the $4$-cycles formed by consecutive rungs, a contradiction.
+
+By \eqref{eq:ladder}, the remaining possibilities are $K_4,K_{3,3},P_4$ and $M_4$. Deleting one vertex or edge from $K_4$ leaves a triangle. In $K_{3,3}$ and the cube, deleting one vertex or edge leaves $4$-cycles with no common edge. Indeed, deleting one vertex gives a $K_{2,3}$ in the first case and leaves three faces of the cube in the second case. Deleting one edge retains at least these cycles. Hence both $G_i$ are isomorphic to $M_4$, giving $w(H)=(9/8)^2/3=\frac{27}{64}<\frac{15}{32}$, a contradiction.
+
+It follows that $H$ is $3$-edge-connected with no nontrivial $3$-edge cut. Apply \eqref{eq:square} to a $4$-cycle of $H$. As $w(J_1)+w(J_2)>\frac{15}8$, we may assume that $w(J_1)>\frac{15}{16}$. By Lemma~\ref{lem:strip}, suppressing double edges in $J_1$ gives a simple graph $L$. Since $w(L)=w(J_1)>\frac{15}{16}$, Theorem~\ref{thm:ivanov} implies that $L$ is a closed ladder with, say, $p$ rungs. Write $H$ as in Lemma~\ref{lem:strip}, using a ladder with $k$ rungs in place of the two edges $f=ab$ and $g=cd$ of $L$. Thus $h=p+k$.
+
+At least one edge of $X$ lies in the added ladder. If $k\ge4$, its $k-1$ cycles formed by consecutive rungs require both edges of $X$. But $L-f-g$ contains a cycle of length at most five. For $p\ge5$ at least one of the $p$ indicated $4$-cycles remains. For $K_4$ and $K_{3,3}$ the assertion follows by deleting two independent edges, and in the cube at most four of the six faces are lost. In $M_4$, to meet all four indicated $4$-cycles, both deleted edges must be rungs. Any remaining rung together with four consecutive edges of the outer $8$-cycle gives a $5$-cycle. This proves that $k\le3$.
+
+Now $p\ge5$. Since $L-f-g$ contains at most one edge of $X$, we have $p\le6$. By \eqref{eq:ladder}, $w(L)\le\frac98$ for $p\ge5$. Apply \eqref{eq:square} to the first two rungs of the added ladder. In one pairing we recover $L$ after suppressing the remaining $k-2$ double edges successively. In the other pairing we obtain a graph $F$ satisfying
+\[
+ w(F)=4w(H)-w(L)>\frac{15}8-\frac98=\frac34.
+\]
+
+If $k=3$, then $F$ consists of $L-f-g$ and the last rung with its four incident edges to $a,b,c,d$. It is a connected simple cubic graph, so it is a closed ladder by Theorem~\ref{thm:ivanov}. It has $p+1$ rungs. Any two adjacent vertices lie together in at least one of the $p+1$ indicated $4$-cycles and each lies in two. Consequently, deleting the ends of the last rung leaves at least $p-2\ge3$ of these cycles in $L-f-g$. A single edge cannot meet all of them.
+
+If $k=2$, then $p=6$. The edges $f,g$ and the edge of $X$ in $L-f-g$ must each meet two of the six indicated $4$-cycles of $L$ and these three pairs of cycles must be disjoint. Thus these edges are alternate rungs. Number the rungs so that $f=u_1v_1$ and $g=u_3v_3$, with the possible twist between rungs six and one. Now $F$ is obtained by joining the ends of $f$ to those of $g$ in pairs. In particular, it is simple and connected, so again it must be a closed ladder. The pairing $u_1u_3,v_1v_3$ creates a triangle. For the pairing $u_1v_3,v_1u_3$, the edge $u_3u_4$ belongs to no $4$-cycle. Indeed, such a cycle would require an edge from $\{u_2,v_1\}$ to $\{u_5,v_4\}$, and no such edge exists. Both possibilities contradict the structure of a closed ladder with six rungs.
+\end{proof}
+
+\begin{lemma}\label{lem:pent}
+If $G$ is a connected cubic graph of girth five on $2m$ vertices, with no edge cut as in Lemma~\ref{lem:cut} and no bridge, then $w(G)\le\frac{15}{32}$.
+\end{lemma}
+
+\begin{proof}
+Let $v_0v_1\ldots v_4v_0$ be a $5$-cycle $C$ and let $x_i$ be the neighbor of $v_i$ outside $C$, with indices taken modulo five. The $x_i$ are distinct by the girth assumption. The graph $J=G-V(C)$ is connected, as each component has at least three edges to $C$.
+
+In a Tait coloring the colors of the five edges from $C$ to $J$ have multiplicities $3,1,1$ by parity. The two colors occurring once occur at consecutive vertices of $C$, and the coloring of $C$ is uniquely determined. To see this, the colors on the edges of $C$ itself have multiplicities $2,2,1$. The four edges whose colors occur twice alternate on a path. The remaining edge joins the two vertices where the colors on the edges to $J$ occur once. Conversely, if the two latter vertices and their colors are given, the color of the edge joining them is the third color, and the alternating path is forced.
+
+For $m\ge7$, let $F_i$ be obtained from $J$ by adding $x_ix_{i+1}$ and a new vertex adjacent to the other three $x_j$. Each $F_i$ is simple, since $x_ix_{i+1}\in E(J)$ would give a $4$-cycle in $G$. In every Tait coloring of $G$, the three edges to $J$ with the repeated color occur consecutively. Either of the two consecutive pairs among them gives a coloring of the corresponding $F_i$, as the remaining three colors are distinct. Each resulting coloring determines the original one by the uniqueness just proved. Hence
+\[
+ 2c(G)\le\sum_{i=0}^4 c(F_i).
+\]
+The graph $F_i$ has $2(m-2)$ vertices. It cannot be a closed ladder, as deleting the new vertex and the new edge would leave at least $m-2-4\ge1$ of its indicated $4$-cycles in $J$. By Theorem~\ref{thm:ivanov}, $w(G)\le5\cdot\frac34/8=\frac{15}{32}$.
+
+It remains to consider $m=5,6$. If $m=5$, then $J$ is a $5$-cycle. No two neighboring vertices of $C$ have neighboring vertices as their respective neighbors on $J$. Thus the two colors occurring once cannot occur at consecutive vertices on both cycles.
+
+If $m=6$, then $J$ has five vertices of degree two and two of degree three. It consists of three internally disjoint paths of lengths $2,3,3$ joining the latter two vertices. Indeed, two disjoint cycles would require at least ten vertices, and the three lengths sum to eight with every two summing to at least five. Write the paths as $AxB, AyzB, AuvB$. By permuting the colors, fix the colors of $Ax,Ay,Au$ as $0,1,2$, respectively. The triple of colors of $Bx,Bz,Bv$ is one of $102,120,201,210$. The respective numbers of choices for the colors of $yz,uv$ are $2,1,1,2$, since each must differ from the two colors at its ends. The colors on the five edges to $C$ are then forced. Hence there are $36$ colorings before extending to $C$.
+
+For the triple $102$ and colors $2,0$ on $yz,uv$, the colors at $x,y,z,u,v$ on the edges to $C$ are $2,0,1,1,1$. By interchanging the two longer paths and reversing all three paths, the two colors occurring once can occur at $x$ and any one of $y,z,u,v$. At least one of these pairs does not correspond to consecutive vertices of $C$. Thus at least six colorings fail to extend, and $c(G)\le30$ as required.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+A cubic graph of girth at least six on $2m\le16$ vertices has either $14$ vertices and $48$ Tait colorings or $16$ vertices and $120$ Tait colorings.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be a vertex, let $u_0,u_1,u_2$ be its neighbors, and let $v_i^0,v_i^1$ be the other two neighbors of $u_i$. These ten vertices induce a tree, since the girth is at least six. The remaining set $R$ receives twelve edges from the $v_i^j$, so $|R|\ge4$. Each vertex of $R$ has at most one neighbor in each pair $\{v_i^0,v_i^1\}$. We specify its neighbors among the six vertices by a word with three positions, using the bit $j$ in position $i$ for a neighbor $v_i^j$, and a dash for a missing neighbor. Two vertices of $R$ cannot agree in two specified positions, since this would give a $4$-cycle.
+
+If $|R|=4$, then $R$ is independent and all four words are binary triples. No two are complementary, since any third word would agree with one of them in at least two positions. Thus every two differ in exactly two positions. Interchanging the labels $0,1$ in individual pairs, we may take the four words to be $100,010,001,111$.
+
+Suppose that $|R|=6$. Then $G[R]$ has three edges. Two adjacent vertices of $R$ cannot both have a neighbor in the same pair, as this would give a cycle of length at most five. Thus no component of $G[R]$ is a single edge, and its nonisolated vertices induce a star or a path on four vertices. No two of these four vertices can have a common neighbor outside $R$, since their distance in $G[R]$ is at most three. They therefore have exactly one neighbor at each $v_i^j$ between them. The two isolated vertices have complementary words, say $000$ and $111$.
+
+If the four vertices induce a path, an end has two neighbors outside $R$, one with each bit, as it cannot agree twice with either isolated vertex. Its neighbor on the path has one neighbor outside $R$. This neighbor and one of the two neighbors of the end have the same bit and hence are adjacent to the same isolated vertex of $G[R]$. This gives a $5$-cycle. Consequently the four vertices induce a star. Each leaf is adjacent to some $v_i^0$ and some $v_j^1$ with $i\ne j$. As each index occurs once for each bit, these pairs $(i,j)$ form a permutation without fixed points. Renumbering the indices, the neighbors of the three leaves are $v_i^0,v_{i+1}^1$ for $i=0,1,2$, with subscripts taken modulo three.
+
+We give the short count for both graphs. Fix the color of $ru_i$ to be $i$. Write $a_i,b_i$ for the colors of $u_iv_i^0,u_iv_i^1$, respectively. Then $a_i\ne i$ and $b_i=3-i-a_i$. For order $14$, denote by $z_i$ the vertex whose only $1$ is in position $i$. Let $s_i$ be the color of $v_i^0z_{i+1}$, so that the color of $v_i^0z_{i-1}$ is $t_i=3-a_i-s_i$. We need
+\[
+ s_i\ne a_i,\qquad s_{i-1}\ne t_{i+1},\qquad
+ 3-s_{i-1}-t_{i+1}\ne b_i
+ \quad (i=0,1,2).
+\]
+The last two conditions are exactly those at $z_i$ and $v_i^1$. All remaining colors are forced, and the three colors at the vertex $111$ are distinct by parity applied to the other thirteen vertices.
+
+For order $16$, let $s_i,t_i$ be the colors on the edges from $v_i^0,v_i^1$, respectively, to the leaves. Define
+\[
+ B(a)=\{(3-a_i-\pi_i)_{i=0}^2:\ (\pi_0,\pi_1,\pi_2)
+ \text{ is a permutation of }0,1,2,\ \pi_i\ne a_i\text{ for all }i\}.
+\]
+The colors at the two isolated vertices of $G[R]$ give $s\in B(a)$ and $t\in B(b)$. We need only check $s_i\ne t_{i+1}$ at each leaf, since parity gives the condition at the center. The table lists the possible $s$ for order $14$ and the number of pairs $(s,t)$ for order $16$. Each row uses at most eight choices of $s$ in the former case and four pairs in the latter.
+\begin{center}
+\begin{tabular}{c@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+$a$ & $s$ for order $14$ & $B(a)$ & $B(b)$ & Number for order $16$\\
+\midrule
+$100$&$011$&$221,212$&$100,010$&3\\
+$101$&$222$&$220,022$&$101,011$&2\\
+$120$&$012$&$201,012$&$120,012$&3\\
+$121$&$212$&$200,002$&$121,112$&3\\
+$200$&$111$&$121,112$&$200,002$&2\\
+$201$&$120$&$120,012$&$201,012$&2\\
+$220$&$002$&$101,011$&$220,022$&3\\
+$221$&$000$&$100,010$&$221,212$&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Allowing all six orders of the colors at $r$ gives $6\cdot8=48$ and $6\cdot20=120$, respectively. The construction for order $16$ is bipartite, with $r$, the six vertices $v_i^j$ and the center of the star on the same side. Any two of these eight vertices have at most one common neighbor by the prescribed incidences, so the graph has girth at least six. Hence $120/2^8=\frac{15}{32}$ is attained.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:girth}]
+Suppose that $G$ is a counterexample of minimum order. Then $G$ has no bridge. If Lemma~\ref{lem:cut} applies, both $w(G_i)>\frac{15}{16}$, and hence both $G_i$ are closed ladders. But deleting one vertex or edge from either of them leaves a cycle of length at most four in $G$. By Lemmas~\ref{lem:pent} and \ref{lem:small}, we may therefore assume that $G$ has girth at least six and $2m\ge18$ vertices.
+
+Let $xy\in E(G)$, let $a,b$ be the other neighbors of $x$, and let $c,d$ be the other neighbors of $y$. Form $H_1,H_2$ from $G-\{x,y\}$ by adding $ac,bd$ and $ad,bc$, respectively. These graphs are simple and connected. Indeed, the girth assumption gives four distinct pairwise nonadjacent neighbors, and each component of $G-\{x,y\}$ receives at least three of the four edges. They are triangle-free, since a triangle would use just one added edge, giving a $5$-cycle in $G$.
+
+In every Tait coloring, the colors on $xa,xb$ are precisely the two colors on $yc,yd$. Thus exactly one of the two pairings joins edges of equal colors. The resulting coloring determines the original one since the color of $xy$ is forced. Consequently,
+\[
+ c(G)\le c(H_1)+c(H_2),\qquad
+ w(G)\le\frac{w(H_1)+w(H_2)}2.
+\]
+If $H_i$ contains a $4$-cycle, then $w(H_i)\le\frac{15}{32}$ by Lemma~\ref{lem:two}, since deleting the two added edges leaves a subgraph of $G$. Otherwise the same bound follows by minimality. This is a contradiction.
+\end{proof}
+
+\section{The maximum for strongly Hamiltonian cubic graphs}
+
+We call a Tait coloring \emph{perfect} if its three color classes form a perfect one-factorization. We first recall why the parity of the number of rungs matters.
+
+\begin{lemma}\label{lem:perfect}
+For odd $p\ge3$, $M_p$ is strongly Hamiltonian. For even $p\ge4$, neither $P_p$ nor $M_p$ is strongly Hamiltonian.
+\end{lemma}
+
+\begin{proof}
+Suppose that a closed ladder with an even number $p\ge4$ of rungs has a perfect coloring. Consider the two edges joining one rung to the next. If they have distinct colors, the rung at the next position receives the third color, and the two colors are interchanged as we pass this rung. Thus all rungs have the same color and the remaining edges have the other two colors. In $P_p$ these edges form two cycles, and in $M_p$ the interchange agrees with the twist precisely when $p$ is odd.
+
+If instead the two edges have the same color, the edges joining each pair of consecutive rungs have the same color. Write $a_i$ for this common color between rungs $i$ and $i+1$. Consecutive $a_i$ are distinct. If $a_{i-1}=a_{i+1}$, the $4$-cycle through rungs $i,i+1$ is bicolored, a contradiction. Hence any three consecutive $a_i$ are distinct. Now the $6$-cycle around rungs $i,i+1,i+2$ uses only $a_i,a_{i+1}$, which is impossible since $2p\ge8$.
+
+For odd $p$, color the edges of the outer $2p$-cycle of $M_p$ alternately with two colors, and give all rungs the third color. Number the vertices cyclically from $0$ to $2p-1$. Alternating between one rim color and the rungs moves between even vertices by $p+1$ or $p-1$ modulo $2p$. Each of these steps has greatest common divisor two with $2p$, so each such cycle is Hamiltonian.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For odd $m$, the result follows from Theorem~\ref{thm:ivanov}, \eqref{eq:ladder} and Lemma~\ref{lem:perfect}. For $m=2$ it follows from $G=K_4$. Let $m\ge4$ be even and assume the result for smaller orders. To see that the proposed bound is attained, replace one vertex of $M_{m-1}$ by a triangle and join its three vertices to the three former neighbors, one to each. Each Tait coloring extends uniquely, and every coloring of the new graph arises in this way by parity. Each bicolored cycle through the old vertex now traverses all three vertices of the triangle, so the new graph is strongly Hamiltonian and has $2^{m-1}+4$ Tait colorings.
+
+Let $G$ be strongly Hamiltonian on $2m$ vertices. Fix a perfect coloring. The graph has no $2$-edge cut, as the two edges would have the same color and the other two colors could not form a Hamiltonian cycle. If there is a nontrivial $3$-edge cut, let $G_1,G_2$ be the graphs in Lemma~\ref{lem:cut}. Both graphs admit perfect colorings by Lemma~\ref{lem:join}. Write $|V(G_1)|=2s$ and $|V(G_2)|=2t$. As $s+t=m+1$, we may assume that $s$ is even. If $s=2$, then $G_1=K_4$ and $c(G)=c(G_2)\le2^{m-1}+4$. Equality forces $G_2=M_{m-1}$ by the odd case. Thus $G$ is obtained from $M_{m-1}$ by replacing a vertex by a triangle. Since $M_{m-1}$ is vertex-transitive, this determines $G$ up to isomorphism. If $s\ge4$, then by induction $w(G_1)\le\frac12+4/2^s\le\frac34$. Hence $w(G)\le\frac34\cdot\frac32/3=\frac38$.
+
+We may thus assume that $G$ has no nontrivial $3$-edge cut. In particular, $G$ is triangle-free. If $G$ has girth at least five, then Theorem~\ref{thm:girth} gives the desired bound. Otherwise apply \eqref{eq:square} to a $4$-cycle $C$. The four edges leaving $C$ cannot have the same color in our perfect coloring, since $C$ would be bicolored. Thus they have two colors in consecutive pairs. Suppose that $J_1$ joins the ends in each pair.
+
+The induced coloring of $J_1$ is perfect. Indeed, writing the four exterior colors in order as $a,a,b,b$, the colors on the cycle, starting with the edge between the first two vertices, are $b,d,a,d$, where $d$ is the third color. The $(a,b)$-cycle uses two disjoint edges of $C$, and the $(a,d)$-cycle and $(b,d)$-cycle each use a path of length three on $C$. In $J_1$ each of these paths, together with the two edges by which the cycle enters and leaves $C$, is replaced by a single edge. Thus the cycles remain Hamiltonian. In particular, $J_1$ has no double edge, since two parallel edges would form a bicolored cycle on two of its at least four vertices. By induction, $c(J_1)\le2^{m-3}+4$.
+
+Since $G$ is not a closed ladder by Lemma~\ref{lem:perfect}, Lemma~\ref{lem:strip} gives $w(J_2)\le\frac32$ whenever $J_2$ is colorable. The inequality is immediate otherwise. Consequently
+\[
+ c(G)=c(J_1)+c(J_2)\le 2^{m-3}+4+\frac32\cdot2^{m-2}=2^{m-1}+4.
+\]
+We show that equality cannot hold in this last case. Otherwise $J_1$ is extremal for $m-2$ and $w(J_2)=\frac32$. By Lemma~\ref{lem:strip}, $G$ is obtained from some $L\in\mathcal Q$ by replacing two independent edges $ab,cd$ with a ladder on $k\ge2$ rungs. Apply \eqref{eq:square} to the first two rungs of this ladder. One pairing gives $L$ after suppressing double edges, and thus has $w=\frac32$. Write $F$ for the other graph. If $m\ge6$, the pairing giving $L$ cannot be the one inheriting the perfect coloring, since $2^{m-3}+4<\frac32\cdot2^{m-2}$. Hence $F$ is strongly Hamiltonian and extremal on $2m-4$ vertices. By induction, it has precisely one triangle, since $M_{m-3}$ is triangle-free.
+
+If $k\ge4$, then $F$ is obtained by shortening the added ladder by two rungs. The remaining ladder has at least two rungs, and $L-ab-cd$ contains no triangle, even for $L=K_4$. Thus $F$ is triangle-free. If $k=3$, then $L=K_{3,3}$ by parity. Only one rung remains in $F$, and its ends are adjacent to $a,c$ and $b,d$, respectively, after possibly interchanging $c,d$. Either both $ac,bd$ belong to $K_{3,3}$ or neither does, so $F$ has two triangles or none.
+
+Finally, if $k=2$, then $L$ is $K_4$ or the cube, and $F$ joins the ends of $ab$ to the ends of $cd$ in pairs. For $K_4$ both new edges are parallel to old edges, so suppressing a double edge gives $D$. By Lemma~\ref{lem:strip} this would make $G$ a closed ladder. In the cube case, $F$ either remains bipartite or gains one edge in each part of the bipartition. In the latter case name the added edges $ac,bd$. Each pair of distinct vertices in the same part of the cube has two common neighbors. The number of triangles through $ac$ in $F$ is two minus the number of edges of the cube among $ad,bc$, and the same holds for $bd$. Thus $F$ cannot have exactly one triangle. This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:link}]
+Every reduction of $K_4$ gives $D$, and every reduction of $K_{3,3}$ gives $K_4$. Thus all their edges belong to $R$.
+
+Let $p\ge5$ be odd and consider the M\"obius ladder $M_p$. The reduction at a rung gives $M_{p-1}$, which is not strongly Hamiltonian by Lemma~\ref{lem:perfect}. All other edges lie on the outer cycle and are equivalent under its rotations. Label the vertices of this cycle $0,\ldots,2p-1$ in order, so that the rungs join opposite vertices. Reducing the edge $01$ adds the two edges $\{2p-1,p\}$ and $\{2,p+1\}$.
+
+The pairs $\{i,i+p\}$ for $2\le i\le p-1$ form the rungs of a ladder. The vertices $p+1$ and $p$ are adjacent, and each is adjacent to both vertices of the corresponding end rung. Such a graph is strongly Hamiltonian for every positive number of rungs. Indeed, for one rung it is $K_4$. For two or more rungs, contracting the triangle at the first rung gives the same construction with one fewer rung. The inverse operation is a marriage with $K_4$, so the assertion follows from Lemma~\ref{lem:join}. This proves that $R(M_p)$ consists of the $2p$ edges of the outer cycle.
+
+For $m\ge4$ even the extremal graph is a marriage of $M_{m-1}$ and $K_4$. By Lemma~\ref{lem:join}, the copy of $K_4$ contributes three edges to $R(G)$. For $m=4$ the copy of $K_{3,3}$ contributes six. For $m\ge6$ exactly two of the $2(m-1)$ edges of the outer cycle are incident with the deleted vertex. Hence $|R(G)|=3+2(m-1)-2=2m-1$, as desired.
+\end{proof}
+
+\section{Graphs with no reduction preserving a perfect one-factorization}
+
+The existence of perfect one-factorizations of the two graphs in Theorem~\ref{thm:red} is well known. In particular, the dodecahedral graph occurs in Example~4 of Kotzig and Labelle \cite{KL}, and Van Cleemput and Zamfirescu \cite{VZ} observed that every one-factorization of this graph is perfect. We give explicit factorizations below. For the Heawood graph we show that deleting the ends of an edge leaves no Hamiltonian cycle. For the dodecahedral graph we use a necessary condition on the face lengths.
+
+\begin{lemma}\label{lem:bi}
+Let $G$ be a simple cubic bipartite graph. If $xy\in R(G)$, then $G-\{x,y\}$ has a Hamiltonian cycle.
+\end{lemma}
+
+\begin{proof}
+The two parts of $G-\{x,y\}$ have the same size. One of the two new edges of $\sigma_{xy}(G)$ has both ends in the first part and the other has both ends in the second part. Thus any perfect matching containing one of them contains both. In a perfect one-factorization the other two matchings therefore form a Hamiltonian cycle of $G-\{x,y\}$.
+\end{proof}
+
+Write the two parts of the Heawood graph $B$ as $\{p_i\colon i\in\mathbb Z_7\}$ and $\{\ell_i\colon i\in\mathbb Z_7\}$, where $p_i\ell_j$ is an edge if and only if $i-j\in\{1,2,4\}$. The edges with each fixed difference form a perfect matching. Alternating between two distinct matchings changes the index of a point by a fixed nonzero element of $\mathbb Z_7$ every two steps. Thus the three matchings give a perfect one-factorization.
+
+Adding the same element to all indices and multiplying all indices by $2$ are automorphisms of $B$. Hence it suffices to consider the edge $p_1\ell_0$. In $B-\{p_1,\ell_0\}$ the vertices of degree three form the cycle
+\[
+ p_3\ell_1p_5\ell_3p_0\ell_5p_6\ell_2p_3.
+\]
+The remaining vertices $\ell_6,p_2,\ell_4,p_4$ have degree two and join the four pairs of opposite vertices of this cycle, respectively, starting at $p_3,\ell_1,p_5,\ell_3$. A Hamiltonian cycle would have to use all four paths of length two and a perfect matching of the $8$-cycle. In either perfect matching, each edge is accompanied by the opposite edge. These two edges together with the paths joining their ends form a $6$-cycle, a contradiction. By Lemma~\ref{lem:bi}, $R(B)=\varnothing$.
+
+For the planar case, we use the following form of the face condition in Knuth \cite[Exercise~24(b)]{Kn}. We include a proof since we also need to construct a perfect one-factorization from a coloring.
+
+\begin{lemma}\label{lem:dual}
+Let $T$ be a simple plane triangulation of order $N\geq 4$. Its dual admits a perfect one-factorization if and only if $T$ admits a proper $4$-coloring in which any two color classes induce a tree. In such a coloring, each color class $C$ satisfies
+\begin{equation}\label{eq:weight}
+ \sum_{v\in C}(d_T(v)-2)=N-3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the elements of $\mathbb Z_2^2$ as vertex colors of $T$. Given a proper coloring, label each edge with the sum of the colors of its ends. Since the three edges of each face receive the three nonzero labels, they give a proper $3$-edge-coloring of the dual. Conversely, a proper $3$-edge-coloring of the dual by the nonzero elements gives such a vertex coloring of $T$. Indeed, the sum of the edge labels on each facial triangle is zero. Adding over the faces inside any cycle shows that the sum on the cycle is zero. We may therefore fix one vertex of color zero and assign to every other vertex the sum of the labels along any path to it from the fixed vertex.
+
+For each nonzero label $a$, the pairs $\{b,b+a\}$ partition the four colors into two pairs. The edges with labels other than $a$ form the cut between the two corresponding sets of vertices of $T$. In a connected plane graph a cut corresponds to a cycle in the dual precisely when it is a minimal nonempty edge cut, that is, when both sides induce connected graphs. Here the two labels other than $a$ give a spanning $2$-regular subgraph of the dual. Hence they form a Hamiltonian cycle if and only if both sides are connected.
+
+It follows that a perfect one-factorization is equivalent to the connectedness of all six subgraphs induced by pairs of color classes. If these subgraphs are connected, the sum of their numbers of edges is at least $3N-6$, since each vertex occurs in three of them. Equality holds as the six edge sets partition $E(T)$, so each of the six subgraphs is a tree. Summing the numbers of edges in the three trees involving $C$ gives $\sum_{v\in C}d_T(v)=2|C|+N-3$. This proves \eqref{eq:weight}.
+\end{proof}
+
+Let $D$ denote the dodecahedral graph and $I$ its dual, the icosahedral graph. Write the vertices of $I$ as $p,q,a_i,b_i$ with $i\in\mathbb Z_5$. The edges are $pa_i,qb_i,a_ia_{i+1},b_ib_{i+1},a_ib_i$ and $a_{i+1}b_i$. Give $p,q$ colors $0,1$, respectively, and color the two $5$-cycles in the order of their indices, starting at $0$, by
+\[
+ (1,2,1,2,3)\qquad\text{and}\qquad (3,0,3,0,2),
+\]
+respectively. This is a proper coloring. The six pairs of color classes induce the following paths.
+\[
+\begin{array}{c@{\quad}l@{\qquad}c@{\quad}l}
+ 0,1 & a_0pa_2b_1qb_3 & 1,2 & a_3a_2a_1a_0b_4q\\
+ 0,2 & b_1a_1pa_3b_3b_4 & 1,3 & a_2b_2qb_0a_0a_4\\
+ 0,3 & b_0b_1b_2b_3a_4p & 2,3 & a_1b_0b_4a_4a_3b_2
+\end{array}
+\]
+Thus $D$ admits a perfect one-factorization by Lemma~\ref{lem:dual}.
+
+For any edge $e$ of $D$, deleting $e$ corresponds to contracting the dual edge in $I$, and suppressing the two vertices of degree two corresponds to replacing each resulting pair of parallel edges by a single edge. Since the ends of every edge of $I$ have exactly two common neighbors, the resulting triangulation has $11$ vertices, one of degree $6$, two of degree $4$, and the others of degree $5$. If $e\in R(D)$, then by \eqref{eq:weight} the sum of the weights $d(v)-2$ in each color class is $8$. As only one vertex has weight $4$ and all others have weight at most $3$, each class contains at least three vertices. This contradicts $11<4\cdot 3$. Thus $R(D)=\varnothing$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:red}]
+We have proved the first assertion. A marriage of two planar cubic graphs can be taken to be planar by matching the neighbors in the appropriate cyclic order. A marriage of two bipartite cubic graphs is bipartite, since we may choose the two bipartitions so that the deleted vertices lie in opposite parts.
+
+For {\rm(i)}, we first construct a planar cubic graph $G_i$ of order $20+20i$ admitting a perfect one-factorization such that all edges in $R(G_i)$ are incident with a specified vertex $z_i$. Start with $G_0=D$ and any $z_0$. Given $G_i$, take its marriage at $z_i$ with $K_4$, whose three perfect matchings form a perfect one-factorization. By Lemma~\ref{lem:join}, each edge whose reduction preserves a perfect one-factorization lies in the triangle replacing $z_i$. Take a marriage at one vertex of this triangle with $D$. Now at most the opposite edge of the triangle belongs to $R$. Choose either end of this edge as $z_{i+1}$. The two marriages increase the order by $2+18=20$, as required.
+
+Taking a marriage of $G_i$ at $z_i$ with $D$ leaves no edge in $R$. Each further marriage with $D$ preserves this property and increases the order by $18$. Thus we obtain every order $38+20i+18j$ with $i,j\geq 0$. For even $n\geq 182$, put $s=(n-38)/2\geq 72$. Choose $0\leq i\leq 8$ with $i\equiv s\pmod 9$. Then $s-10i$ is a multiple of $9$ and is at least $72-80=-8$, so it is nonnegative. This proves {\rm(i)}.
+
+For {\rm(ii)}, start with $B$. A marriage with $B$ increases the order by $12$ and preserves $R=\varnothing$. We can also increase the order by $28$. Take a marriage with $K_{3,3}$, which admits a perfect one-factorization since the complement of each perfect matching in $K_{3,3}$ is a $6$-cycle. The only possible edges in $R$ lie in the remaining $K_{2,3}$. Take successive marriages with $B$ at the two vertices in the part of size two of this $K_{2,3}$. Lemma~\ref{lem:join} gives $R=\varnothing$ again, and the increase in order is $4+2\cdot 12=28$. Thus we obtain every order $14+28i+12j$ with $i,j\geq 0$. If $n\equiv 2\pmod 4$ and $n\geq 62$, then $s=(n-14)/4\geq 12$. Choose $0\leq i\leq 2$ with $i\equiv s\pmod 3$. Since $s-7i$ is a multiple of $3$ and is at least $-2$, it is nonnegative. This proves {\rm(ii)}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BH}
+S. Bessy and F. Havet, Enumerating the edge-colourings and total colourings of a regular graph, \emph{J. Comb. Optim.} \textbf{25} (2013), 523--535.
+
+\bibitem{I}
+M. P. Ivanov, An exact bound on the number of proper $3$-edge-colorings of a connected cubic graph, \emph{Zap. Nauchn. Sem. POMI} \textbf{497} (2020), 26--52 (in Russian). English translation in \emph{J. Math. Sci.} \textbf{275} (2023), 130--146.
+
+\bibitem{Kn}
+D. E. Knuth, \emph{The Art of Computer Programming}, Vol.~4, Pre-Fascicle 8A, Hamiltonian Paths and Cycles, December 4, 2025, \url{https://www-cs-faculty.stanford.edu/~knuth/fasc8a.pdf}.
+\bibitem{K}
+A. Kotzig, Construction of third-order Hamiltonian graphs (in Russian), \emph{\v Casopis P\v est. Mat.} \textbf{87} (1962), 148--168.
+
+\bibitem{KL}
+A. Kotzig and J. Labelle, Quelques probl\`emes ouverts concernant les graphes fortement hamiltoniens, \emph{Ann. Sci. Math. Qu\'ebec} \textbf{3} (1979), 95--106.
+\bibitem{VZ}
+N. Van Cleemput and C. T. Zamfirescu, Hamiltonian cycles and 1-factors in 5-regular graphs, \emph{J. Combin. Theory Ser. B} \textbf{154} (2022), 239--261.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,222 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Prescribed Positions in a Counter-Stacking Problem}}
+\begin{document}
+\paperheading{Prescribed Positions in a Counter-Stacking Problem}
+\paperabstract{A move consists of jumping a single counter over exactly \(q\) counters and placing it on a nonempty pile. In a second version, we count the piles jumped over. We determine when \(kp\) counters in a row can be collected into \(k\) piles of size \(p\) in \(k(p-1)\) moves. For either rule and fixed \(p,q\), we construct a finite automaton recognizing the possible sets of final positions. In particular, their numbers have a rational generating function. We also determine the rightmost possible positions of the piles in two problems considered by Sainte-Lagu\"e in 1929 and 1937.}{prescribed positions, ordered matching, finite automaton, generating function}
+
+\section{Introduction}
+
+Place one counter at each of the positions \(1,\ldots,kp\), where \(p\ge2\). A single counter constitutes a pile of size one. In each move we take one such pile and put its counter on another pile, jumping over exactly \(q\) counters. We call this the \emph{first rule}. Under the \emph{second rule}, the counter jumps over exactly \(q\) nonempty piles. Empty positions are ignored in both cases. The aim is to obtain \(k\) piles of size \(p\). Equivalently, we can allow a counter to be taken from any pile and require the game to end in \(k(p-1)\) moves, since each move must then reduce the number of nonempty piles by one.
+
+A classical problem is to form four pairs from eight counters by jumping over two counters at a time. In 1929, Sainte-Lagu\"e~\cite[pp.~37--38]{SL} considered the problem of prescribing the final positions. For \(p=q=2\), he listed the seven possible sets for \(k=4\) and gave their number for \(k=5\). In his book~\cite[pp.~33--35]{Book}, he also asked for the possible sets under the second rule. Singmaster~\cite[Section~5.R.7]{S} asked for which \(k,p,q\) the counters can be collected under each rule and, in particular, whether \(q\) must be at most \(p\).
+
+Represent a set of final positions by a binary word in which the \(i\)th letter is \(1\) if and only if position \(i\) is occupied at the end. The \(1\)'s are precisely the original counters that have not moved. We say that such a word is \emph{attainable} if some sequence of moves gives this set of final positions.
+
+\begin{theorem}\label{thm:words}
+For each rule and fixed \(p,q\), the attainable words form a regular language. Given a word of length \(kp\), we can decide whether it is attainable and, if so, find a corresponding sequence of moves in \(O(k)\) time. If \(a_k\) denotes the number of attainable words of length \(kp\), then \(\sum_{k\ge0}a_k z^k\) is rational.
+\end{theorem}
+
+The construction in Section~\ref{sec:words} counts a set just once even when different pairings or different orders of the moves give the same set. For example, for \(p=q=2\) it gives the following values.
+\[
+\begin{array}{c|rrrrrrrrr}
+k& 2&3&4&5&6&7&8&9&10\\ \hline
+\text{First rule}&0&0&7&14&45&104&292&758&2039\\
+\text{Second rule}&0&4&24&66&162&550&2065&6986&21993
+\end{array}
+\]
+We prove the following characterization without constructing the automaton.
+
+\begin{theorem}\label{thm:exist}
+Let \(k,q\ge1\) and \(p\ge2\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item Under the first rule, a solution exists if and only if \(q=pt\) for a positive integer \(t\) and \(k\ge 2t+2\).
+\item Under the second rule, a solution exists if and only if \(k\ge q+1\).
+\end{enumerate}
+\end{theorem}
+
+Thus \(q\) can be arbitrarily large even for \(p=2\). For \(t=1\), the first assertion gives the classical result recorded in~\cite{SL,S}. In Section~\ref{sec:extreme}, we determine the largest possible position of the \(i\)th pile simultaneously for all \(i\) under the second rule, and under the first rule for \(p=q=2\).
+
+\section{The existence of a solution}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exist}]
+Under either rule, once we have a solution for \(k\) with \(kp\ge q\), we have one for \(k+1\). Indeed, take the first counter as the base of a pile and move onto it the \((q+1)\)st single counter to its right, \(p-1\) times. The remaining \(kp\) counters are all single and lie to the right of this pile.
+
+Under the second rule, just before the last move there are \(k+1\) piles. Hence \(q\le k-1\). Conversely, suppose \(k=q+1\). Divide the counters into \(p\) consecutive blocks of size \(k\). Starting with the penultimate block and proceeding from right to left, move its \(i\)th counter to the \(i\)th position of the last block, for \(i=1,\ldots,k\) in this order. Each counter jumps over \(k-i\) counters in its own block and \(i-1\) piles in the last block. This proves \(\mathrm{(ii)}\).
+
+For the first rule we read the moves backwards. We start with \(k\) piles of size \(p\). In a reverse move we remove one counter from a pile of size at least two and insert it as a new pile on the other side of a consecutive sequence of piles of total size \(q\) immediately next to the chosen pile. This description suffices since we may number the positions after all the piles have been split. The first reverse move shows that \(q=pt\) for some positive integer \(t\).
+
+Suppose that \(k\le 2t+1\). By symmetry, we may assume that the first reverse move takes a counter from a pile \(A\) and sends it to the right across \(t\) piles. Consider the position just before a pile other than \(A\) is first split. Every counter taken from \(A\) has passed over the same \(t\) piles on its side. Indeed, the \(t\) original piles on that side remain intact, and a counter can be sent to the left only if there were \(t\) piles there to begin with.
+
+The pile \(A\) and the single counters already removed from it have total size \(p\). A segment of total size \(pt\) cannot contain some but not all of these counters, since the remaining piles have size \(p\). Nor can it contain all of them, since \(t\) full piles separate \(A\) from the first counter removed from it. Thus the next pile to be split and the segment it jumps over would form \(t+1\) consecutive full piles. This is impossible, since there are at most \(t\) original piles to the left of \(A\), exactly \(t\) between \(A\) and the first inserted counter, and at most \(t\) to the right of this counter.
+
+It remains to give a construction for \(k=2t+2\). Write \(P\) for a pile of size \(p\), and use exponents for repetition. Split the first and the \((t+2)\)nd original piles by sending \(p-1\) counters from each to the right across the next \(t\) full piles. This gives
+\[
+  1\,P^t\,1^p\,P^t\,1^{p-1}.
+\]
+For \(i=1,\ldots,t\), the two blocks of full piles now have size \(t-i+1\) each and are separated by \(ip\) single counters. Send \(p-1\) counters from the leftmost full pile to the right, one at a time, over the other \(t-i\) full piles of its block and \(ip\) single counters. Then send one counter from the rightmost full pile to the left over \(t-i\) full piles and \(ip\) single counters. Each of the two blocks loses one full pile, and the number of single counters between them increases by \(p\). If \(p=2\), we regard the remaining counter of each of the latter piles as lying outside the two blocks.
+
+After these operations the only piles that may still need to be split are the \(t\) piles of size \(p-1\) on the right. There are at least \(tp\) consecutive single counters immediately to their left. Split these piles from left to right, each time sending a counter to the left across \(tp\) single counters. This proves \(\mathrm{(i)}\).
+\end{proof}
+
+\section{Prescribing the final positions}\label{sec:words}
+
+Represent a move from \(u\) to \(v\) by an arc \(uv\). Every \(0\) is the tail of one arc and every \(1\) is the head of \(p-1\) arcs. An ordering of these arcs specifies the times at which the moves are made. At any time, a \(0\) contributes one to a jump across it if its arc has not yet been used, and zero otherwise. A \(1\) contributes one under the second rule, and one plus the number of its earlier incoming arcs under the first rule.
+
+\begin{lemma}\label{lem:cut}
+For every cut between consecutive positions, at most \((q+1)(p-1)\) arcs cross the cut in each direction.
+\end{lemma}
+
+\begin{proof}
+Consider an arc directed to the right across the cut. Its head is among the first \(q+1\) final positions to the right of the cut, since every such position is always occupied. Each of these positions is the head of exactly \(p-1\) arcs. The other direction follows by symmetry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:words}]
+We read the word from left to right. After reading the first \(i\) letters, keep the arcs with exactly one end in these \(i\) positions, in the order in which their moves are made. For each such arc, keep its direction and the sum of the contributions of the positions already read strictly between its ends. Thus an entry in the list consists of a direction and an integer in \(\{0,\ldots,q\}\). The bound in Lemma~\ref{lem:cut} makes the set of lists finite.
+
+On reading a letter, we choose the entries whose other end is the current position. Each must already have sum \(q\). For a \(0\), the arcs so chosen must have their tails here, and for a \(1\), they must have their heads here. Supply the remaining arcs incident with this position by inserting new entries, with sum zero, anywhere in the list, preserving the relative order of the old entries. The new arcs go to the right for a \(0\) and come from the right for a \(1\). The total number of arcs incident with the position must be one for a \(0\) and \(p-1\) for a \(1\).
+
+For each old arc continuing past this position, add the contribution described at the beginning of this section. It is determined by the relative order of this arc and the arcs incident with the current position. Now discard the entries whose second end has just been read. Reject a choice if some sum exceeds \(q\) or the bound of Lemma~\ref{lem:cut} fails for the resulting list. The initial and only accepting list is the empty list.
+
+Clearly, every solution gives an accepting sequence of choices. Conversely, the local orders in any accepting sequence extend to a single order of all the moves. Indeed, suppose that the arcs already introduced have been ordered, with the prescribed order on the current list. Each group of newly inserted arcs may be placed between its two neighboring old entries in that order, or at the corresponding end if one of them is missing. If the list was empty, append the new arcs. This preserves every comparison made earlier. Since every position strictly between the ends of an arc has been counted exactly once by the time that arc leaves the list, all jumps have the required size.
+
+The number of lists and the number of choices at a position are bounded in terms of \(p,q\). Keeping one predecessor for each reachable list at each position gives an accepting sequence, if one exists, in linear time. The order just described can be maintained in a doubly linked list with a pointer for each current arc. Hence the moves can also be recovered within this time bound.
+
+Finally, to count words we keep the set of all reachable lists after each prefix. For \(b=0,1\), let \(M_b\) be the transition matrix on these sets for the letter \(b\), with the initial set consisting of the empty list alone. Let \(e\) be the unit column vector of the initial set and \(f\) the indicator column vector of the sets containing the empty list. Since every word gives a unique walk on the sets,
+\[
+ a_k=e^{\mathsf T}(M_0+M_1)^{kp}f,\qquad
+ \sum_{k\ge0}a_k z^k=e^{\mathsf T}\big(I-z(M_0+M_1)^p\big)^{-1}f.
+\]
+This proves the theorem.
+\end{proof}
+
+\section{The rightmost positions}\label{sec:extreme}
+
+Let \(x_1<\cdots<x_k\) be the final positions. Put \(d=q+1\). For either rule, we have
+\begin{equation}\label{eq:x}
+ x_i\le \min\{p(i-1)+(p-1)d+1,\; (p-1)k+i\}.
+\end{equation}
+Indeed, of the \(x_i-i\) counters that move from positions preceding \(x_i\), at most \((p-1)(i-1)\) move to earlier final positions and at most \((p-1)d\) cross the cut just before \(x_i\), by Lemma~\ref{lem:cut}. Also there are only \((p-1)k\) counters that move.
+
+\begin{theorem}\label{thm:piles}
+Under the second rule, if \(k\ge d\), equality in~\eqref{eq:x} holds simultaneously for all \(i\) in the word
+\[
+ 0^{(p-1)d}(1\,0^{p-1})^{k-d}1^d.
+\]
+\end{theorem}
+\begin{proof}
+For \(k=d\), this is the construction in Theorem~\ref{thm:exist}. For \(k>d\), move the last \(p-1\) counters marked \(0\), in order from right to left, to the last position. Each jumps over the \(d-1\) single counters immediately preceding that position. On ignoring the completed pile and the empty positions, we obtain the same word with \(k\) replaced by \(k-1\). The assertion follows by induction.
+\end{proof}
+
+For the first rule with \(p=q=2\), the first two bounds in~\eqref{eq:x} have to be improved.
+
+\begin{lemma}\label{lem:first}
+Under the first rule with \(p=q=2\), we have \(x_1\le2\) and \(x_2\le4\).
+\end{lemma}
+\begin{proof}
+Ignore empty positions throughout. Once a double pile is formed, at most one subsequent move crosses it. Indeed, such a move must jump from one immediate neighbor to the other, leaving two consecutive double piles, which no move can cross. Consequently, a double pile with \(m\) single counters to its left must be crossed exactly once if \(m\) is odd and never if \(m\) is even. This follows by counting the single counters to its left modulo two.
+
+In particular, a double pile preceded only by two, three or four single counters makes completion impossible. With two or three there is no internal move, and with four the only internal move pairs the two extremes, leaving the middle two unpaired. An initial double pile can always be ignored, since no move can cross it.
+
+Suppose that the first two counters both move. When the first of them moves, it must move to the right. If it is the first counter, the new double pile has exactly two single counters to its left. If it is the second, the new pile has either three single counters to its left or a single counter followed by a double pile. The latter case leaves the first counter blocked by two consecutive double piles. This proves \(x_1\le2\).
+
+Suppose next that only one of the first four positions is retained. Consider the first move involving any of these four counters. If it lands at one of the four positions, it must land at position \(1\) or \(2\). In the former case it is the move from \(4\) to \(1\). Ignoring the initial double pile, the first two remaining counters would both have to move, which we have just excluded. In the latter case the new double pile must be crossed. The crossing must be made by counter \(1\) moving to the right, since it cannot stay at \(1\). We claim that it lands at \(3\) or \(4\). If either \(3\) or \(4\) moves before this crossing, consider the first such move. Moving \(3\) leaves two singles between the double pile at \(2\) and the next double pile. Moving \(4\) leaves either three singles there or just \(3\) followed by two consecutive double piles. There is no internal move among these singles. At most the rightmost one can be removed across the right boundary, and in the last case none can be removed. Thus the immediate right neighbor of the pile at \(2\) when it is crossed is still \(3\) or \(4\). This gives a second retained position among the first four, a contradiction.
+
+Otherwise, the move is to the right from some \(j\in\{1,2,3,4\}\). The new double pile is preceded by \(j+1\) counters. For \(j\le3\) these are single, which is impossible. For \(j=4\) the prefix consists either of three singles followed by a double pile, or of five singles. In the former case the new double pile cannot be crossed, contrary to parity.
+
+Number the five singles \(1,\ldots,5\) in their current order. The crossing cannot come first since it would leave four singles requiring two internal moves. The first internal move must pair \(1,4\) or \(2,5\). Pairing \(1,4\) leaves two singles before a double pile or three singles after an initial double pile, both impossible. Moving \(2\) to \(5\) prevents the required crossing. Thus \(5\) moves to \(2\). Now \(4\) cannot pair with either \(1\) or \(3\), so it takes part in the crossing, and \(1\) pairs with \(3\). Consequently two of the original first three positions are retained, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:coins}
+Under the first rule with \(p=q=2\) and \(k\ge4\), the word
+\[
+ 010100(01)^{k-4}11
+\]
+attains \(x_1=2,\ x_2=4\) and equality in~\eqref{eq:x} for all \(i\ge3\).
+\end{theorem}
+\begin{proof}
+For \(k=4\), move \(5\) to \(2\), \(3\) to \(7\), \(1\) to \(4\) and \(6\) to \(8\), in this order. For \(k\ge5\), the word ends in \(0111\). Move the last counter marked \(0\) to the last position. Ignoring this new pile and the empty positions gives the desired word for \(k-1\).
+\end{proof}
+
+Consider now the problem of minimizing the sum of the numbers on top of the final pairs when the counters are numbered from left to right~\cite[Section~5.R.7]{S}. This sum is \(k(2k+1)-\sum_{i=1}^k x_i\). For \(p=q=2\), Theorems~\ref{thm:piles} and~\ref{thm:coins} give minima \(k^2-2k+3\) and \(k^2-2k+7\) under the second and first rules, respectively. In each case the minimizing set of final positions is unique.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{SL} A. Sainte-Lagu\"e, \emph{G\'eom\'etrie de situation et jeux}, M\'emorial des Sciences Math\'ematiques \textbf{41}, Gauthier-Villars, Paris, 1929.
+\bibitem{Book} A. Sainte-Lagu\"e, \emph{Avec des nombres et des lignes. R\'ecr\'eations math\'ematiques}, Vuibert, Paris, 1937, reprinted 2001.
+\bibitem{S} D. Singmaster, \emph{Sources in Recreational Mathematics. An Annotated Bibliography}, 7th preliminary ed., 2000, \href{https://www.geocities.ws/mathrecsources/5.htm}{Section~5.R.7}.
+\end{thebibliography}
+
+\end{document}

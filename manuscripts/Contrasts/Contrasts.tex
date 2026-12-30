@@ -1,0 +1,191 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={A Characterization of Orthogonal Contrasts by Their Products}}
+\begin{document}
+\paperheading{A Characterization of Orthogonal Contrasts by Their Products}
+\paperabstract{In 1978, Federer asked when the distinct contrasts obtained by multiplying members of an orthogonal basis of contrasts are mutually orthogonal. We characterize such bases in terms of their supports and their restrictions to these supports. In particular, any two supports are disjoint or one contains the other. If every nonzero product of three distinct members is also required to be a contrast, we prove that the bases are precisely those obtained by successive binary partitions.}{orthogonal contrasts, laminar family, binary partition, orthogonal basis}
+
+\section{Introduction}
+Let \(X\) be an \(n\)-set, where \(n\ge2\). Give each \(x\in X\) a weight \(p_x>0\) with \(\sum_{x\in X}p_x=1\). For real functions \(u,v\) on \(X\), write \(uv\) for their pointwise product and put
+\(\langle u,v\rangle=\sum_{x\in X}p_xu(x)v(x)\).
+A \emph{contrast} is a nonzero function orthogonal to the constant function \(\mathbf1\). As usual, two nonzero multiples of the same contrast represent the same comparison. We denote by \([u]\) the line spanned by a nonzero function \(u\).
+
+Let \(\mathcal C\) be a set of \(n-1\) mutually orthogonal contrasts. In his study of orthogonal frequency squares, Federer~\cite[Problem~6, pp.~12--13]{F} asked when the following two conditions hold. His question concerns equal weights \(p_x=1/n\).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each \(u\in\mathcal C\), the distinct contrast lines represented by
+\[
+ u,\qquad uv\quad(v\in\mathcal C\setminus\{u\})
+\]
+are mutually orthogonal.
+\item For any two distinct \(u,v\in\mathcal C\), the distinct contrast lines represented by
+\[
+ u,\qquad v,\qquad uvw\quad(w\in\mathcal C\setminus\{u,v\})
+\]
+are mutually orthogonal.
+\end{enumerate}
+Every nonzero product \(uv\) in (i) is a contrast. A product \(uvw\) in (ii) need not have mean zero. We first consider the contrast lines in the two lists. We then characterize the bases for which every nonzero product in the second list is itself a contrast.
+
+For \(u\in\mathcal C\), let \(S(u)=\{x\in X:u(x)\ne0\}\), and put \(\mathcal S=\{S(u):u\in\mathcal C\}\). For each \(S\in\mathcal S\), let
+\[
+ \mathcal L(S)=\{[f|_S]: f\in\mathcal C\cup\{\mathbf1\},\ f|_S\ne0\}.
+\]
+A line in \(\mathcal L(S)\) has full support if its nonzero members are nonzero at every point of \(S\).
+
+\begin{theorem}\label{thm:main}
+Conditions \textup{(i)} and \textup{(ii)} hold if and only if the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \(\mathcal S\) is laminar, that is, any two of its members are disjoint or one contains the other.
+\item \(|\mathcal L(S)|=|S|\) for every \(S\in\mathcal S\).
+\item If at least three lines in \(\mathcal L(S)\) have full support, then \(|u|\) is constant on \(S\) for every \(u\in\mathcal C\) with \(S(u)=S\).
+\end{enumerate}
+\end{theorem}
+
+A \emph{binary partition} of \(X\) is obtained by starting with \(X\) and successively splitting each nonsingleton part into two nonempty parts until all parts are singletons. For each split \(S=P\cup Q\), take the contrast
+\begin{equation}\label{eq:split}
+ \frac{\mathbf1_P}{p(P)}-\frac{\mathbf1_Q}{p(Q)},\qquad
+ p(P)=\sum_{x\in P}p_x,
+\end{equation}
+where \(\mathbf1_P\) is the indicator of \(P\). These \(n-1\) contrasts are mutually orthogonal, since for two nested supports the contrast with the larger support is constant on the smaller one. This includes the Helmert contrasts considered by Federer. Binary partitions also occur in the study of Soules bases~\cite{ENN} and balances in compositional data analysis~\cite{EP}.
+
+\begin{theorem}\label{thm:strong}
+Conditions \textup{(i)} and \textup{(ii)} hold and every nonzero product of three distinct members of \(\mathcal C\) is a contrast if and only if, up to multiplication by nonzero scalars, \(\mathcal C\) consists of the contrasts in~\eqref{eq:split} for a binary partition of \(X\).
+\end{theorem}
+
+For example, take equal weights on \(\{-1,1\}^2\). The two coordinate functions and their product satisfy \textup{(a)}--\textup{(c)}, but the product of all three is \(\mathbf1\).
+
+\section{Restrictions of the contrasts}
+We may assume that the members of \(\mathcal C\) have norm one. Then \(\mathcal B=\mathcal C\cup\{\mathbf1\}\) is an orthonormal basis. On \(S\subseteq X\) we use the inner product with the original weights \(p_x\), \(x\in S\).
+
+\begin{lemma}\label{lem:restriction}
+If \(|\mathcal L(S)|=|S|\), then the lines in \(\mathcal L(S)\) are mutually orthogonal. Moreover, if \(f\in\mathcal B\) is nonzero at some point of \(S\) and at some point outside \(S\), then there exists \(g\in\mathcal B\setminus\{f\}\) with \([g|_S]=[f|_S]\).
+\end{lemma}
+\begin{proof}
+Extending a function \(z\) on \(S\) by zero outside \(S\) and expanding it in \(\mathcal B\), we obtain
+\[
+ z=\sum_{f\in\mathcal B}\langle z,f|_S\rangle f|_S.
+\]
+For each line \(L\in\mathcal L(S)\), choose a unit vector \(e_L\) on it and let \(a_L\) be the sum of \(\|f|_S\|^2\) over all \(f\) representing \(L\) on \(S\). Then \(z=\sum_L a_L\langle z,e_L\rangle e_L\). In particular, the \(|S|\) vectors \(e_L\) span the space of functions on \(S\), so they form a basis. Taking \(z=e_L\) and comparing coefficients gives \(a_L=1\) and \(\langle e_L,e_{L'}\rangle=0\) for \(L'\ne L\). If \(0<\|f|_S\|<1\), a second summand is needed to give \(a_{[f|_S]}=1\).
+\end{proof}
+
+\begin{lemma}\label{lem:first}
+Condition \textup{(i)} implies \textup{(b)} and \textup{(c)}.
+\end{lemma}
+\begin{proof}
+Fix \(u\in\mathcal C\) and put \(S=S(u)\). Multiplication by \(u\) maps \(u^\perp\) onto the space of functions supported in \(S\) and orthogonal to \(\mathbf1\). Indeed, for such a function \(z\), take \(z/u\) on \(S\) and zero elsewhere. Since \(\mathcal B\setminus\{u\}\) spans \(u^\perp\), the products \(uf\) with \(f\in\mathcal B\setminus\{u\}\) span a space of dimension \(|S|-1\). By \textup{(i)}, they give exactly \(|S|-1\) distinct nonzero lines. Multiplication by \(u|_S\) is invertible on \(S\). Also, \(u|_S\) is orthogonal to all \(f|_S\) with \(f\ne u\). Adding its line gives \textup{(b)}.
+
+By Lemma~\ref{lem:restriction}, the lines in \(\mathcal L(S)\) are mutually orthogonal. For \(f\ne u\), the product \(uf\) is either zero, proportional to \(u\), or orthogonal to \(u\). In the first two cases \(f|_S\) is constant, and in the last case \(\langle u^2,f\rangle=0\). Expanding \(u^2\) in \(\mathcal B\) and restricting to \(S\), we obtain
+\[
+ u^2=\alpha u+\beta\mathbf1_S
+\]
+for some real numbers \(\alpha,\beta\). This identity holds on \(X\) since both sides vanish outside \(S\).
+
+Suppose that at least three lines in \(\mathcal L(S)\) have full support. Choose \(v\in\mathcal C\) such that \(v|_S\) has full support and is proportional to neither \(u|_S\) nor \(\mathbf1|_S\). Then \(\langle u^2,v\rangle=0\). Multiplying the last identity by \(u\) gives \(\langle u^3,v\rangle=0\). Hence \(u^2v\) is orthogonal to \(u\). For \(f\in\mathcal B\setminus\{u\}\), we have
+\(\langle u^2v,f\rangle=\langle uv,uf\rangle\).
+By \textup{(i)}, this can be nonzero only if \(f|_S\) is proportional to \(v|_S\). Expanding \(u^2v\) in \(\mathcal B\) now shows that \(u^2v|_S\) is proportional to \(v|_S\). Since \(v\) has no zero on \(S\), this proves \textup{(c)}.
+\end{proof}
+
+\section{Proofs of the theorems}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that \textup{(i)} and \textup{(ii)} hold. By Lemma~\ref{lem:first}, it remains to prove \textup{(a)}. Suppose to the contrary that \(S=S(u)\) and \(T=S(v)\) intersect and neither contains the other. By Lemma~\ref{lem:restriction}, there is a \(w\in\mathcal B\setminus\{v\}\) with \(w|_S\) proportional to \(v|_S\). As \(v|_S\) is nonzero and has a zero coordinate, \(w\) is neither \(\mathbf1\) nor \(u\).
+
+Now \(uv\) is supported on the proper subset \(S\cap T\) of \(T\). Thus \textup{(i)} gives \(\langle uv,v\rangle=0\), so \(uv^2\) is a contrast. Since \(uvw\) is proportional to \(uv^2\), it too is a contrast. But \(uv^2\) is not proportional to \(u\), and \(\langle u,uv^2\rangle=\|uv\|^2>0\), contrary to \textup{(ii)}.
+
+Conversely, suppose that \textup{(a)}--\textup{(c)} hold. Fix \(u\in\mathcal C\) and put \(S=S(u)\). If \(|u|\) is constant on \(S\), multiplication by \(u|_S\) preserves orthogonality there. Hence \textup{(i)} follows for \(u\) from \textup{(b)} and Lemma~\ref{lem:restriction}.
+
+Otherwise, by \textup{(c)}, precisely two lines in \(\mathcal L(S)\) have full support, those of \(\mathbf1|_S\) and \(u|_S\). By \textup{(a)}, each remaining line comes from a contrast with support properly contained in \(S\). These contrasts represent different lines, so there are \(|S|-2\) of them by \textup{(b)}. Partition \(S\) into its maximal proper members of \(\mathcal S\) and the remaining points as singletons. If there are \(d\) parts, then all \(|S|-2\) contrasts are supported in individual parts. Each part \(P\) supports at most \(|P|-1\) mutually orthogonal contrasts. Hence \(|S|-2\le |S|-d\). Since \(d\ge2\), there are exactly two parts and the contrasts supported in each part span its contrast space. Their orthogonality to \(u\) implies that \(u\) is constant on each part. Consequently \(uv\) is proportional to \(v\) whenever \(S(v)\subsetneq S\). If \(S\subseteq S(v)\) and \(v\ne u\), then \(v|_S\) is constant, since it is orthogonal to \(u|_S\) and its line has full support. This proves \textup{(i)} in the remaining case.
+
+To verify \textup{(ii)}, we may assume that \(S=S(u)\subseteq S(v)\), since disjoint supports give only zero products. If \(|v|\) is not constant on its support, the preceding argument shows that \(v\) is constant on \(S\). Thus in either case \(v^2\) has a constant positive value \(c\) on \(S\). For \(w,z\in\mathcal C\setminus\{u,v\}\), we obtain
+\[
+ \langle v,uvw\rangle=c\langle u,w\rangle=0,\qquad
+ \langle uvw,uvz\rangle =c\langle uw,uz\rangle.
+\]
+By \textup{(i)}, if the second inner product is nonzero, then \(uw\) and \(uz\) are proportional, and so are \(uvw\) and \(uvz\). Finally, if \(\langle u,uvw\rangle=\langle uv,uw\rangle\ne0\), then \(uw\) is proportional to \(uv\), so \(uvw\) is proportional to \(uv^2=cu\). This proves \textup{(ii)}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+Suppose that \textup{(i)} and \textup{(ii)} hold and the product of any three distinct contrasts in \(\mathcal C\) has mean zero. For distinct \(u,v\in\mathcal C\), the product \(uv\) is orthogonal to \(\mathbf1\) and every member of \(\mathcal C\setminus\{u,v\}\). Thus \(uv\in\operatorname{span}\{u,v\}\). By \textup{(i)} applied to \(u\) and to \(v\), a nonzero \(uv\) must be proportional to one of them. In particular, the supports are laminar and distinct, since equal supports would force one of the two contrasts to be constant on its support.
+
+Adjoin \(X\) and all singletons to the supports, and order them by inclusion. This gives a rooted tree with \(n\) leaves. Every internal node has at least two children, so there are at most \(n-1\) internal nodes. We already have \(n-1\) distinct supports. Thus \(X\) is one of them and every internal node has two children. If \(S(v)\subsetneq S(u)\), then \(uv\) is proportional to \(v\), so \(u\) is constant on \(S(v)\). Hence each \(u\) is constant on the two children of its support. Its mean is zero, giving~\eqref{eq:split} up to a nonzero factor.
+
+Conversely, for contrasts obtained from a binary partition, a nonzero product of distinct members is proportional to the member with smallest support. Thus each such product is a contrast and both lists satisfy the required orthogonality.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{EP} J.~J.~Egozcue and V.~Pawlowsky-Glahn, \href{https://doi.org/10.1007/s11004-005-7381-9}{\emph{Groups of parts and their balances in compositional data analysis}}, Math. Geol. \textbf{37} (2005), 795--828.
+\bibitem{ENN} L.~Elsner, R.~Nabben and M.~Neumann, \href{https://doi.org/10.1016/S0024-3795(97)00302-9}{\emph{Orthogonal bases that lead to symmetric nonnegative matrices}}, Linear Algebra Appl. \textbf{271} (1998), 323--343.
+\bibitem{F} W.~T.~Federer, \href{https://hdl.handle.net/1813/32695}{\emph{Some unsolved problems in statistical design and linear model theory}}, Biometrics Unit Mimeo Series BU-596-M (Revised), Cornell University, Ithaca, NY, February 1978.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\hypersetup{pdftitle={Counting Graphs with Prescribed Actions on the Vertices and Edges}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Epi}{\operatorname{Epi}}
+\newcommand{\orb}{\mathcal O}
+\begin{document}
+\paperheading{Counting Graphs with Prescribed Actions on the Vertices and Edges}
+\paperabstract{In 1958, Harary asked for the number of nonisomorphic graphs with a prescribed vertex group and a prescribed line group. We give a generating polynomial which records the orbits of edges as transitive sets for the vertex group. It yields a formula for the two prescribed permutation groups, even when the action on the edges is not faithful. We also obtain a rational generating function when only the line group is prescribed and counting polynomials for the three transitivity classes considered by Harary. For graphs of order \(n\), the latter polynomials and the polynomial for asymmetric graphs can be computed in \(\exp(O(n\log^2 n))\) bit operations.}{graph enumeration, automorphism group, line group, M\"obius inversion}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let \(G\) be a graph. The automorphism group \(\Aut(G)\) acts on \(V(G)\) and induces a permutation group on \(E(G)\). Following Harary~\cite{Harary56}, we call these two permutation groups the \emph{vertex group} and the \emph{line group} of \(G\), respectively. Thus the line group is the image of the homomorphism
+\[
+ \Aut(G)\longrightarrow \operatorname{Sym}(E(G)),\qquad
+ \sigma\longmapsto \bigl(\{u,v\}\mapsto\{\sigma(u),\sigma(v)\}\bigr).
+\]
+This homomorphism need not be injective. For instance, interchanging the ends of an isolated edge fixes every edge.
+
+Write \([n]=\{1,\ldots,n\}\) and let \(S_n\) be the symmetric group on \([n]\), with \(S_0\) the trivial group on the empty set. We identify permutation groups if a bijection of their underlying sets conjugates one to the other. For \(H\le S_n\) and \(K\le S_q\), let \(g(H,K)\) be the number of nonisomorphic graphs whose vertex group is \(H\) and whose line group is \(K\).
+
+In 1960, Harary~\cite[Problem 27, p.~77]{Harary60} asked for the number of graphs with a given vertex group, with a given line group, and with a given ordered pair of these groups. He traced the last question to his 1958 paper~\cite{Harary58}, see~\cite[p.~85]{Harary60}. Sheehan~\cite{Sheehan} and Stockmeyer~\cite{Stockmeyer} studied enumeration with a prescribed automorphism group. A general method for counting orbits with a prescribed stabilizer is to apply M\"obius inversion on the subgroup lattice, see Kerber~\cite[Lemma 3.2]{Kerber}. We consider the two questions involving the line group.
+
+Harary~\cite[Problems 25 and 26]{Harary60} also considered three classes defined in terms of vertex and edge transitivity, and the class of asymmetric graphs. Harary and Palmer~\cite[Section 10.3]{HP} pointed out a difficulty with the formula for asymmetric graphs, namely that it requires the subgroup lattice of \(S_n\). We show that it suffices to consider the partitions of the unordered pairs obtained from \(O(\log n)\) permutations. This gives a common time bound for these four classes.
+
+The vertex group and the number of edges do not determine the line group. For example, let \(G\) have a universal vertex adjacent to four vertices \(1,2,3,4\), with \(12\) the only edge among these four vertices. Both \(G\) and its complement have five edges and vertex group \(\langle(12),(34)\rangle\). In \(G\) the orbit sizes of the edges are \(1,2,2\), whereas in the complement they are \(1,4\).
+
+Our approach is to record each orbit of edges by the stabilizer of one of its edges in the prescribed vertex group. The conjugacy class of the stabilizer determines the action on the orbit. This allows us to keep the actions on all edge orbits simultaneously while excluding graphs with extra automorphisms. To recover the line group we take into account all epimorphisms from the vertex group onto the prescribed line group.
+
+\section{The generating polynomial}
+
+Fix \(H\le S_n\) and write \(\Omega=\binom{[n]}2\). Let \(\orb_H\) be the partition of \(\Omega\) into \(H\)-orbits. For each conjugacy class \([L]\) of subgroups of \(H\), introduce a variable \(z_{[L]}\). If \(X\) is a finite set on which \(H\) acts, define
+\[
+ m_H(X)=\prod_{U\in X/H}z_{[H_u]},
+\]
+where \(X/H\) denotes the set of orbits, \(u\) is any element of \(U\), and \(H_u\) is its stabilizer. An empty product is one. In particular, for \(U\in\orb_H\), the subgroup \(H_u\) is the setwise stabilizer in \(H\) of the unordered pair \(u\).
+
+\begin{lemma}\label{lem:action}
+For two finite \(H\)-sets \(X\) and \(Y\), we have \(m_H(X)=m_H(Y)\) if and only if there is an \(H\)-equivariant bijection between \(X\) and \(Y\).
+\end{lemma}
+
+\begin{proof}
+An equivariant bijection preserves the stabilizer of each element. Conversely, equality of the two monomials pairs the orbits of \(X\) and \(Y\) so that the corresponding stabilizers are conjugate in \(H\). For each such pair of orbits, choose representatives \(u,v\) with \(H_u=H_v\), translating one of the representatives if necessary. Then \(hu\mapsto hv\) is well-defined and is an equivariant bijection between these two orbits. Taking the union of these maps proves the lemma.
+\end{proof}
+
+For \(H\le J\le S_n\), every \(J\)-orbit on \(\Omega\) is a union of \(H\)-orbits. Let \(\mathcal P_H\) be the set of distinct partitions \(\orb_J\) obtained in this way, ordered by refinement, so its least element is \(\orb_H\). Write \(\mu\) for the M\"obius function of this poset. Thus \(\mu(P,P)=1\) and \(\sum_{P\le R\le Q}\mu(P,R)=0\) for \(P<Q\).
+
+Let
+\[
+ H^*=\{\sigma\in S_n:\sigma U=U\text{ for every }U\in\orb_H\}.
+\]
+If \(H^*\ne H\), put \(F_H(\mathbf z)=0\). Otherwise define
+\begin{equation}\label{eq:poly}
+ F_H(\mathbf z)=\sum_{P\in\mathcal P_H}\mu(\orb_H,P)
+     \prod_{D\in P}\bigl(1+m_H(D)\bigr).
+\end{equation}
+In particular, the polynomial can be formed entirely from permutations of the given vertex set. It does not require a list of the graphs with vertex group \(H\).
+
+\begin{theorem}\label{thm:poly}
+For every \(H\le S_n\),
+\[
+ F_H(\mathbf z)=
+ \sum_{\substack{V(G)=[n]\\\Aut(G)=H}} m_H(E(G)),
+\]
+where the sum is over labeled graphs and equality of groups is literal.
+\end{theorem}
+
+\begin{proof}
+If \(H\le\Aut(G)\), then \(E(G)\) is a union of \(H\)-orbits, and consequently \(H^*\le\Aut(G)\). This proves the assertion when \(H^*\ne H\).
+
+Suppose that \(H^*=H\). In the product for a partition \(P\), we either take all pairs in a part \(D\) as edges or take none of them. If \(P=\orb_J\), the resulting graphs are precisely those for which \(J\le\Aut(G)\). To see the converse directly, a graph obtained by these choices is invariant under every element of \(J\) since each such element maps every part to itself. Each graph occurs once and its weight is \(m_H(E(G))\), since this monomial is multiplicative on disjoint unions of \(H\)-sets.
+
+For a fixed graph \(G\) with \(H\le\Aut(G)\), let \(Q=\orb_{\Aut(G)}\). The graph occurs in the product for \(P\) if and only if \(P\le Q\). Indeed, occurrence implies \(J\le\Aut(G)\), and if \(P\le Q\), then the edge set is a union of parts of \(P\). Hence the contribution of this graph to~\eqref{eq:poly} is
+\[
+ m_H(E(G))\sum_{\orb_H\le P\le Q}\mu(\orb_H,P).
+\]
+The sum vanishes unless \(Q=\orb_H\), in which case it is one. Finally, \(Q=\orb_H\) implies \(\Aut(G)\le H^*=H\), completing the proof.
+\end{proof}
+
+For later use, the poset \(\mathcal P_H\) can be constructed by taking joins of partitions. For each \(\sigma\in S_n\), merge two \(H\)-orbits \(U,U'\) whenever \(\sigma U\cap U'\ne\varnothing\), and take the equivalence relation generated by these mergings. The resulting partition is \(\orb_{\langle H,\sigma\rangle}\), since moving inside an \(H\)-orbit and applying \(\sigma\) or \(\sigma^{-1}\) are exactly the moves used to generate this orbit relation. Taking the join of the partitions for several permutations gives the partition for the group generated by them and \(H\). Every overgroup of \(H\) has such a generating set. Thus only distinct partitions need to be retained.
+
+\section{Prescribing the two permutation groups}
+
+For \(K\le S_q\), let \(N(K)\) and \(C(K)\) denote its normalizer and centralizer in \(S_q\), respectively. Define \(N(H)\) in \(S_n\) similarly. For \(\varphi\in\Epi(H,K)\), the set of surjective homomorphisms from \(H\) to \(K\), write \([q]_\varphi\) for the \(H\)-set with action \(h\cdot i=\varphi(h)(i)\). For a monomial \(m\), let \([m]F\) denote its coefficient in \(F\).
+
+\begin{theorem}\label{thm:joint}
+For \(H\le S_n\) and \(K\le S_q\), we have
+\[
+ g(H,K)=\frac{|H|}{|N(H)|}\frac{|C(K)|}{|N(K)|}
+ \sum_{\varphi\in\Epi(H,K)}
+  [m_H([q]_\varphi)]F_H(\mathbf z).
+\]
+\end{theorem}
+
+\begin{proof}
+Consider a graph on \([n]\) whose automorphism group is exactly \(H\). If its line group is permutation isomorphic to \(K\), choose an edge labeling by \([q]\) which identifies the line group with \(K\). The induced action gives an epimorphism \(\varphi:H\to K\), and \(m_H(E(G))=m_H([q]_\varphi)\). Conversely, equality of the monomials gives such a labeling by Lemma~\ref{lem:action}.
+
+Two epimorphisms \(\varphi,\psi\) give the same monomial precisely when there exists a permutation \(\pi\in S_q\) with \(\psi(h)=\pi\varphi(h)\pi^{-1}\) for every \(h\in H\). As both maps are onto \(K\), such a permutation belongs to \(N(K)\). The stabilizer of \(\varphi\) under this conjugation action is \(C(K)\). Thus each admissible monomial occurs exactly \(|N(K)|/|C(K)|\) times in the sum. This explains the second factor.
+
+It remains to count the labelings of the vertices. Two graphs on \([n]\) with automorphism group exactly \(H\) are isomorphic if and only if one is obtained from the other by an element of \(N(H)\). Indeed, any isomorphism conjugates their automorphism groups. Since the stabilizer of each graph under \(N(H)\) is \(H\), each isomorphism class occurs \(|N(H)|/|H|\) times. This gives the first factor.
+\end{proof}
+
+\begin{corollary}\label{cor:triple}
+Suppose \(q\le\binom n2\) and let \(K'\le S_{\binom n2-q}\). To count the graphs in Theorem~\ref{thm:joint} for which the complement has line group \(K'\), retain just those summands for which
+\[
+ m_H([q]_\varphi)\,m_H([\tbinom n2-q]_\psi)=m_H(\Omega)
+ \quad\text{for some }\psi\in\Epi(H,K').
+\]
+\end{corollary}
+
+\begin{proof}
+The two graphs have the same automorphism group on the vertices. Their edge sets partition \(\Omega\) into two \(H\)-sets. Thus the monomial of either set determines the other by division, and the result follows from Lemma~\ref{lem:action}. Each \(\varphi\) is tested only for existence of \(\psi\), so the multiplicity in Theorem~\ref{thm:joint} is unchanged.
+\end{proof}
+
+\paragraph{An example.}
+Let \(H=\langle(12),(34)\rangle\le S_5\). The five orbits on pairs are
+\[
+ A=\{12\},\quad B=\{34\},\quad U=\{15,25\},\quad V=\{35,45\},
+ \quad W=\{13,14,23,24\},
+\]
+where \(ij\) denotes the pair \(\{i,j\}\). Write \(t=m_H(A)=m_H(B)\), \(u=m_H(U)\), \(v=m_H(V)\), and \(w=m_H(W)\). The orbits \(U,V\) have the same size but different stabilizers. We obtain
+\[
+ F_H=(u+v)(1+t+tw+t^2w)+2tuv+2tw.
+\]
+One can verify this polynomial directly. For a graph with edges disjoint from \(W\), omitting both \(U,V\) leaves at least three isolated vertices or two interchangeable isolated edges. Taking just \(U\), the pair \(A\) must be absent, as otherwise \(\{1,2,5\}\) induces a triangle component. Either choice of \(B\) then gives group \(H\). The case of \(V\) is symmetric. Taking both \(U,V\), exactly one of \(A,B\) must be present to prevent the interchange of the two pairs. This gives \((u+v)(1+t)+2tuv\). Complementation gives the remaining terms.
+
+The normalizer of \(H\) has order eight, as it fixes \(5\) and preserves the partition \(\{\{1,2\},\{3,4\}\}\). The two terms of edge size five are \(2tuv\) and \(2tw\). Hence each of the two line groups in the example in the introduction occurs for exactly one isomorphism class with this vertex group.
+
+\section{Prescribing only the line group}
+
+For \(K\le S_q\), let \(b_n(K)\) denote the number of nonisomorphic graphs of order \(n\) with line group \(K\). Choose a set \(\mathcal S_n\) of representatives of the conjugacy classes of subgroups of \(S_n\). Then
+\[
+ b_n(K)=\sum_{H\in\mathcal S_n}g(H,K).
+\]
+We next give a finite bound on the number of these sums needed for the whole generating function.
+
+For an orbit \(U\) of \(K\), let \(K_{([q]\setminus U)}\) be the subgroup fixing every point outside \(U\). Let \(d(K)\) be the largest size of an orbit \(U\) on which \(K_{([q]\setminus U)}\) induces the full symmetric group. Put \(d(K)=0\) if no such orbit exists.
+
+\begin{theorem}\label{thm:line}
+Let \(K\le S_q\) and \(M=\lfloor(3q+d(K))/2\rfloor\). With \(b_{-1}(K)=0\), we have
+\[
+ \sum_{n\ge0}b_n(K)y^n
+ =\frac{1}{1-y}\sum_{n=0}^{M}\bigl(b_n(K)-b_{n-1}(K)\bigr)y^n.
+\]
+In particular, \(b_n(K)=b_M(K)\) for all \(n\ge M\).
+\end{theorem}
+
+\begin{proof}
+Adding or deleting isolated vertices does not change the line group. Indeed, every automorphism of the graph obtained by deleting the isolated vertices extends to the original graph, and every automorphism of the original graph preserves the set of isolated vertices. Thus \(b_n(K)-b_{n-1}(K)\) counts the graphs of order \(n\) with line group \(K\) and no isolated vertices.
+
+Let \(G\) be such a graph and let \(a\) of its components be isolated edges. If \(a>0\), these edges form an orbit on which all permutations are induced by automorphisms fixing the rest of the graph pointwise. Hence \(a\le d(K)\). Each remaining component with \(e\) edges has at most \(e+1\le3e/2\) vertices, as \(e\ge2\). We obtain
+\[
+ n\le 2a+\frac32(q-a)\le \frac{3q+d(K)}2.
+\]
+This proves the formula.
+\end{proof}
+
+The bound is attained, for example, by taking \(a\) isolated edges and \(r\) disjoint copies of \(P_3\), where \(a\ge0\) and \(r\ge2\). The \(2r\) edges of the paths form one orbit, and the action on it preserves their partition into \(r\) pairs. Thus \(d(K)=a\) for the line group of this graph. Its order is \(2a+3r=M\), so \(b_M(K)>b_{M-1}(K)\).
+
+\section{Vertex and edge transitivity}
+
+In Problem 25, Harary~\cite[pp.~67, 77]{Harary60} asked for counting polynomials for graphs that are vertex-transitive only, edge-transitive only, or both. Here the third class requires transitivity on vertices and on unordered edges separately. We give the polynomials for graphs having at least one edge. If the empty edge set is regarded as transitive, the edgeless graph contributes one additional constant term to the third class for every positive order.
+
+For a monomial \(m=\prod_{[L]}z_{[L]}^{a_{[L]}}\) put
+\[
+ w(m)=\sum_{[L]}a_{[L]}[H:L],\qquad c(m)=\sum_{[L]}a_{[L]}.
+\]
+Let \(A_H(x)\) and \(B_H(x)\) be obtained from \(F_H\) by retaining the monomials with \(c(m)>0\) and \(c(m)=1\), respectively, and replacing each retained monomial by \(x^{w(m)}\) with its coefficient unchanged. Denote the transitive members of \(\mathcal S_n\) by \(\mathcal T_n\).
+
+\begin{corollary}
+In the order of the three classes above, the counting polynomials by number of edges are
+\[
+ \sum_{H\in\mathcal T_n}\frac{|H|}{|N(H)|}(A_H-B_H),\qquad
+ \sum_{H\in\mathcal S_n\setminus\mathcal T_n}\frac{|H|}{|N(H)|}B_H,\qquad
+ \sum_{H\in\mathcal T_n}\frac{|H|}{|N(H)|}B_H.
+\]
+If \(H=H^*\), \(B_H\) has the simpler form
+\[
+ B_H(x)=\sum_{P\in\mathcal P_H}\mu(\orb_H,P)
+ \sum_{U\in P\cap\orb_H}x^{|U|}.
+\]
+\end{corollary}
+
+\begin{proof}
+For \(m=m_H(E(G))\), the orbit-stabilizer theorem gives \(w(m)=|E(G)|\), and \(c(m)\) is the number of edge orbits. The three sums therefore follow from Theorem~\ref{thm:poly} and the vertex labeling factor in Theorem~\ref{thm:joint}. In the product for \(P\) in~\eqref{eq:poly}, a monomial of degree one arises precisely by choosing one part of \(P\) that is itself an \(H\)-orbit. This gives the last formula.
+\end{proof}
+
+\section{Computing the counting polynomials}
+
+A graph is \emph{asymmetric} if its only automorphism is the identity. We give a bound on the time needed to count asymmetric graphs and the three classes in the preceding section. We first show how to list the partitions needed for the computation. The fact that a logarithmic number of elements suffices to obtain the orbits of a permutation group is also a consequence of the random subproduct method, see Sarawagi, Cooperman and Finkelstein~\cite[Lemma 3.2]{SCF}. We include a short counting argument.
+
+\begin{lemma}\label{lem:orbits}
+Suppose that a finite group \(J\) acts on a set \(X\) of size \(m\) with \(c\) orbits. There are at most \(\lceil\log_2(m-c+1)\rceil\) elements of \(J\) generating a subgroup with the same orbits as \(J\).
+\end{lemma}
+
+\begin{proof}
+Let \(L\le J\) have \(r\) orbits on \(X\). For each \(L\)-orbit \(U\) contained in a \(J\)-orbit \(W\), fix a point \(u\in U\). Among the elements \(g\in J\), a proportion \(|U|/|W|\) satisfy \(gu\in U\), since \(J\) is transitive on \(W\). In particular, at most this proportion satisfy \(gU=U\). Summing first over the orbits \(U\) in \(W\), and then over all \(W\), we see that some \(g\in J\) preserves at most \(c\) of the \(L\)-orbits setwise.
+
+An orbit of \(\langle L,g\rangle\) which consists of just one \(L\)-orbit must be one of these preserved orbits. Each other orbit consists of at least two \(L\)-orbits. Thus \(\langle L,g\rangle\) has at most \(c+(r-c)/2\) orbits. Starting with the trivial group, each additional element halves the excess number of orbits or reduces it further. After the stated number of choices the excess is less than one, and the two orbit partitions coincide.
+\end{proof}
+
+\begin{theorem}\label{thm:time}
+The counting polynomials by number of edges for asymmetric graphs and the three transitivity classes of order \(n\) can be computed in \(\exp(O(n\log^2 n))\) bit operations. The same bound holds for graphs with a given vertex group \(H\le S_n\).
+\end{theorem}
+
+\begin{proof}
+Let \(b=\binom n2\), and let \(\mathcal P\) be the set of partitions \(\orb_J\) of \(\Omega\) for \(J\le S_n\). By Lemma~\ref{lem:orbits}, every member of \(\mathcal P\) is obtained from a tuple of \(t=\lceil\log_2(b+1)\rceil\) permutations, allowing the identity as an entry. For each tuple we form the equivalence relation generated by identifying each pair with its image under each entry. The classes are exactly the orbits of the generated group. We retain each partition only once. There are \((n!)^t=\exp(O(n\log^2 n))\) tuples.
+
+For \(P\in\mathcal P\), let \(H_P\) be the group of permutations of \([n]\) preserving every part of \(P\) setwise. If \(P=\orb_J\), then \(J\le H_P\), so the orbits of \(H_P\) are exactly the parts of \(P\). Moreover, \(\mathcal P_{H_P}\) is the upper interval of \(P\) in \(\mathcal P\). Indeed, if \(P\le Q\), then \(H_P\le H_Q\) and \(Q=\orb_{H_Q}\). The converse follows by inclusion of groups.
+
+The polynomial for labeled graphs with automorphism group exactly \(H_P\) is therefore
+\[
+ D_P(x)=\sum_{\substack{Q\in\mathcal P\\P\le Q}}
+ \mu(P,Q)\prod_{U\in Q}(1+x^{|U|})
+\]
+by Theorem~\ref{thm:poly}. The polynomial for the edge-transitive members with at least one edge is obtained by replacing the product by \(\sum_{U\in P\cap Q}x^{|U|}\). The orbits of \(H_P\) on \([n]\) decide vertex transitivity. For the three transitivity classes we discard the constant terms as before.
+
+Every automorphism group of a graph on \([n]\) occurs as exactly one of the groups \(H_P\), by the observation concerning \(H^*\) in Section~2. To pass to unlabeled graphs in any of the four classes, multiply each corresponding polynomial by \(|H_P|/n!\) and sum over the appropriate partitions \(P\). Indeed, a graph with group \(H_P\) has \(n!/|H_P|\) distinct labelings. For a prescribed vertex group \(H\), we use just the partitions with \(H_P\) conjugate to \(H\).
+
+To check the running time, write \(s=|\mathcal P|\). We can compute the groups \(H_P\), their orders and their conjugacies to \(H\) by testing permutations of \([n]\). All remaining operations, including the comparisons of partitions, the M\"obius recurrence and the polynomial products of degree at most \(b\), take a number of arithmetic operations polynomial in \(s,n!\) and \(n\). A strict chain in \(\mathcal P\) has at most \(b+1\) members. Expanding the recurrence for \(\mu\) as an alternating sum over chains thus gives \(|\mu(P,Q)|\le(s+1)^{b+2}\). Each product has coefficients at most \(2^b\). Consequently even the intermediate sums, with common denominator \(n!\) when necessary, have polynomial bit length in \(n\). This proves the bound.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{Harary56} F. Harary, \href{https://msp.org/pjm/1956/6-1/pjm-v6-n1-p07-p.pdf}{\emph{On the number of dissimilar line-subgraphs of a given graph}}, Pacific J. Math. 6 (1956), 57--64.
+\bibitem{Harary58} F. Harary, \href{https://doi.org/10.1112/jlms/s1-33.4.457}{\emph{On the group of a graph with respect to a subgraph}}, J. London Math. Soc. 33 (1958), 457--461.
+\bibitem{Harary60} F. Harary, \href{https://real-j.mtak.hu/511/}{\emph{Unsolved problems in the enumeration of graphs}}, Publ. Math. Inst. Hungar. Acad. Sci. 5 (1960), 63--95.
+\bibitem{HP} F. Harary and E. M. Palmer, \emph{Graphical Enumeration}, Academic Press, New York, 1973.
+\bibitem{Kerber} A. Kerber, \href{https://doi.org/10.1007/BFb0072515}{\emph{Enumeration under finite group action: symmetry classes of mappings}}, in Combinatoire \'enum\'erative, Lecture Notes in Math. 1234, Springer, Berlin, 1986, 160--176.
+\bibitem{SCF} N. Sarawagi, G. Cooperman and L. Finkelstein, \href{https://doi.org/10.1090/dimacs/011/17}{\emph{Group membership for groups with primitive orbits}}, in Groups and Computation, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 11, Amer. Math. Soc., Providence, RI, 1993, 253--268.
+\bibitem{Sheehan} J. Sheehan, \href{https://doi.org/10.4153/CJM-1968-103-x}{\emph{The number of graphs with a given automorphism group}}, Canad. J. Math. 20 (1968), 1068--1076.
+\bibitem{Stockmeyer} P. K. Stockmeyer, \emph{Enumeration of graphs with prescribed automorphism group}, Ph.D. dissertation, University of Michigan, Ann Arbor, 1971.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,271 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Dudeney's Bishop Problem on Rectangular Boards}}
+\begin{document}
+\paperheading{Dudeney's Bishop Problem on Rectangular Boards}
+\paperabstract{Dudeney asked for the minimum number of moves in which a bishop can visit all the squares of one colour without traversing the same pair of diagonally adjacent squares twice. We solve this problem on every rectangular board. In particular, we prove that \(23\) moves are necessary and sufficient on the \(10\times10\) board, as Dudeney conjectured in 1929. On a \(2h\times 2h\) board with \(h\ge2\), the minimum is \(4h-3+2\lceil h/2\rceil\). On every board and colour class admitting such a route, we also determine the minimum when repeated traversals are allowed.}
+{bishop, spanning trail, minimum number of turns, rectangular board}
+
+\section{Introduction}
+
+In \emph{An Episcopal Visitation}, Dudeney~\cite[Problem 325]{Dudeney} asked for the minimum number of moves in which a bishop can visit all the white squares of a chessboard. The bishop may start and end anywhere. A square is visited if the bishop starts or stops there or passes through it. A square may be visited more than once, but the bishop may not go twice between the same two diagonally adjacent squares, even in opposite directions.
+
+Dudeney gave a solution in \(17\) moves on the \(8\times8\) board and stated that it was shortest. Jandhyala~\cite{Jandhyala} verified this by computer. For the \(10\times10\) board, Knuth~\cite[Problem 944]{Knuth} records that Dudeney conjectured in 1929 that \(23\) moves were necessary. In this paper, we determine the minimum number of moves on every rectangular board under the rule in Problem 325. In particular, we prove that the minimum on the \(10\times10\) board is \(23\).
+
+Let \(m,n\ge2\). We identify the squares of the board with the points \((x,y)\) satisfying \(0\le x\le m-1\) and \(0\le y\le n-1\), where \(x,y\) are integers. The squares with \(x+y\) even form one colour class and the remaining squares form the other one. Given a colour class \(S\), let \(b(S)\) be the minimum number of moves needed to visit all squares of \(S\) subject to Dudeney's rule. Put \(b(S)=\infty\) if no such route exists. Let \(b^*(S)\) denote the corresponding minimum if each pair of diagonally adjacent squares can be traversed any number of times.
+
+\begin{theorem}\label{thm:bishop}
+Let \(g=\gcd(m-1,n-1)\) and let \(c\) be the number of corners in \(S\). Put \(h=\frac{2g+c}{4}\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item If \(c=2\), then \(b(S)=m+n-3\) for \(h=1\), and
+\[
+ b(S)=m+n-3+2\left\lceil\frac h2\right\rceil
+ \qquad\text{for }h\ge2.
+\]
+\item If \(c=0\), then \(b(S)=m+n+h-4\). If \(c=4\), then \(b(S)=\infty\).
+\item If \(c\le2\), then \(b^*(S)=m+n+h-4\).
+\end{enumerate}
+\end{theorem}
+
+Each colour class contains two corners if at least one of \(m,n\) is even. If both \(m,n\) are odd, all four corners belong to the same colour class.
+
+\begin{corollary}\label{cor:square}
+On a \(2h\times2h\) board with \(h\ge2\), \(b(S)=4h-3+2\lceil h/2\rceil\) and \(b^*(S)=5h-4\).
+\end{corollary}
+
+Korteling and Jelliss~\cite{KJ} gave routes in \(5h-4\) moves on the \(2h\times2h\) board allowing reversals along a diagonal. In particular, their \(21\)-move route on the \(10\times10\) board retraces the last step of its first move. They observed that by continuing straight at each interior square and turning at the boundary, one obtains the main diagonal and \(h-1\) rectangular circuits. They also described how Dudeney's \(17\)-move route can be obtained by deleting four steps forming a small circuit.
+
+We extend this decomposition to rectangular boards. For a lower bound we record the order in which a route uses the trails of the decomposition. Each change from one trail to another requires an interior turn. To attain the bound we delete a single polygon or a single path, each of whose sides belongs to a different trail.
+
+\section{A decomposition into trails}
+
+Let \(M=m-1\) and \(N=n-1\). Join two squares of \(S\) if they are diagonally adjacent. We call the resulting graph \(G\). Each edge of \(G\) is a unit step of the bishop. A move consists of one or more such steps in the same direction. We may assume that consecutive moves in the same direction are combined. Thus the number of moves is one more than the number of turns, where a reversal also counts as a turn.
+
+At each interior vertex, pair opposite edges, and at each boundary vertex other than a corner, pair the two incident edges. Each corner has just one incident edge. Following the pairs partitions \(E(G)\) into open and closed trails. Introduce the coordinates
+\[
+ u=\frac{x+y}{2},\qquad v=\frac{x-y}{2}.
+\]
+The unit steps are now horizontal or vertical. We say that a horizontal edge has label \(i\) if \(2v\equiv\pm 2i\pmod{2g}\) and a vertical edge has label \(i\) if \(2u\equiv\pm 2i\pmod{2g}\), where \(0\le i\le g/2\). Thus \(i\) is an integer when \(x+y\) is even and a half-integer when \(x+y\) is odd.
+
+\begin{lemma}\label{lem:trails}
+The edges of each label form one trail of the decomposition. There are \(h\) trails, each containing a boundary vertex.
+\end{lemma}
+\begin{proof}
+For a positive integer \(a\), let \(f_a(t)\) be the distance from the integer \(t\) to the nearest multiple of \(2a\). Each directed edge of \(G\) is uniquely represented by a pair \((p,q)\) modulo \(2M,2N\), respectively, as
+\[
+ \big(f_M(p),f_N(q)\big)\longrightarrow\big(f_M(p+1),f_N(q+1)\big).
+\]
+Indeed, \(p\) is \(x\) or \(-x\) modulo \(2M\) according as the first coordinate increases or decreases, and \(q\) is determined similarly.
+
+Adding \(1\) to both coordinates of \((p,q)\) continues the trail according to the prescribed pairing. At a corner it reverses the last edge. By the Chinese remainder theorem, two directed edges lie in the same orbit under this addition if and only if their values of \(p-q\) agree modulo \(2g\). Reversing an edge replaces \((p,q)\) by \((-p-1,-q-1)\), so it negates \(p-q\). Since \(p-q\) is \(\pm2v\) on a horizontal edge and \(\pm2u\) on a vertical edge, two undirected edges belong to the same trail if and only if they have the same label. Each orbit reaches the boundary, for example when \(f_M(p)=0\).
+
+Every residue of the required parity occurs, since we can take \(q=0\) and vary \(p\). When \(g\) is odd, we may reflect the board so that \(x+y\) is even on \(S\). The labels are then \(0,1,\ldots,(g-1)/2\). When \(g\) is even, the labels are \(0,1,\ldots,g/2\) if \(c=4\), and \(1/2,3/2,\ldots,(g-1)/2\) if \(c=0\). This gives the asserted number of trails.
+\end{proof}
+
+\section{Lower bounds}
+
+\begin{lemma}\label{lem:lb}
+Every route visiting all squares of \(S\) uses at least \(m+n+h-4\) moves. If \(c=2\), \(h\ge2\) and no edge is repeated, then at least \(m+n-3+2\lceil h/2\rceil\) moves are necessary.
+\end{lemma}
+\begin{proof}
+There are \(M+N\) boundary vertices of \(G\), since the colours alternate on the boundary. Every visit to a boundary vertex other than the initial and final visits requires a turn. Thus there are at least \(M+N-2\) boundary turns.
+
+By Lemma~\ref{lem:trails}, each label occurs at some boundary vertex. All edges at a boundary vertex have the same label, so every label occurs in the sequence of edges of the route. Consecutive edges with different labels meet at an interior vertex and require a turn. Hence we need at least \(h-1\) interior turns. Counting also the first move gives \(M+N-2+h-1+1=m+n+h-4\).
+
+Now suppose that \(c=2\) and no edge is repeated. Each corner has degree one, so the two corners are the ends of the route. The edges incident with these corners belong to the same trail in the decomposition, since the remaining vertices have all their incident edges paired. Hence the first and last labels coincide. As all \(h\ge2\) labels occur, at least \(h\) changes of label are needed.
+
+It remains to observe that the number of interior turns is even. At an interior vertex of degree four in the route we either go straight twice or turn twice. At an interior vertex of degree two we turn if and only if the two unused incident edges are perpendicular. All edges incident with a boundary vertex are used, since both corners are ends and every other boundary vertex has degree two and is visited. Thus the unused edges form vertex-disjoint cycles in the interior, each with an even number of turns, as horizontal and vertical sides alternate. Consequently there are at least \(2\lceil h/2\rceil\) interior turns.
+\end{proof}
+
+When \(c=4\), a route without repeated edges would have to have all four corners as ends. This proves \(b(S)=\infty\) in this case.
+
+\section{Routes without repeated edges}
+
+For the constructions we use the triangular region \(0\le v\le u\) and \(u+v\le g\). It is contained in the board, since \(x=u+v\), \(y=u-v\) and \(g\le M,N\). In this region, when \(u,v\le g/2\), a horizontal edge has label \(v\) and a vertical edge has label \(u\).
+
+Suppose that we delete all the edges of a polygon in the interior whose sides belong to distinct trails of the decomposition, with one side on the open trail and all other sides on closed trails. Here the polygon is simple and its sides are horizontal and vertical. At each corner of the polygon, join the two remaining edges. At every other vertex, retain the original pairing of the remaining edges. The trails meeting the polygon in a side now form one open trail. Indeed, deleting the side on the open trail splits it into two parts, and deleting a side on each of the closed trails opens it into one trail. At the successive corners we join these pieces in the cyclic order of the sides. The vertices strictly between the ends of a deleted side are still visited along the perpendicular direction. Thus this operation leaves no vertex isolated and costs one interior turn at each corner.
+
+\begin{figure}[htb]
+\centering
+\setlength{\unitlength}{5mm}
+\begin{picture}(25,5.5)(0,-1.5)
+\put(0,0){\begin{picture}(13,4)
+\color{black!45}
+\multiput(4,0)(0,1){4}{\line(1,0){3}}
+\multiput(4,0)(1,0){4}{\line(0,1){3}}
+\color{black}
+\put(1.6,1.5){\makebox(0,0){\small\(v\)}}
+\put(5.5,-1.1){\makebox(0,0){\small\(u\)}}
+\put(3.6,0){\makebox(0,0)[r]{\scriptsize0}}
+\put(3.6,1){\makebox(0,0)[r]{\scriptsize1}}
+\put(3.6,2){\makebox(0,0)[r]{\scriptsize2}}
+\put(3.6,3){\makebox(0,0)[r]{\scriptsize3}}
+\put(4,-.5){\makebox(0,0){\scriptsize4}}
+\put(5,-.5){\makebox(0,0){\scriptsize5}}
+\put(6,-.5){\makebox(0,0){\scriptsize6}}
+\put(7,-.5){\makebox(0,0){\scriptsize7}}
+\linethickness{1.05pt}
+\put(4,0){\line(1,0){3}}
+\put(7,0){\line(0,1){1}}
+\put(6,1){\line(1,0){1}}
+\put(6,1){\line(0,1){1}}
+\put(5,2){\line(1,0){1}}
+\put(5,2){\line(0,1){1}}
+\put(4,3){\line(1,0){1}}
+\put(4,0){\line(0,1){3}}
+\end{picture}}
+\put(14,0){\begin{picture}(13,4)
+\color{black!45}
+\put(1,0){\line(0,1){1}}
+\put(2,0){\line(0,1){2}}
+\multiput(3,0)(1,0){4}{\line(0,1){3}}
+\put(0,0){\line(1,0){6}}
+\put(1,1){\line(1,0){5}}
+\put(2,2){\line(1,0){4}}
+\put(3,3){\line(1,0){3}}
+\color{black}
+\put(0,0){\line(1,1){3.5}}
+\put(-.2,2.3){\makebox(0,0)[l]{\small\(u=v\)}}
+\put(3,-.75){\makebox(0,0){\small\(v=1/2\)}}
+\linethickness{1.05pt}
+\put(0,0){\line(1,0){4}}
+\put(4,0){\line(0,1){1}}
+\put(4,1){\line(1,0){1}}
+\put(5,1){\line(0,1){1}}
+\put(5,2){\line(1,0){1}}
+\put(6,2){\line(0,1){1}}
+\put(3,3){\line(1,0){3}}
+\put(0,0){\circle*{.25}}
+\put(3,3){\circle*{.25}}
+\end{picture}}
+\end{picture}
+\caption{The deleted edges in the \((u,v)\)-coordinates. On the left \(c=2\) and \(h=8\). On the right \(c=0\) and \(h=7\), and the two dots lie on the boundary.}
+\label{fig:cuts}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishop}(i)]
+By reflection we may assume that \(S\) contains \((0,0)\). There is one open trail of label \(0\) and \(h-1\) closed trails with labels \(1,\ldots,h-1\). For \(h=1\) the open trail suffices. For \(h=2,3\), at each \((u,v)=(i,0)\), \(1\le i<h\), insert the closed trail of label \(i\) into the open trail. Indeed, at this vertex the horizontal edges have label \(0\) and the vertical edges have label \(i\). On reaching the vertex along the open trail, follow the closed trail once and then continue on the open trail. This adds two interior turns for each insertion, giving \(2(h-1)=2\lceil h/2\rceil\) in total.
+
+Suppose that \(h\ge4\) and put \(k=\lfloor h/2\rfloor\). The polygon to be deleted is shown on the left in Figure~\ref{fig:cuts} for \(k=4\). In general, start at \((k,0)\), go to \((2k-1,0)\), then go one unit up and one unit left successively \(k-1\) times, and return vertically from \((k,k-1)\) to \((k,0)\). This is a simple polygon in the interior, since \(v<u\) and \(u+v\le 2k<g\). Its horizontal sides have labels \(0,\ldots,k-1\) and its vertical sides have labels \(k,\ldots,2k-1\), each exactly once. The preceding operation joins these \(2k\) trails at the cost of \(2k\) interior turns.
+
+If \(h=2k\), this gives the required route. If \(h=2k+1\), insert the remaining closed trail at \((2k,0)\), where the horizontal part of the open trail has not been deleted. This uses two more interior turns. In both cases we have exactly \(2\lceil h/2\rceil\) interior turns and one turn at each of the \(M+N-2\) noncorner boundary vertices. The result follows from Lemma~\ref{lem:lb}.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishop}(ii) when \(c=0\)]
+Now \(g=2h\). All \(h\) trails are closed, and their labels are \(1/2,3/2,\ldots,h-1/2\). We delete a simple path with both ends on the boundary, all its other vertices in the interior and exactly one side in each trail. As in the polygon construction, each closed trail is opened into one trail. Joining these pieces in the order of the sides gives one trail with \(h-1\) interior turns. The endpoints of the deleted path have degree one in the new trail, so the number of boundary turns is \(M+N-2\).
+
+To specify the path, put \(U=u-1/2\) and \(V=v-1/2\). For \(h=1\), delete the single edge from \((U,V)=(0,-1)\) to \((0,0)\). Suppose that \(h\ge2\) and put \(k=\lfloor h/2\rfloor\). Start at \((0,0)\). For \(j=0,\ldots,k-1\), go horizontally on \(V=j\) to \(U=h-k+j\), and then vertically to \(V=j+1\). In the last vertical move, if \(h\) is even, continue to \(V=h-1\). If \(h\) is odd, finish with the horizontal segment from \((h-1,k)\) to \((k,k)\), as on the right in Figure~\ref{fig:cuts}.
+
+The horizontal segments use the values \(V=0,\ldots,h-k-1\), and the vertical segments use \(U=h-k,\ldots,h-1\). Thus the labels are distinct and exhaust all \(h\) labels. The path is simple, since \(U,V\) are nondecreasing up to the possible last horizontal segment, which lies above all previous horizontal segments. Only the two ends have \(U=V\), and \(u+v\le2h-1<g\). This proves all the required properties and the result follows from Lemma~\ref{lem:lb}.
+\end{proof}
+
+\section{Routes allowing repeated edges}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bishop}(iii)]
+For \(c=0\), the preceding construction already attains the lower bound. We may therefore assume that \(c=2\) and \((0,0)\in S\). The trails have labels \(0,\ldots,h-1\). The trail of label \(0\) is open. All other trails are closed. If \(h=1\), the only trail gives the result.
+
+For \(i=1,\ldots,h-1\), let \(P_i=(i,i-1)\) in the \((u,v)\)-coordinates. At \(P_i\) the horizontal and vertical edges have labels \(i-1\) and \(i\), respectively. We will change from label \(i-1\) to label \(i\) at \(P_i\). To see that \(P_i\) is an interior vertex, note that \(x=2i-1<g\) and \(y=1\).
+
+Start at the end of the open trail other than \((0,0)\) and follow it to \((0,0)\). Reverse its last step to reach \(P_1\).
+
+For each \(1\le i\le h-2\), the closed trail of label \(i\) contains the two consecutive edges
+\[
+ P_i\, (i,i),\qquad (i,i)\, P_{i+1}.
+\]
+Indeed, \((i,i)\) is a boundary vertex. Starting at \(P_i\), traverse the closed trail to \((i,i)\) in the direction avoiding the edge \(P_i\,(i,i)\). This visits every vertex of the trail and reaches \((i,i)\) from \(P_{i+1}\). Reverse this last step to return to \(P_{i+1}\), and change to the next trail.
+
+Finally, traverse the last closed trail from \(P_{h-1}\) to the boundary vertex \((h-1,h-1)\) by omitting the edge joining them.
+
+There are \(h-1\) interior turns, one at each \(P_i\). Every boundary vertex other than the initial and final vertices contributes exactly one turn. Hence we attain the bound of Lemma~\ref{lem:lb}.
+\end{proof}
+
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{Dudeney}
+H.~E. Dudeney, \emph{Amusements in Mathematics}, Thomas Nelson and Sons, London, 1917, Problem 325, pp.~98, 225.
+
+\bibitem{Jandhyala}
+V. Jandhyala, Dynamical chess puzzles, \emph{Amusements in Mathematics}, Chapter~17, Problem 325, \url{https://vamshij.com/books/amusements/read/17/}.
+
+\bibitem{Knuth}
+D.~E. Knuth, Dudeney's puzzles and perplexities in \emph{The Strand Magazine}, entries X944 and S944 for Vol.~77 (1929), pp.~208, 312, \url{https://cs.stanford.edu/~knuth/dudeney-strand.txt}.
+
+\bibitem{KJ}
+S. Korteling and G. Jelliss, Bishop shortest paths, \emph{The Games and Puzzles Journal} \textbf{31} (2004), Problem 57, \url{https://www.mayhematics.com/j/gpj31.htm}.
+\end{thebibliography}
+\end{document}

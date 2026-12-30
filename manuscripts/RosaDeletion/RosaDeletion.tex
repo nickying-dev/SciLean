@@ -1,0 +1,224 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+
+\usepackage{tikz}
+\hypersetup{pdftitle={On a Question of Rosa on Edge Deletion in Planar Laman Graphs}}
+\begin{document}
+\paperheading{On a Question of Rosa on Edge Deletion in Planar Laman Graphs}
+\paperabstract{Let \(p(G)\) be the minimum number of edges whose deletion makes \(G\) \(2\)-degenerate. In his 1968 paper, Rosa asked whether, for every connected planar Laman graph of minimum degree three, some minimum set of such edges contains an edge incident with a vertex of degree three. We answer this question in the negative. For every \(n\ge28\), we construct a graph of order \(n\) and maximum degree four with \(p(G)=3\). We determine all the minimum edge sets and show that none of them meets a vertex of degree three.}{planar graph, Laman graph, degeneracy, edge deletion}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. A graph \(G\) is \emph{\(2\)-degenerate} if every nonempty subgraph of \(G\) contains a vertex of degree at most two. Let
+\[
+ p(G)=\min\{|F|:F\subseteq E(G)\text{ and }G-F\text{ is \(2\)-degenerate}\}.
+\]
+We call a set \(F\) attaining the minimum an \emph{optimal set}. A graph \(G\) is a \emph{Laman graph} if \(|E(G)|=2|V(G)|-3\) and \(|E(G[X])|\le2|X|-3\) for every \(X\subseteq V(G)\) with \(|X|\ge2\).
+
+Motivated by a problem of Eisinger on statically determinate systems, Rosa~\cite{Rosa} studied the parameter \(p(G)\). Let \(V_3(G)\) be the set of vertices of degree three in \(G\). For graphs of minimum degree three in which \(V_3(G)\) is a dominating set, Rosa~\cite[Satz~4 and Bemerkung~1, p.~116]{Rosa} showed that some optimal set contains an edge incident with a vertex in \(V_3(G)\). He also observed that the domination condition cannot be omitted in general. For the class of graphs arising in the original problem he asked the following question.
+
+\begin{quote}
+\textbf{Question} \cite[Bemerkung~2, p.~117]{Rosa}.
+If \(G\) is a connected planar Laman graph of minimum degree three, must some optimal set contain an edge incident with a vertex of degree three?
+\end{quote}
+
+In Rosa's definition the inequality on \(G[X]\) is required only for \(|X|\ge4\). For \(|X|=2,3\) it holds for every simple graph. We prove the following result.
+
+\begin{theorem}\label{thm:main}
+For \(n=26\) and for each integer \(n\ge28\), there is a connected planar Laman graph \(G\) of order \(n\) with six vertices of degree three and all other vertices of degree four such that
+\[
+ p(G)=3,\qquad p(G-v)=3\quad\text{for every }v\in V_3(G).
+\]
+Moreover, \(G\) has exactly \(101\) optimal sets, and none of them contains an edge incident with a vertex of degree three.
+\end{theorem}
+
+The idea is to start with a copy of \(K_4\) minus an edge. Deleting the ends of any of its five edges will leave a \(2\)-degenerate graph. We attach two graphs to this copy in such a way that deleting one vertex of degree three still leaves a graph from which at least three edges must be deleted. The two attachments allow us to keep a subgraph of minimum degree three when a further vertex is deleted from one of them.
+
+\section{The construction}
+
+Let \(S=\{x_1,x_2,u,v\}\) induce a copy of \(K_4\) with the edge \(uv\) missing. For \(i\in\{1,2\}\), add two vertices \(w_i,z_i\) and the edges
+\[
+ uw_i,\quad vw_i,\quad w_i z_i,\quad x_i z_i.
+\]
+Let \(B\) denote the graph obtained so far.
+
+For each \(i\in\{1,2\}\), choose an integer \(k_i\ge2\) and an odd integer \(\ell_i\ge3\). Take \(k_i\) disjoint sets \(T_{i,1},\ldots,T_{i,k_i}\) of three new vertices each. Between \(T_{i,j}\) and \(T_{i,j+1}\), \(1\le j<k_i\), put a copy of \(K_{3,3}\) minus a perfect matching. Write \(T_{i,1}=\{a_i,b_i,c_i\}\) and add the three edges \(w_i a_i,z_i b_i,z_i c_i\).
+
+To complete the construction on side \(i\), let \(P_i\) be a path on \(\ell_i\) new vertices \(y_1,\ldots,y_{\ell_i}\) in this order, suppressing the index \(i\) on these vertices. Take its square \(P_i^2\), in which \(y_jy_h\) is an edge if and only if \(1\le |j-h|\le2\). Join each vertex of \(T_{i,k_i}\) to both vertices of one of the following pairs, using each pair once,
+\[
+ \{y_1,y_2\},\qquad \{y_{\ell_i-1},y_{\ell_i}\},\qquad
+ \{y_1,y_{\ell_i}\}.
+\]
+There are no other edges. Denote the resulting graph by \(G\), and put \(A_i=\{w_i,z_i\}\cup\bigcup_{j=1}^{k_i} T_{i,j}\cup V(P_i)\).
+
+The order of \(G\) is \(8+3(k_1+k_2)+\ell_1+\ell_2\). The smallest choice gives \(26\), and we can increase the order by two or by three as often as we wish. This gives every order in Theorem~\ref{thm:main}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.94cm, every node/.style={font=\small},
+  pt/.style={circle,fill=black,inner sep=1.7pt},line width=.55pt]
+  \coordinate (u) at (0,1.6);
+  \coordinate (v) at (0,-1.6);
+  \coordinate (w1) at (-2.8,0);
+  \coordinate (w2) at (2.8,0);
+  \coordinate (x1) at (-.80,0);
+  \coordinate (x2) at (.80,0);
+  \coordinate (z1) at (-1.45,-.53);
+  \coordinate (z2) at (1.45,-.53);
+  \foreach \i in {1,2}{
+    \draw (u)--(w\i)--(v)--(x\i)--(u);
+    \draw (w\i)--(z\i)--(x\i);
+  }
+  \draw (x1)--(x2);
+  \node[pt,label=above:$u$] at (u) {};
+  \node[pt,label=below:$v$] at (v) {};
+  \node[pt,label=left:$w_1$] at (w1) {};
+  \node[pt,label=right:$w_2$] at (w2) {};
+  \node[pt,label=above left:$x_1$] at (x1) {};
+  \node[pt,label=above right:$x_2$] at (x2) {};
+  \node[pt,label=above:$z_1$] at (z1) {};
+  \node[pt,label=above:$z_2$] at (z2) {};
+  \begin{scope}[xshift=8.3cm]
+    \coordinate (w) at (-2.55,1.65);
+    \coordinate (z) at (3.15,1.65);
+    \coordinate (a) at (-1.40,.72);
+    \coordinate (b) at (1.40,.72);
+    \coordinate (c) at (0,-1.68);
+    \coordinate (ab) at (0,.72);
+    \coordinate (bc) at (.70,-.48);
+    \coordinate (ca) at (-.70,-.48);
+    \coordinate (p) at (-.35,.12);
+    \coordinate (q) at (.35,.12);
+    \coordinate (r) at (0,-.48);
+    \draw (w)--(z)--(b) (z)--(c) (w)--(a);
+    \draw (a)--(b)--(c)--cycle;
+    \draw (ab)--(bc)--(ca)--cycle;
+    \draw (p)--(q)--(r)--cycle;
+    \node[pt,label=above:$w_i$] at (w) {};
+    \node[pt,label=above:$z_i$] at (z) {};
+    \node[pt,label=left:$a_i$] at (a) {};
+    \node[pt,label=above left:$b_i$] at (b) {};
+    \node[pt,label=below:$c_i$] at (c) {};
+    \foreach \s in {ab,bc,ca,p,q,r}{\node[pt] at (\s) {};}
+  \end{scope}
+\end{tikzpicture}
+\caption{The graph \(B\) and the subgraph \(G[A_i]\) for \(k_i=2\) and \(\ell_i=3\). The edge \(w_i z_i\) is common to the two drawings.}
+\label{fig:graph}
+\end{figure}
+
+\begin{lemma}\label{lem:laman}
+The graph \(G\) is a connected planar Laman graph. Its vertices of degree three are precisely the vertices of \(T_{1,1}\cup T_{2,1}\), and every other vertex has degree four.
+\end{lemma}
+\begin{proof}
+Connectivity is immediate. If \(\ell_i\ge5\), the end vertices of \(P_i\) have degree two in \(P_i^2\), their neighbors along the path have degree three, and all other vertices have degree four. The three pairs supply exactly the missing incidences to give degree four at every vertex. For \(\ell_i=3\), each vertex of the triangle gains two neighbors. The remaining degrees follow directly from the construction.
+
+For the plane drawing, first place the vertices of \(T_{i,1}\) at the corners of a triangle. Place the vertices of \(T_{i,2}\) at the midpoints of its sides and join each to the two ends of the corresponding side. Repeat this construction up to \(T_{i,k_i}\). Inside the last triangle draw \(P_i^2\) with all its vertices on the outer face. Starting at \(y_1\), the cyclic order is given by the even indices in increasing order and then the odd indices greater than one in decreasing order. Such a drawing is obtained by starting with the triangle \(y_1y_2y_3\) and adding \(y_j\) on the outer side of \(y_{j-2}y_{j-1}\) for \(4\le j\le\ell_i\). In this cyclic order the three prescribed pairs can be joined to the three corners without crossings. As in Figure~\ref{fig:graph}, the edges from \(w_i,z_i\) to the first triple can be drawn on the outside. Thus \(G[A_i]\) has a plane drawing with \(w_i z_i\) on the outer face. In the drawing of \(B\) the edges \(w_1z_1\) and \(w_2z_2\) are incident with distinct faces in which we can insert the two drawings. This proves planarity.
+
+Adding a vertex with exactly two neighbors in a Laman graph preserves the Laman property. Indeed, a set containing the new vertex and at least two old vertices gains at most two edges, and the assertion for two vertices is immediate. Starting with the edge \(x_1x_2\), we can obtain \(B\) in this way by adding \(u,v,w_1,w_2,z_1,z_2\) in this order. Similarly, we can construct \(P_i^2\) in the order of the path, starting with its first edge, and then add the triples in reverse order of their second indices. Thus the graph on \(A_i\setminus\{w_i,z_i\}\) is a Laman graph.
+
+It remains to join two disjoint Laman graphs by three edges, no vertex being incident with all three. The number of edges in their union with the three new edges is \(2|V|-3\), where \(V\) is the new vertex set. A set meeting both graphs in at least two vertices satisfies the required inequality by adding the two inequalities and the three new edges. If it meets one graph in one vertex and the other in at least two vertices, it contains at most two new edges. This again gives the required inequality. Applying this observation twice proves the lemma.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+For a graph \(H\), consider an ordering in which its vertices are removed one at a time. If a vertex has degree \(d\) when it is removed, assign cost \(\max\{d-2,0\}\) to this removal. The minimum total cost is \(p(H)\). In fact, when removing a vertex, delete as many of its edges to later vertices as are needed to leave at most two such edges. This gives a \(2\)-degenerate graph. Conversely, given an optimal set \(F\), take an ordering witnessing that \(H-F\) is \(2\)-degenerate. The edges of \(F\) from each vertex to later vertices must account for at least its cost in \(H\). Since these sets of edges are disjoint, the assertion follows. Also, \(p(J)\le p(H)\) for every subgraph \(J\) of \(H\), by restricting a deletion set to \(J\).
+
+\begin{lemma}\label{lem:small}
+Let \(H\) be a graph of minimum degree at least three. If \(p(H)\le2\), then there is a vertex \(s\) of degree three such that \(p(H-s)\le p(H)-1\).
+\end{lemma}
+\begin{proof}
+Consider a minimum cost ordering. If the first vertex has degree three, the assertion follows. Otherwise it has degree four and costs two, so all later removals have cost zero. The second vertex must have had degree three in \(H\) and must be adjacent to the first. Interchanging the two vertices gives costs one and one and leaves the rest of the ordering unchanged.
+\end{proof}
+
+Deleting any two adjacent vertices of \(S\) leaves a \(2\)-degenerate graph. Indeed, the other two vertices of \(S\) can then be removed at zero cost, first removing the remaining vertex of \(\{x_1,x_2\}\) if there is one. Next remove \(w_1,w_2,z_1,z_2\), followed by the triples on each side in increasing order of their second indices. Finally remove the vertices of each \(P_i^2\) in the order of the path. All these removals have cost zero. Since the first two removals cost two and one, we have \(p(G)\le3\).
+
+\begin{lemma}\label{lem:lower}
+For each \(r\in V_3(G)\), we have \(p(G-r)\ge3\).
+\end{lemma}
+
+\begin{proof}
+By symmetry, let \(r\in T_{1,1}\). All the neighbors of \(r\) have degree four in \(G\), so \(G-r\) has minimum degree three. Suppose that \(p(G-r)\le2\). By Lemma~\ref{lem:small}, there is a vertex \(s\) of degree three in \(G-r\) such that \(p(G-\{r,s\})\le1\).
+
+We first consider \(s\in A_2\). Then \(s\in T_{2,1}\). The two subgraphs induced by \(S\cup(A_1\setminus\{r\})\) and \(S\cup(A_2\setminus\{s\})\) both have minimum degree at least three. Indeed, deleting the opposite side costs each vertex of \(S\) at most one neighbor, and deleting \(r\) or \(s\) affects only vertices of degree four outside \(S\). All vertices of \(S\) still have degree four in \(G-\{r,s\}\). Deleting any vertex of degree three therefore leaves one of these subgraphs intact, contradicting Lemma~\ref{lem:small}.
+
+Since no vertex of \(S\) has degree three in \(G-r\), it remains to consider \(s\in A_1\). We will find a set \(R\) with \(\{r,s\}\subseteq R\subseteq A_1\) such that \(G-R\) has minimum degree at least three and \(R\) contains at most one of \(w_1,z_1\).
+
+Write \(a,b,c,w,z\) for \(a_1,b_1,c_1,w_1,z_1\), respectively. Each pair of distinct vertices \(d,e\in\{a,b,c\}\) has a unique common neighbor in \(T_{1,2}\), denoted by \(t_{de}\). The vertex \(s\) is either another vertex of \(\{a,b,c\}\) or a neighbor of \(r\). If \(s\in\{a,b,c\}\), put \(e=s\). If \(s\in T_{1,2}\), let \(e\) be its neighbor in \(\{a,b,c\}\) other than \(r\). In either case start with
+\[
+ R=\{r,e,t_{re}\}
+\]
+and include \(z\) in \(R\) if \(\{r,e\}=\{b,c\}\). The remaining possibilities are \(s=w\), in which case \(r=a\) and we take \(R=\{a,w\}\), and \(s=z\), in which case we take \(R=\{b,c,t_{bc},z\}\).
+
+In each case every remaining vertex of degree three in the original graph keeps all its neighbors. Each remaining vertex of degree four loses at most one neighbor. In particular, when two vertices of the first triple are removed we have included their common neighbor in the second triple, and also \(z\) if they both see \(z\). The other two vertices of the second triple are nonadjacent. Beyond the second triple, the only possible loss is the one removed vertex of that triple. This proves the two required properties of \(R\).
+
+Put \(J=G-R\). We have \(p(J)\le1\), as \(J\) is a subgraph of \(G-\{r,s\}\). By Lemma~\ref{lem:small}, deleting some vertex of degree three from \(J\) leaves a \(2\)-degenerate graph. This vertex cannot be in \(A_1\), since \(G[S\cup A_2]\) has minimum degree three. In \(A_2\) the only vertices of degree three have all their neighbors of degree four in \(J\). The same holds for any vertex of degree three in \(S\). Indeed, if \(z\) was removed, only \(x_1\) has degree three in \(S\), and if \(w\) was removed, only the two nonadjacent vertices \(u,v\) have degree three in \(S\). If neither was removed, all four vertices of \(S\) have degree four. Thus deleting a vertex of degree three in \(A_2\cup S\) leaves a graph of minimum degree at least three, the final contradiction.
+\end{proof}
+
+It follows from Lemma~\ref{lem:lower} and \(p(G)\le3\) that \(p(G)=p(G-r)=3\) for every \(r\in V_3(G)\). In particular, if an optimal set contained an edge incident with \(r\), its other two edges would suffice for \(G-r\), a contradiction. For comparison, if \(s\in S\), then \(p(G-s)=1\). Indeed, deleting \(s\) leaves a graph of minimum degree three, and we can remove a neighbor of \(s\) in \(S\) at cost one and then finish at zero cost.
+
+We finish by determining the optimal sets. For \(s\in S\), let \(\mathcal F_s\) consist of all sets obtained by taking two edges incident with \(s\) and a third edge not incident with \(s\) but incident with some neighbor \(t\) of \(s\) in \(S\). Every such set is optimal, since after deleting the three edges we can remove \(s\) and then \(t\), leaving the \(2\)-degenerate graph \(G-\{s,t\}\).
+
+Conversely, take an optimal set \(F\) and an ordering witnessing that \(G-F\) is \(2\)-degenerate. Its first vertex \(s\) has degree four in \(G\), as no edge of \(F\) meets a vertex of degree three. Hence at least two edges of \(F\) are incident with \(s\). If \(s\) had a neighbor \(r\) of degree three, we could start the ordering in \(G\) with \(r,s\) at cost one each, and then follow the old ordering, skipping \(r\). This would give \(p(G-r)\le2\), since removing \(r\) earlier cannot increase any later cost. Thus all neighbors of \(s\) have degree four. The second vertex \(t\) must then have degree four in \(G\), be adjacent to \(s\) and be incident with the remaining edge of \(F\) not incident with \(s\). In particular \(G-\{s,t\}\) is \(2\)-degenerate. If \(t\) had a neighbor \(r\) of degree three, starting with \(r,t,s\) would again give \(p(G-r)\le2\).
+
+If neither \(s\) nor \(t\) is in \(S\), then both belong to the same \(A_i\), leaving \(G[S\cup A_{3-i}]\) intact. If just one of them is in \(S\), the other is some \(w_i\) or \(z_i\) and has a neighbor of degree three. Both cases are impossible. Hence \(s,t\in S\) and \(F\in\mathcal F_s\).
+
+For fixed \(s\in S\) the two edges at \(s\) can be chosen in six ways. Each neighbor of \(s\) in \(S\) gives three choices for the third edge, with an edge counted twice precisely when it joins two such neighbors. Thus there are seven choices for the third edge when \(s=x_1,x_2\) and five when \(s=u,v\). For two distinct vertices \(s,t\in S\), a member of \(\mathcal F_s\cap\mathcal F_t\) must contain \(st\), since two of its three edges meet each of \(s,t\). If \(st\) is an edge, there are exactly \(3\cdot3=9\) such sets. A triple intersection consists of the edges of the corresponding triangle if it exists, and is empty otherwise. No set belongs to all four families. Since \(G[S]\) has five edges and two triangles, the number of optimal sets is
+\[
+ 2\cdot6\cdot7+2\cdot6\cdot5-5\cdot9+2=101.
+\]
+This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Rosa} A. Rosa, \href{https://korandi.org/docs/misc/beitrage/beitrage16.pdf}{\emph{Die Parametrizit\"atszahl eines Graphen}}, in Beitr\"age zur Graphentheorie (Manebach, 1967), B. G. Teubner, Leipzig, 1968, 113--120.
+\end{thebibliography}
+
+\end{document}

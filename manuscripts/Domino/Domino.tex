@@ -1,0 +1,195 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={The Maximum Score in Dudeney's Domino Solitaire}}
+\begin{document}
+\paperheading{The Maximum Score in Dudeney's Domino Solitaire}
+\paperabstract{In 1926, Dudeney asked for the largest score obtainable in Domino Solitaire and gave a play scoring \(485\) points. We show that the maximum is \(490\), and that the only possible opening tiles for an optimal play are \(14\) and \(23\). If the first tile must be a double, the maximum is \(485\). We also determine the possible opening tiles for an optimal play in Solitaire Muggins. The upper bounds are proved by a finite computation.}
+{Domino Solitaire, Solitaire Muggins, dynamic programming}
+
+\section{Introduction}
+
+A double-six set consists of the \(28\) tiles \(xy\), where \(0\le x\le y\le6\). The tile \(xx\) is called a \emph{double}. In Solitaire Muggins the tiles are placed one at a time to form a chain. The first tile can be chosen arbitrarily. Each subsequent tile must be added at an end of the chain, with equal numbers meeting. An exposed end with number \(x\) contributes \(x\) to the sum of the ends, except that an exposed double \(xx\) contributes \(2x\). A double played as the first tile contributes \(2x\) in total. After each play, including the first, the sum of the ends is added to the score if it is a multiple of \(5\). All \(28\) tiles are to be played.
+
+Loyd~\cite[p.~112]{Loyd} asked for the maximum score in this game. In 1908, Dudeney~\cite{Muggins} described a play scoring \(195\) points that won a competition in 1897, and gave a play scoring \(200\) points, which he stated was the maximum.
+
+In 1926, Dudeney~\cite{Domino} proposed a variation called \emph{Domino Solitaire}. The first double played, called the \emph{spinner}, can have four tiles matched to it. The first two must be matched to its sides and the next two to its ends. Thus, after matching both sides, one may start two more arms at the spinner. As long as at most one tile has been matched to the spinner \(xx\), it contributes \(2x\). Once both sides are matched, it contributes nothing. The exposed end of each arm contributes as in the straight game. These are the rules for the spinner in All Fives~\cite{Fives}.
+
+Dudeney asked for the maximum score in Domino Solitaire. He gave a play starting with \(22\) that scored \(485\) points and invited his readers to improve it. The distinction between the opening tile and the first double is essential.
+
+\begin{theorem}\label{thm:dom}
+The maximum scores and the sets of all possible opening tiles for plays attaining them are as follows.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Game}&\text{Maximum score}&\text{Opening tiles}\\ \midrule
+\text{Domino Solitaire}&490&14,\ 23\\
+\text{Domino Solitaire starting with a double}&485&11,\ 22,\ 33\\
+\text{Solitaire Muggins}&200&23\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+We first give the plays attaining these scores. For the upper bounds, we keep track of the seven doubles and the two tiles \(05\) and \(16\), and temporarily allow the other tiles to be repeated. The resulting bound on the score of a continuation enables us to discard most of the positions in the exact computation.
+
+\section{Plays attaining the bounds}
+
+Table~\ref{tab:plays} gives a play for each opening tile in Theorem~\ref{thm:dom}. In the first five plays, \texttt{X} marks the spinner and \texttt{A}, \texttt{B}, \texttt{C} and \texttt{D} denote its four arms, in the order in which they are started. When the first tile is \(14\) or \(23\), it lies on arm \texttt{A} and the spinner is matched to its smaller number. In the last play, the chain starts with \(23\), and \texttt{A} and \texttt{B} denote the ends initially showing \(2\) and \(3\), respectively. In each case the letter precedes the tile played.
+
+\begin{table}[htb]
+\centering
+\caption{Optimal plays. Each play is read from left to right, first on the upper line and then on the lower line.}
+\label{tab:plays}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Game & Score & Tiles in order of play\\
+\midrule
+Spinner & 490 & \texttt{A14 X11 A44 B12 B26 B66 C15 C55 D01 D00 D02 D25 D05 D03}\\
+ & & \texttt{D35 D45 D04 A34 D06 A23 D16 D13 D33 D36 A22 D46 A24 B56}\\
+\addlinespace[2pt]
+Spinner & 490 & \texttt{A23 X22 A36 B24 B44 A66 C25 C55 D02 D00 D03 D35 D05 D04}\\
+ & & \texttt{D45 B34 B33 D15 D11 D12 D26 C56 C06 C01 C14 C46 B13 B16}\\
+\addlinespace[2pt]
+Spinner & 485 & \texttt{X11 A13 B12 B26 B66 C15 C55 D01 D06 A23 A22 D46 A24 A04}\\
+ & & \texttt{D44 A00 A02 A25 A05 A03 A35 A45 C56 D34 D33 A14 A16 D36}\\
+\addlinespace[2pt]
+Spinner & 485 & \texttt{X22 A23 A36 B24 B44 A66 C25 C55 D02 D00 D03 D35 D05 D04}\\
+ & & \texttt{D45 B34 B33 D15 D11 D12 D26 C56 C06 C01 C14 C46 B13 B16}\\
+\addlinespace[2pt]
+Spinner & 485 & \texttt{X33 A13 A14 B36 A44 B66 C35 C55 D03 D00 D01 D15 D05 D02}\\
+ & & \texttt{D25 D45 D04 A34 D06 A23 D16 D11 A26 D12 D22 A46 D24 B56}\\
+\addlinespace[2pt]
+Straight & 200 & \texttt{A23 A22 B33 A24 B13 B14 A46 A16 A11 B44 A12 A26 A66 B34}\\
+ & & \texttt{B03 B06 B36 B35 A56 A55 B05 B00 B01 B15 B25 B02 B04 B45}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, in the second play the first two tiles \(23,22\) score \(5\) and \(0\), respectively. The next tile \(36\) exposes \(6\) while the spinner still contributes \(4\), giving \(10\) points. Playing \(24\) on the other side of the spinner gives another \(10\) points from \(6\) and \(4\). After eight plays the exposed tiles are \(66,44,55\), contributing \(12+8+10=30\). The remaining scores are obtained in the same way. Interchanging the first two plays gives the fourth play in the table. The position after two plays is unchanged, but the score decreases by \(5\).
+
+\section{The upper bounds}
+
+We describe the finite computation in detail. Let \(D\) be the set of tiles. For an exposed end we record its number and whether the tile is a double. In the straight game, we record the unordered pair of exposed ends, treating a single opening double separately until the next tile is played. In Domino Solitaire, before the first double we record the two exposed ends. Once the spinner is played, we record its number and the multiset of exposed ends of its arms. We can omit the number of the spinner as soon as all four arms are present. Write \(s\) for this information, including which of the above cases applies, and \(s_0\) for the initial empty position.
+
+The possible placements of a tile \(a\) and their scores depend only on \(s\). Indeed, a placement either extends an exposed end or starts an arm at the spinner. If the first double is played at an exposed end, the chain on its other side becomes the first arm. The order of the tiles within each arm has no effect on later placements. Write \(s\xrightarrow{a,w}t\) if playing \(a\) can change \(s\) to \(t\) and score \(w\) points, without considering whether \(a\) has already been played. Recording all such transitions from the empty position gives \(7169\) states for Domino Solitaire and \(113\) for the straight game, including \(s_0\).
+
+\begin{lemma}\label{lem:upper}
+Let \(H\subseteq D\). For \(R\subseteq H\) and \(q\ge0\), define \(U(s,R,q)\) to be the maximum of \(0\) and all values in the following two lines, taken over transitions \(s\xrightarrow{a,w}t\).
+\[
+\begin{array}{ll}
+ w+U(t,R\setminus\{a\},q),&a\in R,\\
+ w+U(t,R,q-1),&a\in D\setminus H,\quad q>0.
+\end{array}
+\]
+If the set of unused tiles is \(T\), then the additional score obtainable from \(s\) is at most \(U(s,T\cap H,|T\setminus H|)\).
+\end{lemma}
+
+\begin{proof}
+We use induction on \(|T|\). For \(T=\varnothing\) the bound is zero. Otherwise consider the next tile \(a\in T\), and let \(s\xrightarrow{a,w}t\) be the corresponding transition. If \(a\in H\), then \(a\in T\cap H\), so the first line gives \(w\) plus an upper bound on the remaining score by induction. If \(a\notin H\), then \(|T\setminus H|>0\), and the second line gives the required bound in the same way.
+\end{proof}
+
+We take \(H=\{00,11,22,33,44,55,66,05,16\}\). In addition to the doubles, we retain \(05\) and \(16\) because these are the only nondoubles which can replace a single end by a different single end without changing the sum modulo \(5\). In particular, if two consecutive placements both score and the second extends an arm from one single end to another, it must use one of these two tiles. There are only \(2^9\) choices of \(R\) and \(20\) choices of \(q\). We compute the entries of \(U\) in increasing order of \(q\) and, for fixed \(q\), in any order in which each set follows its proper subsets.
+
+\begin{proof}[Proof of Theorem~\ref{thm:dom}]
+For each opening tile separately, let \(L\) be the score to be tested. In Domino Solitaire take \(L=485\) if the opening tile is a double and \(L=490\) otherwise. In the straight game take \(L=200\).
+
+For each pair \((s,T)\) we keep the largest score found so far with these exposed ends and exactly these unused tiles. Initially, we play the prescribed opening tile. For each successive number of tiles played, form the next list by the following rule. From a pair \((s,T)\) with score \(z\), take each transition \(s\xrightarrow{a,w}t\) with \(a\in T\). Put \(T'=T\setminus\{a\}\). Retain \((t,T')\) with score \(z+w\) only if
+\[
+ z+w+U(t,T'\cap H,|T'\setminus H|)\ge L.
+\]
+When several transitions give the same pair, keep only the largest score.
+
+By Lemma~\ref{lem:upper}, no discarded pair can lead to a score of at least \(L\). Also, two plays giving the same pair have the same possible continuations, so replacing the smaller score by the larger one preserves the maximum. It follows by induction on the number of tiles played that the final list is empty if the maximum is less than \(L\), and otherwise its largest entry is the maximum.
+
+The computation in \texttt{verify\_domino.cpp} examines \(1\,800\,012\) pairs in Domino Solitaire and \(2\,368\,367\) in the straight game, counting the lists after \(1\) through \(27\) plays separately for each opening tile. In Domino Solitaire, the only nonempty final lists are for \(11,22,33\), each with largest score \(485\), and for \(14,23\), each with largest score \(490\). In the straight game only \(23\) has a nonempty final list, with largest score \(200\). Together with Table~\ref{tab:plays}, this proves the theorem.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{Muggins}
+H.~E. Dudeney, Puzzles from games, \emph{The Strand Magazine} \textbf{35} (1908), 339--344, 455--458, Problem 14.
+
+\bibitem{Domino}
+H.~E. Dudeney, Domino Solitaire, \emph{The Strand Magazine} \textbf{71} (1926), 628, and \textbf{72} (1926), 104, Problem 807.
+
+\bibitem{Fives}
+J. Celko and J. McLeod, All Fives, \emph{Pagat}, \url{https://www.pagat.com/domino/cross/all_fives.html}.
+
+\bibitem{Loyd}
+S. Loyd, \emph{Sam Loyd's Cyclopedia of Puzzles}, New York, 1914, p.~112.
+\end{thebibliography}
+\end{document}

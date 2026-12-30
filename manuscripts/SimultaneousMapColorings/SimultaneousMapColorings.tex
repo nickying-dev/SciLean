@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+
+\hypersetup{pdftitle={Two Coloring Problems on Normal Maps}}
+\begin{document}
+\paperheading{Two Coloring Problems on Normal Maps}
+\paperabstract{In 1968, Izbicki reported the results of Neuberger on simultaneous colorings of normal maps on the sphere. Two cases remained open even under the assumption of the Four Color Theorem. We show that the two chromatic numbers are both five. In fact, every proper four-coloring of the faces of a trivalent map on an orientable surface extends to two such five-colorings which agree on all edges and differ at every vertex.}{normal map, simultaneous coloring, face coloring, Four Color Theorem}
+
+\section{Introduction}
+
+Let \(M\) be a map on an orientable surface. We consider colorings of the vertices, edges and faces of \(M\). Two vertices are adjacent if they are joined by an edge, two edges are adjacent if they have a common end, and two faces are adjacent if they have a common boundary edge.
+
+In 1968, Izbicki~\cite{Izbicki} reported the results of Neuberger on simultaneous colorings of normal maps on the sphere. He used a symmetric \(3\times3\) matrix \(A=(a_{ij})_{0\le i,j\le2}\) with entries in \(\{0,1\}\), where \(0,1,2\) correspond to vertices, edges and faces, respectively. If \(a_{ii}=1\), adjacent elements of type \(i\) must receive different colors. If \(i\ne j\) and \(a_{ij}=1\), incident elements of types \(i\) and \(j\) must receive different colors. A zero entry imposes no restriction. Write the six entries in the order
+\[
+ a_{00}\,a_{01}\,a_{02}\quad a_{11}\,a_{12}\quad a_{22}.
+\]
+Let \(\chi(A)\) be the least number of colors sufficient for every normal map on the sphere under these requirements.
+
+Of the \(64\) cases in the table of Izbicki~\cite[pp.~82--83]{Izbicki}, only \(110\ 11\ 0\) and \(110\ 11\ 1\) were left open under the assumption of the Four Color Theorem. In both cases the vertices and edges must form a total coloring, and each face must receive a color different from those of its boundary edges. In the second case adjacent faces must also receive different colors. In both cases an incident vertex and face may receive the same color. We determine these two numbers.
+
+\begin{theorem}\label{thm:main}
+For normal maps on the sphere,
+\(\chi(110\ 11\ 0)=\chi(110\ 11\ 1)=5\).
+\end{theorem}
+
+We use only the following properties of a normal map. Every vertex has degree three, and each edge is incident with two distinct faces. In particular, at every vertex there are three distinct faces, any two of which share an edge. For the trivalent maps considered by Neuberger, see also Jucovi\v{c}~\cite{Jucovic} and Fiam\v{c}\'{i}k~\cite{Fiamcik}.
+
+\section{Extending a face coloring}
+
+\begin{theorem}\label{thm:extension}
+Let \(M\) be a trivalent map on an orientable surface in which each edge has two distinct ends and is incident with two distinct faces. Every proper coloring of its faces with colors from a set of four colors extends, with one additional color, to two colorings satisfying \(110\ 11\ 1\). The two colorings agree on every edge and differ at every vertex. In each coloring every vertex receives the color of one of its incident faces.
+\end{theorem}
+
+\begin{proof}
+Fix an orientation of the surface and use \(\mathbb Z_5\) as the set of colors, with \(0\) the additional color. Give each face \(F\) the label \(a\) if its prescribed color is \(2a\). Thus the labels belong to \(\{1,2,3,4\}\). Color every edge between faces with labels \(a,b\) by \(a+b\). Since \(a\ne b\), this color differs from both \(2a\) and \(2b\).
+
+Let \(v\) be a vertex and let \(a,b,c\) be the labels of the faces incident with \(v\), in the cyclic order given by the orientation. Let \(d\) be the missing label. The three edge colors at \(v\) are \(a+b,b+c,c+a\), which are pairwise distinct. Since \(a+b+c+d=0\) in \(\mathbb Z_5\), we have
+\[
+ \{a+b,b+c,c+a\}=\{-d-a,-d-b,-d-c\}.
+\]
+As \(x\mapsto-d-x\) is a bijection of \(\mathbb Z_5\), the two colors available at \(v\) are \(-d\) and \(-2d\), corresponding to \(x=0\) and \(x=d\), respectively. Both are nonzero and different from \(2d\), so both occur on faces incident with \(v\).
+
+It remains to choose one of the two colors at each vertex. Let \(\pi_v\) be the permutation \((a,b,c,d)\) of \(1,2,3,4\) written in one-line notation. Its parity does not depend on the starting face, since a cyclic shift of the first three entries is even. Put
+\[
+ \varphi(v)=
+ \begin{cases}
+ -d,&\text{if \(\pi_v\) is even},\\
+ -2d,&\text{if \(\pi_v\) is odd}.
+ \end{cases}
+\]
+Consider an edge \(vw\) between the faces labeled \(a,b\). Choose the starting faces at \(v,w\) so that \(\pi_v=(a,b,c,d)\). The two common faces occur in the reverse order across the edge at \(w\), since the cyclic orders come from the same orientation. Thus \(\pi_w\) is either \((b,a,c,d)\) or \((b,a,d,c)\).
+
+In the first case \(v,w\) have the same missing label and the permutations have opposite parities. The two vertices therefore receive the two distinct colors \(-d,-2d\). In the second case the permutations have the same parity and the missing labels are distinct. The vertices again receive different colors, since multiplication by either \(-1\) or \(-2\) is injective in \(\mathbb Z_5\). This proves that \(\varphi\) gives the required extension. Interchanging the rules for even and odd permutations gives the other extension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The Four Color Theorem~\cite{RSST}, applied to the dual after suppressing parallel edges, gives a proper four-coloring of the faces. Theorem~\ref{thm:extension} now gives
+\(\chi(110\ 11\ 0)\le\chi(110\ 11\ 1)\le5\).
+
+For the reverse inequality, consider the tetrahedral map. Its four vertices must receive different colors. Suppose that four colors suffice and fix one of them, say \(\alpha\). At each of the three vertices whose color is different from \(\alpha\), exactly one incident edge must have color \(\alpha\), since the vertex and its three incident edges have four distinct colors. No edge of color \(\alpha\) can meet the remaining vertex. Thus the edges of color \(\alpha\) form a matching covering exactly three vertices, a contradiction.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Fiamcik} J. Fiam\v{c}\'{i}k, \href{https://dml.cz/handle/10338.dmlcz/126808}{\emph{Simultaneous colouring of 4-valent maps}}, Mat. \v{C}asopis 21 (1971), 9--13.
+\bibitem{Izbicki} H. Izbicki, \href{https://korandi.org/docs/misc/beitrage/beitrage11.pdf}{\emph{Verallgemeinerte Farbenzahlen}}, in Beitr\"age zur Graphentheorie (Manebach, 1967), B. G. Teubner, Leipzig, 1968, 81--83.
+\bibitem{Jucovic} E. Jucovi\v{c}, \href{https://dml.cz/handle/10338.dmlcz/126526}{\emph{On a problem in map colouring}}, Mat. \v{C}asopis 19 (1969), 225--227.
+\bibitem{RSST} N. Robertson, D. Sanders, P. Seymour and R. Thomas, \href{https://doi.org/10.1006/jctb.1997.1750}{\emph{The four-colour theorem}}, J. Combin. Theory Ser. B 70 (1997), 2--44.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,241 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Uniform Colorings of the Square Lattice}}
+\begin{document}
+\paperheading{Uniform Colorings of the Square Lattice}
+\paperabstract{In 1972, Klarner asked for a description of the colorings of the square lattice in which every \(m\times n\) rectangle, in either orientation, contains the same number of cells of each given color. We show that all such colorings can be obtained from periodic colorings by independent permutations within rows and columns. Let \(d=\gcd(m,n)\). If \(d=2\), every such coloring has a horizontal or vertical period. If \(d\ge3\), there is a two-coloring with no nonzero period. We also determine asymptotically the number of colorings of an \(N\times N\) square that can be extended to the whole lattice.}{square lattice, uniform coloring, rectangular array, abelian complexity}
+
+\section{Introduction}
+We identify the cells of the square lattice with the points of \(\mathbb Z^2\). For a positive integer \(t\), write \(I_t=\{0,\ldots,t-1\}\). A rectangle of width \(w\) and height \(h\) is a translate of \(I_w\times I_h\). The color of a cell belongs to a fixed set of \(k\) colors. By the color counts of a set of cells we mean the vector whose \(i\)th coordinate counts the cells of color \(i\).
+
+A coloring is \emph{uniform} for \(m\times n\) rectangles if the color counts are the same in every such rectangle, including its translates and rotations. Klarner and Hautus~\cite{H,KH} proved that if \(m,n\) are relatively prime, then every such coloring is uniform for \(m\times1\) or \(n\times1\) rectangles. In 1972, Klarner~\cite[Problem~15]{CKK} asked for a description of the uniform colorings when \(\gcd(m,n)>1\).
+
+For a fixed orientation, the condition is also known as abelian complexity one at \((m,n)\). Puzynina~\cite[Theorem~5]{P} proved that on each coset of \(m\mathbb Z\times n\mathbb Z\) the coloring has period \((m,0)\) or \((0,n)\). She also gave an aperiodic example for rectangles of width four and height two~\cite[Proposition~6]{P}. To treat both orientations, we determine which changes on different cosets can be made simultaneously.
+
+In fact, let \(\mathcal R\) be any finite nonempty set of ordered pairs of positive integers. A coloring is \(\mathcal R\)-uniform if, for each \((w,h)\in\mathcal R\), its color counts on rectangles of width \(w\) and height \(h\) do not depend on their positions. Let \(P,p\) be the least common multiple and greatest common divisor of the widths, respectively, and define \(Q,q\) similarly for the heights. For Klarner's problem we take \(\mathcal R=\{(m,n),(n,m)\}\), so that
+\[
+ P=Q=\operatorname{lcm}(m,n),\qquad p=q=\gcd(m,n).
+\]
+In this case the two orientations have the same color counts, since an \(mn\times mn\) square can be partitioned into \(mn\) rectangles of either orientation.
+
+We give a construction. Start with an array \(B\) on \(I_P\times I_Q\) whose periodic extension is \(\mathcal R\)-uniform. This condition can be checked by taking the lower left corner of each rectangle in \(I_P\times I_Q\) and reading the array modulo \(P,Q\). Make the following choices in \(B\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item In each column \(i\in I_P\), choose a set \(C_i\subseteq I_q\). For each \(s\in C_i\), mark all cells \((i,j)\) with \(j\equiv s\pmod q\). Require these cells to have a common color for each fixed \(i,s\).
+\item In each row \(j\in I_Q\), choose a set \(R_j\subseteq I_p\). For each \(r\in R_j\), mark all cells \((i,j)\) with \(i\equiv r\pmod p\). Require these cells to have a common color for each fixed \(j,r\).
+\item No cell is marked both in its column and in its row.
+\end{enumerate}
+Repeat \(B\) and the marks periodically. In each column \(x\equiv i\pmod P\), arbitrarily permute the colors assigned to the classes in \(C_i\), keeping each class monochromatic in this column. Make the analogous permutations in the rows. All these permutations may be chosen independently, even in different copies of the same column or row.
+
+\begin{theorem}\label{thm:main}
+The construction gives precisely the \(\mathcal R\)-uniform colorings. Moreover, for any such coloring \(f\), the initial array \(B\) can be taken to be the restriction of \(f\) to \(I_P\times I_Q\).
+\end{theorem}
+
+\section{The changes in rows and columns}
+We identify the colors with the unit vectors of \(\mathbb Z^k\), so that the color counts of a rectangle are the sum of its entries.
+
+\begin{lemma}\label{lem:diff}
+Let \(f\) be \(\mathcal R\)-uniform. If \(x\equiv x'\pmod P\), then the sequence \(f(x,y)-f(x',y)\), \(y\in\mathbb Z\), has period \(q\) and sum zero over a period. In particular, if \(f(x,y)\ne f(x',y)\), then each of these two colors is unchanged when \(y\) is replaced by any \(y'\equiv y\pmod q\). The analogous assertions hold for rows with \(Q,p\) in place of \(P,q\).
+\end{lemma}
+\begin{proof}
+Fix \((w,h)\in\mathcal R\). Comparing two rectangles differing by a horizontal shift of one cell gives
+\[
+ \sum_{j=0}^{h-1}f(x,y+j)=\sum_{j=0}^{h-1}f(x+w,y+j).
+\]
+Since \(w\) divides \(x'-x\), the difference sequence has sum zero over every \(h\) consecutive terms. Subtracting two consecutive sums shows that \(h\) is a period. Hence the greatest common divisor \(q\) of all heights is a period, and the sum over a period is zero. A nonzero difference of two unit vectors determines both vectors in order. This gives the second assertion. Interchanging the two coordinates gives the assertion for rows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each rectangle of height \(h\) meets each class modulo \(q\) in exactly \(h/q\) cells in each of its columns. Thus a permutation in one column preserves its color counts. The same holds for the rows, and the two sets of marks are disjoint. Hence the construction gives only \(\mathcal R\)-uniform colorings.
+
+Conversely, let \(f\) be \(\mathcal R\)-uniform and set \(B=f|_{I_P\times I_Q}\). Put \(s\in C_i\) if there is a column \(x\equiv i\pmod P\) such that \(f(x,s)\ne f(i,s)\). By Lemma~\ref{lem:diff}, column \(i\) is constant on the class \(s\) modulo \(q\). In fact, every column \(x'\equiv i\pmod P\) is constant on this class, since its difference from column \(i\) is constant there. Similarly, put \(r\in R_j\) if \(f(r,y)\ne f(r,j)\) for some \(y\equiv j\pmod Q\).
+
+If \((i,j)\) were marked twice, its column mark would give an \(x\equiv i\pmod P\) with \(f(x,j)\ne f(i,j)\). Its row mark would imply that row \(j\) is constant on the class \(i\) modulo \(p\). This is impossible since \(p\mid P\).
+
+For \(x\equiv i\pmod P\), the sum of \(f(x,s)-f(i,s)\) over \(s\in I_q\) is zero. All terms outside \(C_i\) vanish, so the colors on the classes in \(C_i\) in column \(x\) are a permutation of those in column \(i\). The same holds for the rows. At an unmarked cell \((x,y)\), with representatives \(i,j\) modulo \(P,Q\), we have \(f(x,y)=f(i,y)=f(i,j)\). Thus the specified permutations take the periodic extension of \(B\) to \(f\). Since these permutations preserve all required color counts, their inverses do as well. In particular the extension of \(B\) is \(\mathcal R\)-uniform.
+\end{proof}
+
+\begin{corollary}\label{cor:period}
+Let \(f\) be uniform for \(m\times n\) rectangles, and set \(L=\operatorname{lcm}(m,n)\) and \(d=\gcd(m,n)\). If \(d=1\), both \((L,0)\) and \((0,L)\) are periods of \(f\). If \(d=2\), at least one of them is a period. For every \(d\ge3\), there exists such a coloring with two colors and no nonzero period.
+\end{corollary}
+\begin{proof}
+If \(d=1\), there is nothing to permute. If \(d=2\), any column in which a color changes has both classes marked, and so does any row in which a color changes. Such a row and column would have a common marked cell. Thus only one kind of change can occur.
+
+Let \(d\ge3\). Start with the \(d\)-periodic coloring in both directions having ones at \((0,0)\) and \((1,2)\) modulo \(d\) and zeros elsewhere. In column \(0\) alone, interchange the colors on the classes \(0,1\) modulo \(d\). In row \(2\) alone, interchange the colors on the classes \(1,2\) modulo \(d\). These changes are disjoint and preserve the color counts since \(d\mid m,n\). If a vector were a period of the resulting coloring, its multiple by \(d\) would preserve both colorings and hence the set on which they differ. This set lies in one column and one row and has infinitely many points in each. Thus the multiple must preserve that column and that row, and so is zero.
+\end{proof}
+
+\section{The periodic arrays for the two orientations}
+We give a description of the initial arrays in Theorem~\ref{thm:main} for Klarner's problem. Put \(m=da\), \(n=db\), where \(d=\gcd(m,n)\). A square array of vectors is said to have equal line sums if every row and every column have the same sum.
+
+\begin{lemma}\label{lem:crt}
+Let \(\gcd(a,b)=1\), and let \(W\) be an array on \(\mathbb Z^2\) with entries in \(\mathbb Z_{\ge0}^k\). The sums on all \(a\times b\) rectangles in either orientation are equal if and only if
+\begin{equation}\label{eq:split}
+ W(u,v)=A(u\bmod a,v\bmod a)+D(u\bmod b,v\bmod b),
+\end{equation}
+where \(A,D\) are square arrays of orders \(a,b\), respectively, with entries in \(\mathbb Z_{\ge0}^k\), each having equal line sums.
+\end{lemma}
+
+For real entries and zero rectangle sums, the corresponding decomposition follows from the dimension calculation for a problem of Beluhov~\cite[Section~2.2]{TST}. We give a direct proof that also preserves integrality and nonnegativity.
+\begin{proof}
+If~\eqref{eq:split} holds, an \(a\times b\) rectangle receives \(b\) line sums from \(A\) and \(a\) from \(D\), in either orientation. Conversely, applying the first part of the proof of Lemma~\ref{lem:diff} to \(W\) shows that it has period \(ab\) in both directions. By the Chinese remainder theorem we may regard each point as a pair
+\[
+ \alpha=(u\bmod a,v\bmod a),\qquad
+ \beta=(u\bmod b,v\bmod b).
+\]
+Denote a forward difference by \(\Delta_{u,t}W(u,v)=W(u+t,v)-W(u,v)\), and define \(\Delta_{v,t}\) similarly.
+
+Comparing rectangles of width \(b\) and height \(a\) shifted by one column, we see that \(\Delta_{u,b}W\) has sum zero over every \(a\) consecutive rows and hence period \(a\) in \(v\). Likewise, \(\Delta_{u,a}W\) has sum zero over every \(b\) consecutive rows and period \(b\) in \(v\). The common difference
+\[
+ \Delta_{u,a}\Delta_{u,b}W=\Delta_{u,b}\Delta_{u,a}W
+\]
+has both periods in \(v\), so it is constant in \(v\). Its sum over \(a\) consecutive rows is zero, so it vanishes. It follows that \(\Delta_{u,b}W\) depends only on \(\alpha\). Interchanging the coordinates shows the same for \(\Delta_{v,b}W\).
+
+Since \(b\) generates the residues modulo \(a\), steps of length \(b\) along the axes can change \(\alpha\) arbitrarily while fixing \(\beta\). By the preceding paragraph the resulting change in \(W\) is independent of \(\beta\). Thus
+\[
+ W(\alpha,\beta)=W(\alpha,0)-W(0,0)+W(0,\beta),
+\]
+where we have written \(W\) in the new coordinates. This gives~\eqref{eq:split} with integral entries. The sum of \(\Delta_{u,b}W\) over \(a\) consecutive rows is the difference between two column sums of \(A\) at distance \(b\) modulo \(a\). Thus all column sums of \(A\) agree. Similarly its row sums agree, and the two common sums coincide by counting the total. The same argument applies to \(D\).
+
+Finally subtract from \(A\) its coordinatewise minimum, adding the same vector to \(D\). In each coordinate of \(A\) a zero now occurs. Since every pair \(\alpha,\beta\) occurs and \(W\) is nonnegative, all entries of \(D\) are also nonnegative.
+\end{proof}
+
+Let \(B\) have period \(L=dab\) in both directions. For each \(r,s\in I_d\), let \(W_{r,s}(u,v)\) be the color counts of the \(d\times d\) square with lower left corner \((r+du,s+dv)\).
+
+\begin{corollary}
+The array \(B\) is uniform for \(m\times n\) rectangles if and only if every \(W_{r,s}\) has a decomposition as in~\eqref{eq:split}.
+\end{corollary}
+\begin{proof}
+An \(m\times n\) rectangle with lower left corner congruent to \((r,s)\) modulo \(d\) splits into an \(a\times b\) rectangle of these squares, and similarly for the other orientation. By Lemma~\ref{lem:crt} it remains only to check that the resulting counts are independent of \(r,s\). Over a period of \(W_{r,s}\) the \(d\times d\) squares partition a period of \(B\), read cyclically. Hence the average entry of \(W_{r,s}\) is independent of \(r,s\). The constant rectangle sum is \(ab\) times this average.
+\end{proof}
+
+When \(d=1\), every entry of \(W_{0,0}\) is a unit vector. Since every pair of entries of \(A,D\) occurs in~\eqref{eq:split}, their coordinate sums must each be constant and add up to one. By integrality and nonnegativity, one array is zero. The other has equal line sums, giving the result of Klarner and Hautus.
+
+\section{The number of extendible colorings}
+Fix \(k\ge2\), and let \(F(N)\) be the number of colorings of \(I_N\times I_N\) with these \(k\) labeled colors that extend to a coloring uniform for \(m\times n\) rectangles. For \(s=kt+r\), \(0\le r<k\), let
+\[
+ M(s)=\frac{s!}{(t!)^{k-r}((t+1)!)^r}.
+\]
+This is the largest number of distinct permutations of a list of \(s\) colors. Indeed, if two multiplicities differ by at least two, moving one occurrence from the larger to the smaller strictly increases the multinomial coefficient.
+
+\begin{theorem}\label{thm:enum}
+Let \(d=\gcd(m,n)\ge2\), and write \(r=d\bmod k\). There exists \(\rho<M(d)\) such that
+\[
+ F(N)=2\binom{k}{r}^{d} M(d)^N+O(\rho^N).
+\]
+\end{theorem}
+
+\begin{lemma}\label{lem:root}
+For \(k\ge2\), \(M(s)^{1/s}\) is strictly increasing for \(s\ge1\).
+\end{lemma}
+\begin{proof}
+The ratio \(M(s+1)/M(s)\) equals \((s+1)/(\lfloor s/k\rfloor+1)\). It suffices to show that it exceeds \(M(s)^{1/s}\). This holds for \(1\le s<k\) since \(M(s)=s!\). On each interval \(kt\le s<k(t+1)\) the ratios increase, so it suffices to check \(s=kt\) for \(t\ge1\). Indeed, if the next ratio exceeds the geometric mean of all previous ratios, then the new mean is still less than that ratio.
+
+Grouping consecutive factors in the numerator in sets of \(k\), we obtain
+\[
+ M(kt)=\prod_{i=1}^{t}\prod_{j=0}^{k-1}\left(k-\frac{j}{i}\right).
+\]
+The factors are not all equal. By the arithmetic-geometric mean inequality and \(\sum_{i=1}^t 1/i\ge 2t/(t+1)\),
+\[
+ M(kt)^{1/(kt)}
+ <k-\frac{k-1}{2t}\sum_{i=1}^{t}\frac1i
+ \le \frac{kt+1}{t+1}.
+\]
+This is the required ratio.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:enum}]
+Fix the array and marks in Theorem~\ref{thm:main}, with \(P=Q=L=\operatorname{lcm}(m,n)\) and \(p=q=d\). Let \(u_i\) be the number of distinct permutations of the list of colors on the classes in \(C_i\), and define \(v_j\) similarly for \(R_j\). The empty list has one permutation. Each column type and each row type occur at most \(N/L+1\) times. Thus the number of restrictions from these choices is \(O(\lambda^N)\), where
+\[
+ \lambda^L=\prod_{i\in I_L}u_i\prod_{j\in I_L}v_j.
+\]
+By Lemma~\ref{lem:root}, \(u_i\le M(|C_i|)\le M(d)^{|C_i|/d}\), with strict inequality in the second bound if \(0<|C_i|<d\). The same holds for \(v_j\). Each marked class covers \(L/d\) cells in the array. Since the marks are disjoint,
+\[
+ \sum_{i\in I_L}|C_i|+\sum_{j\in I_L}|R_j|\le Ld.
+\]
+Hence \(\lambda\le M(d)\). Equality requires every cell to be marked and every nonempty set of classes to be full. A fully marked column and a fully marked row cannot coexist. Thus all columns are fully marked or all rows are fully marked. Moreover, in each of the corresponding lists the color multiplicities differ by at most one.
+
+Consider the first case. Each column has period \(d\). Denote the vector of its color counts over one period by \(z_x\). Comparing two rectangles of width \(m\) shifted by one column gives \((n/d)z_x=(n/d)z_{x+m}\), and similarly \(z_x=z_{x+n}\). Hence \(z_x\) has period \(d\). Conversely, every such sequence of vectors gives uniform colorings by arranging the prescribed colors in each column arbitrarily and repeating them with period \(d\). Indeed, the counts in either orientation are \(mn/d^2\) times the sum of \(d\) consecutive vectors.
+
+For \(N\ge d\), the first \(d\) vectors and the arrangement in each of the \(N\) columns can be read off from the square. There are \(\binom{k}{r}\) choices for each vector, according to which colors have the larger multiplicity, and \(M(d)\) arrangements per column. This gives exactly \(\binom{k}{r}^d M(d)^N\) restrictions. The row case gives the same number. A restriction counted twice is periodic in both directions with period \(d\), so there are at most \(k^{d^2}\) such restrictions. All remaining choices have \(\lambda<M(d)\). There are only finitely many arrays and marks, so we may take \(\rho\) to be the largest of \(1\) and the remaining values of \(\lambda\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{CKK} V.~Chv\'atal, D.~A. Klarner and D.~E. Knuth, \href{https://users.encs.concordia.ca/~chvatal/Stan-CS-TR-72-292.pdf}{\emph{Selected combinatorial research problems}}, Stanford University, Report STAN-CS-72-292, June 1972, Problem~15.
+\bibitem{TST} A.~Gu, E.~Chen and G.~Goel, \href{https://web.evanchen.cc/exams/sols-TST-IMO-2023.pdf\#page=16}{\emph{USA TST 2023 solutions}}, 2023, Section~2.2, Problem~5, proposed by N.~Beluhov.
+\bibitem{H} M.~L.~J. Hautus, \href{https://pure.tue.nl/ws/files/2367617/111488.pdf\#page=106}{\emph{Optimal control of differential systems with discontinuous right-hand side}}, Ph.D. thesis, Eindhoven, 1970, Stellingen, III.
+\bibitem{KH} D.~A. Klarner and M.~L.~J. Hautus, \href{https://doi.org/10.1112/plms/s3-23.4.613}{\emph{Uniformly coloured stained glass windows}}, Proc. London Math. Soc. (3) \textbf{23} (1971), 613--628.
+\bibitem{P} S.~Puzynina, \href{https://doi.org/10.37236/8580}{\emph{Aperiodic two-dimensional words of small abelian complexity}}, Electron. J. Combin. \textbf{26} (2019), \#P4.15.
+\end{thebibliography}
+\end{document}

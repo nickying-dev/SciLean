@@ -1,0 +1,278 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Dudeney's Grasshopper Puzzle and the Diameter of the Puzzle Graph}}
+\begin{document}
+\paperheading{Dudeney's Grasshopper Puzzle and the Diameter of the Puzzle Graph}
+\paperabstract{In 1917, Dudeney gave a formula for the minimum number of moves required to reverse \(n\) counters on a circle and left the order of the moves to the reader. We prove his formula and give a shortest sequence of moves for every \(n\). We also show that the diameter of the puzzle graph is \(\frac{n^2}{4}+O(n\log^2 n)\).}
+{Grasshopper Puzzle, sliding puzzle, cyclically adjacent transposition, diameter}
+
+\section{Introduction}
+
+Let \(0,1,\ldots,n\) be the vertices of a cycle in cyclic order. Initially, vertex \(0\) is vacant and vertex \(i\) is occupied by counter \(i\) for each \(1\le i\le n\). In one move, a counter can slide to the adjacent vacant vertex or jump over one counter to the vacant vertex. Both moves are allowed in either direction. How many moves are needed to reverse the order of the counters, that is, to move counter \(i\) to vertex \(n+1-i\) for each \(1\le i\le n\)?
+
+In his 1917 book, Dudeney~\cite[Problem 215]{Dudeney} stated this problem for \(n=12\) under the name of the \emph{Grasshopper Puzzle}. He gave a solution in \(44\) moves. For general \(n\), he divided the counters into two sets to be reversed separately and stated a formula for the minimum number of moves. He left the problem of determining the order of the moves to the reader. Jandhyala~\cite{Jandhyala} verified Dudeney's formula by exhaustive search for \(2\le n\le11\).
+
+To obtain a shortest sequence for general \(n\), we have to arrange the moves on each set so that the vacancy is in the right position for the moves on the other set. We give such an arrangement and prove that the resulting sequence is shortest.
+
+\begin{theorem}\label{thm:grass}
+Let \(r(n)\) be the minimum number of moves required to reverse \(n\) counters on a circle. Then \(r(2)=r(3)=3\), \(r(4)=6\) and, for \(n\ge 5\),
+\[
+ r(n)=
+ \begin{cases}
+ \frac{n^2+4n-16}{4},&\text{if \(n\) is even},\\[2pt]
+ \frac{n^2+6n-31}{4},&\text{if \(n\) is odd}.
+ \end{cases}
+\]
+\end{theorem}
+
+Let \(G_n\) be the graph whose vertices are all arrangements of the \(n\) counters and the vacancy, where two arrangements are adjacent if one can be obtained from the other by a move. Thus \(G_n\) is the sliding puzzle graph of the square of \(C_{n+1}\). The following result shows that the distance in Theorem~\ref{thm:grass} is asymptotically equal to the diameter of \(G_n\).
+
+\begin{theorem}\label{thm:diam}
+The graph \(G_n\) is connected and \(\operatorname{diam}(G_n)=\frac{n^2}{4}+O(n\log^2 n)\).
+\end{theorem}
+
+The proof of Theorem~\ref{thm:grass} is based on two observations. First, by lifting the trajectories of the counters to the integer line, we obtain two sets of counters such that any two counters in the same set must cross. Moreover, at most two counters in each set can reach their destinations without sliding. Second, when we record the cyclic order of the counters and mark the gap containing the vacancy, each jump induces an adjacent transposition and each slide only changes the marked gap. This enables us to split a sequence of moves reversing an interval into two parts and use them in a different order. We also use this description to prove Theorem~\ref{thm:diam}.
+
+\section{A lower bound}
+
+Let \(N=n+1\). Consider a sequence of moves reversing the counters and let \(J\) and \(S\) be the numbers of jumps and slides, respectively.
+
+\begin{lemma}\label{lem:lift}
+There is a partition of the counters into two sets \(E\) and \(F\) such that
+\[
+ J\ge\binom{|E|}{2}+\binom{|F|}{2}.
+\]
+At most two counters in each set never slide. Each counter in \(E\) slides an even number of times, and the number of slides of each counter in \(F\) has the same parity as \(N\).
+\end{lemma}
+\begin{proof}
+For each counter \(i\), start at \(i\) on the integer line and record its moves by adding or subtracting \(1\) for a slide and \(2\) for a jump, according to the direction of the move. Since counter \(i\) ends at vertex \(N-i\), its final position on the line is \(Nk_i-i\) for some integer \(k_i\). Write \(k_i=2a_i+\epsilon_i\), where \(\epsilon_i\in\{0,1\}\). Translate the whole trajectory of counter \(i\) by \(-Na_i\). Its initial and final positions are now
+\[
+ u_i=i-Na_i\qquad\text{and}\qquad N\epsilon_i-u_i,
+\]
+respectively. Let \(E=\{i:\epsilon_i=0\}\) and \(F=\{i:\epsilon_i=1\}\).
+
+Any two counters in the same set occur in opposite orders at the beginning and at the end. Since the positions of distinct counters are distinct modulo \(N\) at all times, they must cross in a jump. A jump crosses at most one counter on the line. This proves the bound on \(J\).
+
+If three counters in the same set never slide, then two of them start at positions of the same parity and retain this parity throughout. Since a jump crosses only a position of the opposite parity, these two counters cannot cross, a contradiction. Finally, the parity of the number of slides of counter \(i\) is that of \(N\epsilon_i-2u_i\).
+\end{proof}
+
+Suppose that \(n\ge5\). If \(n\) is odd, then \(N\) is even. By Lemma~\ref{lem:lift}, \(J\ge\frac{(n-1)^2}{4}\), since the sum of the two binomial coefficients is minimized when the two set sizes differ by one. All but at most four counters slide at least twice. Hence \(J+S\ge\frac{(n-1)^2}{4}+2n-8\). If \(n=2m\), let \(e=|E|\). Every counter in \(F\) slides at least once and at least \(e-2\) counters in \(E\) slide at least twice. Thus
+\[
+ J+S\ge\binom e2+\binom{2m-e}2+2(e-2)+2m-e
+ =m^2+2m-4+(e-m)(e-m+1)\ge m^2+2m-4.
+\]
+These are the desired lower bounds.
+
+For \(2\le n\le5\), the reversal interchanges \(\lfloor n/2\rfloor\) disjoint pairs of counters. Both counters of each pair must move, and the first one to move cannot go directly to its destination, which is still occupied. Thus at least three moves are needed for each pair. For \(n=2,3,4,5\), respectively, the following lists give the counters to be moved in order and attain these bounds.
+\[
+ (2,1,2),\qquad (1,3,1),\qquad(2,4,1,4,3,2),\qquad(1,5,1,2,4,2).
+\]
+
+\section{Reversing an interval}
+
+Put the counters in \(n\) auxiliary slots in cyclic order and mark the gap corresponding to the vacancy. We read the counters from the marked gap in the positive direction. If the vacancy moves one vertex in the positive direction, the marked gap moves one slot in this direction and the order of the counters is unchanged. If the vacancy moves two vertices in the positive direction, the first two counters following the gap are interchanged and the marked gap moves past both of them. Indeed, if the local order is \(\square\,x\,y\), then after the jump it is \(y\,x\,\square\). The same description applies in the negative direction. Thus the word read from the marked gap always agrees with the word read from the vacancy on the original cycle. To locate the vacancy itself, we add the signed lengths of the moves modulo \(N\).
+
+Consider an interval of \(k\) slots, numbered \(1,\ldots,k\) from left to right. Let gap \(j\) be the gap after the first \(j\) slots, where \(0\le j\le k\). We use \(R,L,r,l\) for moves of the marked gap by \(2,-2,1,-1\), respectively. A jump between gaps \(j-1\) and \(j+1\) induces the transposition \(s_j\) of slots \(j\) and \(j+1\). We call a sequence of moves within the interval a walk and write \(X^b\) for \(b\) consecutive copies of a walk \(X\). The mirror image \(\overline X\) of \(X\) is obtained by replacing each gap \(j\) by \(k-j\). In particular, the order of the moves is unchanged.
+
+\begin{lemma}\label{lem:mirror}
+Suppose that the permutations induced by two walks \(A,B\) on the same interval, applied in this order, reverse the interval. Then the same holds for \(B,\overline A\) and for \(\overline B,A\).
+\end{lemma}
+\begin{proof}
+Write permutations in order of application. Let \(w\) denote the reversal and let \(a,b\) be the permutations induced by \(A,B\), respectively. Since \(s_j\) is replaced by \(s_{k-j}=ws_jw\) under reflection, \(\overline A,\overline B\) induce \(waw,wbw\), respectively. Now \(ab=w\) and \(w^2=1\), which give \(b(waw)=w\) and \((wbw)a=w\).
+\end{proof}
+
+The following walks will be used to reverse each of the two intervals. All of them use exactly \(\binom k2\) jumps.
+
+\begin{lemma}\label{lem:walk}
+For \(k\ge3\), there is a walk reversing \(k\) slots from gap \(0\) back to gap \(0\) which visits gap \(k\) and uses \(k\) slides if \(k\) is even and \(2k-4\) slides if \(k\) is odd. If \(k\) is odd, there is also a walk reversing the slots from gap \(0\) to gap \(k\) with \(k\) slides.
+\end{lemma}
+\begin{proof}
+Consider \(k\) rounds of transpositions. In each odd round apply all \(s_j\) with \(j\) odd, and in each even round apply all \(s_j\) with \(j\) even. Transpositions in the same round are disjoint. A counter starting in an odd slot moves to the right until it reaches the last slot, waits one round and then moves to the left. Indeed, after each move, both the parity of its slot and the parity of the round change. Similarly, a counter starting in an even slot first moves to the left. A counter starting in slot \(i\) therefore ends in slot \(k+1-i\). The total number of transpositions is \(\binom k2\).
+
+If \(k=2a\), use \((R^a l L^{a-1}l)^a\). In each pair of rounds we perform the odd transpositions from left to right and then the even ones from right to left. This walk starts and ends at gap \(0\) and uses \(2a\) slides.
+
+If \(k=2a+1\), then \((R^a r L^a l)^a R^a r\) performs the same rounds and ends at gap \(k\) with \(k\) slides. To end at gap \(0\), perform the first \(2a\) rounds as above, omitting the last \(l\). We are at gap \(1\). Finish with
+\[
+ r R^{a-1}l^{k-3} L.
+\]
+The first slide takes the gap to \(2\). We perform \(s_3,s_5,\ldots,s_{k-2}\), slide back from gap \(k-1\) to gap \(2\) and perform \(s_1\). Thus the last round is complete and the number of slides is \((2a-1)+1+(k-3)=2k-4\).
+\end{proof}
+
+These walks also give the minimum number of moves in Dudeney's problem on a path~\cite[Problem 214]{Dudeney}, with the vacancy at the left end both initially and finally. Indeed, each pair must cross. For even \(k\), each counter changes the parity of its position, and for odd \(k\), each counter preserves it and at most two counters never slide, by the argument in Lemma~\ref{lem:lift}. Thus the numbers of jumps and slides in the walks returning to gap \(0\) are both best possible.
+
+For an interval of even length, we need a pair of walks to be used before and after a walk on the other interval.
+
+\begin{lemma}\label{lem:pair}
+Let \(k=2a\ge4\). There are two walks \(U,V\) on \(k\) slots with the following properties.
+\begin{enumerate}[label=\rm(\roman*)]
+\item \(U\) goes from gap \(0\) to gap \(k\) and visits gap \(a\), and \(V\) goes from gap \(0\) to gap \(0\).
+\item The permutations induced by \(U,V\), applied in this order, reverse the interval.
+\item Together \(U,V\) use \(\binom k2\) jumps and \(2k-4\) slides.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For \(k=4\), take \(U=R^2lLrR\) and \(V=RrLl\). The transpositions in order are \(s_1,s_3,s_2,s_3,s_1,s_2\), which give the four rounds in Lemma~\ref{lem:walk}.
+
+Suppose that \(k\ge6\). For \(U\), perform the first \(k-4\) rounds of the even case in Lemma~\ref{lem:walk}, omitting the last slide. The first two rounds visit all even gaps and all odd gaps, respectively. From gap \(1\), finish \(U\) with \(rR^{a-1}\). This takes us to gap \(k\) and performs all transpositions of round \(k-3\) except \(s_1\).
+
+Starting at gap \(0\), take
+\[
+ V=R\, rR^{a-2}\, rL\, l^{k-5}Ll\, R^{a-1}\,rL^{a-1}l.
+\]
+The first \(R\) gives the missing \(s_1\). The moves \(rR^{a-2}\) take us from gap \(2\) to gap \(k-1\), performing \(s_4,s_6,\ldots,s_{k-2}\). Thus only \(s_2\) remains in round \(k-2\). Before performing it, we use \(rL\) to perform \(s_{k-1}\) of round \(k-1\). This is allowed since \(s_{k-1}\) and \(s_2\) are disjoint. We are now at gap \(k-2\), so \(l^{k-5}Ll\) takes us to gap \(3\), performs \(s_2\) and returns us to gap \(0\). The remaining moves complete round \(k-1\) and perform the last round, ending at gap \(0\). We have used exactly the transpositions in the \(k\) rounds, with \(k-4\) slides in \(U\) and \(k\) in \(V\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:grass}}
+
+It remains to give a sequence attaining the lower bound for \(n\ge6\). Divide the cyclically ordered slots into two consecutive intervals \(P,Q\) of lengths \(p,q\), respectively. If \(n\) is even, take \(p=q=n/2\). If \(n\) is odd, take \(p\) even and \(q\) odd with \(|p-q|=1\). In both cases \(p,q\ge3\).
+
+Let \(a=\lfloor p/2\rfloor\). Choose \(P\) so that the initial marked gap is gap \(a\) of \(P\). Write \(P=XY\), where \(X\) consists of the first \(a\) slots. Thus the initial word read from the marked gap is \(YQX\). If we reverse \(P\) and \(Q\) separately and finish at gap \(p-a\) of \(P\), we read the reversal of \(X\), followed by the reversals of \(Q\) and \(Y\), as desired. It remains to do this while returning the vacancy to vertex \(0\). Recall that gap \(p\) of \(P\) is gap \(0\) of \(Q\), and gap \(q\) of \(Q\) is gap \(0\) of \(P\).
+
+Suppose first that \(p=2a+1\). Then \(p=q\). Let \(AB\) be the walk on \(P\) returning to gap \(0\) in Lemma~\ref{lem:walk}, split at a visit to gap \(a+1\). Such a visit exists, since the first two rounds visit all the even gaps and all the odd gaps, respectively. Starting at gap \(a\) of \(P\), perform \(\overline B\) up to gap \(p\). Then reverse \(Q\) by the walk from gap \(0\) to gap \(q\) in Lemma~\ref{lem:walk}. We are now at gap \(0\) of \(P\). Perform \(A\) to reach gap \(a+1=p-a\). By Lemma~\ref{lem:mirror}, \(\overline B,A\) reverse \(P\). The total signed displacement of the vacancy is \((p-a)+q+(a+1)=N\). The number of slides is \(2p-4+q\).
+
+Suppose next that \(p=2a\). Take \(U,V\) on \(P\) as in Lemma~\ref{lem:pair} and write \(U=AB\), splitting \(U\) at gap \(a\). Write the walk on \(Q\) returning to gap \(0\) in Lemma~\ref{lem:walk} as \(CD\), splitting it at gap \(q\). Perform the walks in the following order.
+\[
+\begin{array}{c|ccccc}
+\text{walk}&B&C&V&D&\overline A\\ \hline
+\text{interval}&P&Q&P&Q&P\\
+\text{initial gap}&a&0&0&q&p\\
+\text{final gap}&p&q&0&0&a
+\end{array}
+\]
+The end of each walk is the beginning of the next. Since \(A,B,V\) reverse \(P\), Lemma~\ref{lem:mirror} implies that \(B,V,\overline A\) reverse \(P\). Also, \(C,D\) reverse \(Q\). The signed displacement of the vacancy is \((p-a)+q+0-q+(a-p)=0\). The number of slides is \(2p-4+q\) if \(q\) is even and \(2p-4+2q-4\) if \(q\) is odd.
+
+In all cases the vacancy returns to vertex \(0\) and the number of jumps is \(\binom p2+\binom q2\). For \(n=2m\), we have \(m(m-1)\) jumps and \(3m-4\) slides. For odd \(n\), we have \(\frac{(n-1)^2}{4}\) jumps and \(2n-8\) slides. This completes the proof.\qed
+
+\section{Proof of Theorem~\ref{thm:diam}}
+
+Given a set of distinct keys on \(k\) consecutive slots, an inversion is a pair of keys for which the larger one precedes the smaller one. We first show how to sort the keys by moves within the interval.
+
+\begin{lemma}\label{lem:block}
+Two consecutive blocks of lengths \(a\) and \(b\) can be interchanged, preserving the order within each block, by \(ab\) jumps and \(a+b\) slides. The walk starts at gap \(a\) and ends at gap \(b\), where \(a,b\ge1\).
+\end{lemma}
+\begin{proof}
+Write the initial order as \(x_a,\ldots,x_1,y_1,\ldots,y_b\). For \(t=2,3,\ldots,a+b\), interchange all pairs \(x_i,y_j\) with \(i+j=t\). Just before this round, \(x_i\) has passed \(j-1\) of the \(y\)'s and \(y_j\) has passed \(i-1\) of the \(x\)'s. Thus they are in the consecutive slots \(a+j-i\) and \(a+j-i+1\). This also proves inductively that all the interchanges are possible.
+
+For fixed \(t\), the indices of the transpositions are \(a+t-2i\), where
+\(\max\{1,t-b\}\le i\le\min\{a,t-1\}\). Hence we can perform the whole round by consecutive jumps in one direction. The smallest and the largest transposition indices each change by exactly one between successive rounds, since each endpoint of the range of \(i\) increases by zero or one. By alternating the direction of the jumps, we therefore need just one slide between successive rounds. The first and last transpositions are \(s_a\) and \(s_b\), respectively. We use one slide from gap \(a\) before the first round and one slide to gap \(b\) after the last round. There are \(a+b-1\) rounds, so this gives \(a+b\) slides in total.
+\end{proof}
+
+\begin{lemma}\label{lem:sort}
+One can sort \(k\) slots, beginning and ending at gap \(0\), with one jump for each inversion and \(O(k\log^2 k)\) slides.
+\end{lemma}
+\begin{proof}
+First suppose that the keys have two colours and that we want all red keys before all blue keys, preserving the order within each colour. Divide the interval into two halves whose lengths differ by at most one. Apply the same procedure to both halves. Then the blue keys of the first half and the red keys of the second half form two consecutive blocks. If both are nonempty, interchange them by Lemma~\ref{lem:block}. We interchange each blue key with each red key initially to its right exactly once, and no other pair. The block interchange and the slides needed to move the marked gap between the two halves, the block boundary and the initial gap use \(O(k)\) slides in addition to those used within the halves. Since there are \(O(\log k)\) levels of the recursion, this takes \(O(k\log k)\) slides.
+
+For distinct keys, colour the \(\lfloor k/2\rfloor\) smallest ones red and the remaining ones blue. Apply the preceding procedure, then sort the two resulting intervals recursively. The pairs interchanged in the first procedure are precisely the inversions with keys of different colours. The other inversions are preserved for the two recursive calls. Hence each inversion requires exactly one jump. Including the slides to reach each interval and return, each level now takes \(O(k\log k)\) slides. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:diam}]
+Fix any initial and final arrangements. First slide the vacancy to its prescribed vertex, using at most \(n\) moves. Label the auxiliary slots \(0,\ldots,n-1\) starting at the marked gap, and prescribe the final order of the counters in these slots by reading the desired arrangement from the vacancy.
+
+Consider a shortest sequence of cyclically adjacent transpositions taking the counters to their prescribed slots, without any restriction on the marked gap. By van Zuylen, Bieron, Schalekamp and Yu~\cite{ZBSY}, its length is at most \(\lfloor n^2/4\rfloor\). For the counter initially in slot \(i\), let \(d_i\) be its number of steps in the positive direction minus its number of steps in the negative direction in this sequence. By Jerrum's characterization of shortest sequences~\cite{Jerrum}, we have
+\[
+ d_i-d_j\le n\qquad\text{for all }i,j.
+\]
+We show that we can realize this sorting with at most two applications of Lemma~\ref{lem:sort}.
+
+Repeat the \(n\) slots periodically on the integer line and put \(t_i=i+d_i\), where \(d_{i+n}=d_i\). Thus the keys \(t_i\) are distinct, and the counter in position \(i\) has to go to position \(t_i\). Indeed, performing all translates of each transposition in the chosen sequence sends every counter to this position. If \(i<j\) and \(t_i>t_j\), then \(j-i<d_i-d_j\le n\). Moreover, the two counters have to cross. One cyclically adjacent transposition interchanges only one pair up to translation by \(n\). Hence there are at most \(\lfloor n^2/4\rfloor\) inversions up to translation.
+
+Divide the line into consecutive intervals of length \(n\) with one interval starting at \(0\). Sort each interval by its keys, performing the same moves on all translates. This is one application of Lemma~\ref{lem:sort} on the cycle. The remaining inversions can only be between consecutive intervals, since the relative order of keys in distinct intervals has not changed. In each sorted interval, the keys in an inversion with the interval on the left form a prefix, and those in an inversion with the interval on the right form a suffix. The prefix and suffix are disjoint. Otherwise some key would be smaller than a key in the preceding interval and larger than a key in the following interval. These last two keys would give an original inversion of span greater than \(n\).
+
+At each boundary, take the suffix on its left and the prefix on its right together. These intervals are disjoint translates of one another and have length at most \(n\). Every remaining inversion lies in one such interval. Sorting them therefore puts all keys in increasing order, since the relative order of keys in distinct intervals is unchanged. This is at most one further application of Lemma~\ref{lem:sort}. Each inversion up to translation has used just one jump.
+
+The keys form a permutation of the integers, since their residues modulo \(n\) in a period are distinct. In increasing order the key in position \(i\) must therefore be \(i+c\) for a constant \(c\). The sum of the differences between keys and positions over one period is initially \(\sum_{i=0}^{n-1}d_i=0\), as each cyclically adjacent transposition moves one counter in each direction. The sum is unchanged by our transpositions for the same reason, so \(nc=0\). Thus all counters are in their prescribed slots.
+
+For each application of Lemma~\ref{lem:sort}, we can slide to the required starting gap and retrace these slides afterwards at a cost of at most \(2n\) slides. The walk in that lemma starts and ends at the same gap on the line, so its signed displacement is zero. Consequently, the vacancy and the marked gap both return to their prescribed positions. This proves connectivity and gives the upper bound of \(\lfloor n^2/4\rfloor+O(n\log^2 n)\). The lower bound follows from Theorem~\ref{thm:grass}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+
+\bibitem{Dudeney}
+H.~E. Dudeney, \emph{Amusements in Mathematics}, Thomas Nelson and Sons, London, 1917, Problems 214 and 215, pp.~59, 193--194.
+
+\bibitem{Jandhyala}
+V. Jandhyala, Moving counter problems, \emph{Amusements in Mathematics}, Chapter~12, Problem~215, \url{https://vamshij.com/books/amusements/read/12/}.
+
+\bibitem{Jerrum}
+M.~R. Jerrum, The complexity of finding minimum-length generator sequences, \emph{Theoret. Comput. Sci.} \textbf{36} (1985), 265--289.
+
+\bibitem{ZBSY}
+A. van Zuylen, J. Bieron, F. Schalekamp and G. Yu, A tight upper bound on the number of cyclically adjacent transpositions to sort a permutation, \emph{Inform. Process. Lett.} \textbf{116} (2016), 718--722.
+
+\end{thebibliography}
+\end{document}

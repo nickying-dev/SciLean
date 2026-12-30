@@ -1,0 +1,320 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdftitle={Nonforcing Pairs and Unipathic Digraphs of Partially Ordered Sets},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\NP}{\mathcal{N}}
+\newcommand{\MC}{\mathcal{C}}
+\newcommand{\MR}{\mathcal{R}}
+\newcommand{\ag}{\mathbin{\dot\cup}}
+\begin{document}
+\paperheading{Nonforcing Pairs and Unipathic Digraphs of Partially Ordered Sets}
+
+
+\paperabstract{An ordered pair $(x,y)$ of incomparable elements of a poset $P$ is nonforcing if adjoining the relation $x>y$ to $P$ gives a partial order. We characterize the digraphs of nonforcing pairs and the acyclic digraphs obtained by breaking ties, as asked by Maurer, Rabinovitch and Trotter in 1980. We also determine the minimum number of disjoint one-arc components that must be added to a given digraph to obtain such a representation. When this number is finite, it is at most the number of vertices of the digraph, and this bound is best possible for every order at least four. We also answer their three questions on maximal and maximum unipathic subgraphs. In particular, we characterize the sets of sizes of maximal subgraphs that can occur simultaneously for one poset.}{Nonforcing pair, critical pair, partial order, unipathic digraph}
+
+\section{Introduction}
+
+All posets and digraphs considered in this paper are finite. We write a partial order $P$ as a strict relation, with $(x,y)\in P$ if $x>_P y$. For two incomparable elements $x,y$ of $P$, the ordered pair $(x,y)$ is \emph{nonforcing} if $P\cup\{(x,y)\}$ is a partial order. Equivalently, every element above $x$ is above $y$ and every element below $y$ is below $x$. The digraph $\NP(P)$ of nonforcing pairs has vertex set $V(P)$ and an arc $xy$ for every such pair $(x,y)$.
+
+In their study of large minimal realizers, Maurer, Rabinovitch and Trotter~\cite{MRT1,MRT2} used both $\NP(P)$ and an acyclic version $\NP^*(P)$. To obtain $\NP^*(P)$, fix a linear order on the vertices. Whenever both $xy$ and $yx$ occur, keep only the arc from the earlier to the later vertex. In 1980, they asked which digraphs arise as $\NP(P)$ and which acyclic digraphs arise as $\NP^*(P)$~\cite[p.~189, Problem~(1)]{MRT2}.
+
+We give a characterization by directed paths and cycles in Section~\ref{sec:cuts}. We then consider a more general question. Let $D$ be a loopless digraph and let $D_t$ be the disjoint union of $D$ and $t$ copies of the digraph on two vertices with just one arc. Put
+\[
+ s(D)=\min\{t\ge 0:D_t=\NP(P)\text{ for some poset }P\},
+\]
+where the minimum of the empty set is $\infty$. If $D$ is acyclic, define $s^*(D)$ in the same way with $\NP^*(P)$ in place of $\NP(P)$. Thus the two questions of Maurer, Rabinovitch and Trotter ask when $s(D)=0$ and when $s^*(D)=0$, respectively.
+
+Write $xR_Dy$ if $x=y$ or there is a directed path from $x$ to $y$ in $D$. Consider the following conditions.
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=2.5em]
+\item\label{it:mutual} If $x\ne y$, $xR_Dy$ and $yR_Dx$, then $xy\in E(D)$.
+\item\label{it:interval} If $xy\in E(D)$, $xR_Du$, $uR_Dv$, $vR_Dy$ and $u\ne v$, then $uv\in E(D)$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+Let $D$ be a loopless digraph on $n$ vertices. Then $s(D)$ is finite if and only if \ref{it:mutual} and \ref{it:interval} hold. In this case $s(D)\le n$. If $D$ is acyclic, the same assertions hold for $s^*(D)$. For every $n\ge 4$, there is an acyclic digraph $D$ on $n$ vertices with $s(D)=s^*(D)=n$.
+\end{theorem}
+
+In fact, we give an exact formula for $s(D)$ in terms of the chromatic numbers of graphs constructed from $D$. The main observation is that if a pair of incomparable elements does not give an arc of $\NP(P)$, then there is a nonforcing pair which prevents us from adjoining the corresponding relation to $P$. A color class will describe all pairs for which the same additional arc can be used.
+
+The other three problems of~\cite[p.~189]{MRT2} concern subdigraphs of $\NP^*(P)$ in which there is at most one directed path between the ends of each arc of $\NP^*(P)$. In Section~\ref{sec:unipathic} we characterize the maximal such subdigraphs by cover graphs and reduce the maximum size problem to finding a maximum independent set in a graph on the arcs of $\NP^*(P)$. In Section~\ref{sec:ex} we determine which sizes of maximal subdigraphs can occur simultaneously for a single poset and characterize the posets for which no maximum subdigraph admits either of the exchanges introduced in~\cite{MRT2}.
+
+\section{A characterization by directed paths and cycles}\label{sec:cuts}
+
+Let $K$ be the digraph obtained by deleting the arcs of $D$ from the complete loopless digraph on $V(D)$ having both arcs between every two distinct vertices. For a spanning subdigraph $H$ of $K$, consider the following two requirements.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item\label{it:avoids} $H$ is acyclic and contains no directed path from $x$ to $y$ for any $xy\in E(D)$.
+\item\label{it:one} For every $xy\in E(D)$, the digraph $H+xy$ is acyclic and contains no directed path from $u$ to $v$ for any $uv\in E(D)\setminus\{xy\}$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:paths}
+A digraph $D$ is the digraph of nonforcing pairs of a poset if and only if some inclusion-maximal spanning subdigraph of $K$ satisfying \ref{it:avoids} also satisfies \ref{it:one}. In fact, the arc sets of all such subdigraphs are precisely the partial orders $P$ with $\NP(P)=D$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\NP(P)=D$, and take $H$ with arc set $P$. Then \ref{it:avoids} and \ref{it:one} follow from the transitivity and irreflexivity of $P$ and of $P\cup\{(x,y)\}$ for $xy\in E(D)$.
+
+To prove maximality, suppose that adding an arc of $K$ to $H$ preserves \ref{it:avoids}. Taking the transitive closure gives a partial order $Q$ properly containing $P$ and containing no arc of $D$. Choose a pair $(x,y)\in Q\setminus P$ with $x$ maximal in $P$ among the first coordinates of these pairs, and with $y$ minimal in $P$ for this choice of $x$. Since $Q$ is a partial order, $x$ and $y$ are incomparable in $P$. If $z>_P x$, then $z>_Q y$, so maximality gives $z>_P y$. Similarly, $y>_P z$ implies $x>_P z$. Thus $xy\in E(D)$, a contradiction.
+
+Conversely, let $H$ be maximal subject to \ref{it:avoids}, and suppose that \ref{it:one} holds. The transitive closure of $H$ satisfies \ref{it:avoids}, so $P=E(H)$ is a partial order. By maximality, every nonforcing pair gives an arc of $D$. For $xy\in E(D)$, let $Q$ be the transitive closure of $H+xy$. By \ref{it:one}, $Q$ is a partial order and $xy$ is the only arc of $D$ in $Q$. If $Q$ contained a further arc $uv$ outside $H+xy$, then $H+uv$ would lie in $K$ and be acyclic. Any path in $H+uv$ whose ends form an arc of $D$ would have to run from $x$ to $y$. Such a path must use $uv$, since $H$ satisfies \ref{it:avoids}. But every path from $u$ to $v$ in $H+xy$ uses $xy$, since $H$ is transitive. Replacing $uv$ by such a path produces a directed walk in the acyclic digraph $H+xy$ from $x$ to $y$ which uses $xy$ and has length greater than one, a contradiction. Thus $H+uv$ satisfies \ref{it:avoids}, contrary to maximality. It follows that $Q=P\cup\{(x,y)\}$, as desired.
+\end{proof}
+
+In particular, the test in Theorem~\ref{thm:paths} can be made directly from two families of sets of arcs. List all directed cycles in $K$ and all paths in $K$ whose ends, in order, form an arc of $D$. Take the inclusion-minimal sets meeting every member of this list. Conversely, in the complete digraph list all directed cycles using exactly one arc of $D$ and all paths from $u$ to $v$ with $uv\in E(D)$ using exactly one arc of $D$ different from $uv$. Delete that one arc from each member of the second list. The criterion is that some set obtained from the first list meets every member of the second. Indeed, such a set consists of precisely the arcs to delete from $K$.
+
+\section{An exact formula for \texorpdfstring{$s(D)$}{s(D)}}\label{sec:exact}
+
+For a poset $P$, let $R(P)$ consist of the diagonal pairs, the pairs in $P$ and the arcs of $\NP(P)$. Thus $xR(P)y$ if and only if
+\[
+ \{z:z>_P x\}\subseteq\{z:z>_P y\}
+ \quad\text{and}\quad
+ \{z:y>_P z\}\subseteq\{z:x>_P z\}.
+\]
+In particular, $R(P)$ is reflexive and transitive. Moreover,
+\begin{equation}\label{eq:absorb}
+ xR(P)u,\quad u>_P v,\quad vR(P)y
+ \quad\Longrightarrow\quad x>_P y.
+\end{equation}
+We shall also use the following elementary observation.
+
+\begin{lemma}\label{lem:extend}
+If $x,y$ are incomparable in $P$, then there is an arc $ab$ of $\NP(P)$ with $a\ge_P x$ and $y\ge_P b$.
+\end{lemma}
+
+\begin{proof}
+Among the pairs of incomparable elements $a,b$ with $a\ge_P x$ and $y\ge_P b$, choose $a$ maximal and then $b$ minimal. Every element above $a$ is comparable with $b$, and hence is above $b$. Similarly, every element below $b$ is below $a$. Thus $ab$ is an arc of $\NP(P)$.
+\end{proof}
+
+Let $\MR(D)$ be the set of reflexive transitive relations $R$ containing $R_D$ for which \ref{it:mutual} and \ref{it:interval} hold with $R$ in place of $R_D$. Fix $R\in\MR(D)$ and write
+\[
+ x>_R y \quad\text{if}\quad x\ne y,\quad xRy\quad\text{and}\quad xy\notin E(D).
+\]
+Then
+\begin{equation}\label{eq:absR}
+ xRu,\quad u>_R v,\quad vRy \quad\Longrightarrow\quad x>_R y.
+\end{equation}
+Indeed, if $x=y$, then $vRu$, contrary to \ref{it:mutual}. Also, $xy\in E(D)$ would contradict \ref{it:interval}. Consequently, $>_R$ is a strict partial order. We write $\ge_R$ for its reflexive closure. Note that $\ge_R$ need not equal $R$.
+
+Define an undirected graph $H_R$ as follows. Its vertices are the ordered pairs $(x,y)$ such that
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $x$ and $y$ are incomparable in $>_R$ and $xy\notin E(D)$, and
+\item there is no arc $ab\in E(D)$ with $a\ge_R x$ and $y\ge_R b$.
+\end{enumerate}
+Two distinct vertices $(x,y)$ and $(x',y')$ are adjacent if $xRy'$ or $x'Ry$.
+
+\begin{theorem}\label{thm:formula}
+For every loopless digraph $D$,
+\[
+ s(D)=\min_{R\in\MR(D)}\chi(H_R),
+\]
+where a graph with no vertices has chromatic number zero.
+\end{theorem}
+
+\begin{proof}
+Let $X=V(D)$ and suppose that $\NP(P)=D_t$. Denote the added arcs by $a_ib_i$ for $1\le i\le t$. Let $R$ be the restriction of $R(P)$ to $X$. By~\eqref{eq:absorb}, $R\in\MR(D)$ and $>_R$ is the restriction of $P$ to $X$.
+
+Let $(x,y)$ be a vertex of $H_R$. By Lemma~\ref{lem:extend} and the definition of $H_R$, some added arc $a_ib_i$ satisfies $a_i>_P x$ and $y>_P b_i$. Give $(x,y)$ color $i$. If $(x,y)$ and $(x',y')$ have the same color $i$ and $xRy'$, then $a_i>_P x$, $xR(P)y'$ and $y'>_P b_i$ imply $a_i>_P b_i$, a contradiction. Similarly $x'Ry$ is impossible. Hence $\chi(H_R)\le t$.
+
+For the reverse inequality, fix $R\in\MR(D)$ and take a proper coloring of $H_R$ with $t=\chi(H_R)$ colors. For each $i$, put
+\[
+ S_i=\{z\in X:zRy\text{ for some vertex }(x,y)\text{ of color }i\},
+ \qquad T_i=X\setminus S_i.
+\]
+If $(x,y)$ has color $i$, then $y\in S_i$ and $x\in T_i$ by the definition of adjacency. Each $S_i$ is closed upwards with respect to $R$ and each $T_i$ is closed downwards. Put $S=\bigcap_iS_i$ and $T=\bigcap_iT_i$.
+
+We add the vertices $a_i,b_i$, $1\le i\le t$, to $X$. On $X$ use the order $>_R$. The remaining relations of $P$ are given by
+\begin{align*}
+ a_i&>_P b_j &&\text{if }i\ne j,\\
+ x&>_P b_i &&\text{if }x\in S_i,\\
+ a_i&>_P x &&\text{if }x\in T_i,\\
+ x&>_P a_i &&\text{if }x\in S\text{ and }x>_R z\text{ for every }z\in T_i,\\
+ b_i&>_P x &&\text{if }x\in T\text{ and }z>_R x\text{ for every }z\in S_i.
+\end{align*}
+The last two lines ensure that there are no nonforcing pairs between $X$ and the added vertices.
+
+We verify transitivity. Each set of elements of $X$ above an added vertex is closed upwards with respect to $R$, by~\eqref{eq:absR}, and the dual assertion holds for the elements below it. If $x>_P a_i>_P y$ with $x,y\in X$, then $y\in T_i$ and the fourth line gives $x>_R y$. The case $x>_P b_i>_P y$ is dual. A chain $a_i>_P x>_P b_j$ forces $i\ne j$, since $x\in T_i\cap S_j$. No other chain of three elements with just its middle element in $X$ is possible. Finally, $x>_P a_i>_P b_j$ implies $x\in S\subseteq S_j$, and the dual argument applies to $a_i>_P b_j>_P x$. There is no chain of three added vertices. This proves that $P$ is a partial order.
+
+Every arc of $D$ is nonforcing in $P$ by~\eqref{eq:absR} and the closure properties just verified. Also, $a_i$ and $b_i$ are incomparable, every element above $a_i$ is above $b_i$, and every element below $b_i$ is below $a_i$. Thus each $a_ib_i$ is nonforcing. Its reverse is not, since a pair $(x,y)$ of color $i$ satisfies $y>_P b_i$ and $a_i>_P x$ while $x,y$ are incomparable.
+
+Suppose now that $x,y\in X$ are incomparable in $P$ and $xy\notin E(D)$. If $(x,y)$ is not a vertex of $H_R$, some $ab\in E(D)$ satisfies $a\ge_R x$ and $y\ge_R b$. Since $(a,b)\ne(x,y)$ and $a,b$ are incomparable, adjoining $x>_P y$ would force the additional relation $a>_P b$. If $(x,y)$ has color $i$, adjoining $x>_P y$ would similarly force $a_i>_P b_i$.
+
+For distinct $i,j$, adjoining $a_i>_P a_j$ would force $a_i>_P b_i$, and similarly no pair among the $b_i$ is nonforcing. Finally, let $x\in S_i$. We have $x>_P b_i$. If $x$ and $a_i$ are incomparable, then $a_i>_P x$ would force $a_i>_P b_i$. To exclude $x>_P a_i$, first suppose that $x\notin S$. Then $x\in T_j$ for some $j\ne i$, so that $a_i>_P b_j$ while $x\not>_P b_j$. If $x\in S$, the fourth line of the construction gives a vertex $z\in T_i$ with $x\not>_R z$, while $a_i>_P z$. The case $x\in T_i$ follows by duality. This completes the proof.
+\end{proof}
+
+\section{Breaking ties and the sharp bound}\label{sec:ties}
+
+Let $D$ be acyclic. Consider all partitions $\pi$ of $V(D)$ with the following two properties. Each part induces a transitive tournament, and for any two vertices $x,y$ in the same part and any vertex $z$ outside that part, $xz\in E(D)$ if and only if $yz\in E(D)$, and $zx\in E(D)$ if and only if $zy\in E(D)$. Let $D^\pi$ be obtained by adding the reverse of every arc within a part.
+
+\begin{theorem}\label{thm:acyclic}
+For every acyclic digraph $D$,
+\[
+ s^*(D)=\min_{\pi}s(D^\pi).
+\]
+\end{theorem}
+
+\begin{proof}
+Two distinct elements of a poset $P$ give opposite arcs of $\NP(P)$ if and only if they have the same strict upper sets and the same strict lower sets. Thus they belong to the same equivalence class of $R(P)$, and their arcs to and from every vertex outside the class agree. Breaking ties replaces each such class by a transitive tournament. In particular, $\NP^*(P)$ is acyclic, since the quotient of $R(P)$ by its equivalence classes is a partial order.
+
+If $\NP(P)=(D^\pi)_t$, then breaking the ties according to the transitive tournaments given by $\pi$ yields $D_t$. This proves one inequality. Conversely, suppose that $\NP^*(P)=D_t$. The equivalence classes of $R(P)$ on $X=V(D)$ give a partition $\pi$ as above. No such class meets both $X$ and the added vertices, since there are no arcs between these two sets. Thus $\NP(P)$ induces $D^\pi$ on $X$. Each added one-arc component may have arisen from either one or two arcs of $\NP(P)$.
+
+Take $R$ to be the restriction of $R(P)$ to $X$, so $R\in\MR(D^\pi)$. As in the first part of the proof of Theorem~\ref{thm:formula}, each vertex $(x,y)$ of $H_R$ has a witness $ab$ in an added component with $a>_P x$ and $y>_P b$. This component cannot have two opposite arcs, since then $a$ and $b$ would have the same strict lower set, giving $y>_P b>_P x$. Hence the same coloring argument gives $\chi(H_R)\le t$. By Theorem~\ref{thm:formula}, $s(D^\pi)\le t$.
+\end{proof}
+
+Together with Theorem~\ref{thm:paths}, the case $s^*(D)=0$ gives the characterization for acyclic digraphs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By definition, $\MR(D)$ is nonempty if and only if \ref{it:mutual} and \ref{it:interval} hold. Indeed, both conditions are inherited by $R_D$ from any $R\in\MR(D)$. Whenever $\MR(D)$ is nonempty, color each vertex $(x,y)$ of $H_R$ by $y$. Since $xRy$ is impossible for such a vertex, this coloring is proper. Thus Theorem~\ref{thm:formula} gives $s(D)\le n$.
+
+If $D$ is acyclic, then $s^*(D)\le s(D)$ by the partition into singletons. Conversely, suppose that $s^*(D)$ is finite. Then some $D^\pi$ satisfies \ref{it:mutual} and \ref{it:interval}. If $u\ne v$ and $uR_Dv$, the arc $uv$ cannot be one of the added reverse arcs, since otherwise $vu\in E(D)$, contrary to acyclicity. It follows that \ref{it:interval} holds for $D$ as well, while \ref{it:mutual} holds vacuously.
+
+For sharpness, partition $n\ge 4$ vertices into at least two sets $X_1,\ldots,X_m$, each of size two or three. Take all arcs from $X_i$ to $X_j$ for $i<j$ and no other arcs. Then $D$ is acyclic and satisfies \ref{it:interval}. In any partition $\pi$ as above, no part can contain two vertices of one $X_i$. Nor can a part contain $x\in X_i$ and $y\in X_j$ with $i<j$, since a second vertex of $X_i$ sends an arc to $y$ and none to $x$. Hence $s^*(D)=s(D)$.
+
+We claim that $\MR(D)=\{R_D\}$. Indeed, if $xRy$ for distinct $x,y\in X_i$, take $z$ in another set. If $z$ is in a later set, then $xz\in E(D)$ and $xRyRz$ force $xy\in E(D)$ by \ref{it:interval}. If $z$ is in an earlier set, use $zy\in E(D)$ instead. Both are impossible. Thus $>_{R_D}$ is empty, and every ordered pair of distinct vertices within one set is a vertex of $H_{R_D}$. A set of size two gives two adjacent vertices, and a set $\{x,y,z\}$ of size three gives three pairwise adjacent vertices $(x,y),(y,z),(z,x)$. Vertices so obtained from different sets are adjacent. Consequently, $H_{R_D}$ contains a clique of order $n$, proving $s(D)=n$.
+\end{proof}
+
+\section{Maximal and maximum unipathic subgraphs}\label{sec:unipathic}
+
+Let $P$ be a poset and $D=\NP^*(P)$. Following Maurer, Rabinovitch and Trotter~\cite{MRT2}, we say that a spanning subdigraph $H$ of $D$ is \emph{unipathic relative to $P$}, or a \emph{$U_P^*$ graph}, if for every $xy\in E(D)$ there is at most one directed path from $x$ to $y$ in $H$. A $U_P^*$ graph is \emph{maximal} if it is contained in no larger $U_P^*$ graph and \emph{maximum} if it has the largest number of arcs among all $U_P^*$ graphs. In this section we characterize both classes, as asked in~\cite[p.~189, Problem~(2)]{MRT2}.
+
+We shall use the following consequence of Theorem~\ref{thm:main}. If $x_0,\ldots,x_k$ is a directed path in $D$ and $x_0x_k\in E(D)$, then $x_ix_j\in E(D)$ for all $0\le i<j\le k$. Indeed, $s^*(D)=0$, so \ref{it:interval} holds.
+
+For a partial order $Q$ on $V(D)$, direct the edges of its cover graph from the larger to the smaller element, and denote the resulting digraph by $C(Q)$. If $x>_Q y$, let $[y,x]_Q=\{z:x\ge_Q z\ge_Q y\}$.
+
+\begin{theorem}\label{thm:maximal}
+The maximal $U_P^*$ graphs are precisely the digraphs $C(Q)$ for which the following conditions hold.
+\begin{enumerate}[label=\textup{(Q\arabic*)},leftmargin=2.5em]
+\item\label{it:covers} $C(Q)$ is a subdigraph of $D$.
+\item\label{it:chains} If $xy\in E(D)$ and $x>_Q y$, then $[y,x]_Q$ is a chain.
+\item\label{it:blocked} For every $ab\in E(D)$ with $a\not>_Q b$, there exists $xy\in E(D)$ such that $x\ge_Q a$, $b\ge_Q y$ and $x>_Q y$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $H$ be a $U_P^*$ graph. Define $x>_Q y$ if there is a directed path of positive length from $x$ to $y$ in $H$. Since $D$ is acyclic, $Q$ is a partial order. No arc of $H$ can be replaced by a longer path with the same ends. Thus $H=C(Q)$, which gives \ref{it:covers}. For $xy\in E(D)$ with $x>_Q y$, the directed paths from $x$ to $y$ in $C(Q)$ correspond to the maximal chains of $[y,x]_Q$. Every element of this interval belongs to such a chain. Hence there is exactly one such path if and only if $[y,x]_Q$ is a chain. This proves \ref{it:chains} and also shows that \ref{it:covers} and \ref{it:chains} suffice for $C(Q)$ to be a $U_P^*$ graph.
+
+Consider an arc $ab\in E(D)\setminus E(H)$. If $a>_Q b$, then adding $ab$ gives a second path from $a$ to $b$. Suppose that $a\not>_Q b$. For $xy\in E(D)$, there is a path from $x$ to $y$ through $ab$ in $H+ab$ if and only if $x\ge_Q a$ and $b\ge_Q y$. When such a path exists, it is unique among the paths using $ab$. In fact, if $x\ne a$, then $xa\in E(D)$ by \ref{it:interval}, so the part from $x$ to $a$ is unique. The same holds for the part from $b$ to $y$. Thus $H+ab$ fails to be a $U_P^*$ graph if and only if $H$ already contains a path from $x$ to $y$ for some such $xy$. This is precisely \ref{it:blocked}.
+\end{proof}
+
+To characterize the maximum $U_P^*$ graphs, define a simple graph $J$ on $E(D)$ by joining $ab$ and $bc$ whenever $ac\in E(D)$. Let $\alpha(J)$ denote its independence number. We identify each set of arcs with the spanning subdigraph having that arc set.
+
+\begin{theorem}\label{thm:maximum}
+A digraph is a maximum $U_P^*$ graph if and only if it is $C(Q)$ for some $Q$ satisfying \ref{it:covers} and \ref{it:chains} with exactly $\alpha(J)$ covers. Moreover, every maximum $U_P^*$ graph can be transformed into a maximum independent set of $J$ by Type~$1$ exchanges.
+\end{theorem}
+
+\begin{proof}
+Every independent set of $J$ is a $U_P^*$ graph. Indeed, a directed path of length at least two whose ends form an arc of $D$ would give two adjacent vertices of $J$ by \ref{it:interval}.
+
+Conversely, suppose that a $U_P^*$ graph $H$ contains two arcs $ab,bc$ with $ac\in E(D)$. The arc $ac$ is absent from $H$. Replacing either $ab$ or $bc$ by $ac$ is a Type~$1$ exchange of Maurer, Rabinovitch and Trotter~\cite[Theorem~7]{MRT2}. To see that the resulting digraph is still a $U_P^*$ graph, replace $ac$ on any new path by $ab,bc$. This gives a path in $H$ by acyclicity. Distinct paths remain distinct, since the replaced arc of $H$ can occur only in the expanded part.
+
+Fix a topological ordering $v_1,\ldots,v_n$ of $D$ and assign length $j-i$ to the arc $v_iv_j$. Each exchange strictly increases the sum of the lengths of the arcs and preserves their number. Thus the process terminates at an independent set of $J$ of size $|E(H)|$. The result follows from the first part of the proof of Theorem~\ref{thm:maximal}.
+\end{proof}
+
+In particular, for posets which are not rank-degenerate in the sense of~\cite{MRT1}, Theorem~\ref{thm:maximum} and the Main Theorem (Form~$3$) of~\cite{MRT1} show that the maximum size of a minimal realizer is $\alpha(J)$.
+
+\section{The sizes of maximal graphs and the two exchanges}\label{sec:ex}
+
+In~\cite[p.~189, Problem~(3)]{MRT2}, Maurer, Rabinovitch and Trotter asked which sets of integers can occur simultaneously as sizes of maximal $U_P^*$ graphs for a single poset $P$ on $n$ elements.
+
+\begin{theorem}\label{thm:spectrum}
+Let $n\ge 1$ and let $S$ be a set of integers. There is an $n$-element poset $P$ such that for every $s\in S$ some maximal $U_P^*$ graph has $s$ arcs if and only if there is an integer $0\le r\le n-1$ such that
+\[
+ S\subseteq\left\{r,r+1,\ldots,\left\lfloor\frac{(r+1)^2}{4}\right\rfloor\right\}.
+\]
+For each such $r$, the entire interval on the right is the set of sizes of the maximal $U_P^*$ graphs of some $n$-element poset $P$.
+\end{theorem}
+
+\begin{proof}
+Let $D=\NP^*(P)$ and let $n_1,\ldots,n_c$ be the orders of its weak components. Every maximal $U_P^*$ graph $H$ has these same weak components. Indeed, if $ab$ is an arc of $D$ joining two weak components of $H=C(Q)$, then \ref{it:blocked} gives $x\ge_Q a$, $b\ge_Q y$ and $x>_Q y$, which put $a$ and $b$ in the same weak component of $H$.
+
+Set $r=n-c$. We have $|E(H)|\ge r$. The underlying graph of $H$ is triangle-free, since a triangle in an acyclic digraph gives two paths with the same ends, one of which is an arc. Thus Mantel's theorem gives
+\[
+ |E(H)|\le\sum_{i=1}^c\left\lfloor\frac{n_i^2}{4}\right\rfloor
+ \le\left\lfloor\frac{(r+1)^2}{4}\right\rfloor.
+\]
+For the last inequality, put $f(t)=\lfloor(t+1)^2/4\rfloor$ for $t\ge 0$. Since $f(0)=0$ and $f(t+1)-f(t)=\lfloor(t+2)/2\rfloor$ is nondecreasing, $f(a)+f(b)\le f(a+b)$ for all nonnegative integers $a,b$. Now apply this inequality to the integers $n_i-1$.
+
+Conversely, take a chain of $n-r-1$ elements and an antichain of $r+1$ elements, with every element of the chain above every element of the antichain. Then $D$ consists of a transitive tournament on $1,\ldots,r+1$, with arcs $ij$ for $i<j$, and $n-r-1$ isolated vertices. The case $r=0$ is immediate, so suppose that $r\ge 1$.
+
+Choose a binary word of length $r+1$ beginning with $0$ and ending with $1$, with the numbers of zeros and ones differing by at most one. Take all arcs $ij$ for which position $i$ has a zero and position $j$ has a one. The resulting digraph $H$ has no directed path of length two, so it is a $U_P^*$ graph. To see that it is maximal, consider any missing arc $ij$ of the tournament. Let $x=i$ if position $i$ has a zero, and $x=1$ otherwise. Similarly, let $y=j$ if position $j$ has a one, and $y=r+1$ otherwise. Then $xy$ belongs to $H$, and adding $ij$ gives a second path from $x$ to $y$ through $ij$.
+
+First put all the interior ones before all the interior zeros. Every arc then starts at $1$ or ends at $r+1$, giving exactly $r$ arcs. Repeatedly interchange two consecutive interior symbols $10$ to obtain $01$. Each interchange increases the number of arcs by one. When all the zeros precede all the ones, the number of arcs is $\lfloor(r+1)^2/4\rfloor$. This proves the result.
+\end{proof}
+
+We finally answer Problem~(4) of~\cite[p.~189]{MRT2}. Recall that an edge $e$ of a graph $J$ is \emph{$\alpha$-critical} if $\alpha(J-e)>\alpha(J)$. Write $N_J[v]$ for the closed neighborhood of a vertex $v$ of $J$.
+
+\begin{theorem}\label{thm:exchanges}
+Let $D=\NP^*(P)$ and let $J$ be the graph on $E(D)$ defined in Section~\ref{sec:unipathic}. Every maximum $U_P^*$ graph admits neither a Type~$1$ nor a Type~$2$ exchange if and only if the following two conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $J$ has no $\alpha$-critical edge.
+\item For every transitive tournament on four vertices $a,b,c,d$ of $D$ in this order,
+\[
+ \alpha\bigl(J-(N_J[ab]\cup N_J[cd])\bigr)<\alpha(J)-2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose that some maximum $U_P^*$ graph admits a Type~$1$ exchange. Among all such graphs, choose $H$ with the largest sum of arc lengths, as in the proof of Theorem~\ref{thm:maximum}. Let $ab,bc\in E(H)$ with $ac\in E(D)$. Replacing either $ab$ or $bc$ by $ac$ gives a maximum $U_P^*$ graph with a larger sum. By our choice of $H$, both resulting graphs are independent sets of $J$. Hence $E(H)\cup\{ac\}$ induces exactly one edge $e$ in $J$, namely the edge joining $ab$ to $bc$. By Theorem~\ref{thm:maximum}, this set has size $\alpha(J)+1$, so $e$ is $\alpha$-critical.
+
+Conversely, suppose that the edge $e$ joining $ab$ and $bc$ is $\alpha$-critical. There is an independent set $I$ of $J-e$ of size $\alpha(J)+1$, and it must contain both $ab$ and $bc$. We claim that $ac\in I$. In fact, each neighbor of $ac$ in $J$ has the form $ua$ with $uc\in E(D)$ or $cv$ with $av\in E(D)$. In the former case $ub\in E(D)$ by \ref{it:interval}, so $ua$ is adjacent to $ab$. In the latter case $bv\in E(D)$, so $cv$ is adjacent to $bc$. Thus $I$ misses all neighbors of $ac$. Since deleting one edge increases the independence number by at most one, $I$ is maximum in $J-e$, proving the claim.
+
+Let $H=I\setminus\{ac\}$. A path in $H$ of length at least two whose ends form an arc of $D$ must consist of $ab,bc$. Indeed, every two consecutive arcs of such a path are adjacent in $J$, and $e$ is the only edge of $J$ induced by $I$. Since $ac\notin E(H)$, this shows that $H$ is a $U_P^*$ graph. Its size is $\alpha(J)$, and it admits a Type~$1$ exchange.
+
+It remains to consider maximum $U_P^*$ graphs admitting no Type~$1$ exchange, that is, maximum independent sets of $J$. By the definition in~\cite[Theorem~8]{MRT2}, such a graph admits a Type~$2$ exchange precisely when it contains $ab$ and $cd$ for some transitive tournament $a,b,c,d$ in this order in $D$. Indeed, the exchange moves the arcs $zb$ with $zc\in E(D)\setminus E(H)$ to $zc$, and the arcs $cw$ with $bw\in E(D)\setminus E(H)$ to $bw$. Here $ac$ and $bd$ are absent from $H$ since $ad\in E(D)$ and $H$ admits no Type~$1$ exchange, so in particular $ab$ and $cd$ are both moved.
+
+The vertices $ab$ and $cd$ are nonadjacent in $J$. The largest independent set of $J$ containing both has size $2+\alpha\bigl(J-(N_J[ab]\cup N_J[cd])\bigr)$. This proves the second condition and completes the proof.
+\end{proof}
+
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{MRT1}
+S. B. Maurer, I. Rabinovitch and W. T. Trotter, Jr., \emph{Large minimal realizers of a partial order II}, Discrete Math. 31 (1980), 297--313.
+
+\bibitem{MRT2}
+S. B. Maurer, I. Rabinovitch and W. T. Trotter, Jr., \emph{A generalization of Tur\'an's theorem to directed graphs}, Discrete Math. 32 (1980), 167--189.
+
+\end{thebibliography}
+\end{document}

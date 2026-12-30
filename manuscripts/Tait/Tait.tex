@@ -1,0 +1,234 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={The Minimum Number of Moves in the Inverse Problem of Tait}}
+\begin{document}
+\paperheading{The Minimum Number of Moves in the Inverse Problem of Tait}
+\paperabstract{Place \(N\) counters of two colours alternately in consecutive places on a line. A move takes two counters in consecutive places, reverses their order and puts them in two consecutive empty places. In 1901, Dudeney claimed that \(n+1\) moves are necessary to form two consecutive monochromatic blocks when \(N=2n\). We prove that for \(N\ge8\) the minimum number of moves is \(\lfloor N/2\rfloor+1\). This minimum is the same on an infinite line and on a board with just two extra places at one end. In particular, the construction of Lucas for an even number of counters is optimal.}
+{inverse problem of Tait, alternating word, sorting, minimum number of moves}
+
+\section{Introduction}
+
+Let \(A,B\) denote the two colours and let \(\square\) denote an empty place. Place \(N=2n+\epsilon\) counters in consecutive places on a line in the order \((AB)^n A^\epsilon\), where \(\epsilon\in\{0,1\}\). In each move we take two counters in consecutive places and put them in reverse order in two places that were empty and consecutive before the move. We wish to obtain the word \(A^{n+\epsilon}B^n\) or \(B^n A^{n+\epsilon}\) with no empty places between its letters.
+
+In the original problem of Tait, the order of the two counters is preserved. For the version in which the pair is reversed, Lucas~\cite[pp.~97--108]{L} gave a construction for \(\epsilon=0\) using \(n\) moves to separate the colours and one more move to close the gap. In 1901, Dudeney posed \emph{Boys and Girls} in \emph{The Weekly Dispatch}. According to Knuth's account~\cite[Problem~390]{K}, Dudeney stated that \(n+1\) moves were required and had no general construction. The case \(n=4\) also appears in~\cite[Problem~237]{D}.
+
+In 1905, Ball~\cite[pp.~59--60]{B} attributed the variation to Tait and suggested that \(n+1\) moves were necessary in general. Sainte-Lagu\"e~\cite[Sections~57--58]{S} called this variation the inverse problem of Tait and recorded the upper bound \(n+1\). In the formulation of Sainte-Lagu\"e, as in that of Dudeney, there are only two extra places, initially at the left end.
+
+\begin{theorem}\label{thm:tait}
+Let \(n\ge4\). For both \(\epsilon=0\) and \(\epsilon=1\), the minimum number of moves is \(n+1\). This holds both on the integer line and on a board of \(N+2\) places with the first two places initially empty.
+\end{theorem}
+
+We prove the lower bound on the integer line and give a construction using only two extra places. In the related problem of Berge the order of a pair is preserved. For that problem, Deza and Hua~\cite{DH} count the counters whose right neighbour is not a counter of the same colour. We use the complementary count and examine the moves that increase it by two.
+
+\section{The lower bound}
+
+A \emph{run} is a maximal interval of counters of the same colour. Let \(s\) be the number of pairs of consecutive places occupied by counters of the same colour. A run of length \(k\) contributes \(k-1\) to \(s\). For a move, let \(g\) be the increase in \(s\). The pair being moved makes the same contribution before and after the move. At most two new pairs can be formed at its ends, so \(g\le2\). For the first move we have \(g\le1\).
+
+We call two consecutive empty places a \emph{gap} if both places immediately outside them are occupied. In particular, a longer empty interval is not a gap. The two counters flanking a gap are its neighbours. A pair or a gap will be called \emph{mixed} if its two counters or its two neighbours, respectively, have different colours. Otherwise we call it \emph{monochromatic}.
+
+\begin{lemma}\label{lem:two}
+Suppose that a move has \(g=2\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item The move takes a mixed pair to a mixed gap or a monochromatic pair to a monochromatic gap. It creates at most one gap, of the same type as the gap it fills.
+\item If the move takes a monochromatic pair, it takes a whole run of length two and creates a run of length at least four.
+\item If the move takes a mixed pair, then each of the two counters, in its new place, is adjacent to a counter of its colour.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose that \(XY\) is moved. To gain two pairs, the destination must have neighbours \(Y,X\) in this order, neither of which is moved. Also, no pair of like colours can be broken at the place of removal. Thus if the two places vacated form a gap, their neighbours have the colours different from \(X,Y\), respectively. These colours are equal if and only if \(X=Y\). No other gap can be created, since the move fills an entire gap and leaves its neighbours in place. This proves \(\mathrm{(i)}\), and the other assertions follow from the same observations.
+\end{proof}
+
+Consider a sequence of moves of mixed pairs. If no move breaks a pair of like colours, then the two counters inserted by a move with \(g=2\) can never move again, by Lemma~\ref{lem:two}\(\mathrm{(iii)}\). Indeed, moving either of them together with a counter of the other colour would break a pair of like colours. The two counters therefore remain consecutive and of different colours. As there is only one such pair in the final word, at most one move in such a sequence can have \(g=2\) if the sequence produces a solution.
+
+For the even case, number the initially occupied places \(2,\ldots,2n+1\), and call the pairs of places \((2i,2i+1)\), \(i\in\mathbb Z\), \emph{blocks}. An interval starts at its leftmost place.
+
+\begin{lemma}\label{lem:prefix}
+Let \(\epsilon=0\). Suppose that the first move inserts a pair at the left end with \(g=1\), and that the next \(k-1\) moves have \(g=2\). Then in the interval \([0,2n+1]\) there are \(k\) blocks \(BA\) and one empty block, no two of these \(k+1\) blocks are consecutive, and all other blocks are \(AB\). All counters are in this interval.
+\end{lemma}
+\begin{proof}
+The first move must leave the counter in place \(2\) and put an \(A\) in place \(1\). Thus the pair taken is \(AB\). It occupies a whole block and cannot be the block next to the two empty places. This proves the assertion for \(k=1\).
+
+Suppose that the assertion holds and that the next move has \(g=2\). It must fill the empty block, which must have two neighbouring blocks, both \(AB\). Thus the neighbours of the gap are \(B,A\), in this order. We must move \(AB\). An occurrence of \(AB\) across two blocks would require two consecutive \(BA\) blocks. Hence we move a whole \(AB\) block. It cannot be next to the empty block, since both neighbours of the gap must remain. Nor can it be next to a \(BA\) block, since a pair of like colours would be broken. This proves the induction step.
+\end{proof}
+
+The next lemma is used when counters may be put outside the interval \([0,2n+1]\).
+
+\begin{lemma}\label{lem:parity}
+Suppose that
+\begin{enumerate}[label=\rm(\roman*)]
+\item every occurrence of \(AB\) starts at an even place,
+\item every mixed gap has neighbours \(B,A\) in this order,
+\item every run of length two starts at an odd place, and
+\item there is at most one monochromatic gap, and apart from this gap, all empty places form a union of blocks.
+\end{enumerate}
+If a monochromatic gap starts at an odd place, no sequence of moves with \(g=2\) can give a solution. In any such sequence ending in a solution, no monochromatic pair is moved.
+\end{lemma}
+\begin{proof}
+All four conditions are preserved by a move with \(g=2\), as we now show.
+
+A move of a mixed pair must take \(AB\) from an even place and put \(BA\) in a gap starting at an even place. The two new pairs of like colours both start at odd places. The only new adjacency of unlike colours is \(BA\). If a new gap is formed, it starts at an even place and has neighbours \(B,A\). If the places vacated are next to empty places, their union still consists of whole blocks. Indeed, the only possible exception would be a monochromatic gap starting at an odd place, which cannot be next to a block.
+
+A move of a monochromatic pair takes a whole run of length two, starting at an odd place. This run cannot be next to any empty block, since two intervals of length two that are next to one another start at places of the same parity. It cannot be next to the monochromatic gap being filled, since both neighbours of that gap must stay in place. It therefore leaves a monochromatic gap starting at an odd place. The new run has length at least four.
+
+In either case, removing two counters breaks no pair of like colours. Thus no old run that loses counters can leave a shorter nonempty run. This completes the verification of the four conditions.
+
+Once a monochromatic pair is moved, a monochromatic gap starting at an odd place is present. A move of a mixed pair can neither fill it nor remove one of its neighbours, by parity. A move of a monochromatic pair leaves another such gap. Hence the final word could not be consecutive.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:tait}]
+The initial and final values of \(s\) are \(0\) and \(2n+\epsilon-2\), respectively. Since the first move has \(g\le1\), at least \(n\) moves are needed. Suppose that \(n\) moves suffice, and write \(g_i\) for the increase at move \(i\). Then
+\[
+ \sum_{i=1}^n(2-g_i)=2-\epsilon.
+\]
+
+If \(\epsilon=1\), the first move has \(g_1=1\) and the remaining moves all have \(g_i=2\). The first move puts a mixed pair at an end, next to an occupied place. The only possible gap is at the place of removal, and it is mixed since the initial word is alternating. Thus all the remaining moves take mixed pairs, by Lemma~\ref{lem:two}. No pair of like colours is broken, and at least two moves have \(g=2\). This contradicts the observation following Lemma~\ref{lem:two}.
+
+Now let \(\epsilon=0\). By reflecting the line and interchanging the colours if necessary, we may assume that the first pair is put to the left of the initial word. Let \(t\) be the last index with \(g_t<2\).
+
+Suppose first that \(t=1\). Then \(g_1=0\) and all later moves have \(g_i=2\). If there is no monochromatic gap after the first move, we obtain the same contradiction as for \(\epsilon=1\). A monochromatic gap could only be between the pair just put down and the remaining counters, since an internal pair removed from the alternating word leaves a mixed gap. The leftmost remaining counter of the original word is an \(A\), whether or not the first two counters were moved. Thus the pair put down was \(BA\), and it is separated from that \(A\) by two empty places. The pair taken was therefore an \(AB\) block, and the pair put down also occupies a block. All occurrences of \(AB\) start at even places, and any mixed gap is the block vacated, with neighbours \(B,A\). As \(s=0\), there is no run of length two. Lemma~\ref{lem:parity} applies, so every later move must take a mixed pair. This again gives a contradiction.
+
+Hence \(t>1\). We have \(g_1=g_t=1\), and all other moves have \(g_i=2\). By Lemma~\ref{lem:prefix}, just before move \(t\) there are \(t\) pairwise nonconsecutive blocks among the \(n+1\) blocks of \([0,2n+1]\) that are \(BA\) or empty. Thus \(t<n\). We distinguish two cases according to the destination of move \(t\). If the empty block is not filled, then the pair must be put at one end of the occupied places, since \(g_t=1\) requires at least one new adjacency.
+
+\medskip\noindent
+\textbf{Case 1.} \emph{Move \(t\) fills the empty block of \([0,2n+1]\).}
+
+All subsequent moves stay in this interval, since a move with \(g=2\) must fill a gap. Just two places of the interval are empty at any time, so each move after move \(t\) must fill the two places vacated by the preceding move.
+
+The last move cannot insert a mixed pair. Indeed, if the final order of the colours is \(A,B\), the pair inserted would be the unique \(AB\) between the two runs. It would have been taken as \(BA\) from one end of the interval. If taken from the left end, its \(A\) was next to an \(A\), and if taken from the right end, its \(B\) was next to a \(B\). This follows since both final runs have length at least two. In either case a pair of like colours was broken. The other final order is similar. By Lemma~\ref{lem:two}, every move after move \(t\) therefore takes a whole run of length two.
+
+Immediately after move \(t\), no run of length two occupies a block. Indeed, before this move every occupied block was \(AB\) or \(BA\). The only block that could now contain two like colours is the one just filled. If it does, at least one neighbouring counter has the same colour, since \(g_t=1\) and the moved pair itself has the same contribution before and after the move. It therefore belongs to a run of length at least three.
+
+Taking a whole run of length two cannot shorten any other run, and putting it down creates a run of length at least four. Thus every run of length two available later was already such a run immediately after move \(t\), in the same places. The last move must take a pair from one end of the interval, which is a block. This is impossible.
+
+\medskip\noindent
+\textbf{Case 2.} \emph{Move \(t\) puts a pair outside the previously occupied interval.}
+
+The destination is necessarily next to the leftmost or rightmost occupied place, since \(g_t=1\). Consequently the pair put down occupies a block and no pair of like colours is broken. If the pair taken is mixed, no monochromatic gap is created. As all earlier moves also took mixed pairs, all \(n\) moves take mixed pairs and none breaks a pair of like colours. This is impossible since \(n-2\ge2\) of them have \(g=2\).
+
+It remains to consider a pair of like colours. Just before move \(t\), every run of length two starts at an odd place, since each occupied block contains both colours. The pair taken is a whole such run, as no pair of like colours is broken. It cannot be next to any empty block and thus leaves a monochromatic gap starting at an odd place.
+
+All occurrences of \(AB\) before move \(t\) start at even places, by Lemma~\ref{lem:prefix}, and the pair put down joins a run of its own colour, creating no new \(AB\). Any mixed gap is the old empty block with neighbours \(B,A\). All other empty places apart from the monochromatic gap form a union of blocks. Hence Lemma~\ref{lem:parity} gives the final contradiction.
+\end{proof}
+\section{The construction}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:tait}]
+Write \(n=2m+\delta\), where \(\delta\in\{0,1\}\), and let
+\[
+ a=\left\lfloor\frac{m-1}{2}\right\rfloor,\qquad b=m-1-a.
+\]
+Thus \(b=a\) or \(b=a+1\), and \(b\ge1\). In the initial word, group the \(n-2\) copies of \(AB\) between the first and the last as follows.
+\[
+ \square\square\, AB\,(AB\,AB)^a(AB)^\delta(AB\,AB)^b\,AB\,A^\epsilon .
+\]
+In each of the first \(a\) groups of two copies, select the first copy. Select the middle copy if \(\delta=1\), and in each of the last \(b\) groups select the second copy. Also select the final \(AB\) just before \(A^\epsilon\).
+
+Move the selected pairs from left to right. Each pair is taken as \(AB\) and put down as \(BA\). Thus the first two places and the places of all selected pairs except the last now contain \(BA\). The last selected pair has left two empty places. Move the two \(A\)'s in places \(1,2\) to these empty places. Since the left groups have become \(BA\,AB\) and the right groups \(AB\,BA\), the resulting word is
+\[
+ \underbrace{B\,\square\square\,(BB\,AA)^a B^{1+\delta}}_{L}
+ \ \underbrace{A^{1+\delta}(BB\,AA)^b A^{1+\epsilon}}_{R}.
+\]
+Here \(L\) and \(R\) also denote the corresponding intervals of places.
+
+Whenever the empty places are in \(L\), move the rightmost \(BB\) in \(R\) to them. Whenever they are in \(R\), move the leftmost \(AA\) in \(L\) to them. Initially there are \(b\) pairs \(BB\) to be moved from \(R\) and \(a\) pairs \(AA\) to be moved from \(L\). These moves alternate, starting with \(BB\), and no new pair to be moved is created on either side. Since \(b=a\) or \(b=a+1\), all the indicated pairs can be moved.
+
+All counters in \(L\) are now \(B\)'s and all counters in \(R\) are \(A\)'s. If the empty places are in \(L\), the last pair moved from \(L\) was an \(AA\) preceded by at least two \(B\)'s. Move the first two counters to the empty places. If the empty places are in \(R\), the last pair moved from \(R\) was a \(BB\) followed by at least two \(A\)'s. Move the last two counters to the empty places. Either choice leaves the two empty places at an end. The total number of moves is
+\[
+ (a+b+\delta+1)+1+(a+b)+1=2m+\delta+1=n+1.
+ \qedhere
+\]
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{B}
+W. W. Rouse Ball, \href{https://www.gutenberg.org/ebooks/26839}{\emph{Mathematical Recreations and Essays}}, 4th ed., Macmillan, London, 1905.
+
+\bibitem{DH}
+A. Deza and W. Hua, \href{https://arxiv.org/abs/math/0512612}{Berge sorting}, arXiv:math/0512612, 2005.
+
+\bibitem{D}
+H. E. Dudeney, \emph{Amusements in Mathematics}, Thomas Nelson and Sons, London, 1917, Problem~237.
+
+\bibitem{K}
+D. E. Knuth, \href{https://cs.stanford.edu/~knuth/dudeney-twd.txt}{\emph{Dudeney's columns in The Weekly Dispatch}}, 2001, entries P390 and S390, July 7 and 21, 1901.
+
+\bibitem{L}
+\'E. Lucas, \href{https://www.hist-math.fr/textes/Lucas1895_ArithmetiqueAmusante.pdf}{\emph{L'arithm\'etique amusante}}, Gauthier-Villars et fils, Paris, 1895.
+
+\bibitem{S}
+A. Sainte-Lagu\"e, \emph{G\'eom\'etrie de situation et jeux}, M\'emorial des Sciences Math\'ematiques \textbf{41}, Gauthier-Villars, Paris, 1929.
+\end{thebibliography}
+\end{document}

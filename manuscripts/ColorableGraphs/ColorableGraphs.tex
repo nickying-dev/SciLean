@@ -1,0 +1,222 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\hypersetup{pdftitle={Counting Graphs by Their Chromatic Number}}
+\begin{document}
+\paperheading{Counting Graphs by Their Chromatic Number}
+
+\paperabstract{We give a finite formula for the number of nonisomorphic graphs with $n$ vertices, $m$ edges and chromatic number $k$, as asked by Harary in 1960. More generally, we count graphs according to the numbers of partitions of their vertex sets into $j$ nonempty independent sets for all $j\le k$. The formula uses intersections of complete multipartite graphs. We prove that for fixed $k\ge3$, almost every such intersection of graphs with at most $k$ parts is $(k-1)$-colorable. This gives an exact algorithm with running time $2^{(1-1/(k-1)+o(1))\binom n2}$.}{chromatic number, graph enumeration, chromatic polynomial, graph coloring}
+
+\section{Introduction}
+
+All graphs are finite and simple. We count graphs up to isomorphism unless the vertex set is specified. In 1960, Harary \cite[Problem 9]{H} asked for the counting polynomials of $k$-chromatic and $k$-colored graphs with a given number of vertices, where the variable records the number of edges. In the first problem a graph is counted once if its chromatic number is $k$. In the second problem a partition of the vertex set into $k$ nonempty independent sets is part of the object being counted.
+
+In 1968, Klarner \cite{K} gave an enumeration of $k$-colored graphs. The distinction between the two questions persists even if every graph under consideration has chromatic number $k$. For instance, a triangle together with two isolated vertices has chromatic number three. The two isolated vertices may belong to the same color class or to different color classes, giving two nonisomorphic colored graphs. In general, the number of partitions varies with the graph. Finch \cite[Section 1.1]{F} also discussed the problem of finding a formula for the number of labeled $k$-colorable graphs.
+
+For a graph $G$, let $s_j(G)$ be the number of partitions of $V(G)$ into $j$ nonempty independent sets. Write $e(G)=|E(G)|$ and let $\mathcal G_n$ contain one representative of each isomorphism class of graphs on $n$ vertices. We determine the polynomial
+\[
+ T_{n,k}(x;\mathbf y)=\sum_{G\in\mathcal G_n}x^{e(G)}
+              \prod_{j=1}^k y_j^{s_j(G)}
+ \qquad (1\le k\le n).
+\]
+In particular, the counting polynomial for the $k$-chromatic graphs in Harary's question is
+\begin{equation}\label{eq:exact}
+ T_{n,k}(x;0,\ldots,0,1)-T_{n,k}(x;0,\ldots,0,0).
+\end{equation}
+Indeed, the first evaluation retains precisely the graphs having no partition into fewer than $k$ independent sets. The second removes those also having no such partition into $k$ sets. Similarly, $T_{n,k}(x;1,\ldots,1)-T_{n,k}(x;0,\ldots,0)$ counts graphs of chromatic number at most $k$. For $k=n$ the same formula for $T_{n,k}$ gives the distribution of the entire chromatic polynomial, since
+\[
+ P_G(t)=\sum_{j=1}^n s_j(G)t(t-1)\cdots(t-j+1).
+\]
+
+The following theorem gives a product formula for $T_{n,k}$. Let $\Pi_{n,k}$ be the set of all partitions of $[n]=\{1,\ldots,n\}$ into at most $k$ nonempty blocks. For $\pi\in\Pi_{n,k}$, let $K_\pi$ be the complete multipartite graph on $[n]$ with parts given by $\pi$. Introduce a basis element $u_F$ for each graph $F$ on $[n]$, with multiplication defined by
+\[
+ u_F u_H=u_{F\cap H},
+\]
+where the intersection is taken on the common vertex set. The identity is $u_{K_n}$. Define polynomials $a_F(\mathbf y)$ by the finite product
+\begin{equation}\label{eq:product}
+ \sum_F a_F(\mathbf y)u_F=
+ \prod_{\pi\in\Pi_{n,k}}\bigl(u_{K_n}+(y_{|\pi|}-1)u_{K_\pi}\bigr).
+\end{equation}
+For $\sigma\in S_n$, let $\mathcal O(\sigma)$ be the set of orbits of $\sigma$ on the unordered pairs of distinct elements of $[n]$.
+
+\begin{theorem}\label{thm:formula}
+For $1\le k\le n$,
+\[
+ T_{n,k}(x;\mathbf y)
+ =\frac1{n!}\sum_{\sigma\in S_n}\sum_F a_F(\mathbf y)
+       \prod_{\substack{O\in\mathcal O(\sigma)\\ O\subseteq E(F)}}(1+x^{|O|}).
+\]
+For labeled graphs on $[n]$, the corresponding polynomial is
+$\sum_F a_F(\mathbf y)(1+x)^{e(F)}$.
+\end{theorem}
+
+Although the basis in \eqref{eq:product} is indexed by all graphs on $[n]$, we need only the complete graph and the intersections of one or more of the graphs $K_\pi$. These intersections are precisely the $k$-hulls of $k$-colorable graphs. Following Goedgebeur and Schaudt \cite{GS}, the \emph{$k$-hull} of a $k$-colorable graph $G$ is the graph on $V(G)$ in which two distinct vertices are adjacent if and only if they have different colors in every proper $k$-coloring of $G$. A proper $k$-coloring here may use fewer than $k$ colors.
+
+Let $h_{n,k}$ be the number of distinct $k$-hulls on $[n]$ and let $b_{n,r}$ be the number of graphs on $[n]$ of chromatic number at most $r$.
+
+\begin{theorem}\label{thm:hulls}
+For each fixed $k\ge3$, as $n\to\infty$,
+\[
+ h_{n,k}=(1+o(1))b_{n,k-1}.
+\]
+In particular, $T_{n,k}$ can be computed in $2^{(1-1/(k-1)+o(1))\binom n2}$ bit operations.
+\end{theorem}
+
+For comparison, even the subgraphs of a single balanced complete $k$-partite graph give at least $2^{(1-1/k+o(1))\binom n2}$ nonisomorphic $k$-colorable graphs, since at most $n!$ of them lie in any one isomorphism class.
+
+\section{The counting polynomial}
+
+\begin{proof}[Proof of Theorem~\ref{thm:formula}]
+For each graph $G$ on $[n]$, define a linear map $\varphi_G$ on the basis by $\varphi_G(u_F)=1$ if $E(G)\subseteq E(F)$ and $\varphi_G(u_F)=0$ otherwise. This map preserves multiplication, since $G$ is a subgraph of $F\cap H$ if and only if it is a subgraph of both $F$ and $H$. Thus \eqref{eq:product} gives
+\begin{equation}\label{eq:eval}
+ \sum_{F:\,E(G)\subseteq E(F)}a_F(\mathbf y)
+ =\prod_{j=1}^k y_j^{s_j(G)}.
+\end{equation}
+Indeed, the factor corresponding to $\pi$ has image $y_{|\pi|}$ precisely when every block of $\pi$ is independent in $G$, and its image is $1$ otherwise.
+
+Fix $\sigma\in S_n$. Multiply \eqref{eq:eval} by $x^{e(G)}$ and sum over the graphs $G$ on $[n]$ fixed by $\sigma$. For each $F$, the possible edge sets $E(G)\subseteq E(F)$ are all unions of orbits of pairs contained in $E(F)$. Their counting polynomial is therefore
+\[
+ \prod_{\substack{O\in\mathcal O(\sigma)\\ O\subseteq E(F)}}(1+x^{|O|}).
+\]
+This argument does not require $F$ itself to be fixed by $\sigma$. Averaging over $\sigma$ gives the first formula by Burnside's lemma, since $e(G)$ and all $s_j(G)$ are invariant under isomorphisms. Taking only the identity permutation gives the labeled formula.
+\end{proof}
+
+For example, with $n=4$ and $k=3$, the counting polynomial for graphs of chromatic number at most three is $1+x+2x^2+3x^3+2x^4+x^5$. Formula~\eqref{eq:exact} gives $x^3+x^4+x^5$ for the graphs of chromatic number three. They are the triangle together with an isolated vertex, the triangle with a pendant edge, and $K_4$ with one edge deleted.
+
+For completeness, the case in which a partition into $k$ blocks is retained can be obtained with the same orbit product. Let $\Pi^*_{n,k}$ consist of the partitions with exactly $k$ blocks. The counting polynomial of $k$-colored graphs, with the colors interchangeable, is
+\[
+ \frac1{n!}\sum_{\sigma\in S_n}
+ \sum_{\substack{\pi\in\Pi^*_{n,k}\\ \sigma\pi=\pi}}
+ \prod_{\substack{O\in\mathcal O(\sigma)\\ O\subseteq E(K_\pi)}}(1+x^{|O|}).
+\]
+Indeed, we now apply Burnside's lemma to pairs $(G,\pi)$ with $E(G)\subseteq E(K_\pi)$. The permutation may permute the blocks of $\pi$. This is the enumeration considered in \cite{K}.
+
+\section{Intersections of complete multipartite graphs}
+
+\begin{lemma}\label{lem:closure}
+The $k$-hulls on $[n]$ are precisely the intersections of nonempty families of the graphs $K_\pi$, $\pi\in\Pi_{n,k}$. Every $(k-1)$-colorable graph is its own $k$-hull.
+\end{lemma}
+
+\begin{proof}
+By definition, the $k$-hull of $G$ is the intersection of all $K_\pi$ containing $G$. Conversely, suppose $G$ is an intersection of some $K_\pi$. Intersecting all $K_\pi$ containing $G$ still gives $G$, since the original family is among them. Finally, in a $(k-1)$-colorable graph we can give the same new color to the ends of any prescribed nonedge. Thus no nonedge is added in forming its $k$-hull.
+\end{proof}
+
+Two vertices are \emph{twins} if they have the same open neighborhood. Each class of twins is independent, and between any two such classes either all edges or no edges are present. Let $F^*$ be the graph obtained from $F$ by retaining one vertex of each class.
+
+\begin{lemma}\label{lem:twins}
+If $F$ is a $k$-hull, then $F^*$ contains no subgraph isomorphic to $K_{k+1}$ with one edge deleted.
+\end{lemma}
+
+\begin{proof}
+Suppose that $u,v$ are both adjacent to every vertex of a $(k-1)$-clique in $F^*$. In every proper $k$-coloring of $F$, this clique uses $k-1$ distinct colors. Thus $u$ and $v$ have the same color in every such coloring. If $w$ is a neighbor of $u$ in $F$, then $w$ and $v$ have different colors in every proper $k$-coloring of $F$. By Lemma~\ref{lem:closure}, $F$ is its own $k$-hull, so $wv\in E(F)$. By symmetry, $u$ and $v$ are twins in $F$, contrary to the choice of $F^*$.
+\end{proof}
+
+We use the following theorem of Pr\"omel and Steger \cite{PS}. If a fixed graph $H$ has chromatic number $r+1\ge3$ and has an edge $e$ with $\chi(H-e)=r$, then almost every graph on $[n]$ containing no copy of $H$ is $r$-colorable. Here copies need not be induced.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hulls}]
+Put $r=k-1$ and $H=K_{k+1}-e$. This graph has chromatic number $k$, and deleting an edge disjoint from $e$ reduces its chromatic number to $k-1$, since the two missing edges form two color classes and the remaining vertices can each be given a separate color. A clique of order $k-1$ remains. Thus if $f_s$ denotes the number of $H$-free graphs on $[s]$, then
+\[
+ f_s=(1+o(1))b_{s,r}.
+\]
+In particular, there is a constant $C$ such that $f_s\le Cb_{s,r}$ for all $s\ge1$.
+
+Let $S(n,s)$ be the Stirling number of the second kind. To specify a $k$-hull $F$, we can give its partition into twin classes, order these classes by their least elements, and give the graph $F^*$ on the resulting ordered set. By Lemmas~\ref{lem:closure} and \ref{lem:twins},
+\begin{equation}\label{eq:sandwich}
+ b_{n,r}\le h_{n,k}\le f_n+\sum_{s=1}^{n-1} S(n,s)f_s.
+\end{equation}
+
+To estimate the sum, choose for each $r$-colorable graph on $[s]$ one proper coloring with $r$ available colors. One of its color classes, possibly empty, has size at most $s/r$. Put a new vertex in that class and join it to any subset of the other vertices outside the class. The resulting graphs are $r$-colorable, and the original graph is recovered by deleting the new vertex. Hence, with $\alpha=1-1/r$,
+\[
+ b_{s+1,r}\ge 2^{\alpha s} b_{s,r}.
+\]
+Also $S(n,n-t)\le n^{2t}$, since a partition into $n-t$ classes can be obtained by $t$ successive mergers of two classes. For $1\le t<n$, we have $\sum_{i=n-t}^{n-1}i=t(2n-t-1)/2\ge tn/2$. Consequently,
+\[
+ \sum_{s=1}^{n-1} S(n,s)f_s
+ \le Cb_{n,r}\sum_{t=1}^{n-1}\bigl(n^2 2^{-\alpha n/2}\bigr)^t
+ =o(b_{n,r}).
+\]
+Together with \eqref{eq:sandwich}, this proves the asymptotic formula.
+
+We now count the operations needed for \eqref{eq:product}. Taking arbitrary subgraphs of a balanced complete $r$-partite graph gives $b_{n,r}\ge2^{\alpha n^2/2-O_r(1)}$. Conversely, there are at most $r^n$ choices of a coloring and at most $\alpha n^2/2$ pairs with different colors in any one coloring. Thus $b_{n,r}=2^{(\alpha+o(1))\binom n2}$.
+
+Multiply the factors one at a time, combining equal basis elements after each multiplication. By Lemma~\ref{lem:closure}, at most $1+h_{n,k}$ basis elements occur at any time. A multiplication by the factor indexed by $\pi$ retains each old term and adds one term with index $F\cap K_\pi$, whose coefficient is multiplied by $y_{|\pi|}-1$. We store the edge sets as binary strings of length $\binom n2$. Grouping equal strings by sorting requires only a polynomial factor in $n$ per term, since the logarithm of the number of strings is at most $\binom n2$.
+
+There are at most $k^n$ factors. Each coefficient polynomial has degree at most $k^n$ in each variable, so it has $2^{O_k(n)}$ possible monomials. The sum of the absolute values of the integer coefficients over all terms is at most $3^{k^n}$, since each multiplication increases this sum by a factor of at most three. Thus each integer requires only $O(k^n)$ bits. The orbit products in Theorem~\ref{thm:formula} have degree at most $\binom n2$ and coefficients at most $2^{\binom n2}$. Summing over the $n!$ permutations and dividing by $n!$ leaves the total running time at most
+\[
+ (1+h_{n,k})2^{O_k(n\log n)}
+ =2^{(1-1/(k-1)+o(1))\binom n2}.
+\]
+\end{proof}
+
+For $k=2$ the intersections have an elementary description. A connected bipartite graph with an edge has a unique bipartition up to interchange. The two sides of different components can be interchanged independently. Thus a $2$-hull consists of isolated vertices and complete bipartite components. Conversely, every such graph is its own $2$-hull. In particular, with $h_{0,2}=1$,
+\[
+ \sum_{n\ge0} h_{n,2}\frac{z^n}{n!}
+ =\exp\left(z+\frac{(e^z-1)^2}{2}\right),
+\]
+since a nontrivial component is an unordered pair of nonempty sets.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{F}
+S. R. Finch, \emph{Mathematical Constants II}, Cambridge University Press, Cambridge, 2019.
+
+\bibitem{GS}
+J. Goedgebeur and O. Schaudt, Exhaustive generation of $k$-critical $\mathcal H$-free graphs, \emph{J. Graph Theory} \textbf{87} (2018), 188--207.
+
+\bibitem{H}
+F. Harary, Unsolved problems in the enumeration of graphs, \emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} \textbf{5} (1960), 63--95.
+
+\bibitem{K}
+D. A. Klarner, The number of $k$-coloured graphs, \emph{Canad. J. Math.} \textbf{20} (1968), 1344--1352.
+
+\bibitem{PS}
+H. J. Pr\"omel and A. Steger, The asymptotic number of graphs not containing a fixed color-critical subgraph, \emph{Combinatorica} \textbf{12} (1992), 463--473.
+\end{thebibliography}
+\end{document}

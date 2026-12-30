@@ -1,0 +1,330 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\hypersetup{pdftitle={Indecomposable Two-Terminal Series-Parallel Networks}}
+\begin{document}
+\paperheading{Indecomposable Two-Terminal Series-Parallel Networks}
+
+\paperabstract{For two-terminal series-parallel networks $A$ and $B$, let $A(B)$ be obtained by replacing each edge of $A$ with a copy of $B$. In 1960, Harary asked for the number of networks indecomposable under this operation. We determine the counting polynomial by the numbers of vertices and edges. In particular, if $p<q$ are primes and $a_m$ denotes the number of networks with $m$ edges, then exactly $2a_pa_q-a_{\lfloor q/p\rfloor}-1$ networks with $pq$ edges are decomposable. The proof uses the fact that a network has at most one indecomposable right factor other than a path or a set of parallel edges.}{series-parallel network, substitution, ordinal product, enumeration}
+
+\section{Introduction}
+
+A two-terminal network is a connected multigraph with two distinct vertices specified as its first and second terminals. An isomorphism preserves each terminal. The \emph{series connection} of two networks identifies the second terminal of the first with the first terminal of the second. The other two terminals are retained in this order. The \emph{parallel connection} identifies their first terminals and their second terminals, respectively. A network is \emph{series-parallel} if it can be obtained from single edges by these two operations. All networks considered below are two-terminal series-parallel networks.
+
+Every edge of a network lies on a simple path from the first terminal to the second, and all such paths containing the edge traverse it in the same direction. Both statements follow by induction on the two operations. For networks $A,B$, let $A(B)$ be obtained by replacing each edge of $A$ by a copy of $B$, with the terminals of the copy in the direction of the edge. This composition is associative, with the one-edge network $E$ as its identity. A network with at least two edges is \emph{decomposable} if it is of the form $A(B)$ with both factors having at least two edges, and \emph{indecomposable} otherwise.
+
+Harary \cite[Problem 20, pp.~75--76]{H} asked for the number of indecomposable networks. We use the composition in his definition, in which the \emph{same} network replaces \emph{every} edge. In accordance with the counting convention in \cite[p.~69]{H}, we give the answer by both the number of vertices and the number of edges. If only the number $n\ge2$ of vertices is fixed, there are infinitely many indecomposable networks. Indeed, for each prime $p>n-1$, take a path of length $n-1$ and add $p-n+1$ edges in parallel between its terminals. The number of edges is multiplicative under composition, so each of these networks is indecomposable.
+
+Write $e(A)$ for the number of edges of $A$ and $v(A)$ for the number of its internal vertices, that is, the vertices other than the terminals. Then
+\begin{equation}\label{eq:size}
+ e(A(B))=e(A)e(B),\qquad v(A(B))=v(A)+e(A)v(B).
+\end{equation}
+For $m\ge1$ put
+\[
+ A_m(y)=\sum_{e(A)=m}y^{v(A)},\qquad
+ I_m(y)=\sum_{\substack{e(A)=m\\ A\text{ indecomposable}}}y^{v(A)},
+\]
+where isomorphic networks are counted once. For convenience set $A_0(y)=I_1(y)=1$, with the latter counting the identity separately. The ordinary counts $a_m=A_m(1)$ are also the numbers of series-parallel posets on $m$ elements \cite{St}. In the reduced tree of a network, one replaces series connections by ordinal sums and parallel connections by disjoint unions. Composition then corresponds to the ordinal product of the resulting posets. Factorization under ordinal multiplication was studied in a more general setting by Chang \cite{C}. We give a direct argument for the factor properties used in the enumeration.
+
+Let $S_d$ be the path of length $d$, with its ends as terminals, and let $P_d$ be the network of $d$ parallel edges. A network $B$ is a \emph{right factor} of $T$ if $T=A(B)$ for some $A$, possibly $E$. We use the following result.
+
+\begin{theorem}\label{thm:right}
+For a fixed network $T$ and a positive integer $b$, there is at most one ordered pair $(A,B)$ with $T=A(B)$ and $e(B)=b$. If $B,D$ are indecomposable right factors of $T$ with $2\le e(B)<e(D)$, then either both are paths or $B$ consists of parallel edges.
+\end{theorem}
+
+Different factorizations do occur. For example, let $D$ be the parallel connection of $E$ and the series connection of two copies of $P_2$. Then $P_2(D)$ also has $P_2$ as a right factor, since every edge multiplicity is even. Thus the two distinct indecomposable networks $D$ and $P_2$ are right factors of the same network.
+
+The counting formula for arbitrary $m$ is given in Theorem~\ref{thm:count} and uses polynomially many arithmetic operations. We state the answer for products of two primes here.
+
+\begin{theorem}\label{thm:primes}
+If $p<q$ are primes, then
+\[
+ I_{pq}(y)=A_{pq}(y)-A_p(y)A_q(y^p)-A_q(y)A_p(y^q)
+             + A_{\lfloor q/p\rfloor}(y^p)+y^{pq-1}.
+\]
+For every prime $p$, we have $I_{p^2}(y)=A_{p^2}(y)-A_p(y)A_p(y^p)$.
+\end{theorem}
+
+In particular, there are $2a_pa_q-a_{\lfloor q/p\rfloor}-1$ decomposable networks with $pq$ edges. More generally, for a fixed prime $p$ and $m$ tending to infinity through integers with least prime factor $p$, we prove that their number is asymptotic to $2a_pa_{m/p}$.
+
+\section{Right factors}
+
+A reduced tree has leaves representing single edges. Each internal vertex has at least two children and is labeled $S$ or $P$ according to the operation it represents. At an $S$-vertex the children are ordered, and at a $P$-vertex they form a multiset. No internal vertex has a child with the same label. Such a tree is obtained by combining consecutive occurrences of the same operation.
+
+The reduced tree is unique. Indeed, at a series connection the internal vertices common to all terminal paths are precisely the junctions of the series factors in the reduced tree. A parallel factor contributes no further common vertex, since a path can be taken through a different branch. The common vertices occur in a fixed order, and the edges between successive junctions, including the two terminals as the first and last junctions, determine the factors. If there is no common internal vertex and the network is not $E$, the root is labeled $P$. Each edge between the terminals is a separate child. The other children correspond to the components left by deleting the two terminals, since each series factor remains connected on its internal vertices. Applying the same argument to the children proves uniqueness.
+
+The definition of composition in \cite{H} only requires the outer network to be series-parallel. If the result is series-parallel, the inner network is necessarily series-parallel as well. In fact, orienting a series-parallel network as above, any nonempty union of directed paths from a fixed vertex $u$ to a fixed vertex $v\ne u$ is series-parallel with terminals $u,v$. This follows by induction on the reduced tree. At a series connection the paths pass through the same consecutive factors, and their unions in these factors are joined in series. At a parallel connection they lie in one branch unless $u,v$ are the two terminals, in which case the nonempty unions in the branches are joined in parallel. Every edge in a copy of the inner network is covered by a terminal path of the whole network. Such a path traverses the copy from one terminal to the other, and its projection to the outer network fixes the order of these two terminals. The assertion follows.
+
+For a node of a reduced tree, its \emph{size} is the number of leaves below it. To construct the reduced tree of $A(B)$, replace each leaf of the tree of $A$ with the tree of $B$. If the root of a copy has the same label as its parent, replace this root by its children, keeping their order for a series connection. No further reduction is needed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:right}]
+There is nothing to prove for $b=1$. Suppose $T=A(B)$ and $e(B)=b\ge2$. Every internal node of the tree of $A$ gives a node of size at least $2b$ in the reduced tree of $T$. The retained roots of copies of $B$ have size $b$, and the proper descendants of these roots, including those from copies whose roots were removed, have size less than $b$. Consequently, every node of size greater than $b$ represents a network of the form $A'(B)$.
+
+Take a node of size at least $b$ all of whose children have size less than $b$. If its size is $b$, it represents $B$. Otherwise it represents a series or parallel connection of $t$ copies of $B$, where $t$ is its size divided by $b$, and its label agrees with that of the root of $B$. In the series case, the initial segment of children of total size $b$ gives the children of the root of $B$. In the parallel case, divide every child multiplicity by $t$. Thus $B$ is uniquely determined.
+
+We can now recover $A$. Each node of size $b$ is replaced by a leaf. At a node of size greater than $b$, children of size less than $b$ come only from copies of $B$ whose roots were removed. At an $S$-node each maximal consecutive run of these children is partitioned into consecutive groups of total size $b$, each of which gives one leaf. At a $P$-node their total size divided by $b$ gives the number of leaves to restore. This determines the entire tree of $A$.
+
+Now suppose $B,D$ are indecomposable right factors of $T$, where $2\le b=e(B)<d=e(D)$. Choose a node $z$ of size at least $d$ all of whose children have size less than $d$. If $z$ has size $d$, it represents $D$ and also has $B$ as a proper right factor, a contradiction. Hence $z$ represents $t\ge2$ copies of $D$ combined under the same operation as the root of $D$.
+
+Call a child of $z$ small in this proof if its size is less than $b$. All other children represent networks having $B$ as a right factor. If no child is small, then $D$ also has $B$ as a right factor, since substitution distributes over both operations. Thus there is a small child, and the root of $B$ has the same label as $z$. Write $L_B,L_D$ for the lists or multisets of children of the roots of $B,D$, respectively.
+
+Suppose first that $z$ has label $S$. Its list of children is the concatenation of $t$ copies of $L_D$. Every maximal run of small children is a concatenation of copies of $L_B$. If $L_D$ has a child of size at least $b$, then this also holds for each maximal run within $L_D$. Indeed, every interior run is intact, and the initial and final runs can be read at the two ends of the list at $z$. Replacing each copy of $L_B$ by one leaf and factoring $B$ from each remaining child would give a proper factorization of $D$.
+
+It follows that all children are small. Thus $L_D^t=L_B^u$ for some positive integer $u$, where powers denote concatenation. The two lists are powers of a common list. To see this, consider their common power cyclically. It is invariant under shifts by both list lengths and hence by their greatest common divisor. The initial segment of this latter length gives the common list. Since $d>b$, $L_D$ contains at least two repetitions. If the common list represents a network with more than one edge, $D$ is a nontrivial series composition of copies of that network, a contradiction. Hence the common list consists of a single leaf and both networks are paths.
+
+Suppose next that $z$ has label $P$. Let $L$ be the submultiset of small children in $L_D$. The small children of $z$ give $tL=uL_B$ for some positive integer $u$. If the multiplicities in $L_B$ have greatest common divisor one, then $u/t$ is an integer. We could then factor $B$ from $D$ by grouping the small children in copies of $L_B$ and factoring $B$ from the remaining children. Otherwise, dividing all multiplicities in $L_B$ by their greatest common divisor $g>1$ gives a network $B'$ such that $B=P_g(B')$. By indecomposability $B'=E$. Thus $B=P_g$.
+\end{proof}
+
+\section{The counting formula}
+
+For a network $T$, write $r(T)$ for the multiplicity of the edge between its terminals, taking $r(T)=0$ when there is no such edge. Let $p(T)$ be the greatest common divisor of the positive edge multiplicities in $T$, and let $q(T)$ be the corresponding greatest common divisor after all edges between the terminals have been deleted. The greatest common divisor of the empty collection is taken to be zero. Thus
+\[
+ p(T)=\gcd(r(T),q(T)).
+\]
+Let $s(T)$ be the greatest common divisor of the lengths of the maximal paths obtained by continuing through internal vertices of degree two, with the terminals always regarded as ends. These paths partition the edge set. Indeed, in the orientation defined above each internal vertex of degree two has one incoming edge and one outgoing edge, and the orientation is acyclic.
+
+\begin{lemma}\label{lem:pure}
+For $d\ge2$, the network $P_d$ is a right factor of $T$ if and only if $d\mid p(T)$, and $S_d$ is a right factor if and only if $d\mid s(T)$. Moreover, $p(T)$ and $s(T)$ cannot both exceed one.
+\end{lemma}
+
+\begin{proof}
+Replacing every edge by $P_d$ multiplies all edge multiplicities by $d$. Conversely, when all multiplicities are divisible by $d$, replace each group of $d$ parallel edges by one edge. This preserves the series-parallel property. In the reduced tree, parallel edges are leaves at the same $P$-node, and a node with just one child after the replacement can be suppressed.
+
+Replacing each edge by $S_d$ multiplies the indicated path lengths by $d$. Conversely, whenever all these lengths are divisible by $d$, each path can be shortened in consecutive groups of $d$ edges. In the reduced tree a junction of degree two occurs precisely between consecutive leaf children of an $S$-node, since a parallel child has degree at least two at either terminal. Thus shortening the paths again gives a series-parallel network. Finally, any substitution by $S_d$ with $d\ge2$ gives a simple graph.
+\end{proof}
+
+Call a network \emph{mixed} if it is neither a path nor a set of parallel edges. We next show why $p(T)$ alone is insufficient for counting right factors.
+
+\begin{lemma}\label{lem:gcd}
+Let $B$ be mixed and indecomposable. Then for every network $A$,
+\[
+ p(A(B))=\gcd(p(A),q(B)),\qquad
+ q(A(B))=\gcd(q(A),q(B)),\qquad s(A(B))=1.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:pure}, $p(B)=1$, so $\gcd(r(B),q(B))=1$. Every edge of a copy of $B$ other than an edge between its terminals has an internal end belonging only to this copy. These edges therefore contribute $q(B)$ to both greatest common divisors. Between two vertices of $A$ joined by $j$ edges, there are $jr(B)$ edges in $A(B)$. This gives
+\[
+ p(A(B))=\gcd(r(B)p(A),q(B)),\qquad
+ q(A(B))=\gcd(r(B)q(A),q(B)),
+\]
+which proves the first two equalities. If $s(A(B))>1$, choose a prime $d$ dividing it. Then $S_d$ is an indecomposable right factor in addition to $B$, contradicting Theorem~\ref{thm:right}.
+\end{proof}
+
+We first specify the polynomials used in the formula. Given $m$, all of them can be calculated up to index $m$ by finite sums and products. Let $C(z,y)$ and $D(z,y)$ count the networks whose reduced tree has root $S$ and $P$, respectively, where $z$ counts edges and $y$ counts internal vertices. Then
+\begin{align}
+ C(z,y)&=\frac{y(z+D(z,y))^2}{1-y(z+D(z,y))},\label{eq:series}\\
+ D(z,y)&=\exp\left(\sum_{j\ge1}\frac{z^j+C(z^j,y^j)}{j}\right)-1-z-C(z,y),\label{eq:parallel}\\
+ A_m(y)&=[z^m]\bigl(1+z+C(z,y)+D(z,y)\bigr).\label{eq:all}
+\end{align}
+Indeed, an ordered sequence of $t\ge2$ series factors adds $t-1$ internal vertices. A parallel connection is a multiset of at least two factors, and no internal vertices are added. The multiset formula follows by taking a factor $(1-z^i y^\ell)^{-1}$ for each possible child with $i$ edges and $\ell$ internal vertices, and expanding the logarithm of the product. The empty multiset and singletons are then deleted. Starting with $C=D=0$, $m$ successive substitutions in \eqref{eq:series} and \eqref{eq:parallel}, truncated after $z^m$, suffice for \eqref{eq:all}, since a reduced tree with $m$ leaves has height less than $m$.
+
+Let $\mu$ denote the M\"obius function. For $j,g\ge1$, define
+\begin{equation}\label{eq:free}
+ H_{j,g}(y)=\sum_{d:\,gd\mid j}\mu(d)
+       \bigl(A_{j/(gd)}(y)-A_{j/(gd)-1}(y)\bigr).
+\end{equation}
+The polynomial $A_j-A_{j-1}$ counts networks with no edge between the terminals. For $j\ge2$, deleting a terminal edge gives a bijection from networks with at least one such edge to all networks on $j-1$ edges, with inverse given by adjoining an edge in parallel. For $j=1$, the difference is zero as required. By Lemma~\ref{lem:pure}, dividing all multiplicities by $d$ preserves the absence of terminal edges and the number of internal vertices. M\"obius inversion now shows that $H_{j,g}$ counts networks with $j$ edges, no terminal edge and $p=g$.
+
+Write $B_{m,d,g}(y)$ for the counting polynomial of networks $T$ with $m$ edges, $p(T)=d$ and $q(T)=g$. For $g=0$, only $P_m$ is possible, so $B_{m,m,0}=1$ and $B_{m,d,0}=0$ for $d\ne m$. For $g\ge1$,
+\begin{equation}\label{eq:marked}
+ B_{m,d,g}(y)=\sum_{\substack{0\le r<m\\ \gcd(r,g)=d}}H_{m-r,g}(y).
+\end{equation}
+Indeed, after removing the $r$ terminal edges, the remaining network is counted by $H_{m-r,g}$, and these edges can be restored in only one way.
+
+For $m\ge2$ and $g\ge1$, let
+\begin{equation}\label{eq:U}
+ U_{m,g}(y)=B_{m,1,g}(y)
+   +\mathbf1_{\{g=1\}}\sum_{\substack{d\mid m\\d>1}}\mu(d)y^{m-m/d}A_{m/d}(y).
+\end{equation}
+This counts the mixed networks $T$ with $p(T)=s(T)=1$ and $q(T)=g$. In fact, every network with $d\mid s(T)$ for $d>1$ is obtained by replacing the edges of a network with $m/d$ edges by paths of length $d$. This adds $m-m/d$ internal vertices, leaves no terminal edges and gives $p(T)=q(T)=1$. Hence the sum in \eqref{eq:U} removes precisely those networks with $s(T)>1$ by M\"obius inversion. The conditions $p(T)=s(T)=1$ exclude both $P_m$ and $S_m$.
+
+\begin{theorem}\label{thm:count}
+Let $J_{m,g}(y)$ count the mixed indecomposable networks $T$ with $m$ edges and $q(T)=g$. For $m\ge2$ and $1\le g\le m$,
+\begin{equation}\label{eq:count}
+ J_{m,g}(y)=U_{m,g}(y)
+ -\sum_{\substack{ab=m\\a,b\ge2}}
+  \ \sum_{\substack{1\le d\le a,\ 0\le f\le a,\ 1\le h\le b\\
+                  \gcd(d,h)=1,\ \gcd(f,h)=g}}
+ B_{a,d,f}(y)J_{b,h}(y^a).
+\end{equation}
+Consequently,
+\[
+ I_m(y)=\sum_{g=1}^m J_{m,g}(y)
+       +\mathbf1_{\{m\text{ is prime}\}}(1+y^{m-1}).
+\]
+In particular, the number of indecomposable networks with $n$ vertices and $m$ edges is $[y^{n-2}]I_m(y)$.
+\end{theorem}
+
+\begin{proof}
+Every mixed indecomposable network satisfies $p=s=1$. Suppose a network $T$ counted by $U_{m,g}$ is decomposable. Repeatedly factoring its right factor, we can write $T=A(B)$ where $e(A),e(B)\ge2$ and $B$ is indecomposable. By Lemma~\ref{lem:pure}, $B$ is mixed. By Theorem~\ref{thm:right}, $B$ is the unique mixed indecomposable right factor of $T$, and $A$ is then uniquely determined as well.
+
+Conversely, suppose that $A$ is counted by $B_{a,d,f}$ and $B$ by $J_{b,h}$. By Lemma~\ref{lem:gcd}, $A(B)$ is counted by $U_{m,g}$ precisely when $ab=m$, $\gcd(d,h)=1$ and $\gcd(f,h)=g$. The weight of the pair is $y^{v(A)+av(B)}$ by \eqref{eq:size}. This proves \eqref{eq:count}. Among the paths and the sets of parallel edges, exactly $S_m$ and $P_m$ for prime $m$ are indecomposable, proving the second formula.
+\end{proof}
+
+For a nonrecursive expression, fix $M\ge2$ and let $L$ be the linear operator on arrays indexed by $2\le m\le M$, $1\le g\le m$ given by the double sum in \eqref{eq:count}, with the input array in place of $J$. Then
+\[
+ J=\sum_{i=0}^{\lfloor\log_2 M\rfloor}(-L)^i U,
+\]
+since every occurrence of $J_{b,h}$ on the right of \eqref{eq:count} has $b\le m/2$. Thus the generating polynomial with at most $M$ edges, with $y$ now marking all vertices and with the identity included, is
+\[
+ y^2\left(z+\sum_{m=2}^M z^m\left(
+    \mathbf1_{\{m\text{ is prime}\}}(1+y^{m-1})+
+    \sum_{g=1}^m\sum_{i=0}^{\lfloor\log_2 M\rfloor}
+    \bigl((-L)^iU\bigr)_{m,g}(y)\right)\right).
+\]
+Here $U$ is given by \eqref{eq:free}--\eqref{eq:U} using the $M$-fold iterate of \eqref{eq:series} and \eqref{eq:parallel} at $(0,0)$. All array indices are bounded by $M$, and the polynomials have degree at most $M-1$ in $y$ since a connected network on $m$ edges has at most $m-1$ internal vertices. The formulas thus require only polynomially many arithmetic operations.
+
+For the first few values we obtain
+\[
+\begin{array}{c|rrrrrrrrr}
+m&2&3&4&5&6&7&8&9&10\\ \hline
+A_m(1)&2&5&15&48&167&602&2256&8660&33958\\
+I_m(1)&2&5&11&48&149&602&2204&8635&33769
+\end{array}
+\]
+For example, $I_6(y)=11y+55y^2+65y^3+18y^4$.
+
+\subsection{Networks without parallel edges}
+
+For completeness we give the finite answer by the number of vertices alone when the network being counted is required to be simple. We keep the definition of composition unchanged. In particular, the outer factor is allowed to have parallel edges.
+
+Let $C^*(z,y)$ and $D^*(z,y)$ count simple networks with root $S$ and $P$, respectively, and put
+\[
+ R(z,y)=\exp\left(\sum_{j\ge1}\frac{C^*(z^j,y^j)}{j}\right).
+\]
+In a parallel connection at most one child can be a single edge. No other child has an edge between its terminals, and their internal vertices are disjoint. Consequently,
+\[
+ C^*=\frac{y(z+D^*)^2}{1-y(z+D^*)},\qquad
+ D^*=(1+z)R-1-z-C^*.
+\]
+For $i=0,1$ and $m\ge1$ set $F_{m,i}(y)=[z^{m-i}]R(z,y)$. This counts the simple networks $T$ with $m$ edges and $r(T)=i$, since a multiset consisting of just one series factor represents the factor itself.
+
+\begin{corollary}\label{cor:simple}
+Let $J^*_{m,i}(y)$ count the simple mixed indecomposable networks $T$ with $m\ge2$ edges and $r(T)=i$. Then
+\begin{align*}
+ J^*_{m,0}(y)&=F_{m,0}(y)+\sum_{\substack{d\mid m\\d>1}}\mu(d)y^{m-m/d}A_{m/d}(y)\\
+ &\quad-\sum_{\substack{ab=m\\ a,b\ge2}}
+ \bigl(A_a(y)J^*_{b,0}(y^a)+F_{a,0}(y)J^*_{b,1}(y^a)\bigr),\\
+ J^*_{m,1}(y)&=F_{m,1}(y)-
+ \sum_{\substack{ab=m\\ a,b\ge2}} F_{a,1}(y)J^*_{b,1}(y^a).
+\end{align*}
+For $n\ge3$ the number of simple indecomposable networks with $n$ vertices is
+\[
+ \mathbf1_{\{n-1\text{ is prime}\}}+
+ [y^{n-2}]\sum_{m=n-1}^{\binom n2}\bigl(J^*_{m,0}(y)+J^*_{m,1}(y)\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Any factorization $T=A(B)$ of a simple network has $B$ simple. If $r(B)=0$, then every edge of each copy has an internal end, so every choice of $A$ gives a simple network with $r(T)=0$. This includes $B=S_d$ for $d\ge2$. The M\"obius sum therefore removes precisely the networks with a nontrivial path as a right factor, as in \eqref{eq:U}. If $r(B)=1$, then $T$ is simple precisely when $A$ is simple, and in this case $r(T)=r(A)$. Applying Theorem~\ref{thm:right} to the remaining decomposable networks gives the two recurrences. The only simple networks with at least two edges excluded by the mixed condition are paths. The path on $n$ vertices is indecomposable precisely when $n-1$ is prime.
+\end{proof}
+
+For $n=3,4,\ldots,8$, the numbers in Corollary~\ref{cor:simple} are $2,7,35,200,1205,7551$, respectively.
+
+\section{Products of two primes and the asymptotic number of decomposable networks}
+
+\begin{proof}[Proof of Theorem~\ref{thm:primes}]
+For $m=p^2$ the only possible sizes of the two nontrivial factors are $p,p$. By Theorem~\ref{thm:right}, distinct pairs give distinct networks. The formula now follows from \eqref{eq:size}.
+
+Suppose $m=pq$ with $p<q$ prime. The networks admitting right factors with $q$ edges have counting polynomial $A_p(y)A_q(y^p)$, and those admitting right factors with $p$ edges have counting polynomial $A_q(y)A_p(y^q)$. It remains to count those admitting both.
+
+Let $T=A(B)$ with $e(A)=p$ and $e(B)=q$, and suppose $T$ also has a right factor $D$ with $p$ edges. Both $B$ and $D$ are indecomposable. If $D=S_p$, then $B=S_q$ by Theorem~\ref{thm:right}. Now $p\mid s(T)=qs(A)$, so $p\mid s(A)$ and $A=S_p$. This gives the path $S_{pq}$.
+
+In all other cases Theorem~\ref{thm:right} gives $D=P_p$. In particular, $p\mid p(T)$ by Lemma~\ref{lem:pure}, so $B$ cannot be $S_q$. If $B=P_q$, then $p(T)=qp(A)$ and $A=P_p$, giving $P_{pq}$. If $B$ is mixed, then $p(T)=\gcd(p(A),q(B))$ by Lemma~\ref{lem:gcd}. Hence $A=P_p$ and $p\mid q(B)$. Conversely, these conditions suffice.
+
+For such a mixed $B$, write $q-r(B)=pj$. Then $1\le j\le\lfloor q/p\rfloor$ and $r(B)>0$. Deleting the terminal edges and dividing the remaining multiplicities by $p$ gives a network with $j$ edges and no edge between the terminals. Conversely, from any such network we recover $B$ by multiplying the multiplicities by $p$ and adding $q-pj$ terminal edges. This gives a mixed network, necessarily indecomposable since $q$ is prime. The number of internal vertices is unchanged, and $P_p(B)$ has $pv(B)$ internal vertices. Counting also $S_{pq}$ and $P_{pq}$, we obtain
+\[
+ y^{pq-1}+1+\sum_{j=1}^{\lfloor q/p\rfloor}
+    \bigl(A_j(y^p)-A_{j-1}(y^p)\bigr)
+   =y^{pq-1}+A_{\lfloor q/p\rfloor}(y^p).
+\]
+The result follows by inclusion-exclusion.
+\end{proof}
+
+Let $d_m=a_m-I_m(1)$ and $\lambda=\sup_{j\ge1} a_j^{1/j}$. We conclude by estimating $d_m$.
+
+\begin{theorem}\label{thm:asym}
+We have $1<\lambda<\infty$ and
+\[
+ \limsup_{m\to\infty}\left(\frac{d_m}{a_m}\right)^{1/m}
+       =\frac{1}{\sqrt{\lambda}}.
+\]
+For any fixed prime $p$, as $m$ tends to infinity through integers with least prime factor $p$,
+\[
+ d_m=2a_pa_{m/p}+O_p\bigl(m\lambda^{m/(p+1)}\bigr)
+      \sim 2a_pa_{m/p}.
+\]
+\end{theorem}
+
+\begin{proof}
+Joining networks with $j$ and $k$ edges in series gives an injection when $j,k$ are fixed. Indeed, the factors can be recovered by splitting the list of children of the root at the unique prefix of total size $j$. Hence $a_{j+k}\ge a_ja_k$. Also $a_m\le8^{m-1}$, since a network can be described by a plane full binary tree with $m$ leaves and one of two labels at each internal node. There are at most $4^{m-1}$ such trees before labeling. By the superadditivity of $\log a_m$, we have $a_m^{1/m}\to\lambda$, where $\sqrt{2}\le\lambda\le8$ since $a_2=2$. As $a+b\le m/2+2$ whenever $ab=m$ and $a,b\ge2$,
+\begin{equation}\label{eq:upper}
+ d_m\le\sum_{\substack{ab=m\\a,b\ge2}}a_a a_b\le m\lambda^{m/2+2}.
+\end{equation}
+
+Write $m=pk$ with $k>p$ and least prime factor of $m$ equal to $p$. Each of the two families obtained from ordered pairs of sizes $(p,k)$ and $(k,p)$ has $a_pa_k$ members by Theorem~\ref{thm:right}. All other pairs have sizes $a,b\ge p+1$, so $(a-p-1)(b-p-1)\ge0$ gives $a+b\le m/(p+1)+p+1$. Together these other pairs contribute at most $m\lambda^{m/(p+1)+p+1}$ networks.
+
+To bound the intersection of the two families, write $T=A(B)$ with $e(A)=p$ and $e(B)=k$. The networks with $B$ decomposable contribute at most $a_p d_k$, and those with $B$ a path or a set of parallel edges contribute at most $2a_p$. If $B$ is mixed and indecomposable, the argument for Theorem~\ref{thm:primes} still gives $A=P_p$ and $p\mid q(B)$. Deleting the terminal edges and dividing the remaining multiplicities by $p$ gives at most $\sum_{1\le j\le k/p}a_j$ possibilities. Thus the intersection has size at most
+\[
+ a_p k\lambda^{k/2+2}+2a_p+k\lambda^{k/p}
+     = O_p\bigl(m\lambda^{m/(p+1)}\bigr),
+\]
+where we used \eqref{eq:upper} and $k/2\le m/(p+1)$. Since $a_k^{1/k}\to\lambda>1$, the error term is $o(a_k)$. This proves the asymptotic formula. Taking $p=2$ gives the required lower bound for the limit superior, and the matching upper bound follows from \eqref{eq:upper}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{C} C.~C. Chang, Ordinal factorization of finite relations, \emph{Trans. Amer. Math. Soc.} \textbf{101} (1961), 259--293.
+\bibitem{H} F. Harary, Unsolved problems in the enumeration of graphs, \emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} \textbf{5} (1960), 63--95.
+\bibitem{St} R.~P. Stanley, Enumeration of posets generated by disjoint unions and ordinal sums, \emph{Proc. Amer. Math. Soc.} \textbf{45} (1974), 295--299.
+\end{thebibliography}
+\end{document}

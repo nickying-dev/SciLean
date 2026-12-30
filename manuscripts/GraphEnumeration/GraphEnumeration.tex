@@ -1,0 +1,340 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdftitle={Enumerating Graphs by Distances, Cycle Lengths and Connectivity},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\vect}{\boldsymbol}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\orb}{\mathcal{O}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cZ}{\mathcal{Z}}
+\begin{document}
+\paperheading{Enumerating Graphs by Distances, Cycle Lengths and Connectivity}
+
+\paperabstract{In 1960, Harary asked for counting series for graphs of given girth and diameter and for graphs of given index and connectivity. We give a common generating function for connected unlabeled graphs by order, size, radius, diameter, girth, circumference, vertex connectivity, edge connectivity and degree sequence. For graphs of order $n$, all coefficients can be computed in $2^{\binom{n}{2}-\Omega(n^2)}$ bit operations. The main observation is that, after the edges within a suitable set of vertices are left undecided, a family of disjoint paths determines the circumference of every completion. The distances and the two connectivities can then be recovered from the degrees and a collection of neighborhood intersections.}{Graph enumeration, diameter, girth, circumference, connectivity}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. In 1960, Harary~\cite[Problems~11 and~12, p.~72]{H60} asked for the enumeration of graphs with given girth and diameter and of graphs with given index and connectivity. He distinguished the lower and upper girths, that is, the lengths of a shortest and a longest cycle, respectively. The index of a connected graph with $n$ vertices and $m$ edges is $m-n+1$. Harary asked for a generating function in which the number of vertices and the number of edges are also prescribed~\cite[p.~69]{H60}. These two problems occur again in~\cite[Table~6.1, Problems~13 and~14]{H64}. In~\cite[Table~15.1]{H69} he also included graphs with given radius and Hamiltonian graphs.
+
+For labeled graphs, F\"uredi and Kim~\cite{FK} obtained asymptotic formulas for the number of graphs of diameter $d$ when $3\le d\le n-c_1\log n$ or $n-c_2\log n<d<n$ for suitable constants $c_1>c_2>0$. We consider the exact enumeration of graphs in which the parameters in Harary's problems are prescribed simultaneously.
+
+For a connected graph $G$, let $r(G),d(G),g(G)$ and $c(G)$ denote its radius, diameter, girth and circumference, respectively. Put $g(G)=c(G)=0$ if $G$ is a tree. Let $\kappa(G)$ and $\lambda(G)$ denote its vertex connectivity and edge connectivity, with $\kappa(K_n)=\lambda(K_n)=n-1$. Write $d_G(v)$ for the degree of $v$ in $G$. For $n\ge 1$, put
+\begin{equation}\label{eq:def}
+ F_n=\sum_{G} x^{|E(G)|} r^{r(G)}d^{d(G)} g^{g(G)}c^{c(G)}
+ k^{\kappa(G)}l^{\lambda(G)}\prod_{v\in V(G)}y_{d_G(v)},
+\end{equation}
+where the sum is over all connected unlabeled graphs of order $n$. Thus $\sum_{n\ge1}F_n z^n$ gives the required counting series by specializing the variables. In particular, for $n\ge3$, taking the coefficient of $c^n$ gives the polynomial for Hamiltonian graphs of order $n$.
+
+\begin{theorem}\label{thm:main}
+The polynomial $F_n$ is given by the constant term formula~\eqref{eq:master}. There is an absolute constant $\varepsilon>0$ such that all its coefficients can be computed in $2^{\binom n2-\varepsilon n^2+O(n\log n)}$ bit operations. The same assertion holds for labeled graphs.
+\end{theorem}
+
+The formula uses only products over paths, cycles and cuts of the complete graph, together with the action of permutations on pairs. To evaluate it, we first decide all edges except those within a set $U$ of about $n/32$ vertices. With few exceptions, we can then find a set $Z$ much smaller than $U$ such that every two vertices outside $Z$ have many common neighbors. We show that the maximum number of vertices of $Z$ covered by an appropriate family of paths determines the circumference. We also show that if a minimum vertex cut separates two sets and the smaller set contains a vertex outside $Z$, then either the cut has size equal to the minimum degree or this vertex has almost the same neighbors as some vertex of $Z$. This allows us to count many completions by one product over edge orbits.
+
+\section{A constant term formula}\label{sec:formula}
+
+Let $V=[n]$ and $E=\binom V2$. Associate a variable $t_e$ with each $e\in E$. We use polynomials which take values in $\{0,1\}$ whenever all $t_e$ belong to $\{0,1\}$. For such polynomials put
+\[
+ \bigwedge_i P_i=\prod_i P_i,\qquad
+ \bigvee_i P_i=1-\prod_i(1-P_i).
+\]
+Thus these operations give conjunction and disjunction, respectively, on every zero-one assignment. An empty product is one. For $a_1,\ldots,a_j\in\{0,1\}$ with $a_1\ge\cdots\ge a_j$, we have
+\[
+ B(w;a_1,\ldots,a_j):=1+(w-1)\sum_{i=1}^j w^{i-1}a_i=w^{a_1+\cdots+a_j}.
+\]
+We will use $B$ with the indicators that a parameter is at least $i$.
+
+For distinct $u,v$ in $S\subseteq V$, let $P_i(S;u,v)$ be the disjunction of $\prod_{e\in E(Q)}t_e$ over all simple $u,v$-paths $Q$ in the complete graph on $S$ of length at most $i$. Set $P_i(S;u,u)=1$. Put
+\[
+ A_i(S)=\bigwedge_{u,v\in S}P_i(S;u,v),\qquad
+ R_i=\bigvee_{u\in V}\bigwedge_{v\in V}P_i(V;u,v).
+\]
+On a connected graph, $1-A_{i-1}(V)$ and $1-R_{i-1}$ indicate that its diameter and radius, respectively, are at least $i$.
+
+For $3\le j\le n$, let $C_j$ be the disjunction of $\prod_{e\in E(Q)}t_e$ over all cycles $Q$ of length $j$ in the complete graph on $V$. For $1\le i\le n$, put
+\[
+ M_i=\bigvee_{j\ge i}C_j,\qquad
+ L_i=M_1\prod_{j<i}(1-C_j),
+\]
+where only $3\le j\le n$ are used. Then $M_i$ and $L_i$ indicate that the circumference and girth, respectively, are at least $i$, including our convention for trees.
+
+For a set $T\subseteq E$, put $D_T(w)=\prod_{e\in T}(1-t_e+t_e w)$. Write $\partial S$ for the set of pairs with exactly one end in $S$. For $1\le i\le n-1$, put
+\[
+ K_i=\bigwedge_{|S|<i} A_{n-1}(V\setminus S),\qquad
+ E_i=\bigwedge_{\varnothing\ne S\subsetneq V}\ \sum_{j\ge i}[w^j]D_{\partial S}(w).
+\]
+Indeed, $K_i$ tests whether deleting fewer than $i$ vertices leaves a connected graph. Since $D_T(w)$ records the number of present edges in $T$, the second expression tests whether every nontrivial edge cut has size at least $i$.
+
+Using the notation $(a_i)_{i=1}^b$ for a list of arguments of $B$, define
+\begin{align*}
+ P(\vect t)={}& A_{n-1}(V)D_E(x)
+ \prod_{v\in V}\left(\sum_{j=0}^{n-1}y_j[w^j]D_{\partial\{v\}}(w)\right)\\
+ &{}\cdot B(r;(1-R_{i-1})_{i=1}^{n-1})B(d;(1-A_{i-1}(V))_{i=1}^{n-1})\\
+ &{}\cdot B(g;(L_i)_{i=1}^n) B(c;(M_i)_{i=1}^n)
+ B(k;(K_i)_{i=1}^{n-1}) B(l;(E_i)_{i=1}^{n-1}).
+\end{align*}
+Thus $P$ gives the summand in~\eqref{eq:def} on each connected graph and zero on each disconnected graph.
+
+For a permutation $\pi$ of $V$, let $\orb_\pi$ be the family of its orbits on $E$. Let $P_\pi$ be obtained from $P$ by replacing $t_e$ by $t_O$ whenever $e\in O\in\orb_\pi$. Then
+\begin{equation}\label{eq:master}
+ \boxed{\displaystyle
+ F_n=\frac{1}{n!}\sum_{\pi\in S_n}
+ \CT_{\vect t}\left(
+ P_\pi(\vect t)\prod_{O\in\orb_\pi}
+ \left(1+\frac{1}{1-t_O^{-1}}\right)\right).}
+\end{equation}
+Here $\CT$ denotes the constant term in all the variables $t_O$, and the factors are expanded in nonpositive powers of $t_O$. To prove the formula, observe that for every polynomial $f$,
+\[
+ \CT_t\, f(t)\left(1+\frac{1}{1-t^{-1}}\right)=f(0)+f(1).
+\]
+It follows that the term of $\pi$ before division by $n!$ counts precisely the labeled graphs fixed by $\pi$, with their weights. The formula follows from Burnside's lemma. The term of the identity permutation alone gives the polynomial for labeled graphs.
+
+\section{Completions of a graph}\label{sec:completions}
+
+Let $V=C\cup Z$ be a partition and let $W\subseteq C$. Suppose that $H$ is a graph on $V$ with no edges in $W$. By a \emph{completion} we mean a graph $G$ obtained by adding to $H$ any subset of $\binom W2$. Thus all edges incident with $Z$ have been decided. Write $N_H(v)$ for the neighborhood of $v$ and $\alpha(H)$ for the independence number of $H$. In this section we assume that $|C|\ge 2$ and
+\begin{equation}\label{eq:common}
+ |N_H(x)\cap N_H(y)\cap C|>\alpha(H[C])+4|Z|
+ \qquad\text{for distinct }x,y\in C.
+\end{equation}
+In particular, $|C|\ge 4|Z|+4$.
+
+\begin{lemma}\label{lem:long}
+Let $p$ be the largest number of vertices of $Z$ covered by a family of vertex-disjoint paths in $H$ such that every path has both ends in $C$ and every edge has an end in $Z$. The empty family is allowed. Then every completion $G$ has circumference $|C|+p$ and girth three.
+\end{lemma}
+
+\begin{proof}
+The graph $H[C]$ contains a triangle by~\eqref{eq:common}. We claim that after deleting at most $4|Z|$ vertices from $H[C]$, the remaining graph $J$ is Hamiltonian-connected. Indeed, every two distinct vertices of $J$ have at least $\alpha(H[C])+1$ common neighbors in $J$. Consequently, after deleting at most $\alpha(H[C])$ further vertices, every two remaining vertices are joined by a path of length at most two. Hence $\kappa(J)>\alpha(H[C])\ge\alpha(J)$. The claim follows from the theorem of Chv\'atal and Erd\H os~\cite[Theorem~3]{CE}.
+
+Let $Q$ be a cycle of a completion $G$. If every edge of $Q$ has an end in $Z$, then $|V(Q)|\le 2|Z|<|C|$. Otherwise delete from $Q$ the edges with both ends in $C$ and discard isolated vertices. The remaining paths have both ends in $C$ and lie in $H$, since every edge has an end in $Z$. They cover all vertices of $Q$ in $Z$. This gives the upper bound.
+
+If $p=0$, the claim gives a Hamiltonian cycle of $H[C]$ by taking a Hamiltonian path between the ends of an edge. Otherwise choose a family attaining $p$ and discard trivial paths. There are at most $p$ paths and they use at most $2p$ vertices of $C$, since no two successive vertices on a path belong to $C$. Order and orient the paths arbitrarily. Join the last vertex of each path to the first vertex of the next path through an unused common neighbor in $C$. This is possible by~\eqref{eq:common}, since at most $2p$ vertices of $C$ lie on the original paths and fewer than $p$ more have been used. We obtain a path $Q'$ with both ends in $C$ using fewer than $3p$ vertices of $C$. Delete the internal vertices of $Q'$ in $C$ from $H[C]$. By the claim, a Hamiltonian path in the remaining graph between the ends of $Q'$ completes a cycle of length $|C|+p$.
+\end{proof}
+
+\begin{lemma}\label{lem:dist}
+Either every completion is connected or every completion is disconnected. For a connected completion $G$, its radius and diameter are determined by $H$, the degrees in $G$ and the answers to the following $|Z||W|$ questions.
+\begin{equation}\label{eq:questions}
+ N_G(v)\cap N_H(z)\cap W\ne\varnothing
+ \qquad (v\in W,\ z\in Z).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $H[C]$ is connected, a completion is connected if and only if every component of $H[Z]$ has a neighbor in $C$. Suppose that this holds. Let $d_Z$ and $d_C$ be the distance functions of $H[Z]$ and $G[C]$, respectively, with distance infinity between different components. For $a\in Z$ put $S_a=N_H(a)\cap C$, and for $v\in C$ put
+\[
+ b(a,v)=\min_{u\in S_a}d_C(u,v),
+\]
+where an empty minimum is infinity. If $S_a\ne\varnothing$, then $b(a,v)$ is zero if $v\in S_a$, one if $v\notin S_a$ has a neighbor in $S_a$, and two otherwise, by~\eqref{eq:common}. Only the adjacency test can depend on the undecided edges, and then~\eqref{eq:questions} supplies the missing information.
+
+Every two vertices of $C$ have the same distance in $G$ as in $G[C]$, since this distance is at most two. Thus, for $z,z'\in Z$ and $v\in C$,
+\begin{align*}
+ \operatorname{dist}_G(z,v)
+ &=\min_{a\in Z}\bigl(d_Z(z,a)+1+b(a,v)\bigr),\\
+ \operatorname{dist}_G(z,z')
+ &=\min\left\{d_Z(z,z'),\
+ \min_{\substack{a\in Z\\u\in S_a}}\bigl(\operatorname{dist}_G(z,u)+1+d_Z(a,z')\bigr)\right\}.
+\end{align*}
+The first equality follows by considering the first edge entering $C$, and the second by considering the last edge leaving $C$ on a path that meets $C$. Conversely, each finite term gives a walk of the indicated length.
+
+Finally, the largest distance from $v\in C$ to a vertex in $C$ is one if $d_G(v)-|N_H(v)\cap Z|=|C|-1$, and two otherwise. We have therefore determined all eccentricities, which proves the lemma.
+\end{proof}
+
+For $\varnothing\ne S\subsetneq V$, let $N_H(S)$ be the set of vertices outside $S$ with a neighbor in $S$, and let $e_H(S)$ count the edges of $H$ with exactly one end in $S$. Write $\delta(H)$ for the minimum degree and $H^+$ for the completion obtained by adding all pairs in $W$. Put $D=\delta(H^+)$.
+
+\begin{lemma}\label{lem:cuts}
+Suppose that for every $S\subseteq V$ meeting $W$ with $2\le s=|S|\le n/2$ the following conditions hold.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item\label{it:cut1} Either $|N_H(S)|\ge \min\{D,n-2s+1\}$ or there are $x,y\in S$ such that
+\[
+ |(N_H(x)\mathbin{\triangle}N_H(y))\setminus W|\ge 2s.
+\]
+\item\label{it:cut2} $e_H(S)\ge\min\{D,s-1\}$.
+\end{enumerate}
+For every connected completion $G$ we have
+\begin{align*}
+ \kappa(G)&=\min\bigl(\{\delta(G)\}\cup
+ \{|N_H(S)|: \varnothing\ne S\subseteq V\setminus W,\ |S|+|N_H(S)|<n\}\bigr),\\
+ \lambda(G)&=\min\bigl(\{\delta(G)\}\cup
+ \{e_H(S): \varnothing\ne S\subseteq V\setminus W,\ |S|<n\}\bigr).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Both right-hand sides are upper bounds since every edge incident with $V\setminus W$ is decided. Suppose first that $\kappa(G)<\delta(G)$. Choose a minimum vertex cut and let $S$ be a smallest component after its deletion. Its external neighborhood is the entire cut by minimality. Thus $2\le s=|S|\le n/2$ and $|N_G(S)|\le n-2s$, since another component has at least $s$ vertices. Also $|N_H(S)|\le |N_G(S)|<\delta(G)\le D$.
+
+For $x,y\in S$, the sets $N_G(x),N_G(y)$ lie in $S\cup N_G(S)$ and both have size at least $\delta(G)$. Hence
+\[
+ |N_G(x)\mathbin{\triangle}N_G(y)|
+ \le 2(s+|N_G(S)|-\delta(G))<2s.
+\]
+As adjacency to vertices outside $W$ is fixed, \ref{it:cut1} implies $S\cap W=\varnothing$. This proves the first equality.
+
+Next suppose that $\lambda(G)<\delta(G)$ and take a smaller side $S$ of a minimum edge cut. If $s=|S|\le\delta(G)$, then
+\[
+ e_G(S)\ge s(\delta(G)-s+1)=\delta(G)+(s-1)(\delta(G)-s)\ge\delta(G),
+\]
+a contradiction. Thus $s-1\ge\delta(G)$, and \ref{it:cut2} implies $S\cap W=\varnothing$. This gives the second equality.
+\end{proof}
+
+\section{Choosing the undecided edges}\label{sec:choose}
+
+Put $N=\binom n2$. We give a partition of all labeled graphs into families of completions satisfying the preceding lemmas and a set of exceptional graphs.
+
+\begin{lemma}\label{lem:families}
+Let $n\ge1024$, $u=\lfloor n/32\rfloor$ and $q=\lfloor n/1024\rfloor$. All but $2^{N-\Omega(n^2)}$ labeled graphs on $V$ can be partitioned into at most $2^{N-\binom{u-4q}2}$ families of completions as in Section~\ref{sec:completions}. Each family satisfies~\eqref{eq:common} and the hypotheses of Lemma~\ref{lem:cuts}, with $u-4q\le |W|\le u$ and $|Z|\le 2q$.
+\end{lemma}
+
+\begin{proof}
+Fix a set $U$ of $u$ vertices and put $A=V\setminus U$ and $b=\lfloor n/128\rfloor$. First decide the edges with at least one end in $A$. Write $A_x$ for the set of neighbors of $x$ in $A$. We set aside as exceptional all graphs for which there are disjoint sets of $b$ vertices each, one contained in $A$, with at most $n$ edges between them. There are at most
+\[
+ 4^n 2^{N-b^2}\sum_{j=0}^{\min\{n,b^2\}}\binom{b^2}j=2^{N-\Omega(n^2)}
+\]
+such graphs, since the sum is at most $(n+1)n^{2n}$.
+
+Form a graph on $V$ by joining distinct $x,y$ if at least one of the following inequalities fails.
+\begin{equation}\label{eq:typical}
+ \begin{gathered}
+ |A_x\cap A_y|\ge \frac n8,\qquad
+ |A_x\cup A_y|\ge \frac{5n}{8},\\
+ |A_x\mathbin{\triangle} A_y|\ge \frac n8,\qquad
+ \max\{|A_x|,|A_y|\}\le\frac{9n}{16}.
+ \end{gathered}
+\end{equation}
+Choose a maximal matching greedily in a fixed order of the pairs. We also set aside the graphs for which this matching has at least $q$ edges.
+
+We count these further exceptions. Fix $q$ disjoint pairs and remove their ends from $A$ to obtain $A'$. Write $a=|A'|$, so that $n-u-2q\le a\le n-u$. For one of the pairs $x,y$, consider the $4^a$ choices of adjacencies from $x,y$ to $A'$. Over these choices the average sizes of the intersection, union, symmetric difference and each of the two neighborhoods in $A'$ are, respectively,
+\[
+ \frac a4,\quad \frac{3a}4,\quad \frac a2,\quad \frac a2,\quad \frac a2.
+\]
+If~\eqref{eq:typical} fails, one of the first three sizes falls below its average by at least $n/16$, or one of the last two exceeds its average by at least $n/16$. For the latter assertion, at most $2q$ neighbors have been removed from $A$, and $9n/16-2q-a/2\ge n/16$.
+
+For completeness, if a condition holds for a fraction $p$ of the four choices at a vertex of $A'$, the fraction of words of length $a$ in which it holds at least $ap+t$ times is at most
+\[
+ e^{-st}\big((1-p)e^{-sp}+pe^{s(1-p)}\big)^a
+ \le \exp(-st+as^2/8)
+ \qquad(s>0).
+\]
+The first inequality follows by weighting a word with $j$ occurrences by $e^{s(j-ap-t)}$. For the second, the logarithm of the expression in parentheses and its first derivative vanish at zero, and its second derivative is $p(1-p)e^s/(1-p+pe^s)^2\le 1/4$. Taking $s=4t/a$ gives $e^{-2t^2/a}$, and the lower tail follows by using the complementary condition. Thus at most a fraction $5e^{-n/128}$ of the choices can give a failure for the pair $x,y$. The $q$ pairs use disjoint sets of edges to $A'$. Summing over the choices of the pairs gives at most
+\[
+ n^{2q}2^N(5e^{-n/128})^q=2^{N-\Omega(n^2)}
+\]
+further exceptional graphs.
+
+Let $Z$ consist of all ends of the chosen matching in the remaining case and put $C=V\setminus Z$. Thus $|Z|\le2q$, and~\eqref{eq:typical} holds for every two distinct vertices of $C$ by maximality. Put
+\[
+ B=\{x\in C:|A_x\mathbin{\triangle} A_z|\le 2b
+                       \text{ for some }z\in Z\},\qquad
+ W=U\setminus(Z\cup B).
+\]
+Each $z\in Z$ accounts for at most one $x\in B$, since otherwise two vertices in $C$ would have symmetric difference at most $4b<n/8$. Hence $|W|\ge u-4q$. Decide all remaining edges except those with both ends in $W$, and call the graph of the present edges $H$. All completions give the same choices of $Z$ and $W$, since these depend only on the edges incident with $A$. The resulting families are disjoint. Each contains at least $2^{\binom{u-4q}2}$ labeled graphs, proving the asserted bound on their number.
+
+For distinct $x,y\in C$, the number of common neighbors in $H[C]$ is at least $n/8-2q$. Every independent set in $H$ has fewer than $2b$ vertices in $A$, since otherwise two disjoint $b$-sets in $A$ have no edge between them. Therefore
+\[
+ \alpha(H[C])+4|Z|\le u+2b+8q< n/8-2q,
+\]
+which gives~\eqref{eq:common}. Also $D=\delta(H^+)\le 9n/16+u\le19n/32$, by considering any vertex of $C$.
+
+It remains to check Lemma~\ref{lem:cuts}. Let $S$ meet $W$ with $2\le s=|S|\le n/2$. Suppose first that $s\ge b$. If $|N_H(S)|<\min\{D,n-2s+1\}$, the set $T=V\setminus(S\cup N_H(S))$ has at least $s$ vertices. Hence $|T|\ge(n-|N_H(S)|)/2>13n/64$. In particular, $T$ contains $b$ vertices of $A$, contrary to the absence of edges between $S$ and $T$. Also $V\setminus S$ contains $b$ vertices of $A$, so $e_H(S)>n$. This proves both conditions in this case.
+
+Suppose now that $s<b$. Choose $x\in S\cap W$ and $y\in S\setminus\{x\}$. If $y\in C$, then $|A_x\mathbin{\triangle} A_y|\ge n/8$. If $y\in Z$, then $|A_x\mathbin{\triangle} A_y|>2b$ since $x\notin B$. As $A$ is disjoint from $W$, both cases give \ref{it:cut1}. Finally, $e_H(S)\ge |A_x|-(s-1)\ge n/8-(s-1)>s-1$, which gives \ref{it:cut2}.
+\end{proof}
+
+\section{Evaluation of the generating function}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Formula~\eqref{eq:master} was proved in Section~\ref{sec:formula}. We now give the bound on the number of bit operations. It suffices to consider $n\ge1024$. Fix $\pi\in S_n$. For each of the $2^{N-\binom u2}$ choices of the edges incident with $A$ in Lemma~\ref{lem:families}, the exceptional cases can be detected in $2^{O(n)}$ operations by testing the pairs of sets and constructing the matching. In the exceptional cases we list all completions, retain those fixed by $\pi$ and evaluate their weights directly. By the lemma there are altogether at most $2^{N-\Omega(n^2)}$ such completions. The weight of each can be obtained in $2^{O(n\log n)}$ bit operations, even by listing all paths, cycles and cuts.
+
+For the other cases take the families of Lemma~\ref{lem:families}. Consider one such family given by $H,C,Z,W$. Omit it if $H$ is disconnected, by Lemma~\ref{lem:dist}. The path maximum in Lemma~\ref{lem:long} can be computed in $2^{O(n\log n)}$ operations by listing ordered subsets of the vertices with separators between consecutive paths. The two minima over subsets of $V\setminus W$ in Lemma~\ref{lem:cuts} can be computed in $2^{O(n)}$ operations.
+
+Let $\cT=Z\times W$ index the questions in~\eqref{eq:questions}. For $T\subseteq\cT$, we count the completions fixed by $\pi$ for which all questions in $T$ have negative answers. In addition to the decided adjacencies, require that $vu$ be absent for every $(z,v)\in T$ and every $u\in N_H(z)\cap W$ distinct from $v$. Each orbit in $\orb_\pi$ must be entirely present or entirely absent. If some orbit is required to be both, put $Q_T=0$. Otherwise, let $\cA$ be the set of orbits required to be present and $\cB$ the set of orbits on which there is no requirement. For an orbit $O$ put
+\[
+ m_O=x^{|O|}\prod_{ij\in O} z_i z_j,
+ \qquad
+ Q_T=\prod_{O\in\cA}m_O\prod_{O\in\cB}(1+m_O).
+\]
+The exponent of $z_i$ records the degree of vertex $i$. Consequently the polynomial for which the set of affirmative answers is exactly $I\subseteq\cT$ is
+\[
+ \sum_{T\subseteq I}(-1)^{|T|}Q_{(\cT\setminus I)\cup T}
+\]
+by inclusion-exclusion. For each nonzero monomial, its degree vector and $I$ determine the weight in~\eqref{eq:def} by Lemmas~\ref{lem:long}--\ref{lem:cuts}. Replace the monomial by this weight, keeping its coefficient, and sum over $I$.
+
+There are at most $(N+1)n^n$ monomials in each product, and all intermediate integers have $O(n^2+n\log n)$ bits, since there are at most $2^N$ edge sets, $3^{|\cT|}$ terms in the inclusion-exclusion sums and $n!$ permutations. Thus the contribution of one family requires at most $3^{2qu}2^{O(n\log n)}$ bit operations. Finally,
+\[
+ \binom{u-4q}2-2qu\log_2 3
+ =\left(\frac{49}{131072}-\frac{\log_2 3}{16384}\right)n^2+O(n)
+ =\Omega(n^2).
+\]
+Combining this with the bounds of Lemma~\ref{lem:families} and summing over the $n!$ permutations gives the desired estimate. For labeled graphs use only the identity permutation.
+\end{proof}
+
+For example, when $n=4$, the polynomials in $x$ for diameter two and for vertex connectivity one are $x^3+2x^4+x^5$ and $2x^3+x^4$, respectively. The two graphs with four edges and diameter two are the $4$-cycle and the graph obtained from a triangle by adding a pendant vertex. The polynomials for girth three and for circumference four are both $x^4+x^5+x^6$.
+
+To count all unlabeled graphs by girth and circumference, let $a_{n,m}(i,j)$ count the connected graphs with $n$ vertices and $m$ edges whose cycles all have lengths in $[i,j]$. These numbers are read from $F_n$, including trees for every interval. Since an unlabeled graph is a multiset of connected components, the series for all graphs satisfying the same restriction is $\prod_{n\ge1,m\ge0}(1-z^n x^m)^{-a_{n,m}(i,j)}$. Taking successive differences in the two endpoints gives the numbers with prescribed shortest and longest cycle lengths.
+
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{CE}
+V. Chv\'atal and P. Erd\H os, \emph{A note on Hamiltonian circuits}, Discrete Math. 2 (1972), 111--113.
+
+\bibitem{FK}
+Z. F\"uredi and Y. Kim, \emph{The structure of the typical graphs of given diameter}, Discrete Math. 313 (2013), 155--163.
+
+\bibitem{H60}
+F. Harary, \href{https://real-j.mtak.hu/511/}{\emph{Unsolved problems in the enumeration of graphs}}, Publ. Math. Inst. Hungar. Acad. Sci. 5 (1960), 63--95.
+
+\bibitem{H64}
+F. Harary, \emph{Combinatorial problems in graphical enumeration}, in \emph{Applied Combinatorial Mathematics} (E. F. Beckenbach, ed.), Wiley, New York, 1964, 185--217.
+
+\bibitem{H69}
+F. Harary, \emph{Graph Theory}, Addison-Wesley, Reading, MA, 1969.
+
+\end{thebibliography}
+\end{document}

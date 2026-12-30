@@ -1,0 +1,202 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Two Problems of Kageyama on Variance-Balanced Block Designs}}
+\begin{document}
+\paperheading{Two Problems of Kageyama on Variance-Balanced Block Designs}
+\paperabstract{We answer two questions of Kageyama on variance-balanced block designs. For the first question, which dates back to 1979, we prove that a binary variance-balanced design with \(v\) points and \(v\) blocks of sizes strictly between \(1\) and \(v\) is a symmetric balanced incomplete block design. We also prove that in a \(1\)-resolvable variance-balanced design with \(v+r-1\) blocks, where \(r\) is the number of parallel classes, the blocks in each parallel class have equal size. Both results follow from an identity for the sizes of the parts in pairwise orthogonal partitions of a weighted set.}{variance-balanced design, balanced incomplete block design, resolvable design, orthogonal partitions}
+
+\section{Introduction}
+Let \(B_1,\ldots,B_b\) be nonempty subsets of a set \(V\) of \(v\ge2\) points. We call them the blocks of a binary design. Write \(N\) for its point-block incidence matrix, \(r_x\) for the number of blocks containing \(x\), and \(k_j=|B_j|\). Let \(R=\operatorname{diag}(r_x:x\in V)\), \(K=\operatorname{diag}(k_1,\ldots,k_b)\), and let \(J\) denote the all-one matrix. The design is \emph{variance-balanced} if, for some \(q>0\),
+\begin{equation}\label{eq:vb}
+ R-NK^{-1}N^{\mathsf T}=q\left(I-\frac1vJ\right).
+\end{equation}
+Taking traces gives \(q=(\sum_{x\in V}r_x-b)/(v-1)\), since each column of \(N\) contributes one to the trace of \(NK^{-1}N^{\mathsf T}\).
+
+A balanced incomplete block design is a binary design in which all blocks have the same size \(k<v\), all points occur equally often, and every two distinct points occur together equally often. Such a design is symmetric if \(b=v\).
+
+Kageyama~\cite[Problem~1]{K} asked whether a binary variance-balanced design with \(b=v\), \(1<k_j<v\) and \(q<r_x\) can have unequal block sizes and unequal replication numbers. He traced the question to 1979 and listed several sufficient conditions for nonexistence, including the condition that every \(k_j\) divides \(v\). We show that if two block sizes differ, their product must be \(v\). This gives the following result.
+
+\begin{theorem}\label{thm:sym}
+Every binary variance-balanced design with \(b=v\) and \(1<k_j<v\) for all \(j\) is a symmetric balanced incomplete block design.
+\end{theorem}
+
+A design is \emph{\(1\)-resolvable} if its blocks can be divided into parallel classes, each of which partitions \(V\). If there are \(r\) parallel classes, then \(r_x=r\) for all \(x\). For a \(1\)-resolvable variance-balanced design, \(b\ge v+r-1\). Kageyama~\cite[Problem~2]{K} asked whether equality is possible with unequal block sizes in a parallel class. Mukerjee and Kageyama~\cite{MK} also considered this question in terms of factorial plans. We prove the following theorem.
+
+\begin{theorem}\label{thm:res}
+In a \(1\)-resolvable variance-balanced design with \(b=v+r-1\), all blocks in the same parallel class have equal size.
+\end{theorem}
+
+In Theorem~\ref{thm:res} the parallel classes themselves give the partitions we need. For Theorem~\ref{thm:sym}, we add a point to \(V\) and use each block and its complement as a partition. The main point is to choose weights on the enlarged set so that these partitions are pairwise orthogonal.
+
+\section{Orthogonal partitions}
+Let \(X\) be an \(n\)-set. Give each \(x\in X\) a weight \(w_x>0\) with \(\sum_{x\in X}w_x=1\), and put \(w(A)=\sum_{x\in A}w_x\) for \(A\subseteq X\). Two partitions of \(X\) are \emph{orthogonal} if \(w(A\cap B)=w(A)w(B)\) whenever \(A\) is a part of one and \(B\) a part of the other.
+
+\begin{lemma}\label{lem:part}
+Let \(\mathcal P_1,\ldots,\mathcal P_t\) be pairwise orthogonal partitions of \(X\), where \(\mathcal P_i\) has \(s_i\) parts. Then \(\sum_{i=1}^t(s_i-1)\le n-1\). If equality holds, then for each \(A\in\mathcal P_i\),
+\begin{equation}\label{eq:part}
+ |A|=1+(n-s_i)w(A).
+\end{equation}
+In particular, if \(w_x=1/n\) for all \(x\), then \(|A|=n/s_i\).
+\end{lemma}
+\begin{proof}
+Let \(u=(\sqrt{w_x}:x\in X)^{\mathsf T}\), and let \(u_A\) be obtained from \(u\) by setting the coordinates outside \(A\) equal to zero. The vectors \(u_A/\sqrt{w(A)}\), \(A\in\mathcal P_i\), are orthonormal and their span contains \(u\). Thus
+\[
+ P_i=\sum_{A\in\mathcal P_i}\frac{u_Au_A^{\mathsf T}}{w(A)}-uu^{\mathsf T}
+\]
+is an orthogonal projection of rank \(s_i-1\) in \(u^\perp\). Its range is spanned by the vectors \(u_A-w(A)u\). For \(A\in\mathcal P_i\), \(B\in\mathcal P_j\), \(i\ne j\), the corresponding two vectors have inner product \(w(A\cap B)-w(A)w(B)=0\). Hence the ranges are pairwise orthogonal, proving the inequality.
+
+If equality holds, then \(uu^{\mathsf T}+\sum_iP_i=I\). Let \(A_j(x)\) be the part of \(\mathcal P_j\) containing \(x\). Comparing diagonal entries gives
+\[
+ 1=(1-t)w_x+\sum_{j=1}^t\frac{w_x}{w(A_j(x))}.
+\]
+Fix \(A\in\mathcal P_i\) and sum over \(x\in A\). The term with \(j=i\) contributes one. Each \(j\ne i\) contributes
+\(\sum_{B\in\mathcal P_j}w(A\cap B)/w(B)=s_jw(A)\).
+Since \(1-t+\sum_{j\ne i}s_j=n-s_i\), we obtain~\eqref{eq:part}. Substituting \(w(A)=|A|/n\) gives the last assertion.
+\end{proof}
+
+\section{Designs with as many blocks as points}
+For distinct \(x,y\), the \((x,y)\)-entry of~\eqref{eq:vb} gives
+\(\sum_{j:x,y\in B_j}1/k_j=q/v\). Thus the blocks have constant total weight on each pair when block \(B_j\) has weight \(1/k_j\). This relation between variance balance and pairwise balance was studied by Hedayat and Stufken~\cite{HS}. We first allow arbitrary positive block weights.
+
+\begin{theorem}\label{thm:weights}
+Let \(B_1,\ldots,B_v\) be nonempty proper subsets of a \(v\)-set \(V\). Suppose that \(\lambda_1,\ldots,\lambda_v>0\) and that \(\sum_{j:x,y\in B_j}\lambda_j=c>0\) for every two distinct \(x,y\in V\). Then \(\lambda_j(k_j-1)(v-k_j)\) is independent of \(j\).
+\end{theorem}
+\begin{proof}
+Put \(d_x=\sum_{j:x\in B_j}\lambda_j-c\). For any \(x\), choose a block containing \(x\) and a point \(y\) outside this block. The sum defining \(d_x+c\) includes all blocks containing \(x,y\) and at least one more block. Thus \(d_x>0\). With \(D=\operatorname{diag}(d_x:x\in V)\) and \(\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_v)\), we have
+\[
+ N\Lambda N^{\mathsf T}=D+cJ.
+\]
+The right-hand side is positive definite and \(N\) is square, so \(N\) is invertible.
+
+Add a point \(\infty\) outside every block and give \(X=V\cup\{\infty\}\) the weights
+\[
+ w_x=\frac{\tau}{d_x}\quad(x\in V),\qquad
+ w_\infty=\frac{\tau}{c},\qquad
+ \tau=\left(\frac1c+\sum_{x\in V}\frac1{d_x}\right)^{-1}.
+\]
+To see why these weights work, observe that
+\[
+ (D+cJ)^{-1}=D^{-1}-\tau D^{-1}JD^{-1},
+\]
+as is verified by multiplication. Since \(N^{\mathsf T}(D+cJ)^{-1}N=\Lambda^{-1}\), multiplying by \(\tau\) and taking the \((j,\ell)\)-entry gives
+\[
+ w(B_j\cap B_\ell)-w(B_j)w(B_\ell)=
+ \begin{cases}
+  0,&j\ne\ell,\\
+  \tau/\lambda_j,&j=\ell.
+ \end{cases}
+\]
+The first equality also gives the product rule when either or both blocks are complemented in \(X\). Thus the \(v\) partitions \(\{B_j,X\setminus B_j\}\) of the \((v+1)\)-set \(X\) are pairwise orthogonal. Equality holds in Lemma~\ref{lem:part}, so \(w(B_j)=(k_j-1)/(v-1)\). The second equality now gives
+\(\lambda_j(k_j-1)(v-k_j)=\tau(v-1)^2\), as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sym}]
+Apply Theorem~\ref{thm:weights} with \(\lambda_j=1/k_j\) and \(c=q/v\). Since
+\[
+ \frac{(k_j-1)(v-k_j)}{k_j}=v+1-k_j-\frac{v}{k_j},
+\]
+any two distinct block sizes have product \(v\). Thus if the block sizes are not all equal, then every \(k_j\) divides \(v\). Fixing any pair \(x,y\), we see that \(q=\sum_{j:x,y\in B_j}v/k_j\) is an integer.
+
+In the notation of Theorem~\ref{thm:weights}, the diagonal entries of~\eqref{eq:vb} give \(d_x=r_x-q>0\). Hence \(r_x\ge q+1\) for all \(x\). This contradicts
+\[
+ \sum_{x\in V}r_x=v+(v-1)q<v(q+1).
+\]
+Consequently all blocks have the same size \(k\). Every pair occurs in \(kq/v\) blocks, and counting pairs through \(x\) gives \(r_x(k-1)=(v-1)kq/v\). Thus the replication numbers are also equal.
+\end{proof}
+
+\section{Resolvable designs}
+\begin{proof}[Proof of Theorem~\ref{thm:res}]
+Let \(\mathcal P_1,\ldots,\mathcal P_r\) be the parallel classes, regarded as partitions of \(V\). Take uniform point weights and define \(P_i\) as in the proof of Lemma~\ref{lem:part}. Since a block \(B\) contributes \(\mathbf1_B\mathbf1_B^{\mathsf T}/|B|\) to \(NK^{-1}N^{\mathsf T}\), where \(\mathbf1_B\) is its incidence vector, we have
+\[
+ \sum_{i=1}^rP_i=NK^{-1}N^{\mathsf T}-\frac rvJ
+ =(r-q)\left(I-\frac1vJ\right).
+\]
+Now \(q=(vr-b)/(v-1)=r-1\), so the sum is the identity on the orthogonal complement of the constant vectors. For any vector \(z\) in the range of \(P_i\), it follows that
+\[
+ \|z\|^2=\sum_{j=1}^r\|P_jz\|^2
+ =\|z\|^2+\sum_{j\ne i}\|P_jz\|^2.
+\]
+Thus the ranges are pairwise orthogonal. Taking the inner products of the centered incidence vectors as in Lemma~\ref{lem:part} shows that the partitions are pairwise orthogonal. Since \(\sum_i(|\mathcal P_i|-1)=b-r=v-1\), the lemma gives the result.
+\end{proof}
+
+The same argument answers the equivalent questions about factorial plans in~\cite[Problems~2-1 and~2-2]{K}. For each factor, partition the runs according to their levels. Proportional frequencies mean that for parts \(A,B\) of distinct partitions one has \(n|A\cap B|=|A||B|\), where \(n\) is the number of runs. This is precisely orthogonality for uniform weights. Saturation means that the numbers \(s_i\) of levels satisfy \(\sum_i(s_i-1)=n-1\). Thus every level of factor \(i\) occurs \(n/s_i\) times by Lemma~\ref{lem:part}.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{HS} A.~Hedayat and J.~Stufken, \href{https://doi.org/10.2307/2289658}{\emph{A relation between pairwise balanced and variance balanced block designs}}, J. Amer. Statist. Assoc. \textbf{84} (1989), 753--755.
+\bibitem{K} S.~Kageyama, \href{https://doi.org/10.4064/-25-1-113-118}{\emph{Two open problems on balanced block designs}}, Banach Center Publ. \textbf{25} (1989), 113--118.
+\bibitem{MK} R.~Mukerjee and S.~Kageyama, \href{https://doi.org/10.1093/biomet/72.1.165}{\emph{On resolvable and affine resolvable variance-balanced designs}}, Biometrika \textbf{72} (1985), 165--172.
+\end{thebibliography}
+\end{document}

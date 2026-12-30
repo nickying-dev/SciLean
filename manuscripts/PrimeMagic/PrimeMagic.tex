@@ -1,0 +1,224 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Prime-Magic Labelings of Graphs}}
+\begin{document}
+\paperheading{Prime-Magic Labelings of Graphs}
+\paperabstract{In 1966, Stewart suggested that every regular magic graph is prime-magic. We observe that this follows from the Green--Tao theorem. For an arbitrary connected magic graph, we prove that a prime-magic labeling with all labels greater than \(7\) exists if and only if the graph has prime-magic labelings with arbitrarily large minimum label. We characterize these graphs by a parity condition and three systems of equations over \(\mathbb F_3,\mathbb F_5\) and \(\mathbb F_7\). The proof uses nowhere-zero flows on signed graphs and the theorem on linear equations in primes.}{magic graph, prime-magic labeling, signed graph, nowhere-zero flow}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple and have no isolated vertices. A \emph{magic labeling} of a graph \(G\) is an assignment of distinct positive integers to the edges of \(G\) such that the sum of the labels of the edges incident with \(v\) is independent of \(v\in V(G)\). If each label is prime, we call it a \emph{prime-magic labeling}. A graph admitting a magic labeling or a prime-magic labeling is said to be \emph{magic} or \emph{prime-magic}, respectively.
+
+In 1963, Sedl\'a\v cek~\cite{S} asked whether every magic graph is prime-magic. Stewart~\cite[p.~1056]{B} gave an infinite family of counterexamples. The obstruction is that all primes except \(2\) are odd, while at most one edge can receive the label \(2\). He then suggested that every regular magic graph might be prime-magic. We first note that the affine change of labels in Stewart's Theorem~9, together with the Green--Tao theorem, answers this question.
+
+\begin{theorem}\label{th:regular}
+Let \(G\) be a regular magic graph. For every positive integer \(M\), \(G\) has a prime-magic labeling in which every label is greater than \(M\).
+\end{theorem}
+
+\begin{proof}
+Let \(x\) be a magic labeling of \(G\) with largest label \(b\). By the Green--Tao theorem~\cite{AP}, there is an arithmetic progression \(a,a+d,\ldots,a+bd\) of primes with \(d>0\) and \(a>M\). Indeed, we may take the last \(b+1\) terms of a sufficiently long progression. Assign \(a+dx_e\) to each edge \(e\). The labels are distinct primes. If \(G\) is \(r\)-regular and the common sum under \(x\) is \(s\), then the new sum at every vertex is \(ra+ds\).
+\end{proof}
+
+For an irregular graph, adding the same positive integer to every label changes the sums at vertices of different degrees by different amounts. To treat these graphs, we consider the following system over \(\mathbb F_p\), where \(p\) is an odd prime. The unknowns are \(s\in\mathbb F_p\) and \(x_e\in\mathbb F_p\) for \(e\in E(G)\).
+\begin{equation}\label{eq:mod}
+ \sum_{e\ni v} x_e=s\quad (v\in V(G)),\qquad x_e\ne 0\quad (e\in E(G)).
+ \tag{\(\mathcal S_p\)}
+\end{equation}
+The value \(s=0\) is allowed, and different edges may receive the same value in \(\mathbb F_p\).
+
+\begin{theorem}\label{th:main}
+Let \(G\) be a connected magic graph with \(n\) vertices and \(m\) edges. The following statements are equivalent.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*,itemsep=2pt]
+\item For every positive integer \(M\), \(G\) has a prime-magic labeling in which every label is greater than \(M\).
+\item \(G\) has a prime-magic labeling in which every label is greater than \(7\).
+\item All vertex degrees have the same parity, say \(\epsilon\in\{0,1\}\). If \(n\) is even, then \(n\epsilon\equiv 2m\pmod 4\). Moreover, \(\mathcal S_p\) has a solution for \(p=3,5,7\).
+\end{enumerate}
+\end{theorem}
+
+We prove that the parity condition is equivalent to the existence of an integer solution with all edge values odd. For every prime \(p>7\), we obtain a solution of \(\mathcal S_p\) by regarding every edge of \(G\) as a negative edge. The only difficulty for graphs of order at least three arises when some edge has value zero in every flow. We show that in this case there is exactly one such edge and that deleting it leaves a bridgeless bipartite graph with precisely two vertices of odd degree.
+
+\section{Integer solutions}
+
+Let \(A\) be the unsigned vertex-edge incidence matrix of \(G\), and let \(\mathbf 1\) denote the all-one vector of the appropriate dimension. We write
+\[
+ L=\{x\in\mathbb Z^{E(G)}:Ax=s\mathbf 1\text{ for some }s\in\mathbb Z\}.
+\]
+In this section, \(G\) is a connected magic graph with at least three vertices. Its minimum degree is at least two. Indeed, the label of the edge incident with a leaf would already give the whole sum at its neighbor.
+
+\begin{lemma}\label{lem:lattice}
+Let \(G\) have \(n\) vertices and \(m\) edges.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*,itemsep=2pt]
+\item There is a vector in \(L\) with all coordinates odd if and only if all degrees have the same parity \(\epsilon\) and, when \(n\) is even, \(n\epsilon\equiv 2m\pmod 4\).
+\item For every odd prime \(p\), each solution of \(\mathcal S_p\) is the reduction modulo \(p\) of an integer solution of \(Ax=s\mathbf 1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first recall when \(Az=b\) has an integer solution. If \(G\) is bipartite with parts \(U,W\), we must have \(\sum_{v\in U}b_v=\sum_{v\in W}b_v\). This is sufficient, since we can solve the equations on a spanning tree by successively assigning to the edge at a leaf the remaining sum at that leaf and subtracting it at its neighbor. Equality of the two sums ensures that the last equation holds. In particular, \(|U|=|W|\), as is seen by applying this equality to a magic labeling.
+
+If \(G\) is nonbipartite, the necessary and sufficient condition is that \(\sum_v b_v\) be even. Necessity follows by summing the equations. For sufficiency, take a spanning tree and an additional edge whose ends belong to the same part of the tree. The difference between the two part sums is even. Assign half this difference to the additional edge, taking the sum over the part containing its ends first. The two remaining sums are equal, so we can proceed as above.
+
+For \({\rm(i)}\), write \(x=\mathbf 1+2z\). Then \(Az=b\), where \(b_v=(s-d_G(v))/2\). For \(b\) to be integral, all degrees must have the same parity as \(s\). In the bipartite case the two part sums are then equal. In the nonbipartite case we need \(ns\equiv 2m\pmod 4\). If \(n\) is odd, all degrees must be even by the handshaking lemma, and one of \(s=0,2\) satisfies the congruence. If \(n\) is even, the congruence depends only on the parity of \(s\). It is automatic in the bipartite case since \(m\equiv |U|\epsilon\pmod 2\).
+
+For \({\rm(ii)}\), take integer representatives \(x,s\) of a solution. We may take \(s\) even since \(p\) is odd. Put \(b=(s\mathbf 1-Ax)/p\). In the bipartite case the two part sums of \(b\) are equal. Otherwise \(\sum_v b_v\) is even, since its product with \(p\) is even. Choose an integer solution of \(Az=b\). Then \(x+pz\) has the required property.
+\end{proof}
+
+\begin{lemma}\label{lem:half}
+For each edge \(e\), there exists \(y\in\{0,1,2\}^{E(G)}\) with \(Ay=2\mathbf 1\) and \(y_e>0\). If \(L\) contains a vector with all coordinates odd, then the coordinate functions on the real span of \(L\) are pairwise linearly independent.
+\end{lemma}
+
+\begin{proof}
+Dividing a magic labeling by its common sum gives a positive point of the polytope \(P=\{z\ge 0:Az=\mathbf 1\}\). This polytope is bounded since \(z_f\le 1\) for every edge \(f\). Let \(z\) be a vertex of \(P\) maximizing \(z_e\). Then \(z_e>0\), and the columns of \(A\) corresponding to the positive coordinates of \(z\) are linearly independent. Otherwise we could add and subtract a sufficiently small multiple of a dependence and express \(z\) as the midpoint of two distinct points of \(P\).
+
+Every component of the support of \(z\) containing a leaf is a single edge of value \(1\). Each remaining component has minimum degree at least two and at most as many edges as vertices by linear independence. Thus it is a cycle. An even cycle gives a dependence by assigning \(1\) and \(-1\) alternately to its edges, so each cycle is odd and all its edges have value \(\frac12\). Taking \(y=2z\) proves the first assertion.
+
+Suppose that \(x_e=c x_f\) on the real span of \(L\), where \(e\ne f\). A magic labeling gives \(c>0\) and \(c\ne 1\). Applying the identity to \(y\) gives \(c=2\) or \(c=\frac12\). Neither is possible for a vector with all coordinates odd.
+\end{proof}
+
+\section{The equations for primes greater than seven}
+
+\begin{lemma}\label{lem:large}
+Let \(G\) be a connected magic graph of order at least three whose vertex degrees have the same parity. There exists \(w\in L\) such that \(1\le |w_e|\le 10\) for every \(e\in E(G)\).
+\end{lemma}
+
+\begin{proof}
+Suppose first that for each edge \(e\) there is a vector \(z\in\ker A\) with \(z_e\ne 0\). As \(A\) is an integer matrix, we may work over \(\mathbb Q\). A finite union of proper subspaces cannot cover a vector space over \(\mathbb Q\). Thus there is a vector in \(\ker A\) with no zero coordinate, and clearing denominators gives such an integer vector.
+
+Regard every edge of \(G\) as negative, with both ends directed towards their incident vertices. The flow equations for this signed graph are precisely \(Az=0\). Hence the signed graph is flow-admissible. By the \(11\)-flow theorem of DeVos et al.~\cite{D}, it has a nowhere-zero integer flow \(w\) with \(|w_e|\le 10\) on every edge, as desired.
+
+Suppose now that \(z_e=0\) for every \(z\in\ker A\), where \(e=uv\). Any two points of the polytope \(P\) in the proof of Lemma~\ref{lem:half} differ by a vector in \(\ker A\). Thus \(z_e\) is constant on \(P\). By Lemma~\ref{lem:half}, this constant is \(\frac12\) or \(1\). It is less than \(1\) since \(G\) has minimum degree at least two and \(P\) contains a positive point. In particular, \(e\) is the only edge with this property, since a normalized magic labeling has distinct coordinates.
+
+Put \(H=G-e\). The column of \(A\) indexed by \(e\) is not in the span of the other columns. Hence deleting \(e\) decreases the rank by one. The rank of the unsigned incidence matrix of a graph is its order minus the number of its bipartite components. Indeed, a vector in the left kernel must take opposite values at the ends of every edge, giving one free parameter on each bipartite component and none on the others.
+
+If \(e\) is a bridge, \(H\) has a bipartite component, say with parts \(U,W\) and \(u\in U\), after interchanging \(u,v\) if necessary. For \(z\in P\), subtracting the sum of the equations over \(W\) from that over \(U\) gives \(|U|-|W|=z_e=\frac12\), a contradiction. Thus \(H\) is connected. By the rank formula, \(G\) is nonbipartite and \(H\) is bipartite. Both ends of \(e\) belong to the same part of \(H\), say \(U\). This time \(|U|-|W|=2z_e=1\), so \(G\) has odd order. As all its degrees have the same parity, they are all even.
+
+Orient the edges of \(H\) from \(U\) to \(W\). On multiplying the rows indexed by \(W\) by \(-1\), the equations \(Az=0\), with \(z_e=0\), become the ordinary flow equations on \(H\). Every bridge has value zero in every flow, so the uniqueness of \(e\) implies that \(H\) is bridgeless.
+
+The only vertices of odd degree in \(H\) are \(u\) and \(v\). Every edge cut separating them has odd size and hence has size at least three. By Menger's theorem there are three edge-disjoint \(u,v\)-paths. Send one unit from \(u\) to \(v\) on each of the first two paths and two units from \(v\) to \(u\) on the third. After removing the edges of the three paths, every degree is even. Decompose the remaining edges into cycles and send one unit around each cycle. Taking signs according to the fixed orientation gives a flow \(f\) on \(H\) with \(1\le |f_a|\le 2\) for every edge \(a\) of \(H\).
+
+Set \(f_e=0\), so that \(Af=0\). Choose \(y\) as in Lemma~\ref{lem:half}. Since \(y_e=1\), the vector \(w=y+3f\) satisfies \(Aw=2\mathbf 1\), \(w_e=1\) and \(1\le |w_a|\le 8\) for every \(a\ne e\). This proves the lemma.
+\end{proof}
+
+The exceptional case in Lemma~\ref{lem:large} can occur even for a graph satisfying Theorem~\ref{th:main}\({\rm(ii)}\). Let \(H\) be the bipartite graph with parts \(\{u_1,\ldots,u_5\}\) and \(\{v_1,\ldots,v_4\}\), where the nonzero entries of the following matrix give the edges \(u_i v_j\) and their labels.
+\[
+ \begin{pmatrix}
+ 0&23&13&53\\
+ 29&0&19&41\\
+ 71&107&0&0\\
+ 11&17&103&47\\
+ 67&31&43&37
+ \end{pmatrix}
+\]
+Add the edge \(u_1u_2\) with label \(89\). The column sums are \(178\), and the row sums are \(89,89,178,178,178\). Thus the resulting graph has a prime-magic labeling with minimum label \(11\). For any edge assignment with common sum \(s\), subtracting the sum over the four vertices \(v_j\) from the sum over the five vertices \(u_i\) gives \(2x_{u_1u_2}=s\). Consequently \(u_1u_2\) has value zero in every solution with \(s=0\).
+
+\section{Proof of Theorem~\ref{th:main}}
+
+\begin{proof}
+The result is immediate for \(K_2\), so assume that \(n\ge 3\). Clearly, \({\rm(i)}\) implies \({\rm(ii)}\). A labeling in \({\rm(ii)}\) gives an odd vector in \(L\) and, on reduction modulo \(3,5,7\), solutions of the three systems. Thus \({\rm(iii)}\) follows from Lemma~\ref{lem:lattice}.
+
+Suppose that \({\rm(iii)}\) holds. By Lemma~\ref{lem:lattice}, for each \(p\in\{2,3,5,7\}\) there is a vector in \(L\) none of whose coordinates is divisible by \(p\). For every prime \(p\ge 11\) the same assertion follows from Lemma~\ref{lem:large}.
+
+Choose a basis \(b_1,\ldots,b_d\) of the free abelian group \(L\). For each \(e\in E(G)\), let
+\[
+ \psi_e(t)=\sum_{i=1}^d (b_i)_e t_i,\qquad t=(t_1,\ldots,t_d)\in\mathbb Z^d.
+\]
+By Lemma~\ref{lem:half}, the forms \(\psi_e\) are pairwise linearly independent. Moreover, for each prime \(p\), some \(t\in\mathbb Z^d\) satisfies \(\psi_e(t)\not\equiv 0\pmod p\) for every \(e\). It is important here that we used a basis of the integer solutions, since a basis over \(\mathbb R\) consisting of integer vectors need not generate all integer solutions.
+
+Take \(t^0\) representing a magic labeling. By scaling \(t^0\) by a sufficiently small positive real number and taking a small closed box \(B\) about the resulting point, we may assume that \(B\subseteq [-1,1]^d\) has positive volume and that the intervals \(\psi_e(B)\) are pairwise disjoint and contained in \([a,b]\) for some \(0<a<b\).
+
+We apply the theorem on linear equations in primes of Green and Tao~\cite{GT} in the unconditional form given by Tao and Ter\"av\"ainen~\cite[Theorem~1.6]{TT}. With \(\Lambda\) denoting the von Mangoldt function, it gives
+\[
+ \sum_{t\in NB\cap\mathbb Z^d}\prod_{e\in E(G)}\Lambda(\psi_e(t))
+ =\left(\operatorname{vol}(B)\prod_p\beta_p+o(1)\right)N^d,
+ \qquad
+ \beta_p=\left(\frac p{p-1}\right)^m
+ \frac{|\{t\in\mathbb F_p^d:\psi_e(t)\ne 0\text{ for every }e\}|}{p^d}.
+\]
+We have proved that each \(\beta_p>0\). For all sufficiently large \(p\), any two forms remain linearly independent modulo \(p\), since for each pair a fixed nonzero minor remains nonzero. The proportion of \(t\) on which one specified form vanishes is then \(1/p\), and the proportion on which two specified forms vanish is \(1/p^2\). The first two inclusion-exclusion bounds give \(\beta_p=1+O(p^{-2})\). Hence \(\prod_p\beta_p>0\).
+
+It remains to exclude proper prime powers. For each \(e\), there are \(O(\sqrt N\log N)\) proper prime powers in \([aN,bN]\). For any one of them, choose a coordinate whose coefficient in \(\psi_e\) is nonzero. Once all other coordinates of \(t\) are fixed, there is at most one choice for this coordinate. Thus all terms involving a proper prime power contribute at most \(O(N^{d-1/2}(\log N)^{m+1})=o(N^d)\). It follows that for every sufficiently large \(N\), some \(t\in NB\cap\mathbb Z^d\) makes all the values \(\psi_e(t)\) prime. They are distinct by the choice of \(B\) and are at least \(aN\). Choosing \(N>M/a\) sufficiently large proves \({\rm(i)}\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{D} M. DeVos, J. Li, Y. Lu, R. Luo, C.-Q. Zhang and Z. Zhang, \href{https://doi.org/10.1016/j.jctb.2020.04.008}{Flows on flow-admissible signed graphs}, J. Combin. Theory Ser. B 149 (2021), 198--221.
+\bibitem{AP} B. Green and T. Tao, \href{https://annals.math.princeton.edu/2008/167-2/p03}{The primes contain arbitrarily long arithmetic progressions}, Ann. of Math. 167 (2008), 481--547.
+\bibitem{GT} B. Green and T. Tao, \href{https://annals.math.princeton.edu/2010/171-3/p08}{Linear equations in primes}, Ann. of Math. 171 (2010), 1753--1850.
+\bibitem{S} J. Sedl\'a\v cek, Problem 27, in \emph{Theory of Graphs and Its Applications}, Proc. Sympos. Smolenice, 1963, Publishing House of the Czechoslovak Academy of Sciences, Prague, 1964.
+\bibitem{B} B. M. Stewart, \href{https://doi.org/10.4153/CJM-1966-104-7}{Magic graphs}, Canad. J. Math. 18 (1966), 1031--1059.
+\bibitem{TT} T. Tao and J. Ter\"av\"ainen, \href{https://doi.org/10.4171/JEMS/1404}{Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions}, J. Eur. Math. Soc. 27 (2025), 1321--1384.
+\end{thebibliography}
+
+\end{document}

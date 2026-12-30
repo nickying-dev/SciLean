@@ -1,0 +1,228 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Angles and Straight Lines in Knight's Tours}}
+\begin{document}
+\paperheading{Angles and Straight Lines in Knight's Tours}
+\paperabstract{In 1978, Jelliss asked for the maximum numbers of diagonally acute, right and straight angles in a symmetric knight's tour of the \(8\times8\) board. We prove that the maxima are \(26\), \(38\) and \(18\), respectively. We determine the maximum number of occurrences of each of the other three angles and count the extremal tours in all six cases. We also show that there are exactly \(14\) geometrically distinct open tours with ten three-move lines. The proofs use exhaustive enumeration.}
+{knight's tour, Hamiltonian cycle, symmetry, enumeration}
+
+\section{Introduction}
+
+Let \(G\) be the knight graph on the \(8\times8\) board. We identify a square with a pair \((r,c)\), where \(0\le r,c\le7\). Two squares are adjacent if their coordinates differ by \(1\) and \(2\) in either order. A closed knight's tour is a Hamiltonian cycle of \(G\). Two tours are \emph{geometrically distinct} if no rotation or reflection of the board takes one edge set to the other. A tour is \emph{symmetric} if it is invariant under a nonidentity symmetry of the board.
+
+Let \(u,v,w\) be three consecutive squares of a tour. The angle at \(v\) is the angle between \(u-v\) and \(w-v\). Since both vectors have length \(\sqrt5\), the angle is determined by their scalar product. In increasing order of the angles, the six possible scalar products are \(4,3,0,-3,-4,-5\). We call the corresponding angles of types \(1,\ldots,6\), respectively. In particular, types \(1,3\) and \(6\) are the diagonally acute, right and straight angles, respectively.
+
+In 1976, Jelliss~\cite[Problems 1 and 2]{J76} asked for the maximum and minimum numbers of occurrences of each angle in a closed tour. In 1978, he~\cite[Problem 201*]{J78} asked for the maxima for types \(1,3\) and \(6\) in symmetric tours. In the following year, symmetric tours with \(26\), \(34\) and \(16\) such angles, respectively, appeared in \emph{Chessics}~\cite{J79}. In 2019, Jelliss~\cite[pp.~29--32]{J19} recorded symmetric tours with \(26,24,38,30,22,18\) angles of types \(1,\ldots,6\), respectively.
+
+Knuth~\cite[Exercise 158]{Knuth} determined the six maxima for arbitrary closed tours. They are \(29,30,39,33,25,19\), respectively. In a symmetric tour, angles of the same type occur in pairs, as we shall see below. Thus the values \(38\) and \(18\) for types \(3\) and \(6\) are best possible. For type \(1\), it remains to decide whether \(28\) is attainable.
+
+\begin{theorem}\label{thm:angles}
+The maximum numbers of occurrences of each angle in a symmetric closed knight's tour of the \(8\times8\) board and the numbers of geometrically distinct tours attaining the respective maxima are as follows.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+\text{Type}&1&2&3&4&5&6\\
+\midrule
+\text{Maximum}&26&28&38&32&24&18\\
+\text{Number of tours}&37&6&7&3&4&3\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+Two consecutive straight angles give a \emph{three-move line}, that is, a path of the form \(v,v+d,v+2d,v+3d\), where \(d\) is a knight move. No such line can be extended by another move in the same direction, since one coordinate of \(4d\) has absolute value \(8\). For open tours we count Hamiltonian paths, irrespective of whether their ends are adjacent.
+
+Hogrefe constructed an open tour with ten three-move lines in 1924. In 1932, Onitiu found that there were six arrangements of ten lines admitting an open tour, up to the symmetries of the board. Jelliss~\cite[p.~31]{J19} reports that these six arrangements give a total of twelve geometrically distinct tours. We obtain the same number of arrangements but a different number of tours.
+
+\begin{theorem}\label{thm:lines}
+An open knight's tour of the \(8\times8\) board has at most ten three-move lines. Up to the symmetries of the board, there are six arrangements of ten such lines admitting an open tour. They give \(1,1,2,2,3,5\) geometrically distinct tours, respectively, for a total of \(14\).
+\end{theorem}
+
+\section{Symmetric tours}
+
+Write \(8r+c\) for the square \((r,c)\) and let \(\bar{x}=63-x\). Thus \(x\mapsto\bar{x}\) is the half-turn about the centre of the board.
+
+\begin{lemma}\label{lem:sym}
+Every symmetric closed tour is invariant under the half-turn and under no other nonidentity symmetry. Moreover, any two opposite squares are at distance \(32\) on the tour.
+\end{lemma}
+\begin{proof}
+A reflection of the board in a diagonal fixes eight squares, whereas a nonidentity automorphism of a cycle fixes at most two vertices. A reflection in a horizontal or vertical axis fixes no square and interchanges the two colours of the board. If it acts as a rotation of the tour, it shifts the tour by \(32\) positions, which preserves the colours since the tour alternates between them. If it acts as a reflection of the tour, it interchanges the ends of some edge, which is impossible since the reflected squares have a common coordinate. Similarly, a quarter-turn of the board interchanges the colours, whereas an automorphism of order four of a \(64\)-cycle shifts the cycle by \(16\) or \(48\) positions.
+
+Consequently, only the half-turn is possible. It fixes no square and interchanges the ends of no edge, since opposite squares have the same colour. It must therefore shift the tour by \(32\) positions.
+\end{proof}
+
+We use the identification of opposite squares in Knuth~\cite[Exercise 137]{Knuth}. Let \(H\) be the simple graph whose vertices are the pairs \([x]=\{x,\bar{x}\}\), where two pairs are adjacent if there is an edge of \(G\) between them. When extending a path, we keep the actual squares, since a square may be adjacent to both members of a pair.
+
+\begin{lemma}\label{lem:half}
+The symmetric closed tours on the labelled board are in one-to-one correspondence with the paths \(x_0x_1\ldots x_{31}\) of \(G\) satisfying
+\[
+ x_0=0,\qquad x_1=10,\qquad x_{31}=46,\qquad
+ [x_i]\ne[x_j]\quad(0\le i<j\le31).
+\]
+\end{lemma}
+\begin{proof}
+The neighbours of \(0\) are \(10\) and \(17\). Start the tour at \(0\) and proceed to \(10\). By Lemma~\ref{lem:sym}, the next \(32\) squares after \(x_0,\ldots,x_{31}\) are \(\bar x_0,\ldots,\bar x_{31}\) in this order. Thus the first half contains exactly one square of each pair. Since the predecessor of \(0\) is \(17\), we have \(x_{31}=\overline{17}=46\). Conversely, appending the opposite squares in the same order gives a spanning cycle, since \(46\) is adjacent to \(\bar0\) and \(\overline{46}\) is adjacent to \(0\). The choice of \(0,10\) fixes the starting point and the orientation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:angles}]
+Start with \(0,10\). Let \(x\) be the last square of the current path and \(U\) the set of unused pairs. Put \(b=[17]\). We reserve \(b\) for the last square. If \(U=\{b\}\), we accept the path precisely when \(x\) is adjacent to \(46\), and then append \(46\).
+
+Suppose that \(|U|\ge2\). We must be able to traverse \(H[U]\) by a path ending at \(b\). Hence no vertex of \(H[U]\) is isolated, and every vertex of degree one other than \(b\) must be the first vertex of this path. If two such vertices exist, we discard the current path. Otherwise we append, in turn, each neighbour \(y\) of \(x\) with \([y]\in U\setminus\{b\}\), requiring \([y]\) to be the prescribed first vertex if there is one. In each case we remove \([y]\) from \(U\) and repeat the procedure. These restrictions are necessary for every completion, and the choices of the next square are disjoint. Thus every path in Lemma~\ref{lem:half} is obtained exactly once.
+
+For each accepted path we append its opposite half. For \(0\le j\le31\), we compute \((x_{j-1}-x_j)\cdot(x_{j+1}-x_j)\) in board coordinates, with subscripts taken modulo \(64\). We add two to the number of angles of the corresponding type, since the angle at the opposite square is the same. By Lemma~\ref{lem:sym}, each geometric class consists of \(8/2=4\) labelled tours. The enumeration in \texttt{angles.cpp} gives \(2\,432\,932\) labelled tours, in agreement with Knuth~\cite[Exercise 137]{Knuth}. For types \(1,\ldots,6\), the last two nonzero entries in the respective distributions are given below. An entry \((a,b)\) means that exactly \(b\) labelled tours have \(a\) angles of the indicated type.
+\[
+\begin{array}{c|ccc}
+\text{Type}&1&2&3\\\hline
+ &(24,1328)&(26,160)&(36,168)\\
+ &(26,148)&(28,24)&(38,28)\\[2pt]
+\text{Type}&4&5&6\\\hline
+ &(30,96)&(22,164)&(16,180)\\
+ &(32,12)&(24,16)&(18,12)
+\end{array}
+\]
+Dividing the counts in the last row of each part by four proves the theorem.
+\end{proof}
+
+For completeness, we give one extremal tour for each angle. We encode the squares \(0,\ldots,63\), in this order, by the digits \texttt{0} to \texttt{9}, the lower-case letters, the upper-case letters, \texttt{+} and \texttt{-}. Each row gives the first half of a tour as in Lemma~\ref{lem:half}.
+\[
+\begin{array}{cl}
+\text{Type}&\text{First half}\\\hline
+1&\texttt{0a4ek5b1i39j28pztDm7dn6crlfuLBvK}\\
+2&\texttt{0a4ekuL+Qzpj93d7m5flvBrc6ntDJTZK}\\
+3&\texttt{0a4etDSIZTJYOUFPVEpzkuf5b1gqAlvK}\\
+4&\texttt{0a4ek3izOUFo9jyPZTCn6lf5b1gxrBvK}\\
+5&\texttt{0a4evl6nd7mBHWMxg1bsCTZPyoi39jAK}\\
+6&\texttt{0a4evlb1gqAPVEysHWMxi39oFUOICTZK}\\
+\end{array}
+\]
+
+\section{Tours with ten three-move lines}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lines}]
+Orient each line from its upper end to its lower end. There are four choices for the move \(d\), and for each choice there are \(5\cdot2\) possible initial squares. Thus there are \(40\) lines. Two distinct lines cannot have a common edge, since that would require four collinear moves on the board.
+
+We first choose \(k\) lines, where \(k\in\{10,11\}\). Order the lines lexicographically by their sequences of squares. Starting with the empty set, add a line later than all those already chosen whenever the maximum degree of the union remains at most two. This enumerates each eligible set once. Since the lines are edge-disjoint, the test amounts to requiring both internal vertices of the new line to be unused and neither end to have degree two.
+
+To count the tours containing a given set of lines, add a new vertex adjacent to all \(64\) squares. Deleting this vertex from a Hamiltonian cycle of the resulting graph gives a Hamiltonian path of \(G\), and the two ends of such a path determine the two edges to be added. We may therefore count cycles containing all the selected edges.
+
+If the selected edges contain a cycle, we discard the choice, since the new vertex is still isolated. Otherwise, the components, including the isolated vertices, are paths. As long as at least two components remain, choose a vertex \(x\) of degree less than two. For each choice of \(2-d(x)\) distinct neighbours of \(x\) of degree less than two outside its component, add all the corresponding edges. Discard a choice if a cycle is formed before all vertices lie on that cycle. When a single spanning path remains, its ends must be adjacent, in which case we close the cycle. Each completion specifies exactly one set of edges at \(x\), so the alternatives are disjoint and exhaustive.
+
+In the computation we choose a vertex for which the number of available neighbours minus \(2-d(x)\) is minimum, breaking ties by the vertex number. When two paths remain we choose an end of a nontrivial path, so that the last edge is always inserted by the closing operation. The following are the counts obtained by \texttt{three\_lines.py}. The last column counts pairs consisting of a set of lines and a labelled tour containing it.
+\[
+\begin{array}{c|rrr}
+k&\text{Sets of lines}&\text{Sets up to symmetry}&\text{Pairs}\\\hline
+11&448&56&0\\
+10&9360&1215&112
+\end{array}
+\]
+A tour with at least eleven lines would contribute to the first row. Thus there is no such tour, and each tour in the second row occurs exactly once.
+
+To compare two sets of lines, sort the four squares on each line, sort the resulting quadruples and take the lexicographically least list over the eight symmetries. For paths, take the least sequence over the eight symmetries and the two orientations. Sorting by the first list and counting distinct sequences within each class gives \(2,5,1,2,3,1\), respectively. This proves the theorem.
+\end{proof}
+
+The following are the \(14\) tours, in the notation of Section~2. Tours with the same label have the same set of three-move lines up to symmetry.
+\begin{center}
+\small
+\begin{tabular}{cl}
+\toprule
+Class&Tour\\\midrule
+1&\texttt{0a4evlb1gqAK-RHxMWFUOzk5fuJYSDtIXNwGQ+LBrh28pjd7msyEVPZTCn6cio93}\\
+1&\texttt{28pjd7msyEVPZTCIXNwGQ+LBrh0a4evlb1gqAK-RHxMWFUOzk5fuJYSDtn6cio93}\\
+2&\texttt{0a4evlb1gxMWQ+LBrhwNXGp82jAR-KZTCIOUFztn6cio9qHYSDJPVEysm5fuk3d7}\\
+2&\texttt{0a4evlb1gxMWQ+LBrhwNXGp82jAR-KZTCIOUFztn6cio9qHYSDJPVEysm7d3k5fu}\\
+2&\texttt{0a4evlb1gxMWQ+LBrhwNXGp82jAR-KZTCIOUFztn6cio9qHYSDJPVEysm7d3kuf5}\\
+2&\texttt{0a4evlb1gxMWQ+LBrhwNXGp82jAR-KZTCIOUFztn6cio9qHYSDJPVEysm7duf5k3}\\
+2&\texttt{1b5fuL+QGwNXR-KAqgxMWHYOUFztn6cio93kBSDJPVEysm7djp82h0arIZTCl4ev}\\
+3&\texttt{0a4lCTZIXNwqkevK-RHxg1b5fuAGMWQ+LBrh28pjd7msyEVPJDSYOUFztn6cio93}\\
+4&\texttt{0akuf5b1gxMWQ+LBrhwNXGp82jAR-Kve4lCTZIOUFztn6cio9qHYSDJPVEysm7d3}\\
+4&\texttt{0akuf5b1gxMWQ+LBrhwNXGp82jAR-Kve4lCTZISDJPVEysm7d39qHYOUFztn6cio}\\
+5&\texttt{0a4evlb1gqAK-RHxMWQ+LBrhwNXGp82j9oic6ntzFUOICTZPVEysm7d3k5fuJYSD}\\
+5&\texttt{0a4evlb1gqAK-RHxMWQ+LBrhwNXGp82j9oic6ntzFUOICTZPVEysmDSYJuf5k3d7}\\
+5&\texttt{0a4evlb1gqAK-RHxMWQ+LBrhwNXGp82jd7msyEVPZTCIOUFztn6cio93k5fuJYSD}\\
+6&\texttt{0a4evlb1gqAK-RXNwGQ+LBrh28pEVPZTCn6cm7dsHWMxi39jtDSIyoFUOzk5fuJY}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{J76} G.~P. Jelliss, Angles in knights' paths, \emph{Chessics} \textbf{1} (1976), no.~1, p.~2. \url{https://www.mayhematics.com/che/chessics_01.pdf}
+\bibitem{J78} G.~P. Jelliss, Angles in knights' paths, \emph{Chessics} \textbf{1} (1978), no.~5, pp.~4--5. \url{https://www.mayhematics.com/che/chessics_05.pdf}
+\bibitem{J79} G.~P. Jelliss (ed.), Angles in knight paths, \emph{Chessics} \textbf{1} (1979), no.~7, p.~10. \url{https://www.mayhematics.com/che/chessics_07.pdf}
+\bibitem{J19} G.~P. Jelliss, \emph{Knight's Tour Notes}, No.~6, Geometry of Chessboard Knight Tours, 2019. \url{https://www.mayhematics.com/ktn/KTN6_Geometry.pdf}
+\bibitem{Knuth} D.~E. Knuth, \emph{The Art of Computer Programming}, Vol.~4, Pre-Fascicle 8A, Hamiltonian Paths and Cycles, 2025, \S7.2.2.4, answers to Exercises 137 and 158. \url{https://www-cs-faculty.stanford.edu/~knuth/fasc8a.pdf}
+\end{thebibliography}
+\end{document}

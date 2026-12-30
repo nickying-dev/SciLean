@@ -1,0 +1,169 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Connectivity and Girth in Infinite Graphs}}
+\begin{document}
+\paperheading{Connectivity and Girth in Infinite Graphs}
+\paperabstract{In his 1971 problem list, Erd\H{o}s asked whether every infinitely connected graph contains an infinitely connected subgraph of arbitrarily large girth. We prove that if \(\kappa\) is an infinite cardinal and \(G\) is a \(\kappa\)-connected graph of order \(\kappa\), then \(E(G)\) can be partitioned into \(\kappa\) spanning \(\kappa\)-connected subgraphs with prescribed lower bounds on their girths. We also characterize the edges which have to be excluded if all the subgraphs are required to be bipartite. The partition can be chosen so that each subgraph contains at most one such edge and remains \(\kappa\)-connected after its deletion.}{infinite graph, connectivity, girth, bipartite graph, edge partition}
+
+\section{Introduction}
+
+Let \(\kappa\) be an infinite cardinal. A graph \(G\) is \emph{\(\kappa\)-connected} if \(|V(G)|\ge\kappa\) and \(G-S\) is connected for every \(S\subseteq V(G)\) with \(|S|<\kappa\). In particular, a graph is \emph{infinitely connected} if it is \(\aleph_0\)-connected. All graphs in this paper are simple, and all paths and cycles are finite.
+
+In 1971, Erd\H{o}s~\cite[p.~100, Problem~8]{Erdos} asked whether, for each positive integer \(g\), every infinitely connected graph has an infinitely connected subgraph of girth at least \(g\). The following observation gives an affirmative answer. For a countable graph, join each pair of vertices infinitely often by paths of length at least \(g\), each time using new internal vertices. The paths joining a fixed pair are internally disjoint. Moreover, any cycle formed when a path is added contains the whole path. We will see that it suffices to consider countable graphs.
+
+We consider two further requirements. We want to partition the entire edge set into spanning subgraphs, and we want the subgraphs to be bipartite. The second requirement cannot always be satisfied. For example, add an edge \(xy\) within one part of \(K_{\kappa,\kappa}\). The only odd \(x,y\)-path is the edge \(xy\) itself, so \(xy\) does not belong to any \(\kappa\)-connected bipartite subgraph.
+
+For a graph \(G\), let \(B_\kappa(G)\) be the set of edges \(xy\) for which \(G\) has no family of \(\kappa\) pairwise internally disjoint odd \(x,y\)-paths. We prove that these are precisely the edges that have to be excluded.
+
+\begin{theorem}\label{main}
+Let \(\kappa\) be an infinite cardinal and let \(G\) be a \(\kappa\)-connected graph of order \(\kappa\). Put \(B=B_\kappa(G)\). For any family of positive integers \((g_\xi)_{\xi<\kappa}\), there is a partition of \(E(G)\) into sets \(E_\xi\), \(\xi<\kappa\), such that the following hold for every \(\xi<\kappa\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item The spanning subgraph \((V(G),E_\xi)\) has girth at least \(g_\xi\).
+\item \(|E_\xi\cap B|\le1\).
+\item The spanning subgraph \((V(G),E_\xi\setminus B)\) is bipartite and \(\kappa\)-connected.
+\end{enumerate}
+\end{theorem}
+
+The restriction on the order in Theorem~\ref{main} is necessary even for the existence of one spanning subgraph of girth at least five. Indeed, let \(\lambda>\kappa\) and consider \(K_{\kappa,\lambda}\). This graph is \(\kappa\)-connected. In any spanning subgraph of minimum degree at least two, choose two neighbours of each vertex in the part of size \(\lambda\). There are only \(\kappa\) pairs to choose from, so two vertices have the same chosen pair, giving a \(4\)-cycle.
+
+\begin{corollary}\label{large}
+Let \(G\) be a \(\kappa\)-connected graph, let \(X\subseteq V(G)\) with \(|X|\le\kappa\), and let \(g\) be a positive integer. Then \(G\) contains a \(\kappa\)-connected bipartite subgraph of girth at least \(g\) containing \(X\). Moreover, a given edge \(xy\) can be included in such a subgraph if and only if \(xy\notin B_\kappa(G)\).
+\end{corollary}
+
+\begin{proof}
+First note that every vertex of a \(\kappa\)-connected graph has degree at least \(\kappa\). Otherwise, deleting its neighbours would separate it from the remaining vertices. For any two distinct vertices \(u,v\), we can successively find \(\kappa\) internally disjoint \(u,v\)-paths of length at least two. At each stage fewer than \(\kappa\) internal vertices have been used. Choose a new neighbour \(w\ne v\) of \(u\), and join \(w\) to \(v\) avoiding \(u\) and the internal vertices already used. It follows that if \(xy\) is an edge of a \(\kappa\)-connected bipartite subgraph, then \(xy\notin B_\kappa(G)\), since all \(x,y\)-paths in this subgraph are odd.
+
+Choose \(X_0\) of cardinality \(\kappa\) containing \(X\). If an edge \(xy\notin B_\kappa(G)\) is prescribed, also include in \(X_0\) the vertices of \(\kappa\) internally disjoint odd \(x,y\)-paths. Given \(X_i\), choose for every pair of distinct vertices of \(X_i\) a family of \(\kappa\) internally disjoint paths joining them in \(G\). Let \(X_{i+1}\) be the union of \(X_i\) and the vertex sets of these paths. Since \(\kappa\) is infinite, \(|X_{i+1}|=\kappa\).
+
+Put \(Y=\bigcup_{i\ge0}X_i\). Then \(|Y|=\kappa\), and \(G[Y]\) is \(\kappa\)-connected since any two vertices of \(Y\) belong to some \(X_i\) and are joined by \(\kappa\) internally disjoint paths in \(G[X_{i+1}]\). Apply Theorem~\ref{main} to \(G[Y]\) with all \(g_\xi=g\) and take one of the subgraphs in (iii). If \(xy\) was prescribed, take the one containing \(xy\), which exists since \(xy\notin B_\kappa(G[Y])\).
+\end{proof}
+
+\section{Paths of prescribed parity}
+
+We say that a path between two coloured vertices is \emph{consistent} with their colours if it has even length when the colours are the same and odd length otherwise. In this case the colouring extends to a proper two-colouring of the path. We first consider the case in which deleting fewer than \(\kappa\) vertices always leaves an odd cycle.
+
+\begin{lemma}\label{odd}
+Let \(G\) be a \(\kappa\)-connected graph such that \(G-S\) is nonbipartite whenever \(|S|<\kappa\). Let \(u,v\) be distinct vertices and let \(W\subseteq V(G)\setminus\{u,v\}\) with \(|W|<\kappa\). For every positive integer \(g\), there are both an odd and an even \(u,v\)-path of length at least \(g\) in \(G-W\).
+\end{lemma}
+\begin{proof}
+Starting at \(u\), construct a path \(P\) of length \(g\) avoiding \(W\cup\{v\}\). This is possible since every vertex has degree at least \(\kappa\). Let \(w\) be its other end. Choose an odd cycle \(C\) disjoint from \(W\cup V(P)\cup\{v\}\). Join \(w\) to \(C\) by a path \(Q\) avoiding \(W\cup(V(P)\setminus\{w\})\cup\{v\}\), and stop at the first vertex \(s\) of \(C\). Next join \(v\) to \(C-s\) by a path avoiding \(W\cup V(P)\cup V(Q)\), stopping at the first vertex \(t\) of \(C-s\). Both paths exist by \(\kappa\)-connectivity. The two \(s,t\)-paths on \(C\) have different parities. Using them in turn gives the required paths.
+\end{proof}
+
+In the remaining case, the bipartition of \(G-S\) restricts the possible colours of the vertices of \(S\).
+
+\begin{lemma}\label{bip}
+Let \(G\) be a \(\kappa\)-connected graph and let \(S\subseteq V(G)\) with \(|S|<\kappa\) such that \(G-S\) is bipartite. There is a two-colouring of \(V(G)\) with the following property. For any distinct vertices \(u,v\), any \(W\subseteq V(G)\setminus\{u,v\}\) with \(|W|<\kappa\), and any positive integer \(g\), there is a consistent \(u,v\)-path of length at least \(g\) in \(G-W\), all of whose edges have ends of different colours. Moreover, for any one prescribed edge \(xy\notin B_\kappa(G)\), we can choose the colouring so that \(x,y\) have different colours.
+\end{lemma}
+
+\begin{proof}
+Fix a bipartition \((V_0,V_1)\) of \(G-S\). For every vertex \(v\) of \(G\), let
+\[
+ L(v)=\{i\in\{0,1\}: |N_G(v)\cap V_{1-i}|\ge\kappa\}.
+\]
+Since \(d_G(v)\ge\kappa\) and \(|S|<\kappa\), the set \(L(v)\) is nonempty. If \(v\in V_i\), then \(L(v)=\{i\}\).
+
+Choose a colour from \(L(v)\) for each \(v\). To find the desired path, start at \(u\) and take \(g\) successive steps into \(G-S\), avoiding \(W\), \(v\) and all previously visited vertices. Require the first step to go to the part of colour different from that of \(u\). All subsequent steps alternate between the two parts. Denote the resulting path by \(P\) and its last vertex by \(w\). Choose a neighbour \(z\) of \(v\) in \(G-S\) of colour different from that of \(v\), avoiding \(W\cup V(P)\). By \(\kappa\)-connectivity, we can join \(w\) to \(z\) in \(G-S\) avoiding \(W\), \(v\) and \(V(P)\setminus\{w\}\). Appending this path and \(zv\) to \(P\) gives the required path.
+
+To deal with the prescribed edge, choose \(\kappa\) internally disjoint odd \(x,y\)-paths. Discard the path of length one, if present, and every path having an internal vertex in \(S\). For each \(v\in\{x,y\}\), also discard the paths whose neighbour of \(v\) belongs to a part \(V_i\) with \(|N_G(v)\cap V_i|<\kappa\). Fewer than \(\kappa\) paths are discarded, since their internal vertices are disjoint. On any remaining path the neighbours of \(x\) and \(y\) lie in different parts, as the segment between them is odd. Assigning to each end the colour opposite to that of its neighbour gives distinct colours from the respective lists.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+We construct the edge sets \(E_\xi\) by transfinite recursion. At most one edge will be added to each \(E_\xi\) before we start adding paths to it. If this edge belongs to \(B\), we ignore it for the purpose of two-colouring, but we retain it when considering the girth.
+
+If Lemma~\ref{bip} applies, fix the two-colouring for each \(E_\xi\) when we first add edges to it. When its first edge is prescribed and is outside \(B\), require that its ends have different colours. All the paths we add under Lemma~\ref{bip} will have ends of different colours on every edge.
+
+If no set of fewer than \(\kappa\) vertices meets all odd cycles, Lemma~\ref{odd} applies. We then colour vertices separately for each \(E_\xi\) as they occur. We give the ends of a prescribed first edge different colours. Before joining two vertices by a path, give either colour to each uncoloured end and choose a path consistent with the colours of the ends. We will always be able to colour its internal vertices alternately, since they will be new to this edge set.
+
+Consider all the following requirements.
+\begin{enumerate}[label=\rm(\arabic*)]
+\item For each \(e\in E(G)\), put \(e\) in some \(E_\xi\).
+\item For each \(\xi<\kappa\) and each pair of distinct vertices \(u,v\), add a \(u,v\)-path to \(E_\xi\). Include \(\kappa\) copies of this requirement.
+\end{enumerate}
+Since \(|V(G)|=\kappa\), we can list all the requirements in a sequence indexed by the ordinals less than \(\kappa\). At each stage fewer than \(\kappa\) edges have been used, since each earlier stage used only finitely many edges. This holds also when \(\kappa\) is singular.
+
+For a requirement of type (1), do nothing if \(e\) has been used. Otherwise put it in an empty \(E_\xi\), which exists since fewer than \(\kappa\) sets are nonempty. This is the prescribed first edge of \(E_\xi\).
+
+For a requirement of type (2), let \(W\) consist of all vertices incident with an edge used so far, except \(u,v\). Then \(|W|<\kappa\). Use Lemma~\ref{bip} or Lemma~\ref{odd}, as appropriate, to find a path in \(G-W\) of length at least \(\max\{g_\xi,2\}\) with the required colouring property. Every edge of this path has a new internal vertex as an end, so none has been used. Add its edges to \(E_\xi\). Any new cycle in this set contains the whole path, and hence has length at least \(g_\xi\).
+
+This gives a partition of \(E(G)\), and (i) holds since every cycle is finite. The paths added to \(E_\xi\) join each pair of vertices by \(\kappa\) internally disjoint paths. Thus their union is spanning and \(\kappa\)-connected. It is also bipartite by construction. As observed in the proof of Corollary~\ref{large}, no edge of this union belongs to \(B\). Only the prescribed first edge, if any, can belong to \(B\), and if it does not, its ends have different colours. This proves (ii) and (iii).\qed
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Erdos}
+P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1971-25.pdf\#page=4}{Some unsolved problems in graph theory and combinatorial analysis}, in \emph{Combinatorial Mathematics and its Applications} (Oxford, 1969), Academic Press, London, 1971, 97--109.
+\end{thebibliography}
+
+\end{document}

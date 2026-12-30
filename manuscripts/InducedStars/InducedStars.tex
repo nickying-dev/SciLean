@@ -1,0 +1,210 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\hypersetup{pdftitle={Induced Stars in Regular Graphs with Bounded Smallest Eigenvalue}}
+\newcommand{\lm}{\lambda_{\min}}
+\newcommand{\Rh}{R}
+\newcommand{\Hh}{B}
+\begin{document}
+\paperheading{Induced Stars in Regular Graphs with Bounded Smallest Eigenvalue}
+\paperabstract{In his 1968 paper on spectral properties of graphs, Hoffman conjectured that the maximum number of leaves in an induced star of a regular graph with smallest eigenvalue at least \(-\alpha\) and arbitrarily large degree is \(\lfloor\alpha\rfloor\). We prove that for every integer \(q\ge 2\) this maximum is \(q(q-1)\) when \(\alpha=q\). Thus the conjecture fails for every integer \(q\ge 3\). For real \(\alpha\ge 2\), we give upper and lower bounds differing by one. We also determine the corresponding maximum for induced complete bipartite graphs of given part size in graphs of large minimum degree when \(\alpha\) is an integer.}{induced star, regular graph, smallest eigenvalue, complete bipartite graph}
+
+\section{Introduction}
+
+All graphs in this paper are finite and simple. Let \(\lm(G)\) denote the smallest eigenvalue of the adjacency matrix of \(G\), and let \(\delta(G)\) denote its minimum degree. For a positive integer \(m\), let \(c_m(G)\) be the largest integer \(n\ge 1\) such that \(G\) contains an induced \(K_{m,n}\), with \(c_m(G)=0\) if there is no such \(n\). Write \(c(G)=c_1(G)\).
+
+For a real number \(\alpha\ge 1\), let
+\begin{align*}
+ \Rh(\alpha)&=\lim_{d\to\infty}\max\{c(G):G\text{ is regular},\ \delta(G)>d,\ \lm(G)\ge-\alpha\},\\
+ \Hh_m(\alpha)&=\lim_{d\to\infty}\max\{c_m(G):\delta(G)>d,\ \lm(G)\ge-\alpha\}.
+\end{align*}
+These limits exist. Indeed, complete graphs show that the classes under consideration are nonempty. Since \(\lm(K_{m,n})=-\sqrt{mn}\), interlacing gives \(c_m(G)\le\lfloor\alpha^2/m\rfloor\). Thus each maximum is a bounded nonincreasing function of \(d\) taking integer values.
+
+Hoffman~\cite[Section~5]{H68} obtained the formula
+\[
+ \Hh_1(\alpha)=\lfloor\alpha\rfloor^2+
+ \lfloor(\alpha-1)(\alpha-\lfloor\alpha\rfloor)\rfloor.
+\]
+He conjectured that the additional assumption of regularity gives \(\Rh(\alpha)=\lfloor\alpha\rfloor\) and noted that this holds for \(1\le\alpha\le 2\). Our first result disproves this conjecture.
+
+\begin{theorem}\label{thm:regular}
+For every integer \(q\ge 2\), \(\Rh(q)=q(q-1)\). More generally, if \(\alpha\ge 2\) is real, \(q=\lfloor\alpha\rfloor\) and \(b=\lfloor(\alpha-1)^2\rfloor\), then
+\[
+ q-1+b\le\Rh(\alpha)\le q+b.
+\]
+\end{theorem}
+
+In the same paper, Hoffman recorded a question of Harary concerning induced complete bipartite graphs~\cite[p.~79]{H68}. Following the two surrounding formulas on that page, we take the spectral condition to be \(\lm(G)\ge-\alpha\). We determine \(\Hh_m(\alpha)\) for every positive integer \(\alpha\).
+
+\begin{theorem}\label{thm:general}
+For all positive integers \(q,m\), we have \(\Hh_m(q)=\lfloor q^2/m\rfloor\).
+\end{theorem}
+
+The upper bound in Theorem~\ref{thm:regular} uses the large cliques that occur in the embedding argument of Hoffman~\cite{H68,H69}. Given an induced star with center \(v\), we take a large clique in \(N(v)\). Each leaf missing this clique has many neighbors outside \(N(v)\), by regularity. This allows us to choose a large clique for each such leaf without introducing a second clique in \(N(v)\). When \(\alpha\) is an integer, equality in two positive semidefinite inequalities would impose incompatible conditions on the neighbors of a remaining leaf.
+
+\section{The upper bound for regular graphs}
+
+We use the following consequence of Ramsey's theorem. Suppose that the order of a clique tends to infinity along a sequence of graphs. We may pass to a subclique of order tending to infinity so that each of a fixed number of specified vertices outside it is adjacent to either all or none of the subclique. Indeed, there are only finitely many possible neighborhoods in the specified set. For a fixed number of cliques of orders tending to infinity, we may also require that between every two of the selected subcliques either all edges or no edges are present. To see this, first take disjoint subsets of orders tending to infinity, which is possible since the number of cliques is fixed. Apply the bipartite Ramsey theorem successively to the finitely many pairs, retaining orders tending to infinity at each choice. Passing to a subsequence, we may assume that all the resulting adjacency relations are fixed.
+
+\begin{lemma}\label{lem:star}
+Suppose that regular graphs of arbitrarily large degree with smallest eigenvalue at least \(-\alpha\) contain an induced \(K_{1,s}\), where \(s\ge 2\). Then there exist a graph \(H\) and a \(0,1\)-matrix \(C\) with rows indexed by \(V(H)\) having the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(H\) consists of an induced star with center \(v\) and \(s\) leaves, and one additional vertex \(w_x\) for each leaf \(x\). All these additional vertices are nonadjacent to \(v\), and \(w_x\) is adjacent to \(x\). The additional vertices need not be distinct.
+\item The row of \(v\) in \(C\) has a single \(1\), in the first column. Every leaf has a nonzero row.
+\item The matrix \(M=\alpha I+A(H)-CC^{\mathsf T}\) is positive semidefinite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Take a sequence of such graphs with degrees tending to infinity, and fix an induced star in each graph. For every leaf \(x\), the set \(N(v)\setminus N(x)\) contains all \(s\) leaves. By regularity, \(|N(x)\setminus N(v)|\ge s\). Since \(s\ge 2\), we may choose \(w_x\in N(x)\setminus N(v)\) different from \(v\). This vertex lies outside the star. After passing to a subsequence, the induced graph on these specified vertices is fixed. Denote it by \(H\).
+
+No neighborhood contains an independent set of size greater than \(\alpha^2\), by interlacing applied to the corresponding induced star. Hence Ramsey's theorem gives a clique \(Q\) of order tending to infinity in \(N(v)\setminus V(H)\). By the preceding observation, we may assume that each vertex of \(H\) is adjacent to all or none of \(Q\). For each leaf \(x\) with no neighbor in \(Q\), regularity gives
+\[
+ |N(x)\setminus N(v)|=|N(v)\setminus N(x)|\ge |Q|.
+\]
+Thus \(N(x)\setminus(N(v)\cup V(H))\) contains a clique \(Q_x\) of order tending to infinity. Apply the same observation to \(Q\), all the \(Q_x\)'s and \(V(H)\).
+
+For each graph in the sequence, the matrix \(\alpha I+A(G)\) is positive semidefinite. Represent it as a Gram matrix, with vector \(z_u\) corresponding to vertex \(u\). For each selected clique \(P\), let \(z_P\) be the average of the vectors of its vertices. Then
+\[
+ \langle z_P,z_P\rangle=1+\frac{\alpha-1}{|P|}.
+\]
+For two different cliques \(P,P'\), the inner product \(\langle z_P,z_{P'}\rangle\) is \(0\) or \(1\), according to the adjacency between them. The same holds for \(\langle z_P,z_u\rangle\) when \(u\in V(H)\).
+
+The Gram matrices of the specified vertices and these averages converge to a positive semidefinite matrix. In a Gram representation of the limit, the clique averages give unit vectors, any two of which are either equal or orthogonal. Retain one copy of each distinct unit vector, putting the one from \(Q\) first. The resulting matrix is
+\[
+ \begin{pmatrix}
+  \alpha I+A(H)&C\\
+  C^{\mathsf T}&I
+ \end{pmatrix}.
+\]
+Here \(C\) has entries in \(\{0,1\}\). The center has inner product one with the vector from \(Q\) and zero with all those from the \(Q_x\)'s. Each leaf has inner product one with at least one retained vector. Taking the Schur complement of the identity block proves \textup{(iii)}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:regular}]
+Use the notation of Lemma~\ref{lem:star}. Let \(X\) be the set of leaves whose rows have a \(1\) in the first column, and let \(Y\) consist of the other leaves. Put \(a=|X|\) and \(b'=|Y|\). For \(Z\subseteq V(H)\), let \(\mathbf{1}_Z\) be its characteristic vector, and write \(e_v=\mathbf{1}_{\{v\}}\).
+
+Since \(X\) is independent, we have
+\[
+ 0\le\mathbf{1}_X^{\mathsf T}M\mathbf{1}_X
+ =\alpha a-\|C^{\mathsf T}\mathbf{1}_X\|^2\le\alpha a-a^2.
+\]
+Thus \(a\le q\). For \(y\in Y\), we have \(M_{vy}=1\) and \(M_{yy}\le\alpha-1\). The off-diagonal entries of \(M[Y]\) are nonpositive. Taking \(z=(\alpha-1)e_v-\mathbf{1}_Y\), we obtain
+\[
+ 0\le z^{\mathsf T}Mz\le(\alpha-1)\big((\alpha-1)^2-b'\big).
+\]
+It follows that \(b'\le b\), proving \(\Rh(\alpha)\le q+b\).
+
+Suppose that \(\alpha=q\) is an integer and \(s=q+(q-1)^2\). Both inequalities above are equalities. Hence every row of \(X\) is supported only on the first column, and the rows of \(Y\) each have exactly one \(1\), in pairwise distinct columns other than the first. Since \(M\) is positive semidefinite, we also have \(M\mathbf{1}_X=Mz=0\).
+
+Fix \(x\in X\), and let \(w=w_x\). The \(w\)-coordinate of \(M\mathbf{1}_X=0\) gives
+\[
+ |N_H(w)\cap X|=qC_{w1}.
+\]
+Since \(wx\in E(H)\), we have \(C_{w1}=1\). As \(wv\notin E(H)\), it follows that \(M_{wv}=-1\). In particular \(M_{ww}>0\), for a zero diagonal entry in a positive semidefinite matrix forces its entire row to be zero. Thus the row of \(w\) in \(C\) has at most \(q-1\) ones, at most \(q-2\) of them outside the first column. Since the rows of \(Y\) have distinct supports,
+\[
+ \sum_{y\in Y}M_{wy}\ge -(q-2).
+\]
+On the other hand, \(Mz=0\) gives \(\sum_{y\in Y}M_{wy}=(q-1)M_{wv}=-(q-1)\), a contradiction. Therefore \(\Rh(q)\le q+(q-1)^2-1=q(q-1)\).
+\end{proof}
+
+\section{A regular graph containing a large induced star}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:regular}]
+Put \(a=q-1\) and \(h=a+b\). We construct a \(D\)-regular graph for each integer \(D\ge h\).
+
+Start with \(h\) disjoint copies of \(K_{D+1-b}\). In each copy choose a set of \(a\) vertices, number them \(1,\ldots,a\), and delete all edges within this set. For each \(i\in\{1,\ldots,a\}\), join the \(h\) vertices numbered \(i\) to form a clique. Denote the resulting graph by \(F\). Each numbered vertex has degree
+\[
+ (D+1-b-a)+(h-1)=D,
+\]
+and every unnumbered vertex has degree \(D-b\). Each original clique contains \(D+1-h\ge 1\) unnumbered vertices.
+
+Take \(D\) disjoint copies of \(F\). For each unnumbered vertex \(u\) of \(F\), add \(b\) disjoint new cliques of order \(D\), using different cliques for different choices of \(u\). Join each new clique by a perfect matching to the set of the \(D\) copies of \(u\). Every unnumbered vertex gains exactly \(b\) neighbors, and every new vertex has degree \(D\). Thus the resulting graph \(G\) is \(D\)-regular.
+
+Fix an unnumbered vertex \(v\) of \(G\). The \(a\) numbered vertices in its original clique are pairwise nonadjacent. Its \(b\) new neighbors are in different new cliques and have no numbered neighbors. Together they induce an independent set in \(N(v)\), so \(c(G)\ge a+b\).
+
+We verify that \(\lm(G)\ge-\alpha\). For \(S\subseteq V(G)\), write \(J_S=\mathbf{1}_S\mathbf{1}_S^{\mathsf T}\). Let \(P\) be the sum of \(J_S\) over the vertex sets of all the original cliques before the deletions, the cliques of equally numbered vertices, and the new cliques. Then \(P\) is positive semidefinite.
+
+The matrix \(P-A(G)\) is block diagonal. Each set of \(a\) numbered vertices in one original clique gives the block \(I_a+J_a\), where \(J_a\) is the all-ones matrix of order \(a\). Indeed, each numbered vertex belongs to two sets in the sum defining \(P\), and the edges deleted within the set contribute the off-diagonal ones. The other blocks consist of an unnumbered vertex and its \(b\) new neighbors. Each of these vertices belongs to one set in the sum, and the matching edges are the only edges missing from that sum. Thus each such block is \(I_{b+1}-A(K_{1,b})\).
+
+The largest eigenvalues of these two types of blocks are \(a+1=q\) and \(1+\sqrt b\), respectively. Both are at most \(\alpha\). Hence \(\alpha I+A(G)=P+\alpha I-(P-A(G))\) is positive semidefinite. This proves the lower bound. When \(\alpha=q\), it gives \(\Rh(q)\ge q-1+(q-1)^2=q(q-1)\), as desired.
+\end{proof}
+
+\section{Induced complete bipartite graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Interlacing gives the upper bound. We prove that whenever \(m,n\) are positive integers with \(mn\le q^2\), there are graphs of arbitrarily large minimum degree with smallest eigenvalue at least \(-q\) containing an induced \(K_{m,n}\). By symmetry, assume \(m\le n\), so \(m\le q\).
+
+Write \(q=tm+h\), where \(t\ge 1\) and \(0\le h<m\), and put \(u=\lfloor qh/m\rfloor\). Since \(\lfloor q^2/m\rfloor=tq+u\), we may begin with a complete bipartite graph \(H\) with parts \(X\) and \(Y\) of orders \(m\) and \(tq+u\). Partition \(Y\) into \(t\) sets \(Y_1,\ldots,Y_t\) of size \(q\) and a set \(Z\) of size \(u\). Choose a set \(W\subseteq X\) of size \(h\).
+
+For each \(1\le i\le t\), add a clique of order \(D\) and join all its vertices to \(X\cup Y_i\). If \(h>0\), add one more clique of order \(D\) and join its vertices to \(W\cup Z\). Add no other edges. The resulting graph \(G\) has minimum degree at least \(D\), and \(H\) remains induced.
+
+Let \(C\) be the matrix whose columns are the characteristic vectors in \(V(H)\) of the neighborhoods of these cliques in \(H\). We first show that \(M=qI+A(H)-CC^{\mathsf T}\) is positive semidefinite. For a real vector \(x\) indexed by \(V(H)\), put \(s(U)=\sum_{v\in U}x_v\) and \(p(U)=\sum_{v\in U}x_v^2\). We have
+\begin{align*}
+ x^{\mathsf T}Mx
+  ={}&t\big(mp(X)-s(X)^2\big)+hp(W)-s(W)^2\\
+     &+\sum_{i=1}^t\big(qp(Y_i)-s(Y_i)^2\big)\\
+     &+hp(X\setminus W)+qp(Z)-s(Z)^2+2s(X\setminus W)s(Z).
+\end{align*}
+Indeed, the first \(t\) columns cancel the cross terms between \(X\) and the \(Y_i\)'s, and the last column, when present, cancels those between \(W\) and \(Z\). The first two lines are nonnegative by the Cauchy--Schwarz inequality. If \(h=0\), the last line is zero. Otherwise \(u\ge 1\), and the last line is at least
+\[
+ \frac{h}{m-h}s(X\setminus W)^2+
+ \frac{q-u}{u}s(Z)^2+2s(X\setminus W)s(Z).
+\]
+This is nonnegative since \(mu\le qh\) gives \(h(q-u)\ge u(m-h)\).
+
+Finally, extend each column of \(C\) to the characteristic vector of the union of its support and the corresponding new clique. Let \(P\) be the sum of the outer products of these extended vectors with themselves. Then \(qI+A(G)-P\) is block diagonal with block \(M\) on \(V(H)\) and block \((q-1)I_D\) on each new clique. It follows that \(\lm(G)\ge-q\). As \(D\) is arbitrary and \(n\le tq+u\), the proof is complete.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{H68} A. J. Hoffman, \href{https://korandi.org/docs/misc/beitrage/beitrage10.pdf\#page=5}{\emph{Some recent results on spectral properties of graphs}}, in H. Sachs, H.-J. Voss and H. Walther (eds.), Beitr\"age zur Graphentheorie, Internationales Kolloquium Manebach 1967, Teubner, Leipzig, 1968, 75--80.
+\bibitem{H69} A. J. Hoffman, \emph{The change in the least eigenvalue of the adjacency matrix of a graph under imbedding}, SIAM J. Appl. Math. 17 (1969), 664--671. \href{https://doi.org/10.1137/0117062}{doi:10.1137/0117062}.
+\end{thebibliography}
+
+\end{document}

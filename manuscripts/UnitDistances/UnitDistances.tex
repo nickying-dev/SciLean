@@ -1,0 +1,490 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Unit-Distance Representations of Graphs of Large Girth}}
+\begin{document}
+\paperheading{Unit-Distance Representations of Graphs of Large Girth}
+\paperabstract{In 1965, Erd\H os, Harary and Tutte asked whether every graph of order \(n\) and girth greater than \(C\log n\) has dimension at most two for some absolute constant \(C\). We answer this question affirmatively. In fact, if \(n\ge1\) and the girth is greater than \(2\log_{\lambda}n\), where \(\lambda>1\) satisfies \(\lambda^3=\lambda^2+2\), then the vertices can be represented by distinct points in the open unit disk so that two points are at distance one if and only if the corresponding vertices are adjacent. The logarithmic order is best possible even for bipartite graphs of maximum degree at most five. We also prove that a graph of maximum average degree at most \(\frac{12}{5}\) has a faithful unit-distance representation in the plane if and only if it contains no \(K_{2,3}\). For graphs of girth at least five we give a faithful representation whenever the maximum average degree is at most \(\frac{8}{3}\).}{unit-distance graph, dimension, girth, maximum average degree}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. The \emph{dimension} of a graph \(G\), denoted by \(\dim G\), is the least integer \(d\) such that the vertices of \(G\) can be represented by distinct points of \(\mathbb R^d\) and the ends of each edge are at distance one. Such a representation is called \emph{faithful} if no two nonadjacent vertices are at distance one. The girth \(g(G)\) of \(G\) is the length of a shortest cycle in \(G\), with \(g(G)=\infty\) if \(G\) is a forest.
+
+Erd\H os, Harary and Tutte~\cite{EHT} introduced the dimension of a graph and proved that \(\dim G\le 2\chi(G)\). Together with the fact that every graph of order \(n\) and girth greater than \(C\log n\) is \(3\)-colorable for sufficiently large \(C\), this gives \(\dim G\le 6\) for such graphs. They asked whether the bound can be improved to three or even two~\cite[p.~121]{EHT}. Let \(\lambda\) be the unique positive root of \(x^3=x^2+2\). Thus \(3/2<\lambda<\sqrt3\). We prove the following result.
+
+\begin{theorem}\label{th:girth}
+Let \(G\) be a graph of order \(n\ge1\) with \(g(G)>2\log_\lambda n\). Then \(G\) has a faithful unit-distance representation in the open unit disk of \(\mathbb R^2\).
+\end{theorem}
+
+We first extend a representation along a path of length three. We then consider several paths of length two with a common end. The first extension excludes adjacent vertices of degree two in a smallest counterexample. The second bounds the number of neighbors of degree two at a vertex of degree three. By counting walks which never immediately retrace an edge and distinguishing the degrees at the ends of the last edge, we obtain the stated girth bound.
+
+These extensions also give two results on sparse graphs. Recall that
+\(\operatorname{mad}(G)=\max\{2|E(H)|/|V(H)|: H\subseteq G,\ |V(H)|>0\}\).
+
+\begin{theorem}\label{th:sparse}
+Let \(G\) be a graph with \(\operatorname{mad}(G)\le\frac{12}{5}\). The following statements are equivalent.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*,itemsep=1pt]
+\item \(G\) contains no \(K_{2,3}\) as a subgraph.
+\item \(G\) has a faithful unit-distance representation in an open disk of radius \(\frac{\sqrt5}{2}\).
+\item \(\dim G\le 2\).
+\end{enumerate}
+\end{theorem}
+
+Since \(\operatorname{mad}(K_{2,3})=\frac{12}{5}\), the bound \(\frac{12}{5}\) is best possible for the assertion that \(\operatorname{mad}(G)<\frac{12}{5}\) implies \(\dim G\le2\).
+
+If triangles and \(4\)-cycles are excluded, the second extension gives a larger bound.
+
+\begin{theorem}\label{th:eight}
+Every graph of girth at least five and maximum average degree at most \(\frac{8}{3}\) has a faithful unit-distance representation in the open unit disk.
+\end{theorem}
+
+The following result shows that the logarithmic order in Theorem~\ref{th:girth} cannot be improved, even if we do not require the representation to be faithful.
+
+\begin{theorem}\label{th:lower}
+For each \(\varepsilon>0\) and all sufficiently large \(n\), there is a bipartite \(3\)-degenerate graph \(G\) of order \(n\) with
+\[
+ \Delta(G)\le5,\qquad \operatorname{mad}(G)<4+\varepsilon,\qquad
+ g(G)\ge(1-\varepsilon)\log_3 n,\qquad \dim G>2.
+\]
+\end{theorem}
+
+In proving Theorem~\ref{th:lower}, we have to count graphs in which some unit distances need not be edges. When the graph of all unit distances has many edges, it has many possible subgraphs. We show that in this case the positions of many vertices are determined up to two choices by the positions of a small set of vertices. This reduces the number of variables in the polynomial argument used to count the graphs.
+
+For comparison, Ulyanov~\cite{U} has recently described a construction of faithful unit-distance representations for subcubic graphs of girth at least five which also allows small independent changes in the edge lengths. Our sufficient conditions allow unbounded maximum degree. We show below that the representations in Theorems~\ref{th:girth}--\ref{th:eight} also allow such changes.
+
+\section{Extending a representation}
+
+Write \(D_R=\{x\in\mathbb R^2:\|x\|<R\}\), and let \(C(x)\) be the unit circle centered at \(x\). We first show how to add two adjacent vertices of degree two to a given representation.
+
+\begin{lemma}\label{lem:path}
+Let \(R\in\{1,\frac{\sqrt5}{2}\}\), let \(S\subseteq D_R\) be finite and let \(x,y\in S\), possibly with \(x=y\). If \(R=1\), suppose further that \(\|x-y\|\ne1\). After an arbitrarily small translation of \(S\) in \(D_R\), there exist distinct points \(u,v\in D_R\setminus S\) such that
+\[
+ \|u-v\|=1,\qquad C(u)\cap S=\{x\},\qquad C(v)\cap S=\{y\}.
+\]
+Moreover, \(u,v,y\) are not collinear.
+\end{lemma}
+
+\begin{proof}
+Since \(S\) is finite and \(D_R\) is open, by a small translation we may assume that \(x,y\) are nonzero, that neither has norm one and that \(x+y\ne0\).
+
+\medskip\noindent
+\textbf{Case 1.} \(\|x-y\|\ne1\).
+
+We claim that an open arc of \(C(x)\) lies in \(D_R\) and satisfies
+\begin{equation}\label{eq:arc}
+ u\cdot y<R^2-1,\qquad 0<\|u-y\|<2.
+\end{equation}
+If \(\|x\|<1\), choose a unit vector \(a\) perpendicular to \(y\) with \(a\cdot x\le0\). The origin lies inside \(C(x)\), while \(\|a-x\|^2\ge 1+\|x\|^2>1\). Thus the segment from the origin to \(a\) meets \(C(x)\) at a point \(u\) with \(\|u\|<1\) and \(u\cdot y=0\). At this point \(\|u-y\|^2<1+R^2<4\). A small rotation of the ray towards \(-y\) makes the scalar product negative, proving the claim. If \(\|x\|>1\), take \(u=x-x/\|x\|\). Then \(\|u\|<R-1\), so \(u\cdot y<R(R-1)<R^2-1\) and \(\|u-y\|<2R-1<2\). These inequalities persist on a small open arc, from which we may exclude \(y\).
+
+For \(u\) on this arc, let \(v_1,v_2\) be the two points of \(C(u)\cap C(y)\). Since their midpoint is \((u+y)/2\), we have
+\[
+ \frac{\|v_1\|^2+\|v_2\|^2}{2}
+ =\left\|\frac{u+y}{2}\right\|^2+1-\left\|\frac{u-y}{2}\right\|^2
+ =1+u\cdot y<R^2.
+\]
+Thus at least one of \(v_1,v_2\) lies in \(D_R\), and neither lies on the line through \(u\) and \(y\).
+
+The set \(F=C(y)\cap(S\cup\bigcup_{z\in S\setminus\{y\}}C(z))\) is finite since distinct circles meet in at most two points. Moreover, \(x\notin F\) since \(\|x-y\|\ne1\). Thus only finitely many points of the arc for \(u\) belong to \(S\) or to a circle \(C(z)\) with \(z\in(S\setminus\{x\})\cup F\). Avoid these points when choosing \(u\). Then \(C(u)\cap S=\{x\}\) and neither \(v_1\) nor \(v_2\) belongs to \(F\). Choosing one of them in \(D_R\) proves the assertion.
+
+\medskip\noindent
+\textbf{Case 2.} \(\|x-y\|=1\).
+
+Here \(R=\frac{\sqrt5}{2}\). We seek a unit vector \(t\) such that \(u=x+t\) and \(v=y+t\) both belong to \(D_R\). After a rotation and, if necessary, a reflection about a line through the origin, write
+\[
+ x=(a-\tfrac12,b),\qquad y=(a+\tfrac12,b),\qquad b\ge0.
+\]
+Since both points belong to \(D_R\), we have \(|a|<R-\frac12<1\) and \(b<1\). Take \(t=(-a,-\sqrt{1-a^2})\). Then
+\[
+ \|x+t\|^2=\|y+t\|^2=\frac14+(b-\sqrt{1-a^2})^2<\frac54,
+\]
+where the strict inequality follows from \((a,b)\ne(0,0)\). Thus an open arc of choices for \(t\) keeps both points in \(D_R\). As \(t\) varies on this arc, \(x+t\) and \(y+t\) run along arcs of \(C(x)\) and \(C(y)\), respectively. Only finitely many choices give a point of \(S\) or a unit distance to a point of \(S\) other than the prescribed neighbor. Avoiding these choices and the two directions parallel to \(xy\) completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:critical}
+Let \(R\in\{1,\frac{\sqrt5}{2}\}\), and suppose that \(G\) has no faithful unit-distance representation in \(D_R\). If \(R=1\), suppose further that \(G\) has no \(4\)-cycle. Then every induced subgraph \(H\) of \(G\) of minimum order without such a representation has minimum degree at least two and no two adjacent vertices of degree two.
+\end{lemma}
+
+\begin{proof}
+Choose an induced subgraph \(H\) of minimum order having no such representation. An isolated vertex can be added to a representation of the remaining graph by avoiding finitely many points and circles. To add a leaf, first translate the representation slightly so that the point \(x\) representing its neighbor is nonzero. We may then place the leaf on an open arc of \(C(x)\) in \(D_R\), avoiding finitely many points. Hence \(\delta(H)\ge2\).
+
+Suppose that \(u,v\) are adjacent vertices of degree two in \(H\). Let \(x,y\) be their respective neighbors other than each other. If \(R=1\) and \(x\ne y\), then \(xy\notin E(H)\), since otherwise \(xuvyx\) is a \(4\)-cycle. By the minimality of \(H\), \(H-\{u,v\}\) has a faithful representation in \(D_R\). Lemma~\ref{lem:path} extends this representation to \(H\), a contradiction.
+\end{proof}
+
+\section{Graphs without triangles and 4-cycles}
+
+We next consider a vertex \(v\) with several neighbors of degree two. After deleting \(v\) and these neighbors, we first choose the position of \(v\). For each deleted neighbor, we then have to find a common point of two unit circles inside the open unit disk. We shall use the following observation twice.
+
+\begin{lemma}\label{lem:angle}
+Let \(x,y\) be distinct nonzero points of \(D_1\), and write \(r=\|x\|\), \(s=\|y\|\), \(d=\|x-y\|\) and \(\theta=\angle xOy\), where \(O\) is the origin. Put \(\alpha(t)=\arccos(t/2)\) for \(0<t<1\). Then \(C(x)\) and \(C(y)\) have a common point in \(D_1\) if and only if
+\[
+ \theta>|\alpha(r)-\alpha(s)|.
+\]
+In particular, it suffices that \(\theta\ge\pi/6\) or \(\theta>|r-s|\).
+\end{lemma}
+
+\begin{proof}
+The two common points are obtained by moving a distance \(\sqrt{1-d^2/4}\) from \((x+y)/2\) in the two directions perpendicular to \(xy\). The smaller squared norm is therefore
+\[
+ 1+rs\cos\theta-\frac{2rs\sin\theta}{d}\sqrt{1-\frac{d^2}{4}}.
+\]
+This is less than one if \(\theta\ge\pi/2\). For \(0\le\theta<\pi/2\) it is less than one precisely when \(d<2\sin\theta\), by squaring. With \(A=\alpha(r)\) and \(B=\alpha(s)\), the cosine rule gives
+\[
+ d^2-4\sin^2\theta=4\bigl(\cos\theta-\cos(A-B)\bigr)
+                          \bigl(\cos\theta-\cos(A+B)\bigr).
+\]
+Since \(\pi/3<A,B<\pi/2\), the second factor is positive for \(0\le\theta<\pi/2\). Thus the required inequality is equivalent to \(\theta>|A-B|\) in this range, and both conditions hold for \(\theta\ge\pi/2\). The last assertion follows from \(|A-B|<\pi/6\) and \(|\alpha'(t)|=1/\sqrt{4-t^2}<1\).
+\end{proof}
+
+\begin{lemma}\label{lem:rotation}
+Let \(a,b,c\) be distinct points with \(\|a-b\|\ne1\). For all but finitely many \(v\in C(a)\), no point of \(C(v)\cap C(b)\) is at distance one from a point of \(C(v)\cap C(c)\).
+\end{lemma}
+
+\begin{proof}
+Suppose that \(u\in C(v)\cap C(b)\), \(w\in C(v)\cap C(c)\) and \(\|u-w\|=1\). Since \(vuw\) is an equilateral triangle, \(w-v\) is obtained from \(u-v\) by one of the two rotations through an angle of \(\pi/3\). Identify the plane with \(\mathbb C\) and take \(a=0\). Write \(v=t\), \(u=t+z\) and \(w=t+\omega z\), where \(|t|=|z|=1\) and \(\omega=e^{\pm\pi i/3}\). We fix one of these two values of \(\omega\).
+
+Using \(\bar t=1/t\) and \(\bar z=1/z\), the equation \(|t+z-b|=1\) becomes
+\[
+ (1-\bar b t)z^2+(t-b)(1-\bar b t)z+t(t-b)=0.
+\]
+The equation for \(w\) is obtained by replacing \(b,z\) with \(c,\omega z\). Dividing each quadratic by its leading coefficient gives coefficients \(t-b\) and \((t-c)/\omega\) of \(z\), respectively. These are distinct as polynomials in \(t\). Hence, except for finitely many \(t\), subtraction expresses any common root \(z\) as a rational function of \(t\). If there were infinitely many such \(t\), substitution would give a rational root of the first quadratic identically, since a nonzero rational function has only finitely many zeros. Its discriminant
+\[
+ (t-b)(1-\bar b t)\bigl((t-b)(1-\bar b t)-4t\bigr)
+\]
+would then be the square of a rational function. This is impossible, since \(b\ne0\) and \(|b|\ne1\) give a simple zero at \(t=b\).
+\end{proof}
+
+\begin{lemma}\label{lem:star}
+Let \(H\) have girth at least five and minimum degree at least two, with no two adjacent vertices of degree two. Suppose that every proper induced subgraph of \(H\) has a faithful unit-distance representation in \(D_1\), but \(H\) does not. Then every vertex of degree three has at most one neighbor of degree two, and every vertex of degree four has at most three neighbors of degree two.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. There is a vertex \(v\) of degree three or four with neighbors \(u_1,\ldots,u_j\) of degree two, and either no other neighbor or just one other neighbor \(a\). In the latter case \(v\) has degree three and \(j=2\). Let \(y_i\) be the neighbor of \(u_i\) other than \(v\). These vertices are all distinct, since \(H\) has girth at least five. If \(a\) is present, then \(a\ne y_i\) and \(ay_i\notin E(H)\) for all \(i\).
+
+Delete \(v,u_1,\ldots,u_j\) and take a faithful representation of the remaining graph in \(D_1\). Denote its point set by \(S\), using the same letters for the vertices and their points. By a small translation, we may assume that \(O\notin S\). We choose \(v\) so that \(\angle vOy_i>\pi/6\) for each \(i\). If \(a\) is present, the directions of the points of \(C(a)\cap D_1\) form an open arc of length greater than \(\pi\). Indeed, the ray from \(O\) in a unit direction \(e\) meets \(C(a)\) inside \(D_1\) precisely when \(\|e-a\|>1\), or equivalently \(e\cdot a<\|a\|^2/2\). Only \(2\pi/3\) in total can be excluded by \(y_1,y_2\).
+
+If \(a\) is absent, the \(j\le4\) forbidden arcs have total length at most \(4\pi/3\). In this case take a nonzero point \(v_0\) in an allowed direction in \(D_1\), different from all points in \(S\). Choose an auxiliary point \(a\) on \(C(v_0)\) outside \(S\) and all the circles \(C(y_i)\). This is possible since \(v_0\ne y_i\) for all \(i\).
+
+In either case an open arc of \(C(a)\) consists of permissible choices for \(v\).
+
+For \(v\) on this arc, Lemma~\ref{lem:angle} allows us to choose \(u_i\in C(v)\cap C(y_i)\cap D_1\). We show that only finitely many choices of \(v\) need be excluded.
+We can avoid \(S\) and every circle \(C(x)\) with \(x\in S\setminus\{a\}\). For each \(i\), the set
+\[
+ C(y_i)\cap\left(S\cup\bigcup_{x\in S\setminus\{y_i\}}C(x)\right)
+\]
+is finite and does not contain \(a\). We can therefore require \(C(v)\) to miss this set. This avoids all coincidences and unwanted unit distances between \(u_i\) and old vertices. It also makes the \(u_i\) distinct, since \(u_i=u_l\) for \(i\ne l\) would put \(u_i\) on \(C(y_l)\). Finally, Lemma~\ref{lem:rotation} excludes only finitely many further positions of \(v\) to avoid unit distances between distinct \(u_i\). The resulting representation of \(H\) is faithful, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:girth}]
+Let \(G\) be a counterexample. Since every forest has the required representation by Lemma~\ref{lem:critical}, \(n\ge3\). As \(\lambda<\sqrt3\), the hypothesis implies \(g(G)>4\). Choose an induced subgraph \(H\) of minimum order without a faithful representation in \(D_1\). By Lemmas~\ref{lem:critical} and~\ref{lem:star}, it has minimum degree at least two, the vertices of degree two are independent and every vertex of degree three has at most one neighbor of degree two.
+
+We count walks in \(H\) which never immediately retrace an edge. For an ordered pair \(xy\) of adjacent vertices, give the last edge of such a walk the weight
+\[
+ w(xy)=
+ \begin{cases}
+  2/\lambda^2,&d(y)=2,\\
+  2/\lambda,&d(x)=2,\\
+  1,&d(x),d(y)\ge3.
+ \end{cases}
+\]
+We claim that
+\[
+ \sum_{z\in N(y)\setminus\{x\}} w(yz)\ge\lambda w(xy).
+\]
+If \(d(y)=2\), we have equality. If \(d(y)=3\) and \(d(x)=2\), both remaining neighbors have degree at least three. If \(d(y)=3\) and \(d(x)\ge3\), the sum is at least \(1+2/\lambda^2=\lambda\). Finally, if \(d(y)\ge4\), it is at least \(6/\lambda^2>2\), which proves the claim.
+
+Start at a vertex of degree at least three. The sum of the weights on the first edges is at least \(2+2/\lambda^2\) at a vertex of degree three and at least \(8/\lambda^2\) at a vertex of higher degree. Both bounds exceed \(8/3\) since \(\lambda^2<3\). Thus, for \(i\ge1\), there are at least \((8/3)\lambda^{i-1}/(2/\lambda)=4\lambda^i/3\) walks of length \(i\). Set \(r=\lfloor(g(H)-1)/2\rfloor\ge2\). All walks of length at most \(r\) from the chosen vertex have distinct ends, since a repetition would give a cycle of length at most \(2r\). Counting just the walks of lengths \(r-1\) and \(r\), we get
+\[
+ n\ge\frac43(\lambda^{r-1}+\lambda^r)\ge\lambda^{r+1}\ge\lambda^{g(H)/2},
+\]
+where \(4(1+\lambda)>3\lambda^2\) follows from \(3/2<\lambda<\sqrt3\). This contradicts the hypothesis.
+\end{proof}
+
+\section{Graphs of small maximum average degree}
+
+\begin{lemma}\label{lem:subdivision}
+Let \(J\) be a loopless multigraph with at most two edges joining any two vertices. The graph obtained by subdividing every edge of \(J\) exactly once has a faithful unit-distance representation in \(D_{\sqrt5/2}\).
+\end{lemma}
+
+\begin{proof}
+Represent the vertices of \(J\) by distinct points in \(D_{1/10}\). If \(x,y\) represent two adjacent vertices of \(J\), the two circles \(C(x)\) and \(C(y)\) meet in two points. Choose one of these points for a single edge and both for a double edge to represent the new vertices. To make each choice continuous, fix an order of the ends of each pair and distinguish the two intersections by the side of the directed line on which they lie.
+
+Each new point has norm strictly between \(\frac9{10}\) and \(\frac{11}{10}<\frac{\sqrt5}{2}\). The two points for a double edge are at distance \(\sqrt{4-\|x-y\|^2}>1\). Thus it remains to avoid unit distances from a new point to an old point other than its two neighbors, and coincidences or unit distances between new points corresponding to different pairs of ends.
+
+For any one of these unwanted equalities we may vary an end \(x\) of the first pair while keeping the other end \(y\) and the point \(w\) with which we are comparing the new point fixed. Indeed, if \(w\) is a new point, choose an end which is not an end of its pair. We have \(w\ne y\), so only finitely many points of \(C(y)\) can equal \(w\) or belong to \(C(w)\). For any one of these points \(p\), the choice of \(x\) is restricted to \(C(p)\). Hence the equality can be avoided by an arbitrarily small perturbation of \(x\). As all previous inequalities persist under sufficiently small perturbations, we can avoid the finitely many unwanted equalities successively.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sparse}]
+Clearly, \({\rm(ii)}\) implies \({\rm(iii)}\). Two distinct points in the plane have at most two common points at distance one from both. Hence \({\rm(iii)}\) implies \({\rm(i)}\).
+
+Suppose that \({\rm(i)}\) holds and \({\rm(ii)}\) fails. Take \(H\) as in Lemma~\ref{lem:critical} with \(R=\frac{\sqrt5}{2}\), choosing \(H\) of minimum order with no such representation. Give each vertex its degree as initial charge. Each vertex of degree at least three sends \(\frac15\) to each neighbor of degree two. Every vertex of degree two ends with charge \(2+\frac25=\frac{12}{5}\), and every vertex of degree \(d\ge3\) retains at least \(\frac45d\ge\frac{12}{5}\). Since \(\operatorname{mad}(G)\le\frac{12}{5}\), equality holds at every vertex.
+
+It follows that every vertex of degree at least three has degree exactly three and all its neighbors have degree two. Thus suppressing the vertices of degree two gives a loopless cubic multigraph \(J\). Three parallel edges in \(J\) would give a \(K_{2,3}\) in \(H\). Hence Lemma~\ref{lem:subdivision} gives a faithful representation of \(H\) in \(D_{\sqrt5/2}\), a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:cycles}
+Let \(H\) be obtained from disjoint cycles by joining disjoint pairs of their vertices by paths of length two, with one new vertex on each path. If \(g(H)\ge5\), then \(H\) has a faithful unit-distance representation in \(D_1\).
+\end{lemma}
+
+\begin{proof}
+We first place the cycles with unit edge lengths so that no three consecutive vertices are collinear and, for every specified pair \(x,y\), we have
+\begin{equation}\label{eq:room}
+ 0<\|x-y\|<2,\qquad C(x)\cap C(y)\cap D_1\ne\varnothing.
+\end{equation}
+The conditions in~\eqref{eq:room} are open, since the two circles meet transversally. We will avoid all unintended coincidences and unit distances afterwards.
+
+For a cycle of odd length \(p\), take a regular \(p\)-gon of circumradius \(r_p=1/(2\cos(\pi/(2p)))\) centered at the origin. Going forward \((p-1)/2\) places at a time gives a cycle with unit edge lengths. Any two of its vertices satisfy~\eqref{eq:room} by Lemma~\ref{lem:angle}, since they have the same norm.
+
+For a cycle of even length \(p=2h\), we use a placement close to two opposite points of norm \(r_p=1/2\). Write \(e=(1,0)\) and let \(a_i=(\cos(2^i t),\sin(2^i t))\) for \(0\le i<h\), with subscripts then taken modulo \(h\). For small \(t>0\) put
+\[
+ x_{2i}=\frac32e-a_i-a_{i+1},\qquad x_{2i+1}=\frac32e-a_{i+1}.
+\]
+The successive edge vectors are \(a_i,-a_{i+2}\). Thus the edges have length one and no two consecutive edges are parallel, since \(h\ge3\). As \(t\to0\), the even and odd vertices approach \(-e/2\) and \(e/2\), respectively. Two vertices of opposite parity satisfy~\eqref{eq:room} for small \(t\), since the two limiting circles meet inside \(D_1\). For two vertices of the same parity, the difference of their first coordinates is \(O(t^2)\) and that of their second coordinates has a nonzero linear term. Indeed, the sums of two powers of two corresponding to distinct consecutive pairs of indices are distinct. Hence their joining line tends to the vertical direction. One of the two common points of their unit circles tends to the opposite point of norm \(1/2\), proving~\eqref{eq:room} also in this case.
+
+To handle pairs on different cycles, first use the limiting positions for the even cycles. Place the cycles in nonincreasing order of their lengths, rotating each about the origin. For a cycle of length \(p\) and any earlier cycle of length \(q\), we have \(|r_p-r_q|<1/p^2\). Indeed, for \(j\ge p\ge5\),
+\[
+ 0\le r_j-\frac12\le\frac{1-\cos(\pi/(2j))}{2\cos(\pi/(2j))}
+ \le\frac{\pi^2}{16j^2\cos(\pi/10)}<\frac1{j^2}.
+\]
+For each specified pair from the new cycle to an earlier one, require an angular separation greater than \(\pi/(2p^2)\). At most \(p\) pairs are involved, so the total length of the excluded arcs is at most \(\pi/p\). A rotation is therefore possible. Since \(\pi/(2p^2)>1/p^2\), Lemma~\ref{lem:angle} gives~\eqref{eq:room} for each of these pairs. Now take \(t>0\) sufficiently small on all even cycles. By openness this preserves all the required conditions.
+
+We next explain the perturbations we can make. Mark any set of at most four cycle vertices. We may move them slightly in any way preserving the unit edges between marked vertices. Indeed, every cycle with marked vertices still has an unmarked vertex. In each gap of one or more unmarked vertices between consecutive marks, keep one unmarked vertex free and translate the portions on its two sides with their respective marked ends. The free vertex can be chosen near its initial position as an intersection of two unit circles, since its incident edges were not collinear. This also works for a cycle with just one mark. We leave the other cycles unchanged.
+
+Marking two nonadjacent cycle vertices, we can therefore avoid their coincidence or a unit distance between them. Make these perturbations successively, preserving all strict inequalities already obtained. For each specified pair \(x,y\) choose a common point \(u\) in~\eqref{eq:room} to represent the new vertex, keeping the same choice of side of the directed line \(xy\) under small perturbations.
+
+First compare \(u\) with any cycle vertex \(w\notin\{x,y\}\), marking \(x,y,w\). Then compare the new vertices of any two different pairs, marking their four ends and writing \(w\) for the second new vertex. In each case the marked vertices induce disjoint paths on the cycles. Interchanging the two pairs and their ends if necessary, we can take \(x\) to have at most one marked neighbor. In the first comparison this follows since \(x,y\) are not consecutive. In the second, take an end of one of the induced paths. Keep all marks other than \(x\) fixed, so \(y,w\) stay fixed. We have \(w\ne y\), using the first comparisons before making the second ones.
+
+Only finitely many points on \(C(y)\) can coincide with \(w\) or be at distance one from \(w\). For each such point \(z\), the equality \(u=z\) requires \(x\in C(z)\). If \(x\) has a marked neighbor \(b\), then \(b\) is not adjacent to \(y\) on the cycles, since otherwise \(xbyux\) would be a \(4\)-cycle. Thus \(b\notin C(y)\), and \(C(b)\ne C(z)\). We can therefore avoid all these circles by moving \(x\) slightly along \(C(b)\), or freely if it has no marked neighbor. Doing this successively proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:eight}]
+Suppose that \(H\) is a smallest induced subgraph with no faithful representation in \(D_1\). By Lemma~\ref{lem:critical}, it has minimum degree at least two and no adjacent vertices of degree two. Give each vertex its degree as initial charge, and let each vertex of degree at least three send \(1/3\) to each neighbor of degree two. Each vertex of degree two finishes with charge \(8/3\). By Lemma~\ref{lem:star}, a vertex of degree three sends at most \(1/3\), and a vertex of degree four sends at most one. Every vertex of degree at least five retains at least \(10/3\).
+
+Since the average degree of \(H\) is at most \(8/3\), equality must hold at every vertex. Thus each vertex of degree greater than two has degree three and exactly one neighbor of degree two. The vertices of degree three induce disjoint cycles, and their remaining edges form paths of length two joining disjoint pairs on these cycles. Lemma~\ref{lem:cycles} gives the required contradiction.
+\end{proof}
+
+\begin{corollary}
+Suppose \(G\) satisfies the hypotheses of Theorem~\ref{th:girth} or~\ref{th:eight}, or satisfies \(\operatorname{mad}(G)\le\frac{12}{5}\) and contains no \(K_{2,3}\). There exists \(\eta>0\) such that for any assignment of lengths in \((1-\eta,1+\eta)\) to the edges, \(G\) can be represented by distinct points in the corresponding open disk with these lengths and with no nonedge having length in \((1-\eta,1+\eta)\).
+\end{corollary}
+
+\begin{proof}
+We show that our representations can be chosen to vary continuously with the edge lengths near the all-one assignment. In applying Lemmas~\ref{lem:critical} and~\ref{lem:star}, we may make the deletions used in their proofs whenever the indicated configuration occurs. The girth argument shows that nothing remains in Theorem~\ref{th:girth}. In the two other cases the discharging arguments show that any nonempty graph left has the form in Lemma~\ref{lem:subdivision} or~\ref{lem:cycles}, respectively.
+
+In Lemma~\ref{lem:subdivision} keep the original vertices fixed. In Lemma~\ref{lem:cycles}, vary the lengths on each cycle by fixing a starting point and the directions of all but the last two edges in cyclic order. The last two edges can be completed by intersecting two circles, since they were not collinear. For each path of length two in either lemma, use the given lengths as the radii of the two circles determining its internal vertex. The circles initially meet in two distinct points, so their intersection on the chosen side of the line of centers varies continuously.
+
+Restore the deleted vertices in reverse order, retaining all translations made in the construction. Keep an isolated vertex fixed, and for a leaf keep the direction of its edge fixed. In Lemma~\ref{lem:path} fix the direction of \(xu\), locate \(u\) using the length of \(xu\), and determine \(v\) by intersecting two circles, using the noncollinearity of \(u,v,y\). In Lemma~\ref{lem:star} keep \(v\) fixed if it has no old neighbor, and otherwise keep the direction of \(av\) fixed. Each \(u_i\) is again determined by two circles meeting transversally. This proves the continuity assertion by induction.
+
+At the initial placement the points are distinct, lie in the open disk and every nonedge has length different from one. The desired \(\eta\) follows from continuity and the finiteness of \(G\).
+\end{proof}
+
+\section{Graphs with no unit-distance representation in the plane}
+
+\begin{lemma}\label{lem:count-low-degree}
+For \(0\le s\le n\), the number of labeled graphs \(G\) on \(\{1,\ldots,n\}\) with \(\dim G\le2\), \(\Delta(G)\le5\) and at most \(s\) vertices of degree five is at most
+\[
+ n^{2n+s/4+o(n)},
+\]
+where the error term is uniform in \(s\).
+\end{lemma}
+
+\begin{proof}
+Fix a positive integer \(k\). Given a representation of \(G\), let \(F\) be the graph obtained by joining every pair of points at distance one. Then \(G\) is a spanning subgraph of \(F\). Put
+\[
+ d_v=d_F(v),\qquad \alpha_v=\log_n\max\{1,d_v\},\qquad
+ j_v=\lfloor k\alpha_v\rfloor.
+\]
+Thus \(0\le j_v<k\). We first fix \(j_1,\ldots,j_n\). We will show that the number of possible graphs \(F\) with these values is at most
+\begin{equation}\label{eq:ambient}
+ n^{2n-\frac2k\sum_v j_v+o(n)}.
+\end{equation}
+The point of keeping track of the degrees is that a vertex of large degree can be located by specifying two of its neighbors in a small set.
+
+For \(1\le j<k\), let \(V_j=\{v:j_v=j\}\). We can choose a set \(S_j\) of \(O(n^{1-j/k}\log n)\) vertices such that every vertex in \(V_j\) has at least two neighbors in \(S_j\). To see this, start with \(S_j=\varnothing\). Let \(b\) be the sum over \(v\in V_j\) of \(\max\{0,2-|N_F(v)\cap S_j|\}\). At least \(b/2\) vertices contribute to this sum. Each has at least \(n^{j/k}-1\) neighbors outside \(S_j\). Hence if \(b>0\), some vertex outside \(S_j\) decreases \(b\) by at least \(bn^{j/k}/(4n)\) when added to \(S_j\), for all sufficiently large \(n\). Since initially \(b\le2n\), the assertion follows.
+
+Fix all these sets and put
+\[
+ L=\{v:j_v=0\}\cup\bigcup_{j=1}^{k-1} S_j,\qquad \ell=|L|.
+\]
+For each \(v\notin L\), specify two distinct neighbors \(a_v,b_v\) in \(S_{j_v}\). There are at most
+\begin{equation}\label{eq:pairs}
+ \prod_{v\notin L}|S_{j_v}|^2
+ \le n^{2\sum_{v\notin L}(1-j_v/k)+o(n)}
+\end{equation}
+choices. We claim that for every fixed choice, at most \(n^{2\ell+o(n)}\) graphs \(F\) are possible.
+
+Write \(x_v\in\mathbb R^2\) for the point representing \(v\). Regard the \(2\ell\) coordinates of the points \(x_v\) with \(v\in L\) as variables. For \(v\notin L\), the two unit distances to \(x_{a_v}\) and \(x_{b_v}\) give
+\[
+ x_v=\frac{x_{a_v}+x_{b_v}}2+t_v(x_{b_v}-x_{a_v})^\perp,\qquad
+ t_v^2=\frac{4-D_v}{4D_v},\qquad
+ D_v=\|x_{b_v}-x_{a_v}\|^2,
+\]
+where \(z^\perp\) denotes a rotation of \(z\) through a right angle. Indeed, \(x_v\) lies on the perpendicular bisector of the segment joining its two specified neighbors. These neighbors are distinct, so \(D_v>0\).
+
+We use the zero-pattern argument of R\'onyai, Babai and Ganapathy~\cite{RBG}. For each possible \(F\), consider
+\[
+ P_F=\prod_{\substack{u<v\\uv\notin E(F)}}
+           \bigl(\|x_u-x_v\|^2-1\bigr).
+\]
+Make the substitutions for the points outside \(L\), treating the \(t_v\)'s as additional variables. The resulting polynomial has total degree at most \(2n^2\), and the exponent of each \(t_v\) is at most \(2(n-1)\), since only factors containing \(v\) involve \(t_v\). Multiply by \(\prod_{v\notin L}(4D_v)^n\). In each monomial replace
+\[
+ (4D_v)^n t_v^{2h+i}\quad\text{by}\quad
+ (4D_v)^{n-h}(4-D_v)^h t_v^i
+ \qquad (i\in\{0,1\}).
+\]
+This gives a polynomial \(Q_F\) of degree at most one in each \(t_v\), with coefficients of total degree at most \(4n^2\) in the \(2\ell\) coordinates. At every admissible placement the replacement preserves the value of the product, and the multiplier is nonzero.
+
+Choose one such placement for each \(F\). At the placement for \(F\), we have \(Q_F\ne0\), while \(Q_{F'}=0\) whenever \(E(F)\not\subseteq E(F')\). Indeed, an edge in \(E(F)\setminus E(F')\) makes the corresponding factor of \(P_{F'}\) vanish. Ordering the graphs by nondecreasing size gives a triangular evaluation matrix with nonzero diagonal. Thus the polynomials \(Q_F\) are linearly independent, and the number of graphs under consideration is at most
+\[
+ 2^{n-\ell}\binom{4n^2+2\ell}{2\ell}\le n^{2\ell+o(n)}.
+\]
+The last estimate is uniform in \(\ell\), since \(\ell\log(n/\ell)=O(n)\) for \(1\le\ell\le n\).
+
+There are at most \(2^{kn}\) choices for the sets \(S_j\), and their union has \(o(n)\) vertices. Hence \(\sum_{v\in L}j_v=o(n)\). Together with~\eqref{eq:pairs}, this proves~\eqref{eq:ambient}.
+
+It remains to count the possible subgraphs \(G\) of a given \(F\). Direct each edge of \(G\) from the end of smaller degree in \(F\) to the other end, breaking ties by the vertex labels. Write \(b_v\) for the outdegree at \(v\). There are at most \(6^n\) outdegree sequences. For a fixed sequence the number of ways to specify the outneighbors is at most
+\[
+ \prod_v\binom{d_v}{b_v}\le n^{\sum_v b_v\alpha_v}.
+\]
+For any graph counted in this way, let \(U\) be the set of its vertices of degree five. The choice of directions gives
+\[
+ \sum_v b_v\alpha_v
+  =\sum_{uv\in E(G)}\min\{\alpha_u,\alpha_v\}
+  \le\frac12\sum_v d_G(v)\alpha_v
+  \le2\sum_v\alpha_v+\frac12\sum_{v\in U}\alpha_v.
+\]
+
+Every two vertices of \(F\) have at most two common neighbors. Consequently \(\sum_v\binom{d_v}{2}\le2\binom n2\), and the Cauchy--Schwarz inequality gives \(\sum_v\max\{1,d_v\}\le Cn^{3/2}\) for some absolute constant \(C\). For \(h=|U|>0\), the arithmetic-geometric mean inequality gives
+\[
+ \sum_{v\in U}\alpha_v\le h\log_n\frac{Cn^{3/2}}h
+       =\frac h2+O\left(\frac n{\log n}\right).
+\]
+This bound also holds for \(h=0\). Since \(h\le s\) and \(\alpha_v<j_v/k+1/k\), the total exponent in counting \(F\) and then \(G\) is at most
+\[
+ 2n-\frac2k\sum_v j_v+2\sum_v\alpha_v+\frac s4+o(n)
+ \le 2n+\frac{2n}k+\frac s4+o(n).
+\]
+The \(k^n\) choices of \(j_1,\ldots,j_n\) and the \(6^n\) choices of the outdegrees are absorbed by the error term for each fixed \(k\). Since \(k\) can be taken arbitrarily large, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+Fix \(0<\varepsilon<1\). We first count graphs of order \(n\) with the required girth and degree bounds. We shall obtain most of the edges using a maximum degree bound of four. We then add a matching whose edges are far apart. The separation will enable us to bound the maximum average degree and the growth of the neighborhoods at the same time.
+
+Choose an integer \(R\) so large that
+\[
+ \frac{2}{R+1}<\varepsilon,\qquad
+ b=3\left(\frac43\right)^{2/R}<3^{1/(1-\varepsilon)}.
+\]
+Let \(L=1+5\sum_{i=0}^{2R-1}4^i\). In a graph of maximum degree at most five, every ball of radius \(2R\) contains at most \(L\) vertices. Choose \(0<\delta<1/(32L)\) and an even integer \(p>4/\delta\). Put
+\[
+ g=\lceil(1-\varepsilon)\log_3 n\rceil,\qquad
+ m_0=\lfloor(2-\delta)n\rfloor,\qquad t=\lfloor4\delta n\rfloor.
+\]
+
+Partition \(\{1,\ldots,n\}\) into \(p\) classes \(V_1,\ldots,V_p\) as equal in size as possible. Start with the empty graph and distribute \(m_0\) edges as equally as possible among the \(p-1\) pairs \(V_i,V_{i+1}\). Add the edges one at a time, in a fixed order of the pairs. Between any two successive classes we allow each vertex at most two neighbors in the other class. We also require the ends of each new edge to be at distance at least \(g-1\) before its addition, where the distance between components is infinite.
+
+There are at most \((2-\delta)n/(p-1)+1\) edges to add between two successive classes. Thus on each side the number of vertices which can still receive an edge is at least
+\[
+ \left\lfloor\frac np\right\rfloor-\frac{(2-\delta)n}{2(p-1)}-1
+ \ge \frac{\delta n}{5p}
+\]
+for large \(n\), since \(p>4/\delta\). The maximum degree is at most four, so each ball of radius \(g-2\) has order \(O(3^g)=o(n)\). At each addition we therefore have at least \(c_1n^2\) choices for some constant \(c_1>0\) independent of \(n\). No cycle of length less than \(g\) is created.
+
+Next add \(t\) edges, each between a class of odd index and one of even index. For each new edge choose two vertices at distance at least \(g-1\) from one another and at distance greater than \(2R\) from both ends of every edge already added in this second part of the construction. The edges added in this part form a matching \(M\), and the maximum degree is at most five. Moreover, the distance between the end sets of any two distinct edges of \(M\) remains greater than \(2R\). Indeed, a new shorter path would have to use the most recently added edge, and before reaching that edge from an earlier one it would already have length greater than \(2R\).
+
+We show that there are at least \(c_2 n^2\) choices at each addition in the second part, where \(c_2>0\) is independent of \(n\). Each side of the bipartition has \(n/2+O(p)\) vertices. Fewer than \(2tL<n/4\) vertices are excluded by the distance requirement from the earlier edges of \(M\). It remains to bound the order of a ball of radius \(g-2\). In a breadth-first tree rooted at any vertex, each nonroot vertex has at most three children unless it is an end of an edge of \(M\), in which case it has at most four. On any path from the root of length \(i\), at most \(2(1+i/R)\) vertices are ends of edges of \(M\), by the separation of distinct edges. Thus the number of vertices at distance \(i\ge1\) is at most
+\[
+ 5\cdot3^{i-1}\left(\frac43\right)^{2(1+i/R)}=O(b^i).
+\]
+Indeed, give the root weight one and divide the weight of each nonleaf equally among its children. The weights at each level sum to at most one, and the reciprocal of each weight is at most the displayed bound. Hence every ball of radius \(g-2\) has order \(O(b^g)=o(n)\), as required.
+
+Let \(G\) be a graph so obtained. It is bipartite and \(3\)-degenerate, since in the order of the classes each vertex has at most two earlier neighbors from the first part of the construction and at most one from \(M\). Take a nonempty subgraph \(H\) of maximum average degree, choosing as few vertices as possible. If its average degree is greater than four, then its minimum degree is at least three, since otherwise deleting a vertex of degree at most two increases its average degree. For each edge of \(M\) with an end of degree five in \(H\), choose one such end. The balls of radius \(R\) in \(H\) about the chosen vertices are disjoint. Each contains at least \(R+1\) vertices, since \(g>2R+1\) for large \(n\) and a path can be continued for \(R\) steps without going back. Every vertex of degree five in \(H\) is an end of one of the selected edges, so there are at most \(2|V(H)|/(R+1)\) such vertices. Consequently, \(\operatorname{mad}(G)\le4+2/(R+1)<4+\varepsilon\).
+
+Write \(m=m_0+t\). Since a given graph can be obtained in at most \(m!\) orders of its edges, our construction gives at least
+\[
+ \frac{(c n^2)^m}{m!}=n^{(2+3\delta)n+o(n)}
+\]
+graphs, where \(c=\min\{c_1,c_2\}\). In each of them at most \(2t\le8\delta n\) vertices have degree five. By Lemma~\ref{lem:count-low-degree} with \(s=2t\), at most
+\[
+ n^{(2+2\delta)n+o(n)}
+\]
+of them have dimension at most two. This is smaller than the preceding lower bound for sufficiently large \(n\), as desired.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{EHT} P. Erd\H os, F. Harary and W. T. Tutte, \href{https://doi.org/10.1112/S0025579300005222}{On the dimension of a graph}, Mathematika 12 (1965), 118--122.
+\bibitem{RBG} L. R\'onyai, L. Babai and M. K. Ganapathy, \href{https://people.cs.uchicago.edu/~laci/papers/zero.pdf}{On the number of zero-patterns of a sequence of polynomials}, J. Amer. Math. Soc. 14 (2001), 717--735.
+\bibitem{U} N. Ulyanov, \href{https://hexagonmath.org/2612.08257v1}{Graph Puzzles V.5-preview: Faithful unit-distance drawings of subcubic graphs of girth at least five}, Hexagon 2612.08257v1 (2026).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,237 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+
+\hypersetup{pdftitle={Counting Line Graphs and Total Graphs by Order and Size}}
+\begin{document}
+\paperheading{Counting Line Graphs and Total Graphs by Order and Size}
+\paperabstract{In 1960, Harary asked for the number of nonisomorphic line graphs with \(n\) vertices and \(m\) edges. We give a common generating function for this problem and the corresponding problem for total graphs. For both classes, all the numbers with \(n\le N\) can be computed in \(\exp(O(\sqrt{N\log N}))\) bit operations. The same bound holds for the connected members of the two classes.}{line graph, total graph, degree sequence, graph enumeration}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Let \(G\) be a graph. The \emph{line graph} \(L(G)\) has vertex set \(E(G)\), and two vertices are adjacent if the corresponding edges of \(G\) have a common end. The \emph{total graph} \(T(G)\) has vertex set \(V(G)\cup E(G)\), and two elements are adjacent if they are adjacent or incident in \(G\).
+
+By Whitney's theorem~\cite{Whitney}, two nonisomorphic connected graphs with at least one edge have isomorphic line graphs only if they are \(K_3\) and \(K_{1,3}\). Consequently, for \(n>3\), the number of connected line graphs of order \(n\) equals the number of connected graphs with \(n\) edges. If the number of edges of the line graph is also prescribed, we have to keep track of how the \(n\) edges of \(G\) meet.
+
+In 1960, Harary~\cite[Problem 24, p.~77]{Harary} asked for the number of nonisomorphic line graphs with a given number of vertices and edges. Harary and Palmer~\cite[Section 10.3]{HP} returned to this problem and also considered the enumeration of total graphs. Cameron, Prellberg and Stark~\cite{CPS} obtained an asymptotic formula for the number of line graphs on \(n\) labeled vertices.
+
+Let \(\ell_{n,m}\) and \(t_{n,m}\) be the numbers of nonisomorphic line graphs and total graphs with \(n\) vertices and \(m\) edges, respectively. We count the graph of order zero once in each class. Write
+\[
+ L(x,y)=\sum_{n,m\ge0}\ell_{n,m}x^ny^m,\qquad
+ T(x,y)=\sum_{n,m\ge0}t_{n,m}x^ny^m.
+\]
+For a graph \(G\), let \(p(G)=|V(G)|\), \(q(G)=|E(G)|\) and
+\[
+ w(G)=\sum_{v\in V(G)}\binom{d_G(v)}2.
+\]
+Let \(\mathcal G\) consist of one representative of each isomorphism class of graphs without isolated vertices, including the graph of order zero. Put
+\[
+ B(u,v,z)=\sum_{G\in\mathcal G}u^{p(G)}v^{q(G)}z^{w(G)}.
+\]
+
+\begin{theorem}\label{thm:main}
+We have
+\[
+ L(x,y)=(1-x^3y^3)B(1,x,y),\qquad
+ T(x,y)=\frac{B(x,xy^3,y)}{1-x}.
+\]
+All the coefficients of \(L(x,y)\) and \(T(x,y)\) of degree at most \(N\) in \(x\) can be computed in \(\exp(O(\sqrt{N\log N}))\) bit operations. The same bound holds if only connected graphs are counted.
+\end{theorem}
+
+Since \(p(G)\le2q(G)\) for \(G\in\mathcal G\), the substitution \(u=1\) in the theorem is well-defined. In Section~\ref{sec:count} we give a formula for \(B\) and a recurrence for its coefficients.
+
+The statistic \(w(G)\) is determined by the degree sequence of \(G\). Enumeration by degree sequence was studied by Parthasarathy~\cite{Par}, Hanlon~\cite{Hanlon} and Read and Wormald~\cite{RW}. We use the fact that in a graph fixed by a permutation, all vertices of a cycle of the permutation have the same degree. We delete one cycle at a time. For each remaining cycle we need only its length and the degree still required at each of its vertices. The sum of the products of these two numbers over all remaining cycles is at most twice the original number of edges. This gives the time bound in Theorem~\ref{thm:main}.
+
+\section{The two generating functions}\label{sec:two}
+
+Two distinct edges of \(G\) have at most one common end. It follows that \(L(G)\) has \(q(G)\) vertices and \(w(G)\) edges. In \(T(G)\) there are also \(q(G)\) edges between vertices of \(G\) and \(2q(G)\) edges corresponding to incidences. Thus \(T(G)\) has \(p(G)+q(G)\) vertices and \(3q(G)+w(G)\) edges.
+
+First consider \(L(G)\). Removing isolated vertices of \(G\) does not change \(L(G)\). Also, each component of \(G\) with at least one edge gives exactly one component of \(L(G)\). By Whitney's theorem, each line graph has a unique root up to isomorphism if we require that the root have no isolated vertices and no component isomorphic to \(K_{1,3}\). Indeed, for every triangle component of the line graph we choose \(K_3\) as its root. Deleting one copy of \(K_{1,3}\) from a graph in \(\mathcal G\) containing such a component gives a bijection onto \(\mathcal G\), since the inverse adds one such component. The deletion decreases both \(q(G)\) and \(w(G)\) by three. This gives the factor \(1-x^3y^3\) in Theorem~\ref{thm:main}.
+
+For total graphs we use the fact that \(T(G)\cong T(H)\) implies \(G\cong H\), see Behzad and Radjavi~\cite{BR}. This also follows from the square root theorem of Adamaszek and Adamaszek~\cite{AA}. Indeed, subdivide every edge of \(G\) once to obtain \(S(G)\). Then \(T(G)=S(G)^2\), where two distinct vertices are adjacent in the square if their distance is at most two. Since \(S(G)\) has no cycle of length less than six, its square determines it up to isomorphism by~\cite{AA}. In each nontrivial component of \(S(G)\), the subdivision vertices form one class of the bipartition and all have degree two. If both classes consist of vertices of degree two, the component is a cycle, and either choice of the class gives the same cycle up to isomorphism after the subdivision vertices are suppressed. Otherwise the class is uniquely determined. Isolated vertices are unchanged. This recovers \(G\).
+
+Consequently, every graph in \(\mathcal G\) contributes \(x^{p(G)+q(G)}y^{3q(G)+w(G)}\) to the series for total graphs without isolated vertices. Adding any number of isolated vertices gives the factor \(1/(1-x)\). This proves both identities.
+
+\section{Counting by the lengths of cycles and the degrees}\label{sec:count}
+
+Let \(M=(m_{a,d})_{a,d\ge1}\) be an array of nonnegative integers with finite support. Consider a permutation with \(m_{a,d}\) cycles of length \(a\) marked with \(d\), for each \(a,d\ge1\). The cycles of length one are included. Let \(f(M)\) be the number of graphs on this fixed vertex set for which the permutation is an automorphism and every vertex in a cycle marked with \(d\) has degree \(d\). The value is independent of the choice of the marked permutation, since any two such permutations are conjugate by a bijection preserving the marks.
+
+Put
+\[
+ p(M)=\sum_{a,d}a m_{a,d},\qquad
+ s(M)=\sum_{a,d}ad m_{a,d},\qquad
+ w(M)=\sum_{a,d}a\binom d2m_{a,d}.
+\]
+If \(s(M)\) is odd, then \(f(M)=0\) by the degree sum formula.
+
+\begin{lemma}\label{lem:count}
+We have
+\[
+ B(u,v,z)=
+ \sum_{\substack{M\\s(M)\ {\rm even}}}
+ \frac{f(M)}{\prod_{a,d}a^{m_{a,d}}m_{a,d}!}\,
+ u^{p(M)}v^{s(M)/2}z^{w(M)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix \(p\) and consider all pairs \((G,\sigma)\), where \(G\) is a graph on \([p]=\{1,\ldots,p\}\) without isolated vertices and \(\sigma\) is an automorphism of \(G\). Each isomorphism class contributes \(p!\) pairs, since a graph with \(h\) automorphisms admits \(p!/h\) distinct labelings. In each pair, mark every cycle of \(\sigma\) with the common degree of its vertices. This determines \(M\).
+
+For a given \(M\) with \(p(M)=p\), the number of marked permutations is
+\[
+ \frac{p!}{\prod_{a,d}a^{m_{a,d}}m_{a,d}!}.
+\]
+In fact, list the vertices in order and split the list into cycles of the prescribed lengths and marks in a fixed order. A cycle of length \(a\) can be written in \(a\) ways, and the cycles with the same length and mark can be permuted arbitrarily. Each marked permutation gives \(f(M)\) choices for \(G\), and each such graph has \(s(M)/2\) edges and \(w(G)=w(M)\). Dividing by \(p!\) and summing over \(p\) proves the lemma.
+\end{proof}
+
+We next give a recurrence for \(f(M)\). For an array \(R=(r_{b,e})_{b,e\ge1}\), write \(\mathbf z^R=\prod_{b,e}z_{b,e}^{r_{b,e}}\), and set \(z_{b,0}=1\) for all \(b\ge1\). Let
+\[
+ I_a(t)=(1+t^2)^{\lfloor(a-1)/2\rfloor}
+ \begin{cases}
+  1+t,&\text{if \(a\) is even},\\
+  1,&\text{if \(a\) is odd}.
+ \end{cases}
+\]
+For \(a,b,e\ge1\), put \(g=\gcd(a,b)\) and let
+\[
+ P_{a,b,e}(t,\mathbf z)=
+ \sum_{\substack{0\le k\le g\\ka/g\le e}}
+ \binom gk t^{kb/g}z_{b,e-ka/g}.
+\]
+
+\begin{lemma}\label{lem:recurrence}
+We have \(f(0)=1\). For \(M\ne0\), choose \(a,d\) with \(m_{a,d}>0\), and let \(M'=(m'_{b,e})\) be obtained by decreasing \(m_{a,d}\) by one. Then
+\[
+ f(M)=\sum_R f(R)\,[t^d\mathbf z^R]\,
+ I_a(t)\prod_{b,e}P_{a,b,e}(t,\mathbf z)^{m'_{b,e}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix one cycle \(C\) of length \(a\) marked with \(d\). We first choose all edges having an end in \(C\). Since the graph is fixed by the permutation, we choose entire orbits of pairs. We record the degree contributed at each vertex of \(C\) by the exponent of \(t\).
+
+For pairs inside \(C\), each cyclic distance \(j\) with \(1\le j<a/2\) gives one orbit contributing two at each vertex. If \(a\) is even, the pairs at distance \(a/2\) give one more orbit contributing one at each vertex. This gives \(I_a(t)\).
+
+Consider another cycle \(D\) of length \(b\) marked with \(e\). Each pair joining \(C\) and \(D\) returns to itself after exactly \(\operatorname{lcm}(a,b)=ab/g\) applications of the permutation, where \(g=\gcd(a,b)\). Thus there are \(g\) orbits of such pairs. By transitivity on each cycle, every orbit contributes \(b/g\) at each vertex of \(C\) and \(a/g\) at each vertex of \(D\). Choosing \(k\) orbits leaves degree \(e-ka/g\) to be supplied at each vertex of \(D\). There are \(\binom gk\) choices, giving the factor \(P_{a,b,e}(t,\mathbf z)\).
+
+The choices for different cycles are independent. We retain the terms of degree \(d\) in \(t\), since all edges incident with \(C\) have now been chosen. Delete \(C\) and all cycles with remaining degree zero. No further edge can have an end in any of the deleted cycles. If the remaining marks give the array \(R\), the number of completions is \(f(R)\), regardless of which cycles received each mark. Conversely, every such completion gives a graph counted by \(f(M)\), and the edges incident with \(C\) recover all the choices. This proves the recurrence. The initial value counts the unique graph of order zero.
+\end{proof}
+
+For example, for \(n=5\) and \(6\) the two formulas give the following coefficients. Each row starts with the coefficient for \(m=0\), and trailing zeros are omitted.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+\(n\)&\(\ell_{n,m}\)&\(t_{n,m}\)\\
+\midrule
+5 & \(1,1,2,3,4,4,4,2,2,0,1\) & \(1,0,0,1,0,0,0,1\)\\
+6 & \(1,1,2,4,6,8,10,8,8,6,4,2,2,0,0,1\) & \(1,0,0,1,0,0,1,1,0,0,0,0,1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The number of arrays and the running time}
+
+\begin{lemma}\label{lem:size}
+The number of arrays \(M\) with \(s(M)\le 2N\) is at most \(\exp(O(\sqrt{N\log N}))\).
+\end{lemma}
+
+\begin{proof}
+For \(0<\theta<1\), put
+\[
+ A(\theta)=\sum_M e^{-\theta s(M)}
+ =\prod_{a,d\ge1}(1-e^{-\theta ad})^{-1}.
+\]
+For \(u>0\), we have
+\[
+ \sum_{a,d\ge1} e^{-uad}
+ =\sum_{a\ge1}\frac{1}{e^{ua}-1}
+ =O\left(\frac{\log(2+1/u)}{u}\right).
+\]
+Indeed, for \(a\le1/u\) use \(1/(e^{ua}-1)\le1/(ua)\) and sum the harmonic series up to \(\lfloor 1/u\rfloor\). For \(a>1/u\) each summand is at most \(e^{-ua}/(1-e^{-1})\), and the sum of these bounds is \(O(1/u)\). Expanding the logarithm gives
+\[
+ \log A(\theta)=\sum_{j\ge1}\frac1j\sum_{a,d\ge1}e^{-j\theta ad}
+ =O\left(\frac{\log(2+1/\theta)}{\theta}
+             \sum_{j\ge1}\frac1{j^2}\right).
+\]
+Each array under consideration contributes at least \(e^{-2N\theta}\) to \(A(\theta)\). For \(N\ge2\), taking \(\theta=\sqrt{(\log N)/N}\) in the bound \(e^{2N\theta}A(\theta)\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the time bound in Theorem~\ref{thm:main}]
+In either substitution in Theorem~\ref{thm:main}, only graphs with at most \(N\) edges are needed. By Lemma~\ref{lem:count} it suffices to evaluate \(f(M)\) for \(s(M)\le2N\). Let \(D\) be the number of these arrays. They can be generated by successively adding pairs \((a,d)\) in nondecreasing lexicographic order, with repetitions allowed and the sum of the products kept at most \(2N\). Each nonempty array has a unique predecessor obtained by removing its last pair.
+
+We compute \(f(M)\) in increasing order of \(s(M)\). In Lemma~\ref{lem:recurrence} we have deleted a cycle of positive degree and the other marks can only decrease. Thus every required value \(f(R)\) is already known. Multiply the factors one at a time and discard terms of degree greater than \(d\) in \(t\). At any stage the exponent array of \(\mathbf z\) has weight at most \(2N\), since the factors already used record the remaining degrees of a subset of the cycles. Thus there are at most \((2N+1)D\) distinct monomials at any stage. Each factor \(P_{a,b,e}\) has at most \(2N+1\) terms, and at most \(2N\) factors are used. Collecting like terms after every multiplication takes time polynomial in \(D\) and \(N\).
+
+Every graph counted in the recurrence has at most \(2N\) vertices. The coefficients of a partial product count choices of subsets of pairs on these vertices, so they have \(O(N^2)\) bits. The same bound holds for \(f(M)\). In Lemma~\ref{lem:count} each denominator divides \(p(M)!\) and hence divides \((2N)!\). Using this common denominator, all the sums have bit length \(O(N^2+\log D)\). Lemma~\ref{lem:size} now gives the required bound.
+
+Finally let \(F\) denote \(L\) or \(T\), and let \(c_{i,j}\) count the corresponding nonempty connected graphs. Both classes are closed under disjoint unions and taking components. The unique decomposition into connected components gives
+\[
+ F(x,y)=\prod_{i\ge1,\,j\ge0}(1-x^iy^j)^{-c_{i,j}}.
+\]
+Taking the logarithmic derivative with respect to \(x\) gives, for \(n\ge1\),
+\[
+ [x^ny^m]\frac{xF_x}{F}=\sum_{r\mid\gcd(n,m)}\frac nr\,c_{n/r,m/r}.
+\]
+The term with \(r=1\) is \(nc_{n,m}\) and the other terms have smaller first index. Thus the connected counts can be recovered in increasing order of \(n\). Through degree \(N\) in \(x\), the degree in \(y\) is at most \(\binom N2\), since the sizes of components add. The displayed identity also bounds the bit length of the coefficients of \(xF_x/F\) by \(O(N^2)\), as \(c_{i,j}\le2^{\binom i2}\). Formal division by \(F\), whose constant term is one, and the recurrence therefore require only polynomially many additional bit operations in \(N\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{AA} A. Adamaszek and M. Adamaszek, \href{https://doi.org/10.37236/626}{\emph{Uniqueness of graph square roots of girth six}}, Electron. J. Combin. 18 (2011), P139.
+\bibitem{BR} M. Behzad and H. Radjavi, \href{https://doi.org/10.2307/2036158}{\emph{The total group of a graph}}, Proc. Amer. Math. Soc. 19 (1968), 158--163.
+\bibitem{CPS} P. J. Cameron, T. Prellberg and D. Stark, \href{https://doi.org/10.1016/j.disc.2008.09.008}{\emph{Asymptotic enumeration of 2-covers and line graphs}}, Discrete Math. 310 (2010), 230--240.
+\bibitem{Hanlon} P. Hanlon, \href{https://doi.org/10.1002/jgt.3190030313}{\emph{Enumeration of graphs by degree sequence}}, J. Graph Theory 3 (1979), 295--299.
+\bibitem{Harary} F. Harary, \href{https://real-j.mtak.hu/511/}{\emph{Unsolved problems in the enumeration of graphs}}, Publ. Math. Inst. Hungar. Acad. Sci. 5 (1960), 63--95.
+\bibitem{HP} F. Harary and E. M. Palmer, \emph{Graphical Enumeration}, Academic Press, New York, 1973.
+\bibitem{Par} K. R. Parthasarathy, \href{https://doi.org/10.4153/CJM-1968-005-0}{\emph{Enumeration of graphs with given partition}}, Canad. J. Math. 20 (1968), 40--47.
+\bibitem{RW} R. C. Read and N. C. Wormald, \href{https://doi.org/10.1002/jgt.3190050208}{\emph{Counting the 10-point graphs by partition}}, J. Graph Theory 5 (1981), 183--196.
+\bibitem{Whitney} H. Whitney, \href{https://doi.org/10.2307/2371086}{\emph{Congruent graphs and the connectivity of graphs}}, Amer. J. Math. 54 (1932), 150--168.
+\end{thebibliography}
+
+\end{document}

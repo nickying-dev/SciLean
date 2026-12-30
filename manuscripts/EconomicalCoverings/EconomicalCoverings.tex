@@ -1,0 +1,226 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\hypersetup{pdftitle={Two Extremal Problems of Vizing on Coverings and Spanning Forests}}
+\newcommand{\gc}{\gamma_{\mathrm c}}
+
+\begin{document}
+\paperheading{Two Extremal Problems of Vizing on Coverings and Spanning Forests}
+\paperabstract{In 1968, Vizing asked for the maximum number of edges in a graph of order \(n\) admitting an economical \((m,r,k)\)-covering and singled out the case \(k=1\). We solve this case and characterize all extremal graphs. For \(r\ge 2\), such a graph exists if and only if \(n-m+1\ge 2r\). Every extremal graph consists of \(m-1\) isolated vertices and a graph with the maximum number of edges among all graphs of order \(n-m+1\) and radius \(r\). We also determine the maximum number of edges in a graph of order \(n\) in which every spanning forest with the same components as the graph has at most \(k\) leaves. This extends the connected case of another problem of Vizing to arbitrary graphs.}{economical covering, distance domination, connected domination, spanning forest}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. The distance between two vertices belonging to different components is taken to be infinite. Let \(G\) be a graph of order \(n\), and let \(m\ge 1\), \(r\ge 0\) and \(k\ge 1\) be integers. An \emph{\((m,r,k)\)-covering} of \(G\) is a set \(S\) of \(m\) vertices such that for every \(v\in V(G)\), at least \(k\) vertices of \(S\) are at distance at most \(r\) from \(v\). Following Vizing~\cite{V68}, we say that the covering is \emph{economical} if \(G\) has no \((m-1,r,k)\)-covering, \((m,r-1,k)\)-covering or \((m,r,k+1)\)-covering.
+
+For a nonnegative integer \(s\), let \(\gamma_s(G)\) denote the minimum size of a set \(S\subseteq V(G)\) such that every vertex of \(G\) is at distance at most \(s\) from \(S\). In particular, \(\gamma_0(G)=n\) and \(\gamma_1(G)\) is the domination number of \(G\). As observed by Vizing~\cite[p.~132]{V68}, for \(r\ge 1\), \(G\) has an economical \((m,r,1)\)-covering if and only if
+\begin{equation}\label{eq:economical}
+ \gamma_r(G)=m<\gamma_{r-1}(G).
+\end{equation}
+Indeed, a smaller covering can be enlarged to any prescribed size at most \(n\), and deleting any vertex from an \((m,r,2)\)-covering leaves an \((m-1,r,1)\)-covering.
+
+Vizing determined the maximum number of edges in a graph of given order and domination number~\cite{V65}, and in a connected graph of given order and radius~\cite{V67}. In 1968, he asked for the maximum number of edges in a graph of order \(n\) having an economical \((m,r,k)\)-covering and explicitly asked for a solution when \(k=1\)~\cite[p.~132]{V68}. We answer the latter question.
+
+For \(t\ge 2r\) and \(r\ge 2\), let \(F_r(t)\) denote the maximum number of edges in a connected graph of order \(t\) and radius \(r\). By Vizing's theorem~\cite{V67}, we have
+\begin{equation}\label{eq:radius}
+ F_r(t)=
+ \begin{cases}
+ \left\lfloor\frac{t(t-2)}{2}\right\rfloor &\text{if }r=2,\\[2pt]
+ \binom{t-2r+3}{2}+2r-3 &\text{if }r\ge 3.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Let \(n,m,r\) be positive integers with \(r\ge 2\), and put \(N=n-m+1\). A graph of order \(n\) with an economical \((m,r,1)\)-covering exists if and only if \(N\ge 2r\). Moreover, every such graph \(G\) satisfies \(|E(G)|\le F_r(N)\). Equality holds if and only if \(G\) is the disjoint union of \(m-1\) isolated vertices and a connected graph of order \(N\), radius \(r\) and size \(F_r(N)\).
+\end{theorem}
+
+The connected component in the equality case is known explicitly~\cite{V67,Cambie}. If \(r=2\), it is obtained from \(K_N\) by deleting a minimum edge cover, that is, a smallest set of edges incident with all the vertices. If \(r\ge 3\), replace two consecutive vertices of \(C_{2r}\) by cliques of positive orders summing to \(N-2r+2\). Join every vertex of one clique to every vertex of the other, and join each vertex of either clique to the remaining neighbor of the vertex it replaces.
+
+For completeness, if \(r=0\), we must have \(m=n\), and the maximum is \(\binom{n}{2}\). If \(r=1\), then~\eqref{eq:economical} requires \(m<n\). For \(m=1\) the maximum is \(\binom{n}{2}\). For \(2\le m<n\), Vizing's domination theorem~\cite{V65} gives the maximum \(\lfloor\frac{(n-m)(n-m+2)}{2}\rfloor\), attained by deleting a minimum edge cover from \(K_{n-m+2}\) and adding \(m-2\) isolated vertices.
+
+In the same paper, Vizing~\cite[Section~6, Problem~5]{V68} asked for the maximum number of edges in a graph of order \(n\) in which every \emph{frame} has at most \(k\) leaves. A frame of \(G\) is a spanning forest obtained by taking a spanning tree in each component of \(G\). A leaf is a vertex of degree one. In particular, an isolated vertex contributes no leaf, whereas a component of order two contributes two. Let \(L(G)\) be the maximum number of leaves in a frame of \(G\).
+
+The connected case follows from the theorem of Sanchis~\cite{Sanchis} on connected domination. For the original problem, a disconnected graph can have strictly more edges than any connected graph satisfying the same bound on \(L(G)\).
+
+\begin{theorem}\label{thm:frames}
+Let \(2\le k\le n-2\). The maximum number of edges in a graph \(G\) of order \(n\) with \(L(G)\le k\) is
+\[
+ \binom{k+1}{2}+\max\left\{n-k-1,\left\lfloor\frac{k}{2}\right\rfloor\right\}.
+\]
+Every extremal graph has exactly one component of order at least two. If it is disconnected, it consists of \(n-k-2\) isolated vertices and a copy of \(K_{k+2}\) with a minimum edge cover deleted.
+\end{theorem}
+
+For \(0\le k\le 1\), the maximum is zero, since any nontrivial tree has at least two leaves. For \(k\ge n-1\) and \(n\ge 3\), the maximum is \(\binom{n}{2}\), attained by \(K_n\). For \(n=2\) the edge is allowed exactly when \(k\ge 2\), and for \(n=1\) the maximum is always zero.
+
+\section{Connected domination and economical coverings}
+
+A dominating set of a connected graph \(H\) is \emph{connected} if it induces a connected subgraph. Let \(\gc(H)\) denote the minimum size of a connected dominating set of \(H\).
+
+We shall use the following bound in the proofs of both theorems.
+
+\begin{lemma}[Sanchis~\cite{Sanchis}]\label{lem:Sanchis}
+Let \(H\) be a connected graph of order \(t\ge 3\) with \(\gc(H)=d\). Put \(\ell=t-d\). Then
+\[
+ |E(H)|\le \binom{\ell+1}{2}+
+ \begin{cases}
+  0 &\text{if }d=1,\\
+  \lfloor\ell/2\rfloor &\text{if }d=2,\\
+  d-1 &\text{if }d\ge 3.
+ \end{cases}
+\]
+\end{lemma}
+
+The case \(d=1\) is immediate. For \(d=2\), every vertex has a nonneighbor, so the missing edges form an edge cover of \(K_t\). Thus \(|E(H)|\le\binom{t}{2}-\lceil t/2\rceil\), with equality exactly when the missing edges form a minimum edge cover. The case \(d\ge 3\) is Theorem~3.1 of Sanchis~\cite{Sanchis}.
+
+The strict inequality in~\eqref{eq:economical} must hold in at least one component. If one vertex covers this component within distance \(r\), then its radius is exactly \(r\). We show that a component requiring at least two vertices has strictly fewer edges than the bound in Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:connected}
+Let \(H\) be a connected graph of order \(t\), and let \(a=\gamma_r(H)\ge 2\), where \(r\ge 2\). Then \(t\ge (r+1)a\) and \(\gc(H)\ge ra\).
+\end{lemma}
+
+\begin{proof}
+Recall that, by a theorem of Meir and Moon~\cite[Theorem~7]{MM}, a tree \(T\) has a set of \(\gamma_s(T)\) vertices at pairwise distance at least \(2s+1\), for every positive integer \(s\). If \(\gamma_s(T)\ge 2\), the closed balls of radius \(s\) about these vertices are pairwise disjoint. Each contains at least \(s+1\) vertices, as is seen by following a path to another vertex of the set. Thus \(|V(T)|\ge (s+1)\gamma_s(T)\).
+
+For a spanning tree \(T\) of \(H\), we have \(\gamma_r(T)\ge\gamma_r(H)=a\), since distances cannot decrease on passing to \(T\). This proves the first inequality. Now let \(D\) be a minimum connected dominating set of \(H\), and let \(T'\) be a spanning tree of \(H[D]\). Every set covering \(T'\) within distance \(r-1\) covers \(H\) within distance \(r\), since each vertex outside \(D\) has a neighbor in \(D\). Hence \(\gamma_{r-1}(T')\ge a\), and \(\gc(H)=|V(T')|\ge ra\).
+\end{proof}
+
+\begin{lemma}\label{lem:strict}
+Under the assumptions of Lemma~\ref{lem:connected}, \(t-a+1\ge 2r\) and
+\[
+ |E(H)|< F_r(t-a+1).
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:connected}, \(t-a\ge ra\ge 2r\). Put \(d=\gc(H)\). Since \(d\ge ra\ge 4\), Lemma~\ref{lem:Sanchis} gives
+\[
+ |E(H)|\le\binom{t-d+1}{2}+d-1\le\binom{t-ra+1}{2}+ra-1.
+\]
+The second inequality holds since increasing \(d\) by one decreases the expression by \(t-d-1\) for \(d\le t-1\).
+
+For \(u\ge 2r\), it follows from~\eqref{eq:radius} that \(F_r(u)\ge\binom{u-2r+3}{2}+2r-3\). Indeed, for \(r=2\) the difference is \(\lfloor(u-4)/2\rfloor\). Put \(b=t-ra+1\) and \(j=(a-2)(r-1)+1\). Then \(b\ge a+1\), \(j\ge 1\), and \(t-a+1-2r+3=b+j\). Consequently,
+\begin{align*}
+ F_r(t-a+1)-|E(H)|
+ &\ge \binom{b+j}{2}-\binom{b}{2}-(a-2)r-2\\
+ &\ge j(a+1)-(a-2)r-2\\
+ &=a(j-1)+1>0.
+\end{align*}
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that \(G\) has an economical \((m,r,1)\)-covering. Let \(H_1,\ldots,H_q\) be the components of \(G\), and write \(t_i=|V(H_i)|\), \(a_i=\gamma_r(H_i)\) and \(b_i=t_i-a_i\). As the distance domination numbers are additive over components, \(\sum_{i=1}^q b_i=n-m\). By~\eqref{eq:economical}, we may assume that \(\gamma_{r-1}(H_1)>a_1\).
+
+If \(a_1=1\), then \(H_1\) has radius \(r\). Hence \(b_1+1=t_1\ge 2r\), since a spanning tree of \(H_1\) has radius at most \(\lfloor t_1/2\rfloor\). In this case \(|E(H_1)|\le F_r(b_1+1)\). If \(a_1\ge 2\), Lemma~\ref{lem:strict} gives \(b_1+1\ge 2r\) and \(|E(H_1)|<F_r(b_1+1)\). In particular, \(N\ge b_1+1\ge 2r\).
+
+For \(i\ge 2\), we have \(|E(H_i)|\le\binom{b_i+1}{2}\). This is immediate if \(a_i=1\), and otherwise follows from Lemma~\ref{lem:strict}. Put \(y=\sum_{i=2}^q b_i\). Since \(\binom{x+1}{2}+\binom{z+1}{2}\le\binom{x+z+1}{2}\) for nonnegative integers \(x,z\), we obtain
+\[
+ |E(G)|\le F_r(b_1+1)+\binom{y+1}{2}.
+\]
+By~\eqref{eq:radius}, \(F_r(u+1)-F_r(u)\ge u-2r+3\) for \(u\ge 2r\). For \(r=2\) this follows by considering the parity of \(u\), and for \(r\ge 3\) equality holds. Summing this inequality from \(u=b_1+1\) to \(u=b_1+y\) gives
+\[
+ F_r(N)-F_r(b_1+1)\ge 3y+\binom{y}{2}.
+\]
+This exceeds \(\binom{y+1}{2}\) whenever \(y>0\).
+
+Thus \(|E(G)|\le F_r(N)\), with equality only if \(y=0\), \(a_1=1\) and \(|E(H_1)|=F_r(N)\). When \(y=0\), every other component has \(a_i=t_i\) and is therefore an isolated vertex. Since \(\sum_i a_i=m\), there are exactly \(m-1\) such vertices.
+
+Conversely, if \(N\ge 2r\), take a connected graph of order \(N\), radius \(r\) and size \(F_r(N)\), and add \(m-1\) isolated vertices. One center of the connected component together with all the isolated vertices covers the graph within distance \(r\). Each component requires at least one vertex, and the component of radius \(r\) requires at least two at distance \(r-1\). Thus~\eqref{eq:economical} holds, and the bound is attained.
+\end{proof}
+
+\section{Spanning forests with a bounded number of leaves}
+
+\begin{proof}[Proof of Theorem~\ref{thm:frames}]
+For every connected graph \(H\) of order \(t\ge 3\), we have \(L(H)=t-\gc(H)\). Indeed, the internal vertices of any spanning tree form a connected dominating set. Conversely, given a minimum connected dominating set \(D\), take a spanning tree of \(H[D]\) and join each vertex outside \(D\) to one neighbor in \(D\). This gives a spanning tree with at least \(t-|D|\) leaves.
+
+Let \(H_1,\ldots,H_q\) be the components of \(G\) of order at least two, and put \(t_i=|V(H_i)|\) and \(\ell_i=L(H_i)\). We may assume that \(q\ge 1\). By the definition of a frame, \(\ell=\sum_i\ell_i=L(G)\le k\). For each \(i\), we have
+\begin{equation}\label{eq:component}
+ |E(H_i)|\le \binom{\ell_i}{2}+t_i-1+\left\lfloor\frac{\ell_i}{2}\right\rfloor.
+\end{equation}
+For \(t_i=2\), this holds since \(\ell_i=2\). Otherwise it follows from Lemma~\ref{lem:Sanchis} with \(d=t_i-\ell_i\).
+
+Suppose that \(q\ge 2\). Since each \(\ell_i\ge 2\), we have \(\ell_i\ell_j\ge\ell_i+\ell_j\) for \(i\ne j\). Consequently,
+\[
+ \sum_{i=1}^q\binom{\ell_i}{2}
+ =\binom{\ell}{2}-\sum_{i<j}\ell_i\ell_j
+ \le \binom{\ell}{2}-(q-1)\ell .
+\]
+Summing~\eqref{eq:component} gives
+\[
+ |E(G)|\le\binom{\ell}{2}-(q-1)\ell+n-q+\frac{\ell}{2}
+ <\binom{k}{2}+n-1=\binom{k+1}{2}+n-k-1.
+\]
+Thus no graph with two or more nontrivial components can attain the asserted bound.
+
+Suppose now that \(q=1\). Write \(H=H_1\) and \(t=t_1\). If \(t=2\), the graph has only one edge, so assume \(t\ge 3\). Put \(d=\gc(H)=t-\ell\). If \(d=1\), then \(|E(G)|\le\binom{k+1}{2}\). If \(d=2\), Lemma~\ref{lem:Sanchis} gives
+\[
+ |E(G)|\le\binom{\ell+1}{2}+\left\lfloor\frac{\ell}{2}\right\rfloor
+ \le\binom{k+1}{2}+\left\lfloor\frac{k}{2}\right\rfloor.
+\]
+Equality throughout requires \(\ell=k\) and \(H\) to be \(K_{k+2}\) with a minimum edge cover deleted. Finally, if \(d\ge 3\), Lemma~\ref{lem:Sanchis} gives
+\[
+ |E(G)|\le\binom{\ell}{2}+t-1\le\binom{k}{2}+n-1.
+\]
+Equality requires \(t=n\), \(\ell=k\) and equality in Sanchis's theorem. This proves the upper bound and the assertion about disconnected extremal graphs.
+
+It remains to verify sharpness. Deleting a minimum edge cover from \(K_{k+2}\) gives a connected graph of radius two. It has no universal vertex, and it has a connected dominating set of size two. Indeed, the deleted edges form a matching, with an additional edge incident with the unmatched vertex when \(k+2\) is odd. Two vertices in different components of the deleted edge cover are adjacent and dominate the graph. Adding \(n-k-2\) isolated vertices now gives a graph with \(L(G)=k\) and \(\binom{k+1}{2}+\lfloor k/2\rfloor\) edges.
+
+If \(n=k+2\), this already attains the maximum. If \(n\ge k+3\), put \(d=n-k\). Replace an edge \(uv\) of \(K_{k+1}\) by a path of length \(d\). The new internal vertices together with \(u\) form a connected dominating set of size \(d\). Contracting the clique on the \(k-1\) original vertices other than \(u,v\) to a single vertex gives \(C_{d+2}\). The image of any connected dominating set under this contraction is still connected and dominating. As a connected dominating set in \(C_{d+2}\) can omit at most two consecutive vertices, the original graph has connected domination number at least \(d\). Thus it has \(L(G)=k\) and \(\binom{k+1}{2}+n-k-1\) edges, completing the proof.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Cambie} S. Cambie, \emph{Maximum size of digraphs of given radius}, Discrete Math. 346 (2023), 113429. \href{https://doi.org/10.1016/j.disc.2023.113429}{doi:10.1016/j.disc.2023.113429}.
+\bibitem{MM} A. Meir and J. W. Moon, \href{https://msp.org/pjm/1975/61-1/pjm-v61-n1-p24-s.pdf}{\emph{Relations between packing and covering numbers of a tree}}, Pacific J. Math. 61 (1975), 225--233.
+\bibitem{Sanchis} L. A. Sanchis, \emph{On the number of edges in graphs with a given connected domination number}, Discrete Math. 214 (2000), 193--210. \href{https://doi.org/10.1016/S0012-365X(99)00143-0}{doi:10.1016/S0012-365X(99)00143-0}.
+\bibitem{V65} V. G. Vizing, \emph{Estimates for the external stability number of a graph}, Soviet Math. Dokl. 6 (1965), 1275--1278.
+\bibitem{V67} V. G. Vizing, \emph{The number of edges of a graph with given radius}, Soviet Math. Dokl. 8 (1967), 535--536.
+\bibitem{V68} V. G. Vizing, \emph{Some unsolved problems in graph theory}, Russian Math. Surveys 23 (1968), no.~6, 125--141. \href{https://doi.org/10.1070/RM1968v023n06ABEH001252}{doi:10.1070/RM1968v023n06ABEH001252}.
+\end{thebibliography}
+
+\end{document}

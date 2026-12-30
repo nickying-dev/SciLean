@@ -1,0 +1,195 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+
+\hypersetup{pdftitle={Independent Edges and the Edge Clique Cover Number}}
+\begin{document}
+\paperheading{Independent Edges and the Edge Clique Cover Number}
+\paperabstract{In 1968, Havel asked for the relation between the minimum number of cliques covering the edges of a graph and the maximum number of edges no two of which lie in a common clique. We determine all possible pairs of these numbers. We also characterize the graphs for which the latter number is four and the former is larger than four. After identifying vertices with equal open neighborhoods and deleting isolated vertices, the complement of each such graph is a matching, a subdivided star, or a subdivided star with one additional leaf at its center. In all three cases the edge clique cover number is determined by the size of a maximum induced matching in the complement.}{edge clique cover, independent edges, induced matching, cocktail party graph}
+
+\section{Introduction}
+
+All graphs in this paper are finite and simple. Let \(G\) be a graph with at least one edge and no isolated vertices. Let \(\theta(G)\) be the least number of cliques covering all the edges of \(G\). Following Havel~\cite{Havel}, we say that two edges are \emph{independent} if no clique contains both of them. In particular, two edges with a common end may be independent. Let \(\nu(G)\) be the maximum number of pairwise independent edges of \(G\). Clearly, \(\nu(G)\le\theta(G)\).
+
+In 1968, Havel~\cite[p.~159]{Havel} asked for the relation between these two numbers. He called \(\theta(G)\) the completeness-number of \(G\) and denoted \(\nu(G)\) by \(k_G\). Since his cover includes vertices as well as edges, the one-vertex graph gives the additional pair \((0,1)\) in the order \((\nu,\theta)\). For graphs with an edge, he proved that \(\nu(G)=\theta(G)\) if \(\theta(G)\le4\), and characterized the graphs with \(\nu(G)=4\) and \(\theta(G)=5\). We first give all possible pairs.
+
+\begin{theorem}\label{thm:pairs}
+Let \(a,b\) be positive integers. There is a graph \(G\) with \(\nu(G)=a\) and \(\theta(G)=b\) if and only if \(a=b\) or \(4\le a<b\). Moreover, for each such pair and every positive integer \(k\), the graph \(G\) can be chosen to be \(k\)-connected.
+\end{theorem}
+
+We next consider the smallest value of \(\nu(G)\) for which strict inequality is possible. For a graph \(H\), let \(R(H)\) be obtained by retaining one vertex from each class of vertices having the same open neighborhood and then deleting the isolated vertices. Let \(S_r\) be obtained from \(K_{1,r}\) by subdividing each edge once, and let \(S_r^+\) be obtained from \(S_r\) by adding a leaf adjacent to its center. Let \(rK_2\) denote the union of \(r\) disjoint edges.
+
+\begin{theorem}\label{thm:structure}
+We have \(\nu(G)=4<\theta(G)\) if and only if
+\[
+ R(\overline G)\in\{rK_2,S_r,S_r^+\}
+ \quad\text{up to isomorphism for some }r\ge4.
+\]
+In this case \(r\) is the maximum size of an induced matching in \(\overline G\), and
+\[
+ \theta(G)=\min\left\{q\ge4:r\le\binom{q-1}{\lfloor q/2\rfloor-1}\right\}.
+\]
+\end{theorem}
+
+In particular, \(\theta(G)=5\) in Theorem~\ref{thm:structure} precisely when \(r=4\). This gives the three graphs in Havel's characterization~\cite[Theorem~3]{Havel}. Our proof starts with a maximum induced matching in \(\overline G\). Any two edges of this matching give four pairwise independent edges in \(G\). The fact that we cannot find a fifth edge determines how every other vertex can be adjacent to the ends of the matching.
+
+\section{The possible pairs}
+
+For \(r\ge2\), let \(Q_r=\overline{rK_2}\), the cocktail party graph. Write \(a_i^0,a_i^1\) for the two vertices of its \(i\)-th part, where \(1\le i\le r\). Each maximal clique of \(Q_r\) has the form \(\{a_i^{b_i}:1\le i\le r\}\) for some \(b\in\{0,1\}^r\). Thus a family of maximal cliques covers all edges if and only if, for any two distinct coordinates, all four ordered pairs occur in the corresponding family of binary words.
+
+We use the following result of Gregory and Pullman~\cite{GP} on \(\theta(Q_r)\). We include a proof to describe the covers used below.
+\begin{lemma}\label{lem:party}
+For \(r\ge2\), we have \(\nu(Q_r)=4\) and
+\(\theta(Q_r)=\min\{q\ge4:r\le\binom{q-1}{\lfloor q/2\rfloor-1}\}\).
+\end{lemma}
+
+\begin{proof}
+The four edges between any two parts are pairwise independent. Each edge belongs to \(2^{r-2}\) of the \(2^r\) maximal cliques, and the families of maximal cliques containing independent edges are disjoint. Hence \(\nu(Q_r)=4\).
+
+Suppose that \(q\) maximal cliques cover the edges of \(Q_r\). Write their words as the rows of an array and let \(h=\lfloor q/2\rfloor\). By interchanging the two vertices of each part if necessary, we may assume that each column has at most \(h\) ones. For each column take the set of rows in which its entry is one. Since every pair of columns contains all four ordered pairs, the resulting \(r\) sets are pairwise intersecting and none contains another.
+
+If the minimum size of these sets is \(j<h\), replace all sets of size \(j\) by all their supersets of size \(j+1\). This preserves both properties, since no unchanged set contains a replaced set. The number of sets does not decrease, since each replaced set has \(q-j\) such supersets and each new set contains at most \(j+1\) replaced sets. Repeating this operation, we obtain at least \(r\) pairwise intersecting \(h\)-subsets of a \(q\)-set. By the Erd\H{o}s--Ko--Rado theorem~\cite{EKR}, \(r\le\binom{q-1}{h-1}\).
+
+Conversely, choose any \(r\) distinct \(h\)-subsets containing a fixed element of a \(q\)-set. Each two intersect, neither contains the other, and their union has size at most \(2h-1<q\). Their characteristic vectors therefore give the required columns.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+If \(\nu(G)\le3\), then \(G\) is chordal, since the edges of an induced cycle of length at least four are pairwise independent. We show that \(\nu(G)=\theta(G)\) for every chordal graph. By Dirac's theorem~\cite{Dirac}, we can order the vertices \(v_1,\dots,v_n\) so that \(v_i\) and its later neighbors form a clique \(C_i\) for every \(i\).
+
+Choose the first vertex \(v_i\) incident with an uncovered edge, record one such edge \(e\) at \(v_i\), and cover all edges of \(C_i\). At the time \(e\) is chosen, any uncovered edge lying in a common clique with \(e\) has both ends in \(C_i\), since neither end precedes \(v_i\). Hence the edges recorded until all edges are covered are pairwise independent. This proves the equality.
+
+For \(a=b\), take \(a\) disjoint edges. Suppose that \(4\le a<b\). By Lemma~\ref{lem:party} there exists an \(r\ge2\) with \(\theta(Q_r)=b-a+4\), since \(\binom{q-1}{\lfloor q/2\rfloor-1}\) is strictly increasing and unbounded for \(q\ge4\). Take the disjoint union of \(Q_r\) and \(a-4\) edges. Both parameters are additive over components, so this graph has the required values.
+
+Finally, add \(k\) pairwise adjacent vertices and join them to all old vertices. The resulting graph is \(k\)-connected. Both parameters are nondecreasing on passing to a graph containing the original graph as an induced subgraph. Every old cover extends by putting all new vertices into every clique, since there are no isolated vertices. For the other parameter, replace each edge meeting a new vertex by an old edge containing all its old ends. Such a replacement is possible for the same reason. If two replacement edges coincide or lie in a common clique, then the original edges lie in that clique together with the new vertices. Thus a family of pairwise independent edges gives one of the same size in the old graph.
+\end{proof}
+
+\section{Graphs with four independent edges}
+
+For the next three lemmas, suppose that \(\nu(G)=4\) and that \(G\) is not chordal. Since an induced cycle of length at least five would give five pairwise independent edges, \(G\) contains an induced \(C_4\). Choose a largest induced \(Q_r\) in \(G\), with parts \(\{a_i^0,a_i^1\}\) as above. Thus \(r\ge2\) is the maximum size of an induced matching in \(\overline G\).
+
+For \(v\in V(G)\), let \(B_i(v)=\{s\in\{0,1\}:a_i^s\in N_G[v]\}\). For distinct \(i,j\), the four edges \(a_i^s a_j^t\), \(s,t\in\{0,1\}\), are pairwise independent. Every edge \(uv\) must lie in a clique with at least one of them. Hence
+\[
+ B_i(u)\cap B_i(v)\ne\varnothing\qquad\text{for every \(uv\in E(G)\) and every \(i\)}.
+\]
+In particular, each \(B_i(v)\) is nonempty, since \(G\) has no isolated vertices. We say that \(v\) fixes coordinate \(i\) at \(s\) if \(B_i(v)=\{s\}\).
+
+\begin{lemma}\label{lem:types}
+Each vertex fixes either \(0,1\) or \(r\) coordinates. Let \(U\) be the set of vertices fixing no coordinate, let \(A_i^s\) be the set of vertices fixing only \(i\), at \(s\), and let \(X_b\) be the set of vertices fixing all coordinates according to \(b\in\{0,1\}^r\). Then the following hold.
+\begin{enumerate}[label=\rm(\roman*)]
+\item \(U\) is a clique complete to every \(A_i^s\).
+\item Two distinct vertices outside \(U\) are adjacent if and only if they do not fix any coordinate at different values.
+\item The vertices of each \(X_b\) have the same neighbors in \(U\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, \(\overline G\) contains no induced \(P_4\cup K_2\). Indeed, if \(x_1x_2x_3x_4\) and \(yz\) formed such a subgraph, the four edges of \(G\) between \(\{x_2,x_3\}\) and \(\{y,z\}\), together with \(x_1x_4\), would be pairwise independent. Suppose that \(v\) fixes \(i,j\) at \(s,t\), respectively, and does not fix \(\ell\), where \(i,j,\ell\) are distinct. Then
+\(a_i^s a_i^{1-s}v a_j^{1-t}\) and \(a_\ell^0a_\ell^1\) induce \(P_4\cup K_2\) in \(\overline G\), a contradiction. This proves the first assertion.
+
+If \(u,v\in U\) are nonadjacent, they give an additional part of \(Q_r\), contrary to the choice of \(r\). If \(u\in U\) is nonadjacent to \(v\in A_i^s\), then \(v\ne a_i^s\). For any \(j\ne i\), the path \(uva_i^{1-s}a_i^s\) and the edge \(a_j^0a_j^1\) induce \(P_4\cup K_2\) in \(\overline G\). This proves (i).
+
+For (ii), the necessity has already been proved. To prove the sufficiency, suppose that \(u,v\notin U\) do not fix any coordinate at different values but are nonadjacent. If both fix \(i\) at \(s\), choose \(j\ne i\) and \(t\in B_j(u)\cap B_j(v)\). Replace \(a_i^sa_j^t\) among the four edges between parts \(i,j\) by \(ua_j^t\) and \(va_j^t\). These two edges are independent since \(uv\notin E(G)\), and both are independent of the three retained edges. This gives five pairwise independent edges. Otherwise \(u\) fixes \(i\) at \(s\) and \(v\) fixes \(j\) at \(t\), where \(i\ne j\) and neither fixes the other's coordinate. Replacing \(a_i^sa_j^t\) by \(ua_j^t\) and \(va_i^s\) gives the same contradiction.
+
+For (iii), let \(x,y\in X_b\) and suppose that \(u\in U\) is adjacent to \(x\) but not to \(y\). For distinct \(i,j\), replace \(a_i^{b_i}a_j^{b_j}\) by \(ux\) and \(ya_i^{b_i}\). Since \(uy\notin E(G)\), these two edges are independent. As \(x,y\) fix both coordinates, the two new edges are independent of the three retained edges. Again we obtain a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:words}
+If \(X_b,X_c\ne\varnothing\) and \(b\ne c\), then \(b,c\) agree in at most one coordinate and differ in at most two coordinates.
+\end{lemma}
+
+\begin{proof}
+Take \(x\in X_b\) and \(y\in X_c\). By Lemma~\ref{lem:types}(ii), \(x,y\) are nonadjacent. If \(b,c\) agree in coordinates \(i,j\), replace \(a_i^{b_i}a_j^{b_j}\) among the four edges between parts \(i,j\) by \(xa_i^{b_i}\) and \(ya_i^{b_i}\). The resulting five edges are pairwise independent.
+
+Suppose that \(b,c\) differ in at least three coordinates. By relabeling, we may assume that \(b\) starts with \(000\) and \(c\) starts with \(111\). Consider the five edges
+\[
+ a_1^0a_2^1,\quad a_2^0a_3^1,\quad a_3^0a_1^1,\quad xa_1^0,\quad ya_1^1.
+\]
+Any two of the first three contain opposite vertices of a part. Each of the first three has an end nonadjacent to \(x\) and an end nonadjacent to \(y\). The last two edges are independent as well. This contradicts \(\nu(G)=4\).
+\end{proof}
+
+\begin{lemma}\label{lem:extend}
+Every \(G\) as above satisfies \(\theta(G)=\theta(Q_r)\).
+\end{lemma}
+
+\begin{proof}
+Since \(Q_r\) is an induced subgraph, it suffices to extend a minimum cover of \(Q_r\). We first choose \(\theta(Q_r)\) binary words covering all pairs of coordinates so that each \(b\) with \(X_b\ne\varnothing\) occurs.
+
+If \(r\ge4\), Lemma~\ref{lem:words} allows at most one such \(b\). Take a minimum cover by maximal cliques of \(Q_r\) and interchange the two symbols in some columns so that one row is \(b\), if required. If \(r=2\), use all four words. If \(r=3\), any two distinct required words differ in exactly two coordinates by Lemma~\ref{lem:words}. Hence they all have the same parity. Take the four words of this parity, choosing either parity if no word is required. Every pair of coordinates takes all four possible values, and the cover is minimum by Lemma~\ref{lem:party}.
+
+For each chosen word \(b\), take the clique consisting of \(\bigcup_i A_i^{b_i}\), the set \(X_b\), and all vertices of \(U\) adjacent to every vertex of \(X_b\). In particular, if \(X_b\) is empty, take all of \(U\). By Lemma~\ref{lem:types}, these sets are cliques and cover every edge except possibly those joining \(U\) to some \(A_i^s\) or having both ends in \(U\).
+
+Each symbol in each coordinate occurs in at least two words, since both values must occur in any other coordinate together with this symbol. If an edge between \(u\in U\) and \(A_i^s\) is uncovered, choose two such words \(b,c\) with \(b_i=c_i=s\). The vertex \(u\) is absent from both cliques, so there are \(x\in X_b,y\in X_c\) nonadjacent to \(u\). Now \(u,x,y\) are pairwise nonadjacent. For \(j\ne i\), the three edges from \(a_i^s\) to \(u,x,y\), together with \(a_i^{1-s}a_j^0\) and \(a_i^{1-s}a_j^1\), are pairwise independent, a contradiction.
+
+Finally, suppose that \(uv\) is an uncovered edge in \(U\). For each word \(b\) there is an \(x_b\in X_b\) nonadjacent to at least one of \(u,v\). Choose four distinct words. The four edges \(x_ba_1^{b_1}\) are pairwise independent, since the four vertices \(x_b\) are pairwise nonadjacent. Each of these edges is independent of \(uv\), a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}]
+Suppose that \(\nu(G)=4<\theta(G)\). By the chordal case in the proof of Theorem~\ref{thm:pairs}, \(G\) is not chordal. Lemmas~\ref{lem:party} and~\ref{lem:extend} give the stated formula and imply \(r\ge4\).
+
+By Lemma~\ref{lem:words}, at most one \(X_b\) is nonempty. If all are empty, Lemma~\ref{lem:types} gives \(R(\overline G)=rK_2\). Otherwise each \(A_i^s\) and \(X_b\) reduces to a single vertex in \(\overline G\), since the vertices in each of these sets have equal open neighborhoods there. The vertex representing \(X_b\) is adjacent in \(\overline G\) to precisely one end of each of the \(r\) edges between the classes \(A_i^0,A_i^1\). The vertices in \(U\) are either isolated in \(\overline G\) or have neighborhood \(X_b\). Thus \(R(\overline G)\) is \(S_r\) or \(S_r^+\), according as the latter vertices are absent or present.
+
+Conversely, suppose that \(R(\overline G)\) is one of the three stated graphs. The maximum size of an induced matching is unchanged by retaining a single representative of each class, since an induced matching cannot use two vertices with equal open neighborhoods. This maximum is \(r\) in all three graphs. Indeed, in either tree an induced matching containing an edge at the center cannot contain any other edge, while the outer edges of the \(r\) subdivided arms form an induced matching.
+
+In \(G\), the representatives of these \(r\) edges induce \(Q_r\). Hence \(\nu(G)\ge4\) and \(\theta(G)>4\). To see that \(\nu(G)\le4\), let \(X\) be the class of the center in either tree, and put \(X=\varnothing\) in the matching case. The vertices of \(G-X\) consist of a clique in place of each vertex of \(Q_r\), with all edges between cliques from different parts, together with vertices adjacent to all others in \(G-X\). Thus the maximal cliques of \(G-X\) correspond to the \(2^r\) binary words. Each edge of \(G-X\) lies in at least \(2^{r-2}\) of these cliques. Hence at most four pairwise independent edges lie in \(G-X\), since their families of maximal cliques are disjoint. This proves the assertion when \(X=\varnothing\).
+
+If \(X\ne\varnothing\), the closed neighborhood in \(G\) of any vertex in \(X\) is a clique, the same for all vertices in \(X\). Consequently, at most one member of a family of pairwise independent edges meets \(X\). If there were five such edges, exactly four would lie in \(G-X\). Their four disjoint families of maximal cliques of \(G-X\) would each have size \(2^{r-2}\) and together exhaust all maximal cliques. Thus each of the four edges joins cliques from two different parts. In particular, the word choosing in each part the class adjacent to \(X\) gives a clique containing one of these edges. Both ends of that edge belong to the common closed neighborhood of \(X\), so it lies in a clique with the fifth edge. This contradiction proves \(\nu(G)=4\).
+\end{proof}
+
+The characterization also gives a recognition algorithm. Given the adjacency matrix of \(G\), sort the rows of the adjacency matrix of \(\overline G\) and retain one representative of each distinct nonzero row. It remains to test whether the induced subgraph on the representatives consists of at least four disjoint edges, or is a tree obtained by joining at least four paths of length two and at most one path of length one at a common end. These tests take \(O(n^2)\) time for an \(n\)-vertex graph, using radix sort on the binary rows.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Dirac} G. A. Dirac, \href{https://doi.org/10.1007/BF02992776}{\emph{On rigid circuit graphs}}, Abh. Math. Sem. Univ. Hamburg 25 (1961), 71--76.
+\bibitem{EKR} P. Erd\H{o}s, C. Ko and R. Rado, \href{https://doi.org/10.1093/qmath/12.1.313}{\emph{Intersection theorems for systems of finite sets}}, Quart. J. Math. Oxford Ser. (2) 12 (1961), 313--320.
+\bibitem{GP} D. A. Gregory and N. J. Pullman, \href{https://doi.org/10.1016/0012-365X(82)90085-1}{\emph{On a clique covering problem of Orlin}}, Discrete Math. 41 (1982), 97--99.
+\bibitem{Havel} I. Havel, \href{https://doi.org/10.21136/CPM.1968.108568}{\emph{On the completeness-number of a finite graph. II}}, \v{C}asopis P\v{e}st. Mat. 93 (1968), 158--169.
+\end{thebibliography}
+
+\end{document}
