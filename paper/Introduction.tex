@@ -1,10 +1,12 @@
 \begin{abstract}
-A proof may require both an identity to rewrite an expression and an inequality to bound it, yet ranking lemmas individually by relevance can return two forms of the identity and omit the inequality.
+\spaceskip=.25em plus .125em minus .12em\relax
+\textls[-5]{A proof may require both an identity to rewrite an expression and an inequality to bound it, yet ranking lemmas individually by relevance can return two forms of the identity and omit the inequality.}
 Motivated by this observation, we introduce SciLean, a framework for automated theorem proving in Lean that learns from existing proofs how relevant each lemma is to a given theorem.
 SciLean selects lemmas one at a time, favouring relevant lemmas that mention a function or relation in the theorem absent from the current selection.
 It first tries to prove the theorem in Lean, using the selected lemmas as needed, and calls on a language model to draft and revise a proof only if these attempts fail.
 Compared with giving each of three language models the theorem statement and a single proof attempt, SciLean raises the mean solve rate from 6.80\% to 24.92\% on 1,000 theorems and from 35.20\% to 60.93\% on a further 500.
 Under matched search budgets, SciLean uses 7.1--14.0\% fewer tokens per verified proof than our reconstruction of selected retrieval steps from HyperLean, with comparable observed solve rates.
+\looseness=-1\relax
 \input{ResearchAbstract}
 \end{abstract}
 
