@@ -1,0 +1,267 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\hypersetup{pdftitle={Complementary Graphs with the Same Number of Spanning Trees}}
+\newcommand{\tr}{\tau}
+\newcommand{\ebar}[1]{\overline{#1}}
+\begin{document}
+\paperheading{Complementary Graphs with the Same Number of Spanning Trees}
+\paperabstract{In 1999, Farrugia asked for the minimum order of a graph which is not self-complementary and has the same number of spanning trees as its complement. We prove that the minimum order is eight. We also show that for every positive integer \(t\), there is a graph of order \(10t\) such that the graph and its complement have the same number of spanning trees and their sizes differ by \(t^2\).}{spanning tree, complementary graphs, Laplacian matrix}
+
+\section{Introduction}
+
+Let \(G\) be a simple graph. We use \(\ebar G\) and \(\tr(G)\) to denote the complement of \(G\) and the number of spanning trees of \(G\), respectively. In 1966, Sedl\'a\v cek~\cite[Problem II, p.~225]{Sed66} asked whether there exists a graph \(G\) such that \(G\not\cong\ebar G\) and \(\tr(G)=\tr(\ebar G)\). He raised this problem again in~\cite[p.~146]{Sed68}. In 1999, Farrugia~\cite[Section 1.80, p.~44]{Farrugia} asked how small such a graph can be.
+
+There are several ways to obtain examples. For instance, the two nonisomorphic complementary conference graphs P25.01 and P25.02 in~\cite{Brouwer} have the same Laplacian spectrum and hence the same number of spanning trees. In 2013, Azarija~\cite[Lemma 5]{Azarija} gave a non-self-complementary graph of order eight having the same Tutte polynomial as its complement. As the two graphs are connected, evaluating their Tutte polynomials at \((1,1)\) gives the same number of spanning trees. Thus eight is an upper bound for the minimum order in Farrugia's question. We prove that it is best possible.
+
+\begin{theorem}\label{thm:min}
+If \(G\) is a graph of order at most seven and \(\tr(G)=\tr(\ebar G)\), then \(G\cong\ebar G\).
+\end{theorem}
+
+For completeness, we give a short verification of the upper bound. Let \(G\) be obtained from \(K_{2,5}\) with parts \(\{g,h\}\) and \(\{b,c,d,e,f\}\) by adding a vertex \(a\) and the edges \(af,bc,df,ef\). The vertex \(a\) has degree one and the maximum degree of \(G\) is five. Thus \(\ebar G\) has no vertex of degree one. In alphabetical order, the leading principal minors of orders one to seven of the Laplacian matrices of \(G\) and \(\ebar G\) are
+\[
+ (1,3,8,24,72,240,600)\quad\text{and}\quad
+ (6,23,88,272,520,400,600),
+\]
+respectively. By the matrix-tree theorem, \(\tr(G)=\tr(\ebar G)=600\).
+
+Both the Laplacian spectrum and the Tutte polynomial determine the size of a graph. Our next result shows that the sizes of two complementary graphs with the same number of spanning trees may differ by a quadratic function of their order.
+
+\begin{theorem}\label{thm:large}
+For every positive integer \(t\), there exists a graph \(G\) of order \(10t\) such that
+\(\tr(G)=\tr(\ebar G)\) and \(|E(\ebar G)|-|E(G)|=t^2\).
+\end{theorem}
+
+\section{Spanning trees and spanning forests}
+
+For distinct vertices \(u,v\) of a graph \(B\), let \(F_B(u,v)\) denote the number of spanning forests of \(B\) with two components, one containing \(u\) and the other containing \(v\). Identifying \(u\) and \(v\) in such a forest gives a spanning tree of \(B/uv\), where \(B/uv\) is obtained by identifying \(u\) and \(v\), deleting loops and retaining parallel edges. Splitting the identified vertex gives the inverse map. Hence \(F_B(u,v)=\tr(B/uv)\).
+
+Let \(A\) be obtained from \(B\) by adding a vertex \(x\) with neighborhood \(S\). There are \(|S|\tr(B)\) spanning trees in which \(x\) is a leaf. If \(x\) has degree two in a spanning tree and its two neighbors in the tree are \(u,v\), then deleting \(x\) gives a forest counted by \(F_B(u,v)\), and conversely. Thus
+\begin{equation}\label{eq:add}
+ \tr(A)\ge |S|\tr(B)+\sum_{\{u,v\}\subseteq S} F_B(u,v),
+\end{equation}
+with equality if \(|S|\le 2\).
+
+\begin{lemma}\label{lem:forest}
+Let \(B\) be a connected simple graph and let \(u,v\) be distinct vertices of \(B\). Then
+\[
+ F_B(u,v)\ge \tr(B)\max\left\{\frac1{d_B(u)},\frac4{d_B(u)+d_B(v)+2}\right\}.
+\]
+If \(u\) is a leaf with neighbor \(w\ne v\), then
+\(F_B(u,v)=\tr(B)+F_{B-u}(w,v)\).
+\end{lemma}
+
+\begin{proof}
+Let \(M\) be obtained from the Laplacian matrix of \(B\) by deleting the row and column corresponding to \(v\). By the matrix-tree theorem, \(\det M=\tr(B)\). Deleting the row and column of \(u\) from \(M\) gives a principal minor of the Laplacian matrix of \(B/uv\) of order \(|V(B)|-2\). Thus \((M^{-1})_{uu}=F_B(u,v)/\tr(B)\).
+
+As \(B\) is connected, \(M\) is positive definite. For a real function \(f\) on \(V(B)\), take the vector \(z=(f(y)-f(v))_{y\ne v}\). By the Cauchy--Schwarz inequality,
+\[
+ (f(u)-f(v))^2=z_u^2\le (M^{-1})_{uu}z^{\mathsf T}Mz
+ =\frac{F_B(u,v)}{\tr(B)}\sum_{yw\in E(B)}(f(y)-f(w))^2.
+\]
+Taking \(f\) to be the indicator function of \(u\) gives the first bound. Taking \(f(u)=1\), \(f(v)=-1\) and \(f(y)=0\) for all other vertices gives the second bound, since the sum is at most \(d_B(u)+d_B(v)+2\).
+
+If \(u\) is a leaf, the forests in which \(u\) is isolated are counted by \(\tr(B-u)=\tr(B)\). In each of the other forests the edge \(uw\) is present, and deleting \(u\) gives a forest separating \(w\) and \(v\) in \(B-u\).
+\end{proof}
+
+\section{The minimum order}
+
+We first establish two bounds for graphs on six and seven vertices. We will use the following elementary facts. In a connected simple graph on \(s\) vertices with \(s+1\) edges, deleting leaves successively leaves either two cycles joined by a path of possibly zero length, or three internally disjoint paths with the same two ends. Indeed, the sum of the degrees in excess of two in the remaining graph is two. Thus there is one vertex of degree four or there are two vertices of degree three, and all other vertices have degree two. Tracing the paths between these vertices gives the two possibilities.
+
+If the two cycles have lengths \(a,b\), the number of spanning trees is \(ab\), as one edge must be deleted from each cycle. If the three paths have lengths \(a,b,c\), exactly one path is left intact and one edge is deleted from each of the other two paths. Thus the number is \(ab+bc+ca\). In the latter case at most one path has length one. Consequently the number is at least eight, and is at most \(\lfloor(s+1)^2/3\rfloor\) in both cases.
+
+We also use the following small counts. A graph with five vertices and seven edges is obtained by deleting the edges of \(K_{1,3},K_3,P_4\) or \(P_3\cup K_2\) from \(K_5\). The corresponding numbers of spanning trees are \(16,20,21,24\), respectively. Deleting two adjacent edges or two independent edges from \(K_5\) gives \(40\) or \(45\) spanning trees. These counts follow by taking a cofactor of the Laplacian matrix.
+
+\begin{lemma}\label{lem:upper}
+A simple graph on six vertices with eight edges has at most \(37\) spanning trees. A simple graph on seven vertices with ten edges has at most \(119\) spanning trees.
+\end{lemma}
+
+\begin{proof}
+We may assume that the graph is connected. A loopless multigraph with \(r\) vertices and \(q\) edges has at most \(\frac1r(\frac{2q}{r-1})^{r-1}\) spanning trees. This follows from the matrix-tree theorem by applying the arithmetic-geometric mean inequality to the \(r-1\) Laplacian eigenvalues obtained by omitting one zero. In particular, a multigraph on four vertices with at most six edges has at most \(16\) spanning trees. Equality requires the three eigenvalues to be four, so the Laplacian matrix is \(4I-J\), where \(J\) is the all-one matrix. Hence equality holds only for \(K_4\).
+
+Let \(A\) have six vertices and eight edges. Take a vertex \(x\) of minimum degree and put \(B=A-x\). If \(d_A(x)=1\), then \(\tr(A)=\tr(B)\le 24\). Otherwise \(d_A(x)=2\). Let \(u,v\) be its neighbors. Then \(\tr(A)=2\tr(B)+\tr(B/uv)\) by~\eqref{eq:add}. If \(\tr(B)\le 10\), this is at most \(36\). If \(\tr(B)\ge 11\), the preceding formulas show that \(B\) consists of three paths of lengths \(1,2,3\) or \(2,2,2\) with common ends. Thus \(\delta(B)\ge 2\). If \(u,v\) are adjacent, one edge is lost on identification. Otherwise they have a common neighbor, giving parallel edges. In either case \(B/uv\) is not \(K_4\), so \(\tr(B/uv)\le15\). This suffices when \(\tr(B)=11\). When \(\tr(B)=12\), we have \(B=K_{2,3}\). Identifying two vertices in the part of size two, two vertices in the other part, or two adjacent vertices gives \(8,12,8\) spanning trees, respectively. This proves the first bound.
+
+We claim that a loopless multigraph on five vertices with at most eight edges has at most \(45\) spanning trees. It suffices to consider eight edges. The simple case follows from the counts above. Otherwise delete two parallel edges with ends \(u,v\), obtaining a multigraph \(D\). A spanning tree uses at most one of the deleted edges, so the number of spanning trees is \(\tr(D)+2\tr(D/uv)\). We have \(\tr(D)\le12\) when \(D\) is simple by the two formulas above. If \(D\) has parallel edges, deleting two of them leaves at most one spanning tree, and identifying their ends in the remaining graph gives at most \(\lfloor(8/3)^3/4\rfloor=4\) spanning trees. Hence \(\tr(D)\le 1+2\cdot4=9\) in this case. This proves the claim, as \(12+2\cdot16=44\).
+
+Now let \(A\) have seven vertices and ten edges. Its minimum degree is at most two. If \(x\) is a leaf, applying the eigenvalue bound to \(A-x\) gives \(\tr(A)\le (18/5)^5/6<119\). If \(d_A(x)=2\), the first bound and the claim give \(\tr(A)\le 2\cdot37+45=119\) by~\eqref{eq:add}.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+Let \(A\) be a connected simple graph on seven vertices with eleven edges and \(\Delta(A)\le 5\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item If \(\delta(A)\ge 2\), then \(\tr(A)\ge120\).
+\item If \(\delta(A)=1\), then \(\tr(A)\ge75\) and \(\tr(A)\ne\tr(\ebar A)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose first that \(\delta(A)=2\). Let \(x\) be a vertex of degree two with neighbors \(u,v\), and put \(B=A-x\). Then \(B\) has six vertices and nine edges. It has no isolated vertex and is connected, since a disconnected graph on six vertices without isolated vertices has at most \(\binom42+1=7\) edges. By~\eqref{eq:add},
+\(\tr(A)=2\tr(B)+F_B(u,v)\).
+As \(d_B(u),d_B(v)\le4\), Lemma~\ref{lem:forest} gives \(F_B(u,v)\ge\frac25\tr(B)\). Hence it suffices to show that \(\tr(B)\ge50\), unless we can improve the estimate on \(F_B(u,v)\).
+
+If \(B\) has a leaf, it must be \(u\) or \(v\), giving \(F_B(u,v)\ge\tr(B)\). Deleting the leaf leaves five vertices and eight edges, so \(\tr(B)\ge40\). If \(\delta(B)=3\), then \(B\) is cubic. Its complement is a 2-regular graph on six vertices and hence is \(C_6\) or \(2C_3\). The two possibilities for \(B\) are the triangular prism and \(K_{3,3}\), with \(75\) and \(81\) spanning trees, respectively.
+
+It remains to consider \(\delta(B)=2\). Let \(y\) have degree two in \(B\) with neighbors \(a,b\), and put \(D=B-y\). Then \(D\) has five vertices and seven edges. Recall that the possible values of \(\tr(D)\) are \(16,20,21,24\). Since \(d_D(a),d_D(b)\le4\), we have
+\(\tr(B)=2\tr(D)+F_D(a,b)\ge\frac{12}{5}\tr(D)\).
+This suffices if \(\tr(D)\ge21\).
+
+If \(\tr(D)=16\), then \(D\) is a \(K_4\) with a leaf attached. As \(\delta(B)=2\), we may assume that the leaf is \(a\). If \(b\) is not its neighbor, then Lemma~\ref{lem:forest} applied to \(D\) and \(D-a\) gives \(F_D(a,b)\ge (1+\frac12)\tr(D)\). Thus \(\tr(B)\ge56\). Otherwise \(B\) consists of a \(K_4\) and a triangle sharing one vertex, and \(\tr(B)=48\).
+
+If \(\tr(D)=20\), then \(D\) is obtained from \(K_{2,3}\) by joining the two vertices in the part of size two. If one of \(a,b\) has degree two in \(D\), then \(F_D(a,b)\ge\frac12\tr(D)\), giving \(\tr(B)\ge50\). Otherwise \(B\) is obtained from \(K_{2,4}\) by joining the two vertices in the part of size two, and \(\tr(B)=48\). Indeed, \(K_{2,4}\) has \(32\) spanning trees, and contracting the new edge gives a star with four doubled edges.
+
+In both cases where \(\tr(B)=48\), every vertex of \(B\) has degree five or at most three. Neither \(u\) nor \(v\) has degree five, since \(\Delta(A)\le5\). Thus \(F_B(u,v)\ge\frac12\tr(B)\), which gives \(\tr(A)\ge120\).
+
+Next suppose that \(\delta(A)=3\). Exactly one vertex has degree four. Choose a neighbor \(x\) of this vertex and put \(B=A-x\). The degrees of \(B\) are \(2,2,3,3,3,3\). Let \(y\) have degree two in \(B\) with neighbors \(a,b\), and put \(D=B-y\). Then \(D\) has five vertices and six edges, maximum degree at most three and no isolated vertex. It is connected, since a disconnected graph of order five without isolated vertices has at most four edges.
+
+If \(\delta(D)\ge2\), then \(D\) consists of three paths with common ends of lengths \(1,2,3\) or \(2,2,2\). Indeed, two cycles joined by a path would need at least six vertices or a vertex of degree four. Thus \(\tr(D)\ge11\), and \(\tr(B)\ge(2+\frac12)\tr(D)\ge28\) by integrality. Otherwise the leaf of \(D\) is the other vertex of degree two in \(B\), say \(a\). The graph \(D-a\) is \(K_4\) with one edge deleted. The neighbor of \(a\) has degree three in \(D\), as it has degree at least two in \(D-a\). Since \(d_D(b)\le2\), this neighbor is different from \(b\). Applying Lemma~\ref{lem:forest} to \(D\) and \(D-a\) gives \(F_D(a,b)\ge\frac32\tr(D)\). Thus \(\tr(B)\ge\frac72\cdot8=28\). As \(\Delta(B)=3\), each pair of neighbors of \(x\) contributes at least \(\frac12\tr(B)\) in~\eqref{eq:add}. Hence \(\tr(A)\ge(3+\frac32)\cdot28=126\). This proves~{\rm(i)}.
+
+Finally, let \(x\) be a leaf of \(A\) with neighbor \(u\). Put \(D=\ebar A-x\). Then \(D\) has six vertices and five edges, \(A-x=\ebar D\), and \(x\) is adjacent in \(\ebar A\) to every vertex of \(D\) except \(u\). Writing \(L\) for the Laplacian matrix of \(D\), we obtain
+\begin{equation}\label{eq:leaf}
+ \tr(A)=\tr(\ebar D)=\frac{\det(6I-L)}{36},
+ \qquad \tr(\ebar A)=\det(I+L-E_{uu}),
+\end{equation}
+where \(E_{uu}\) has a single nonzero entry, a one in position \((u,u)\). The first equality involving a determinant follows from \(L(\ebar D)=6I-J-L\) by separating the all-one vector. The second follows by deleting the row and column of \(x\).
+
+For clarity, we give the values of the two determinants in~\eqref{eq:leaf} after the indicated division. We write \(ij\) for the edge with ends \(i,j\). In the last column the entries correspond to \(u=1,\ldots,6\), in this order.
+\begin{center}\small
+\begin{tabular}{ccr}
+\toprule
+\(E(D)\)&\(\tr(A)\)&\(\tr(\ebar A)\)\\
+\midrule
+\(12,23,34,45,56\)&130&\(55,76,79,79,76,55\)\\
+\(12,13,14,45,56\)&115&\(84,55,55,76,72,52\)\\
+\(12,13,14,35,46\)&114&\(85,55,73,73,52,52\)\\
+\(12,13,14,45,46\)&100&\(80,52,52,80,52,52\)\\
+\(12,13,14,15,56\)&75&\(84,52,52,52,68,48\)\\
+\midrule
+\(12,23,34,45,15\)&121&\(66,66,66,66,66,0\)\\
+\(12,23,34,14,15\)&104&\(69,61,60,61,45,0\)\\
+\(12,23,13,14,45\)&111&\(64,55,55,56,40,0\)\\
+\(12,23,13,14,25\)&99&\(61,61,54,40,40,0\)\\
+\(12,23,13,14,15\)&75&\(64,52,52,40,40,0\)\\
+\midrule
+\(12,23,13,45,56\)&135&\(64,64,64,48,64,48\)\\
+\(12,23,34,14,56\)&128&\(72,72,72,72,45,45\)\\
+\(12,23,13,14,56\)&120&\(72,63,63,48,40,40\)\\
+\(12,13,14,23,24\)&96&\(45,45,40,40,0,0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the last column, one may evaluate \(\det M\) once for \(M=I+L\) and subtract the principal minor obtained by deleting row and column \(u\). For example, in the fifth row \(\det M=124\). For \(u=1\) the minor is \(2^3(3\cdot2-1)=40\), giving \(84\).
+
+We justify that the table is exhaustive. If \(D\) is connected, it is a tree. The star is excluded since \(\ebar D\) is connected. A tree of maximum degree four is obtained by subdividing one edge of \(K_{1,4}\). For maximum degree three, either there are two adjacent vertices of degree three, or the three paths from the unique vertex of degree three to the leaves have lengths \(1,1,3\) or \(1,2,2\). The remaining tree is \(P_6\). If the largest component has order five, it is unicyclic. Its cycle has length three, four or five, giving three, one or one possibilities, respectively. A largest component of order four is either unicyclic with a separate edge, or \(K_4\) with one edge deleted and two isolated vertices outside it. Otherwise \(D=K_3\cup P_3\). This proves~{\rm(ii)}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:min}]
+Suppose that \(\tr(G)=\tr(\ebar G)\). Both graphs are connected, as the complement of a disconnected graph is connected. We may assume that \(m=|E(G)|\le|E(\ebar G)|\). Put \(n=|V(G)|\).
+
+If \(n=7\), then \(m\le10\). The complement has a connected spanning subgraph \(A\) with eleven edges, obtained by keeping a spanning tree and five more edges. Since \(G\) is connected, \(\Delta(A)\le5\). Hence \(\tr(\ebar G)\ge\tr(A)\ge75\) by Lemma~\ref{lem:lower}. If \(m\le9\), add edges to \(G\) until there are nine edges and take a vertex of minimum degree. If it is a leaf, the first assertion of Lemma~\ref{lem:upper} gives at most \(37\) spanning trees. Otherwise its degree is two, and deleting it leaves six vertices and seven edges. By~\eqref{eq:add} the number of spanning trees is at most \(2\cdot16+\lfloor(14/4)^4/5\rfloor=62\), where the second term bounds the number of spanning trees after identifying the two neighbors. Thus \(m=10\). Now \(\ebar G=A\). The inequality \(\tr(G)\le119\) in Lemma~\ref{lem:upper} and both assertions of Lemma~\ref{lem:lower} exclude equality.
+
+If \(n=6\), then \(m\le7\). By adding edges up to seven if necessary, we have \(\tr(G)\le16\). On the other hand, \(\ebar G\) contains a connected spanning subgraph \(A\) with eight edges. If \(A\) has a leaf, deleting it leaves five vertices and seven edges, giving \(\tr(A)\ge16\), with equality only when \(A\) contains \(K_4\). Otherwise a vertex of minimum degree has degree two. Deleting this vertex leaves a graph on five vertices with six edges and no isolated vertex, which is connected. It has at least eight spanning trees, so~\eqref{eq:add} gives \(\tr(A)>16\), since the forest term is positive. Equality would therefore require that \(G\) have an independent set of size four. However, a connected graph on six vertices with at most seven edges has \(16\) spanning trees only when it consists of three paths with common ends of lengths \(2,2,3\). This graph contains a \(5\)-cycle and hence has independence number at most three.
+
+If \(n=5\), then \(m=5\), since otherwise \(G\) is a tree and \(\ebar G\) contains a cycle. The number of spanning trees of a connected unicyclic graph is the length of its cycle. The \(5\)-cycle and the triangle with two leaves attached at distinct vertices are self-complementary. The triangle with two leaves attached at the same vertex has disconnected complement. The two remaining graphs, a \(4\)-cycle with a leaf and a triangle with a pendant path of length two, are complementary and have different numbers of spanning trees. If \(n=4\), both graphs must be trees, so both are \(P_4\). The assertion is immediate for \(n\le3\).
+\end{proof}
+
+\section{Complementary graphs of different sizes}
+
+Let \(B\) be a graph on \(r\) vertices. Choose a set \(S\subseteq V(B)\). Replace each vertex \(v\) by a set \(X_v\) of \(t\) vertices, where \(X_v\) induces a complete graph if \(v\in S\) and an empty graph otherwise. Join every vertex of \(X_u\) to every vertex of \(X_v\) for each \(uv\in E(B)\). Denote the resulting graph by \(G\) and set \(a_v=d_B(v)+\mathbf{1}_{v\in S}\).
+
+\begin{lemma}\label{lem:replace}
+With the above notation,
+\[
+ \tr(G)=t^{rt-2}\tr(B)\left(\prod_{v\in V(B)}a_v\right)^{t-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+On the subspace of vectors constant on each \(X_v\), the Laplacian matrix of \(G\) acts as \(tL(B)\). For each \(v\), the vectors supported on \(X_v\) whose entries sum to zero form a subspace of dimension \(t-1\). Each vertex of \(X_v\) has \(td_B(v)\) neighbors outside \(X_v\), and the Laplacian matrix of a complete graph of order \(t\) acts as \(tI\) on vectors with zero sum. Thus the Laplacian matrix of \(G\) acts as \(ta_vI\) on this subspace. These mutually orthogonal subspaces have dimensions summing to \(rt\). The matrix-tree theorem now gives
+\(\tr(G)=\frac1{rt}t^{r-1}r\tr(B)\prod_v(ta_v)^{t-1}\), as desired.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+The complement of \(G\) is obtained by the same construction from \(\ebar B\) and \(V(B)\setminus S\). Hence the parameter corresponding to \(a_v\) is \(r-a_v\). By Lemma~\ref{lem:replace}, it suffices for equality of the tree counts that
+\[
+ \tr(B)=\tr(\ebar B)
+ \quad\text{and}\quad
+ \prod_{v\in V(B)}a_v=\prod_{v\in V(B)}(r-a_v).
+\]
+We choose \(B\) and \(S\) so that the products agree but the sums differ.
+
+Let \(V(B)=\{a,b,c,d,e,f,g,h,i,j\}\). In the following table we list the neighbors of each vertex occurring after it in alphabetical order.
+\begin{center}\small
+\begin{tabular}{c*{10}{c}}
+\toprule
+\(v\)&\(a\)&\(b\)&\(c\)&\(d\)&\(e\)&\(f\)&\(g\)&\(h\)&\(i\)&\(j\)\\
+\midrule
+Later neighbors&\(b,j\)&\(c,f,h\)&\(d,i,j\)&\(e,h,j\)&\(g,i,j\)&\(h,i,j\)&\(h,i,j\)&\(j\)&\(j\)&\(\varnothing\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The leading principal minors of orders one to nine of the two Laplacian matrices, in alphabetical order, are
+\begin{align*}
+ L(B)&\colon\quad 2,\ 7,\ 26,\ 97,\ 362,\ 1336,\ 4986,\ 17783,\ 59664,\\
+ L(\ebar B)&\colon\quad 7,\ 35,\ 170,\ 791,\ 3447,\ 12994,\ 36246,\ 85307,\ 59664.
+\end{align*}
+Thus \(\tr(B)=\tr(\ebar B)=59664\). Take \(S=\{f,g,h,i,j\}\). The values of \(a_v\) in order are \(2,4,4,4,4,5,5,6,6,9\). Since
+\(2\cdot4^4\cdot5^2\cdot6^2\cdot9=8\cdot6^4\cdot5^2\cdot4^2\),
+the two products agree. Finally, \(B\) and \(\ebar B\) have \(22\) and \(23\) edges, respectively, and each construction uses five complete graphs of order \(t\). Hence \(|E(\ebar G)|-|E(G)|=(23-22)t^2=t^2\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{Azarija} J. Azarija, \emph{Tutte polynomials and a stronger version of the Akiyama--Harary problem}, \href{https://arxiv.org/abs/1306.0864}{arXiv:1306.0864} (2013).
+\bibitem{Brouwer} A. E. Brouwer, \href{https://aeb.win.tue.nl/graphs/Paulus.html}{\emph{Paulus--Rozenfeld graphs}}, table of conference graphs on 25 vertices.
+\bibitem{Farrugia} A. Farrugia, \href{https://alastairfarrugia.net/sc-graph/sc-graph-survey.pdf}{\emph{Self-complementary graphs and generalisations: a comprehensive reference manual}}, M.Sc. thesis, University of Malta, 1999.
+\bibitem{Sed66} J. Sedl\'a\v cek, \emph{O kostr\'ach kone\v cn\'ych graf\r u}, \v Casopis P\v est. Mat. 91 (1966), 221--227. \href{https://doi.org/10.21136/CPM.1966.108107}{doi:10.21136/CPM.1966.108107}.
+\bibitem{Sed68} J. Sedl\'a\v cek, \href{https://korandi.org/docs/misc/beitrage/beitrage21.pdf}{\emph{Ungerichtete Graphen und ihre Ger\"uste}}, in Beitr\"age zur Graphentheorie, Teubner, Leipzig, 1968, 143--146.
+\end{thebibliography}
+
+\end{document}

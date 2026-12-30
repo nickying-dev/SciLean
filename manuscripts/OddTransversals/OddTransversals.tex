@@ -1,0 +1,195 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Bounding the Cost of Independence for Odd Cycle Transversals}}
+\begin{document}
+\paperheading{Bounding the Cost of Independence for Odd Cycle Transversals}
+\paperabstract{We bound the independent odd cycle transversal number of every three-colorable \(K_{1,4}^{+}\)-free graph by a function of its odd cycle transversal number. Here \(K_{1,4}^{+}\) is obtained by subdividing one edge of a four-leaf star. This settles all three cases of Open Problem~1 posed by Dabrowski, Johnson, Paesani, Paulusma and Zamaraev in 2019. A claw-free line graph and its disjoint copies show that the increase can be at least one quarter of the unrestricted minimum.}{odd cycle transversal, independent set, forbidden induced subgraph, recoloring}
+
+\section{Independent transversals and three-colorings}
+For a three-colorable graph \(G\), let \(o(G)\) be the least size of a vertex set whose deletion leaves a bipartite graph. Let \(i(G)\) be the analogous minimum over independent sets. A set is an independent odd cycle transversal precisely when it is a color class in some proper three-coloring, allowing empty classes. Indeed, deleting one class leaves two independent sets, and conversely a bipartition of the remainder supplies the two other colors. Both parameters are additive over components, since the distinguished color can be chosen independently on each component.
+
+Write \(K_{1,r}^{+}\) for a star with one edge subdivided once. All forbidden subgraphs are induced. We address Open Problem~1 of Dabrowski, Johnson, Paesani, Paulusma and Zamaraev~\cite{ref1,ref2}. The result and its limitation can be stated together.
+
+\begin{theorem}\label{th:bound}
+On three-colorable \(K_{1,4}^{+}\)-free graphs, \(i(G)\) is bounded by a function of \(o(G)\). Even on the subclass of claw-free graphs, every such bounding function \(\varphi\) must satisfy \(\varphi(4h)\ge5h\) for every positive integer \(h\).
+\end{theorem}
+
+The first assertion covers the three alternatives in Open Problem~1 since \(K_{1,4}^{+}\) contains both \(K_{1,4}\) and \(K_{1,3}^{+}\). We first make the third color sparse in a bipartite graph with a prescribed boundary. We then compress the high-degree components outside a minimum transversal and adjust a three-coloring so that no large compressed class needs the third color. For the second assertion we analyze how the smallest class can fail to attain the unrestricted minimum.
+
+\section{A boundary lemma}
+In any bipartite induced subgraph two vertices \(x,z\) at distance two satisfy
+
+\[ |N(x)\setminus N(z)|\le2 . \]
+Otherwise a two-edge path from \(x\) to \(z\) and three additional leaves at \(x\) induce the forbidden graph. In particular, a vertex of degree four shares at least two neighbors with each vertex at distance two.
+
+\begin{lemma} Let \(H\) be a bipartite \(K_{1,4}^{+}\)-free graph of maximum degree at most four with a proper three-coloring \(c\), and let \(B\subseteq V(H)\) have size \(b\). There is a proper three-coloring agreeing with \(c\) on \(B\) in which color three is used on at most \(g(b)=b+8b\,3^{480b+11}\) vertices. \end{lemma}
+\begin{proof} Preserve isolated prescribed vertices separately. If there are no other prescribed vertices, two colors suffice on the remaining graph. With shores \(X,Y\), take \(P=(B\cap X)\cup N(B\cap Y)\) on the remaining graph. Then \(|P|\le4b\). Use a fixed bipartition coloring \(d\) with colors one and two in components missing \(P\). On the remaining components let \(L_i\) be the distance layers from \(P\). Since all vertices of \(P\) lie in \(X\), the parity of the distance determines the shore of each vertex. Thus edges join consecutive layers. Fix \(I=L_0\cup L_1\) to \(c\), so all prescribed vertices here are fixed and \(|I|\le20b\). Put \(D=4|I|\) and \(R=6(D+1)+4\). Leave unfixed the set \(U\) consisting of layers 2 through \(R\) and vertices in \(L_{R+1}\) having no neighbor in \(L_{R+2}\). Fix the remaining set \(O\) to \(d\).
+While two unfixed vertices have identical open neighborhoods, delete one of them. They are nonadjacent and each deletion can be reversed by copying the surviving color in reverse deletion order. Denote the reduced graph by \(H'\) and the remaining unfixed set by \(U'\), keeping the original layer indices. For \(v\in U'\) delete the colors of its fixed neighbors from its list of three colors, leaving \(L(v)\), and put \(f(v)=3-|L(v)|\). For \(W\subseteq U'\) define
+
+\[ \delta(W)=e(W)-2|W|+\sum_{v\in W}f(v), \]
+where \(e(W)\) counts induced edges. Use \(e(A,B')\) to count edges between disjoint sets.
+
+\begin{claim}
+A connected \(W\) with \(\delta(W)>0\) has no neighbor in \(O\).
+\end{claim}
+
+If \(v\) meets \(O\) it lies in \(L_R\), misses \(I\), and \(f(v)=1\). We have \(4-\deg_{H'}(v)+e(\{v\},O)\ge2\). This is immediate below degree four. Otherwise let \(y\) be its outer neighbor and \(z\) a neighbor of \(y\) one level farther out. Both were fixed and retained. The two common neighbors required for \(v,z\) belong to \(O\). At vertices missing \(O\) we have \(f(v)\le e(\{v\},I)\). In the degree sum over \(W\), the terms corresponding to edges within \(W\) count twice. Subtracting \(4|W|\) and adding \(2\sum_{v\in W} f(v)\), the contribution from vertices meeting \(O\) is nonpositive by the preceding inequality. At the remaining vertices, the term \(2f(v)-e(\{v\},I)\) is at most \(e(\{v\},I)\). Hence
+
+\[ 2\delta(W)\le e(W,I)-\sum_{v\in W\setminus N(O)}(4-\deg_{H'}v)-e(W,U'\setminus W). \]
+Thus \(W\) meets the neighborhood of \(I\). Since \(e(W,I)\le4|I|=D\), fewer than \(D\) vertices of \(W\) either miss \(O\) and have degree below four, or have a neighbor in \(U'\setminus W\).
+
+Suppose \(W\) also meets the neighborhood of \(O\). Then it intersects every layer from 2 through \(R\). Between 3 and \(R-1\) we can find six consecutive layers \(L_j,\ldots,L_{j+5}\) containing none of the exceptional vertices, by considering \(D+1\) disjoint blocks. Each vertex of \(W\) there has degree four and has retained all its original neighbors. Starting in \(W\cap L_{j+5}\) and following a shortest original path towards \(P\), we stay in \(W\) through \(L_j\). Even its next vertex in \(L_{j-1}\) survives.
+
+Write \(p,v,w\) for the vertices of this path in layers \(j+1,j+2,j+3\). Each has a two-step path in each direction and so shares at least two neighbors with the vertex two layers away on either side. Thus each has two predecessors and two successors. Let \(v'\) be the other predecessor of \(w\). Every predecessor of \(v\) shares two neighbors with \(w\), necessarily \(v,v'\). The vertex \(v'\) lies in \(W\) and has a two-step path in each direction via \(p,w\), so has exactly the same predecessors as \(v\). Every successor of \(v\) shares two neighbors with \(p\), necessarily \(v,v'\). Thus \(v,v'\) also have identical successors, contradicting the deletion rule. This proves the claim.
+
+Among all subsets of \(U^{\prime}\) maximizing \(\delta\), choose \(W\) of minimum size. Every component of \(H^{\prime}[W]\) has positive defect, since deleting any component of nonpositive defect would contradict the choice of \(W\). The claim allows this set \(W\) to keep its original coloring \(c\). Delete the colors used by neighbors in \(W\) from all remaining lists to obtain \(L'\). For \(Z\subseteq U'\setminus W\),
+
+\[ e(Z)-\sum_{v\in Z}(|L'(v)|-1)  \le \delta(Z)+e(Z,W)=\delta(Z\cup W)-\delta(W)\le0 . \]
+Taking a singleton for \(Z\) shows that all remaining lists are nonempty. Assign each remaining edge to one endpoint of capacity \(|L'(v)|-1\) by Hall's theorem, applied to edges and copies of endpoints. The displayed inequality for the endpoints of any edge set supplies the required capacity. Orient each edge away from its assigned endpoint.
+
+Every induced subdigraph of this bipartite orientation has an independent set receiving an arc from every outside vertex. Such a set is called a kernel. Start with one entire shore selected. Repeatedly add an unselected vertex of the other shore having no arc to the selected first shore, removing all its selected neighbors. Removed vertices send an arc to the newly added vertex, which stays selected. At termination the stated property holds. For any available color take such a set among the vertices listing it. Color it, remove it and delete that color from other lists. Every vertex losing a color loses at least one out-neighbor. List sizes therefore stay strictly above outdegrees, and iteration completes the coloring.
+
+Restore the deleted vertices. Color three can occur only among the isolated prescribed vertices and within distance \(R+1\) of \(P\). A ball of that radius has fewer than \(2\cdot3^{R+1}\) vertices. Since \(R\le480b+10\), we obtain the bound \(b+4b\cdot2\cdot3^{480b+11}=g(b)\). \end{proof}
+
+\section{Large degrees}
+Consider a connected bipartite induced subgraph \(C\). If \(x\) has degree at least five, every vertex of its shore is within distance two. A shortest path of length four would give its ends a common neighbor by applying the neighborhood difference bound twice. The opposite shore is thus within distance three of \(x\). For maximum degree from five to eight the first three distance layers from \(x\) have orders at most \(8,8\cdot7,8\cdot7^2\), respectively. Thus the order is at most \(M=1+8(1+7+7^2)\).
+
+Suppose both shores have size at least 18 and \(x\in X\) has degree at least nine. Write \(Y_0=N(x)\), \(Y_1=Y\setminus Y_0\). Every vertex of \(X\) misses at most two members of \(Y_0\) and meets at most two of \(Y_1\). For \(y\in Y_1\) take a neighbor \(x'\). At least seven neighbors of \(x'\) lie in \(Y_0\). Since each vertex of \(X\) misses at most two vertices in \(Y_0\), one of these seven neighbors misses at most \(2|X|/7\) vertices of \(X\). Comparing it with \(y\) shows that \(\deg y\ge5|X|/7-2\ge |X|/2\). As \(e(X,Y_1)\le2|X|\), we get \(|Y_1|\le4\). Thus each \(X\)-vertex misses at most six opposite vertices. Average degree in \(Y\) is now at least 12, so we may reverse the argument. The same bound holds on both shores.
+
+\section{Retaining representatives}
+Fix a minimum odd cycle transversal \(S\) of size \(k\) and put \(H=G-S\). A component is exceptional if some \(s\in S\) sees some but not all of it. If \(s\) is partially adjacent to one component, then \(s\) meets at most three components of \(H\). Otherwise an edge crossing its neighborhood in that component and neighbors in three others give the forbidden tree. Thus at most \(3k\) components are exceptional.
+
+Keep \(S\) and the following vertices in an induced graph \(Q\). Certain retained vertices will be marked. We ensure that none is the endpoint of an induced four-vertex path in \(Q\).
+
+Group nonexceptional components by their common neighborhood in \(S\) and whether they contain an edge. There are at most \(q=2^{k+1}\) types. Retain one vertex or one edge per type, marking the representatives when the total population of that type is at least ten. In an induced path \(v,c,u,z\) from such a mark the second vertex cannot be its representative mate, as the next vertex would also see \(v\). Hence \(c\in S\). The only possible other representative in the type is adjacent to \(v\), so neither \(u\) nor \(z\) belongs to the type. Vertices outside the type are complete or anticomplete to it. Hence the entire type sees \(c\) and misses \(u,z\). Three independent leaves from the type give the forbidden tree. The representatives extend to the entire type by bipartite coloring.
+
+Retain exceptional components of maximum degree at most eight in full. For those of maximum degree at least nine with a shore of size at most 17, retain that shore. Group the other shore by neighborhood there and in \(S\). Keep groups of size below six and replace each other group by a marked representative. Its independent twins forbid a four-vertex induced path from it by the same extra-leaf argument. Copying its color restores its group.
+
+For each remaining exceptional component group vertices by shore and neighborhood in \(S\), giving at most \(q\) types. Set \(T_0=10\), \(T_{j+1}=(12q+12)T_j\). Some interval \([T_j,T_{j+1})\), \(0\le j\le q\), contains no type size. Retain all smaller types and one marked representative per larger type. Choose representatives successively adjacent to every retained smaller-type vertex on the opposite shore and every previous opposite representative. At most \(6(qT_j+q)\) candidates are forbidden by the large-degree bound. Each mark is now complete to the retained opposite shore. In a proposed induced path \(v,c,u,z\) from that mark, \(u,z\) miss its entire original type, since neither can be on the retained opposite shore. The vertex \(c\) sees all but at most six of that type, yielding three independent leaves again. Copying the representative color is valid because all possible cross-shore color conflicts already occur among the representatives or retained vertices.
+
+\section{Two recolorings}
+In a retained exceptional component \(C\) of maximum degree at most four, every \(s\in S\) partially adjacent to \(C\) has at most 15 neighbors there. Take an edge \(y z\) crossing its neighborhood. Excluding the ends and their neighbors removes at most ten vertices of \(C\). Six remaining neighbors would supply three independent leaves for the long arm \(s,y,z\).
+
+For each such \(C\) of order at least 44 let \(M(C)\) consist of vertices in \(S\) complete to it. Let \(T\) be their union. Each \(M(C)\) is independent since an adjacent pair and an edge of \(C\) would form a four-clique. If \(t\in M(C)\) and \(t,u,z\) is an induced path then \(z\in M(C)\). Indeed otherwise both \(u,z\) have at most 15 neighbors in \(C\), by the partial bound, the degree bound inside \(C\) and independence of \(M(C)\). Excluding \(u\) and these neighbors leaves at least 13 vertices, supplying the forbidden leaves at \(t\). Also \(T\) is independent. If \(t,t'\) from distinct sets \(M(C),M(C')\) were adjacent, neither could be complete to the other's component. Choose \(z\in C'\) missing \(t\) and three independent vertices in \(C\) missing \(t'\). They give the forbidden tree with arm \(t,t',z\).
+
+Restrict a three-coloring of \(G\) to \(Q\). To give \(t\in T\) color three, swap its color and three on its two-color component. Starting at \(t\in M(C)\), every two steps along a shortest alternating path return to \(M(C)\) by the induced-path property, since same-color endpoints are nonadjacent. Every vertex of the other color there is adjacent to \(T\), hence outside \(T\). Iterating gives all of \(T\) color three.
+
+\Needspace{8\baselineskip}
+The marked vertices induce a bipartite graph. In any two-color component oppositely colored marked vertices must be adjacent, since otherwise a shortest connecting path starts with an induced four-vertex path. Make one shore of the marks color one by successive two-color swaps starting at incorrectly colored marks. No earlier correct mark on that shore is affected. Then remove color three from the other shore by interchanging two and three as needed. No swap involving three touches \(T\). If it did, all vertices of color three in that component would belong to \(S\) by the preceding two-step argument from \(T\), yet the swap starts from a mark of color three outside \(S\).
+
+Restore all compressed types. Large low-degree exceptional components with a complete vertex in \(S\) use no color three. Small ones with such a vertex cost fewer than 44 vertices each. The remaining low-degree exceptional components have together at most \(45k^2\) boundary vertices adjacent to \(S\). Apply the boundary lemma to their union preserving these colors. The at most \(q\) nonexceptional types of size below ten contribute at most \(9q\) vertices. For each exceptional component of maximum degree at least five the possible contributions are at most \(M\), \(17+5\cdot2^{k+17}\) and \(qT_q\), respectively, in the three cases above. Indeed, every marked vertex and every vertex restored with its color avoids color three. Since there are at most \(3k\) exceptional components, this gives
+
+\[ i(G)\le k+9q+3k(M+17+5\cdot2^{k+17}+qT_q+44)+g(45k^2). \]
+Indeed the final third color class is independent and its complement is bipartite. This proves the boundedness assertion of Theorem~\ref{th:bound}.
+
+\section{A lower bound on the bounding function}
+The proof above starts with an arbitrary minimum transversal and aims to produce a small third color class. The cost of doing this can grow linearly with the original transversal, even when no vertex has three independent neighbors. In the following example an independent transversal corresponds to one matching in a proper three-edge-coloring. This translates the obstruction into an explicit restriction on which edges can share the third color.
+
+\begin{lemma} There is a connected three-colorable line graph \(F\) on fifteen vertices with \(o(F)=4\) and \(i(F)=5\). \end{lemma}
+\begin{proof}
+
+Take as \(F\) the line graph of the simple graph \(R\) on vertices 0 through 11 whose edges, numbered from zero, are
+
+\[ \begin{array}{c|cccccccc} i&0&1&2&3&4&5&6&7\\ e_i&01&12&23&3b&b4&45&56&67\\ i&8&9&10&11&12&13&14\\ e_i&78&89&9a&1a&27&39&6a \end{array} \]
+where \(a=10\) and \(b=11\). Each line-graph neighborhood is the union of two cliques, excluding a claw and hence a chair.
+
+Deleting line-graph vertices leaves a bipartite graph precisely when deleting the corresponding edges of \(R\) leaves maximum degree at most two and only even cycles. Indeed three incident edges give a triangle, while paths and cycles give paths and cycles in the line graph. Independent deletion corresponds to a matching.
+
+The seven degree-three vertices \(D=\{1,2,3,6,7,9,a\}\) require at least four deletions. Deleting edges \(1,2,7,10\) leaves the path \(0,1,a,6,5,4,b,3,9,8,7,2\). Deleting the matching \(0,2,4,7,10\) leaves an isolated vertex and the path \(b,3,9,8,7,2,1,a,6,5,4\). The deleted vertices form an independent set in the line graph, and we may give them a third color after two-coloring the rest. Thus \(o(F)=4\) and \(4\le i(F)\le5\).
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Excluding four independent deletions.}\quad
+A four-edge matching covering \(D\) must use exactly one edge leaving \(D\), from indices \(0,3,6,8,9\). Delete its endpoint in \(D\) and pair the six remaining vertices using edges \(1,2,7,10,11,12,13,14\). Taking the least unpaired vertex and trying each available incident edge gives the following complete list. The second column lists the vertices in cyclic order of an odd cycle surviving each deletion.
+
+\[ \begin{array}{c|l} \text{indices of the deleted edges}&\text{surviving odd cycle}\\ \hline 0,2,7,10&1,2,7,8,9,3,b,4,5,6,a\\0,12,13,14&1,2,3,b,4,5,6,7,8,9,a\\ 1,3,7,10&2,3,9,8,7\\1,8,13,14&2,3,b,4,5,6,7\\ 2,7,9,11&3,b,4,5,6,a,9\\6,11,12,13&6,7,8,9,a \end{array} \]
+Hence no four-edge matching suffices, proving the lemma.
+\end{proof}
+
+Taking \(h\) disjoint copies of \(F\) gives \(o=4h\) and \(i=5h\) by additivity. These graphs are claw-free, hence also \(K_{1,3}^{+}\)-free and \(K_{1,4}^{+}\)-free. This proves the second assertion of Theorem~\ref{th:bound}. The example also gives the claw and chair instances of Open Problem~3 of~\cite{ref1}. Its third instance, forbidding \(2P_1+P_3\), is outside this argument.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} K. K. Dabrowski, M. Johnson, G. Paesani, D. Paulusma and V. Zamaraev, \emph{On the price of independence for vertex cover, feedback vertex set and odd cycle transversal}, European J. Combin. 117 (2024), 103821. \href{https://doi.org/10.1016/j.ejc.2023.103821}{doi:10.1016/j.ejc.2023.103821}.
+\bibitem{ref2} K. K. Dabrowski, M. Johnson, G. Paesani, D. Paulusma and V. Zamaraev, \emph{On the price of independence for vertex cover, feedback vertex set and odd cycle transversal}, preprint (2019), Open Problem~1. \href{https://arxiv.org/abs/1910.05254}{arXiv:1910.05254}.
+\end{thebibliography}
+
+\end{document}

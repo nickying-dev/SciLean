@@ -1,0 +1,170 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Automorphism Groups of Nested Balanced Incomplete Block Designs}}
+\begin{document}
+\paperheading{Automorphism Groups of Nested Balanced Incomplete Block Designs}
+\paperabstract{In 1999, Preece and Bailey asked for two nested balanced incomplete block designs both having trivial automorphism group. We prove that for every finite group \(G\) and every subgroup \(H\) of \(G\), there exist infinitely many pairs of simple nested designs whose automorphism groups are \(G\) and \(H\), respectively, in the same action on points. We also show that, in our construction, almost all simple refinements have trivial automorphism group, uniformly over the choice of the initial Steiner design.}{balanced incomplete block design, nested design, automorphism group, Steiner design}
+
+\section{Introduction}
+A \(2\)-\((v,k,\lambda)\) design consists of a \(v\)-set \(V\) and a collection of \(k\)-subsets of \(V\), called blocks, such that every pair of points occurs in exactly \(\lambda\) blocks. A design is simple if all its blocks are distinct. We denote by \(\operatorname{Aut} D\) the group of permutations of \(V\) preserving the blocks of a design \(D\).
+
+Suppose that each block of a design \(\Delta\) is partitioned into \(s\) sets of equal size, where \(s\ge 2\). If these sets form a design \(\Gamma\), then \(\Gamma\) is said to be nested in \(\Delta\). In 1999, Preece and Bailey~\cite[Problem BCC17.2(a)]{BCC} asked for examples with \(\operatorname{Aut}\Delta=\operatorname{Aut}\Gamma=1\). We prove the following stronger result.
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be a finite group, let \(H\le G\), and let \(q=2k+1\ge 7\) be a prime power. For infinitely many \(v\), there exist a simple \(2\)-\((v,2k,2k-1)\) design \(\Delta\) and a simple \(2\)-\((v,k,k-1)\) design \(\Gamma\) nested in \(\Delta\) such that
+\(\operatorname{Aut}\Delta\cong G\) and the same isomorphism maps \(\operatorname{Aut}\Gamma\) onto \(H\).
+\end{theorem}
+
+In particular, taking \(q=7\) and \(G=1\) gives examples with block sizes six and three. Our proof uses a \(2\)-\((v,q,1)\) design \(D\) with prescribed automorphism group. We replace every block \(L\) of \(D\) by the \(q\) sets \(L\setminus\{x\}\), \(x\in L\), and then split each of these sets into two \(k\)-sets. The main point is that we can recover \(D\) from either of the resulting designs. This allows us to prescribe the two groups separately.
+
+\section{Recovering the blocks of a Steiner design}
+For a design \(B\), let \(X(B)\) be the graph on its blocks in which two blocks are adjacent if their intersection has size at least two.
+
+\begin{lemma}\label{lem:connected}
+If \(k\ge 3\) and \(B\) is a simple \(2\)-\((2k+1,k,k-1)\) design, then \(X(B)\) is connected.
+\end{lemma}
+\begin{proof}
+Color each pair of points by the component of \(X(B)\) containing the blocks through this pair. This is well-defined since any two such blocks are adjacent. All pairs in a block have the same color.
+
+Fix a point \(x\). For a color occurring at \(x\), let \(A\) consist of the points joined to \(x\) by a pair of this color. All \(k-1\) blocks containing \(x\) and a fixed point of \(A\) lie in \(\{x\}\cup A\). Since \(k-1\ge2\) and the blocks are distinct, we have \(|A|\ge k\). Thus at most two colors occur at \(x\).
+
+Suppose two colors, red and blue, occur at \(x\). The corresponding sets \(A\) and \(B'\) both have size \(k\). Counting the red pairs at \(x\) with the blocks containing them shows that exactly \(k(k-1)/(k-1)=k\) red blocks contain \(x\). Thus all sets consisting of \(x\) and \(k-1\) points of \(A\) are blocks. As \(k\ge3\), all pairs in \(A\) are red. Similarly, all pairs in \(B'\) are blue.
+
+For \(y\in A\), the \(k\) pairs from \(y\) to \((A\setminus\{y\})\cup\{x\}\) are red. If another color occurs at \(y\), then all pairs from \(y\) to \(B'\) have this color. By the preceding argument all pairs in \(B'\) also have this color, so it is blue. Hence for each \(y\in A\) the pairs from \(y\) to \(B'\) have a common color, red or blue. The same holds with the roles of \(A\) and \(B'\) interchanged. It follows that all pairs between \(A\) and \(B'\) have the same color, say red.
+
+Fix \(y\in A\). For each \(z\in B'\cup\{x\}\), all \(k-1\) blocks containing \(y,z\) are contained in \(A\cup\{z\}\), since all pairs in \(B'\cup\{x\}\) are blue. These blocks are distinct for different \(z\). Thus \(y\) lies in at least \((k+1)(k-1)>2k\) blocks, whereas counting pairs through \(y\) gives exactly \(2k\) blocks. This contradiction shows that only one color occurs at each point. Since any two points form a pair, all pairs have the same color.
+\end{proof}
+
+Let \(D\) be a \(2\)-\((v,q,1)\) design, where \(q=2k+1\) and \(k\ge3\). Call its blocks lines. Let \(\Delta\) consist of the sets \(L\setminus\{x\}\) for all lines \(L\) and all \(x\in L\). Each pair lies on a unique line and survives exactly \(q-2\) deletions. Hence \(\Delta\) is a simple \(2\)-\((v,2k,2k-1)\) design.
+
+\begin{lemma}\label{lem:recover}
+Let \(\Gamma\) be any simple design obtained by splitting each block of \(\Delta\) into two \(k\)-sets. Then
+\(\operatorname{Aut}\Gamma\le\operatorname{Aut}\Delta=\operatorname{Aut}D\).
+Moreover, a permutation in \(\operatorname{Aut}D\) preserves \(\Gamma\) if and only if it maps the blocks of \(\Gamma\) in each line \(L\) onto those in the image of \(L\).
+\end{lemma}
+\begin{proof}
+The blocks of \(\Delta\) in a line form a clique of \(X(\Delta)\), and blocks from different lines meet in at most one point. Thus the unions of the blocks in the components of \(X(\Delta)\) are precisely the lines. This proves \(\operatorname{Aut}\Delta=\operatorname{Aut}D\), since every automorphism of \(D\) preserves all the deletions.
+
+Every pair in \(L\) occurs only in blocks of \(\Gamma\) obtained from \(L\). Hence the \(2q\) blocks in \(L\) form a design with pair multiplicity \(2q\binom{k}{2}/\binom q2=k-1\). By Lemma~\ref{lem:connected} these blocks form a connected component of \(X(\Gamma)\). Their union is \(L\), and the assertions follow.
+\end{proof}
+
+\section{Prescribing the two automorphism groups}
+We first describe the choices on one line. Suppose \(q=2k+1\) is a prime power. Identify the line with \(\mathbb F_q\), and let \(Q\) and \(N\) be the sets of nonzero squares and nonsquares, respectively. For every \(x\in\mathbb F_q\), split \(\mathbb F_q\setminus\{x\}\) into \(x+Q\) and \(x+N\). This collection is invariant under all maps \(z\mapsto az+b\) with \(a\ne0\), since multiplication by \(a\) permutes \(Q,N\). As these maps act transitively on ordered pairs of distinct points, the collection is a design.
+
+The sum of the elements of \(Q\) is zero, since multiplication by a nonidentity element of \(Q\) permutes \(Q\). The same argument applies to \(N\). Thus the sum of the elements of either block obtained by deleting \(x\) is \(kx\). Since the characteristic does not divide \(k\), the block determines \(x\). Hence the design is simple. Denote it by \(B_0\). Since \(2q<\binom qk\), some permutation of the line maps \(B_0\) to a different collection \(B_1\). Both can be obtained by splitting the same \(q\) sets.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use the affine construction of Kantor~\cite[Theorem~1.1(ii) and Section~4]{K}. We recall the properties of that construction needed here. For infinitely many \(m\), it gives a \(2\)-\((v,q,1)\) design \(D\) on the vectors of an \(m\)-dimensional space over \(F=\mathbb F_{q^3}\), with \(v=q^{3m}\). Its full automorphism group \(G\) permutes an \(F\)-basis \(e_1,\ldots,e_m\) so that only the identity fixes a basis vector. The action on vectors is \(F\)-linear. Starting with the affine lines over \(\mathbb F_q\), Kantor replaces the lines in certain subspaces of the form
+\[
+ Fe_i\qquad\text{or}\qquad F(e_i+\theta e_j),
+\]
+where \(i\ne j\) and \(\theta\) generates \(F^\times\). These subspaces are permuted by \(G\).
+
+For each line \(L\), its setwise stabilizer in \(G\) acts by affine maps in a suitable labeling of \(L\) by \(\mathbb F_q\). Indeed, this holds for every unchanged affine line by linearity. A replacement block lies in a unique one of the displayed subspaces, since two of them meet only in zero. Thus its stabilizer fixes that subspace. For \(Fe_i\) this forces \(e_i\) to be fixed. For \(F(e_i+\theta e_j)\) the two basis vectors cannot be exchanged, since this would give \(\theta^2=1\). Therefore the stabilizer of any replacement block is trivial.
+
+There is a line with trivial stabilizer, namely
+\(L_0=e_1+\mathbb F_q e_2\).
+It is unchanged since its \(F\)-linear span has dimension two. A permutation stabilizing \(L_0\) preserves its direction and hence fixes \(e_2\).
+
+On each orbit of lines other than the orbit of \(L_0\), choose a representative \(L\) and use \(B_0\) in the labeling described above. Transport this choice by \(G\) to all lines of that orbit. This is well-defined since the stabilizer of \(L\) preserves \(B_0\).
+
+On \(L_0\) fix two distinct choices \(B_0,B_1\) as above. On \(gL_0\) use \(gB_0\) if \(g\in H\), and \(gB_1\) otherwise. The element \(g\) is uniquely determined by \(gL_0\). These choices give a simple design \(\Gamma\) nested in \(\Delta\), since each pair occurs on a unique line and is covered \(k-1\) times there. Every element of \(H\) preserves the choices. Conversely, by Lemma~\ref{lem:recover}, any automorphism of \(\Gamma\) belongs to \(G\). If \(g\in G\setminus H\), it takes the blocks in \(L_0\) to \(gB_0\), whereas the blocks in \(gL_0\) are \(gB_1\). Hence \(\operatorname{Aut}\Gamma=H\).
+\end{proof}
+
+\section{The number of asymmetric refinements}
+Part (b) of the question of Preece and Bailey~\cite{BCC} concerns the proportion of pairs for which both designs have trivial automorphism group. Here we fix the coarser design obtained from \(D\) and count distinct collections of blocks of the finer design on the given point set.
+
+\begin{theorem}\label{thm:count}
+Fix an odd prime power \(q=2k+1\ge7\). For every \(2\)-\((v,q,1)\) design \(D\), let \(\Delta\) be obtained by deleting one point in all possible ways from each line. Among the simple designs \(\Gamma\) obtained by splitting every block of \(\Delta\) into two \(k\)-sets, the proportion with a nonidentity automorphism is at most \(\exp(-c_qv^2)\) for some \(c_q>0\) and all sufficiently large \(v\).
+\end{theorem}
+
+\begin{proof}
+Let \(a\) be the number of distinct simple designs obtainable on a single labeled line by the indicated splittings. We have \(a\ge2\) by the construction in Section~3. Write \(b=v(v-1)/(q(q-1))\) for the number of lines. Since the choices on different lines are independent and are recovered by restriction, the number of refinements is \(a^b\).
+
+Let \(g\) be a nonidentity automorphism of \(D\), and let \(x\) be a point moved by \(g\). Of the \(r=(v-1)/(q-1)\) lines through \(x\), at most one is fixed setwise, since any such line contains \(gx\). Each of the other lines contains at most one fixed point, since two fixed points determine a fixed line. These lines meet only in \(x\), so \(g\) moves at least \(1+(r-1)(q-2)\) points. Counting incidences of moved points with moved lines gives at least
+\[
+ M=\frac{(1+(r-1)(q-2))(r-1)}{q}
+\]
+moved lines. Thus \(g\) has at most \(b-M/2\) orbits on the lines. A refinement preserved by \(g\) is determined by its restriction to one line from each orbit. By Lemma~\ref{lem:recover}, it suffices to sum over at most \(v!\) choices of \(g\) in \(\operatorname{Aut}D\). The required proportion is at most \(v!a^{-M/2}\), which gives the result since \(M\) has order \(v^2\).
+\end{proof}
+
+The choice of parameters matters in part (b). If blocks of size two are allowed in the finer design, then even for fixed block sizes \(4,2\) and pair multiplicities \(3,1\), the proportion with both groups trivial is zero. Indeed the finer design is the set of all pairs. Such nested designs exist for arbitrarily large \(v\). Take the lines of the affine space \(\mathbb F_5^d\) and on each line split the complement of \(x\) into the pairs \(\{x-1,x+1\}\) and \(\{x-2,x+2\}\) in affine coordinates. Each pair occurs once, since its midpoint is unique.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BCC} P.~J. Cameron (ed.), \href{https://maths.qmul.ac.uk/~pjc/bcc/allprobs.pdf\#page=41}{\emph{BCC Problem List}}, 8 August 2001, p.~41, Problem BCC17.2 (DM344), proposed by D.~A. Preece and R.~A. Bailey at the 17th British Combinatorial Conference, Canterbury, 1999.
+\bibitem{K} W.~M. Kantor, \href{https://darkwing.uoregon.edu/~kantor/PAPERS/Autgroupsdesigns.pdf}{\emph{Automorphism groups of designs with \(\lambda=1\)}}, Discrete Math. \textbf{342} (2019), 2886--2892.
+\end{thebibliography}
+\end{document}

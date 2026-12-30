@@ -1,0 +1,197 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Graph Similarity under Spectral and Distance Constraints}}
+\begin{document}
+\paperheading{Graph Similarity under Spectral and Distance Constraints}
+\paperabstract{We answer three questions on graph similarity posed by Sun and Vagnozzi in 2023. Two nonisomorphic Latin square graphs on sixteen vertices have mismatch degree two under an optimal alignment. We use their complements as interchangeable cospectral attachments and prove hardness for three similarity tests on connected cospectral graphs with identical degree sequences. For graphs with equal edge counts we classify every positive power threshold for the edge mismatch distance. At quadratic scale the critical coefficient is \(1/4\).}{graph similarity, Latin square, cospectral graphs, induced matrix norm, NP-hardness}
+
+\section{Alignments and degree constraints}
+An alignment \(\pi\) of two simple graphs \(G,H\) of order \(N\) is a bijection from \(V(G)\) to \(V(H)\). Write \(A\) for the difference of their adjacency matrices after alignment and \(m_v\) for the number of nonzero entries of its row at \(v\). The edge mismatch distance \(\delta_E\) minimizes \(\frac12\sum_v m_v\). Write \(\delta_p,\delta_{|p|}\) for the minima of the induced \(\ell_p\) operator norms of \(A,|A|\), respectively, with absolute values taken entrywise. A distance test asks whether the minimum is at most the specified threshold.
+
+Sun and Vagnozzi~\cite[Section~6]{ref1} ask about hardness under cospectrality, polynomial-time testing at power thresholds and a lower bound on \(\delta_1\) for Latin square graphs. We first construct a pair with small \(\delta_1\). Amplifying this same pair forces the correct alignments in our cospectral reduction. In the power-threshold problem the role of the attachments is to calibrate the distance while preserving the admissible alignments.
+
+\begin{lemma}\label{align}
+For a given alignment let \(U_i,W_i\) be the sets of vertices of degree at least \(i\) in the two graphs, expressed on the common vertex set. Then
+\[
+ \sum_v m_v\ \ge\ \sum_v |d_G(v)-d_H(\pi(v))|
+ =\sum_{i\ge1}|U_i\mathbin\triangle W_i|
+ \ \ge\ \sum_{i\ge1}\big||U_i|-|W_i|\big|.
+\]
+Both induced norms are at least \(\max_v\sqrt{m_v}\), and for \(p=1\) both equal \(\max_v m_v\).
+\end{lemma}
+\begin{proof}
+Every discrepancy in degree requires a mismatched incidence. Counting the integer levels strictly above the smaller degree and up to the larger gives the equality. For each nonzero column, testing a coordinate vector gives \(m_v^{1/p}\), and symmetry and duality give \(m_v^{1-1/p}\). The column sum formula gives the assertion at \(p=1\).
+\end{proof}
+
+\section{A Latin square pair and its complements}
+The Latin square graph has cells as vertices, adjacent if they agree in row, column or symbol. The following answers Open Problem~6.3.
+
+\begin{theorem}
+Let \(G,H\) be the Latin square graphs of the addition tables of \(\mathbb F_4\) and \(\mathbb Z_4\), respectively. Then \(G\) and \(H\) are nonisomorphic and \(\delta_1(G,H)=2<\sqrt{16}\).
+\end{theorem}
+
+\subsection{The two complements}
+Taking complements preserves the mismatch at every vertex. In either complement the cells \((i,j)\) and \((i+a,j+b)\) are adjacent precisely when \(a,b,a+b\) are all nonzero. Over \(\mathbb F_4\) this says that \(b/a\) is one of the two elements of \(\mathbb F_4\setminus\{0,1\}\). The two resulting directions form a basis. In this basis \(\overline G\) is the \(4\times4\) rook graph, whose edges join pairs in a common row or column.
+
+Over \(\mathbb Z_4\) the six differences are \(\pm u,\pm v,\pm(u+v)\), where \(u=(1,1)\) and \(v=(1,2)\). The determinant of these two vectors is one. In this basis \(\overline H\) is the Shrikhande graph with differences \(\pm(1,0),\pm(0,1),\pm(1,1)\). Its six neighbors at each vertex induce a cycle of length six, so it has no clique of order four. The rook graph does have such a clique.
+
+\subsection{An optimal alignment}
+Place the vertices of the Shrikhande graph in the cells of the rook graph as follows. The entry \(ab\) denotes \((a,b)\).
+
+\[ \begin{array}{cccc} 00&01&10&11\\ 03&02&13&12\\ 33&30&20&23\\ 32&31&21&22 \end{array} \]
+By the six differences above, each row has just one nonedge, namely \(01,10\), \(03,12\), \(33,20\) and \(31,22\), respectively. The unique nonedges in the four columns are \(00,32\), \(02,30\), \(13,21\) and \(11,23\). These eight pairs cover all sixteen vertices exactly once. Hence the edges of the rook graph missing from the Shrikhande graph form a perfect matching. Both graphs are 6-regular, so the edges missing in the reverse direction form another perfect matching. This proves \(\delta_1(G,H)\le2\).
+
+For every alignment the degree differences vanish at every vertex. A vertex incident with a mismatch must therefore be incident with a mismatch of each sign. Since the graphs are nonisomorphic, such a vertex exists and the lower bound follows.
+
+\begin{lemma}\label{marker}
+Let \(R,S\) be the rook and Shrikhande graphs just constructed. Write \(R_b,S_b\) for the graphs obtained by replacing each vertex by a \(b\)-clique and each edge by a complete join. These graphs are cospectral and regular of degree \(7b-1\). Their clique numbers are \(4b,3b\), respectively.
+\end{lemma}
+\begin{proof}
+The row and column description of \(R\) gives two common neighbors for every pair of distinct vertices. For \(S\) the same count follows by taking ordered differences of the six generators above, in which every nonzero vector occurs twice. Hence each adjacency matrix \(C\) satisfies \(C^2=4I+2J\). The constant vector has eigenvalue six and all remaining eigenvalues are \(2\) or \(-2\), with multiplicities determined by the trace. The enlarged matrix is \((C+I)\otimes J_b-I\). The clique numbers follow by projecting cliques to their occupied blocks.
+\end{proof}
+
+\section{Three tests on cospectral graphs}
+The next result answers Open Problem~6.1.
+
+\begin{theorem}
+The distance tests for \(\delta_E,\delta_p,\delta_{|p|}\) remain NP-hard on connected cospectral pairs with identical degree sequences, for each fixed \(1\le p\le\infty\) in the norm cases.
+\end{theorem}
+
+\subsection{A common construction}
+For positive integers \(b,M\) and inputs \(G,H\) of order \(n\ge2\), use the same core \(G\sqcup H\) on both sides. In the first graph attach to each vertex of \(G\) exactly \(M\) private copies of \(R_b\), joining that vertex to all vertices of each copy. Use \(S_b\) for \(H\). Swap these assignments in the second graph. Add a universal vertex to both.
+
+To see why the construction preserves the spectrum, decompose the coordinate space of each copy into the span of the all-one vector and its orthogonal complement. On the latter subspace the adjacency operator acts as the adjacency matrix of the copy, since the outside neighbors of its vertices are the same. Each such restriction therefore has the same spectrum for the two choices. On the remaining subspace use normalized constant vectors together with the coordinates of the core and the universal vertex. The off-diagonal couplings of a copy to its owner and the universal vertex are both \(\sqrt{16b}\), and the diagonal entry is \(7b-1\). Thus the two remaining matrices agree. Each copy vertex has degree \(7b+1\), a core vertex \(v\) has degree \(16bM+1+d_{G\sqcup H}(v)\), and the universal vertex has degree \(2n(16bM+1)\), where \(n=|V(G)|=|V(H)|\). In particular the degree multisets are equal.
+
+\subsection{The edge mismatch distance}
+We reduce from the unrestricted decision problem of Sun and Vagnozzi~\cite{ref1}. Given an integer budget \(k\), take \(b=1\), \(M=4k+1\) and use the budget \(2k\). We may assume \(k\le\binom n2\), since larger budgets are trivial. The degree gaps above exceed \(2k\), so every alignment of cost at most \(2k\) matches the two universal vertices and maps core vertices to core vertices.
+
+If an owner of type \(R\) maps to one of type \(S\), at least one of its private copies is disjoint from all mismatch endpoints, of which there are at most \(4k\). All vertices of this copy must then map among the private copies of the new owner. Since \(R\) is connected, its image occupies one whole copy of \(S\), contradicting the different clique numbers. The two types occur equally often, so the alignment must exchange the two halves of the core. It follows that the core alone contributes at least \(2\delta_E(G,H)\) mismatches.
+
+Conversely, an optimal alignment of \(G,H\) and its inverse exchange the two halves. Match the private copies exactly, fixing the universal vertex. The cost is \(2\delta_E(G,H)\). This proves the first assertion.
+
+\subsection{The two norm distances}
+The unrestricted problems at threshold two are NP-hard by Sun and Vagnozzi~\cite{ref1}. Take \(b=60\) and \(M=5\). Lemma~\ref{align} bounds every mismatch degree by four for an alignment of norm at most two. The degree gaps again separate the three vertex types.
+
+If an owner of type \(R\) maps to one of type \(S\), at most four of its incident edges fail to be preserved. One of the five private copies must map entirely among the private copies of the new owner. Consider a clique of size \(4b\) in this copy. Each vertex in its image has at most four nonneighbors among the other image vertices. Since distinct private copies are anticomplete, one copy contains at least \(4b-4\) image vertices. Within this copy the blocks containing at least five image vertices project to a clique in \(S\), since two nonadjacent blocks would give at least five nonneighbors. Thus there are at most three such blocks, whence \(4b\le3b+13\cdot4+4\), a contradiction.
+
+The core halves must therefore be exchanged. Restricting to the first half cannot increase the induced norm, since coordinate inclusion and projection have norm one. Conversely, exchanging the two halves by an optimal alignment and its inverse leaves a block diagonal difference with two blocks of equal norm and zeros elsewhere. Its induced norm equals the common norm, also after taking entrywise absolute values. This proves both remaining assertions.
+
+\section{The classification for power thresholds}
+Sun and Vagnozzi~\cite{ref1} proved hardness for fixed positive powers below \(1/2\) and asked in Open Problem~6.2 where the transition occurs. Assume \(\mathrm P\ne\mathrm{NP}\) when interpreting a hardness result as excluding polynomial time.
+
+\begin{theorem}
+On graphs with the same number of edges and order \(N\), deciding \(\delta_E\le cN^\epsilon\) for fixed positive rational parameters is NP-complete for \(\epsilon<2\) and for \(\epsilon=2,c<1/4\). The problem is polynomial-time solvable otherwise. For arbitrary fixed positive reals, the hardness assertion holds under Turing reductions and the easy cases remain polynomial-time solvable.
+\end{theorem}
+
+For \(N\ge2\), write \(M=\binom N2\). With \(m\) edges per graph a uniform random alignment has expected common count \(m^2/M\), so \(\delta_E\le 2m-2m^2/M\le M/2\). This settles the easy cases, using a finite table for small orders if \(\epsilon>2\).
+
+\subsection{A reduction from Hamiltonicity}
+Consider the Hamiltonian cycle problem for a triangle-free cubic graph \(F\) of even order \(n\ge6\), hard already on {cubic bipartite graphs}~\cite{ref2}. For an integer \(t\ge1\), replace vertices by cliques of size \(t\) with complete joins for edges. Use \(F[K_t]\) in the first graph and \(C_n[K_t]\) in the second. Add to each \(n\) disjoint cliques of size \(5t\), marking \(t\) vertices in each. In the second graph only, pair these cliques and join the two marked sets of each pair by all possible edges. Pad both graphs with equally many isolates as needed. The difference \(nt^2/2\) in the first parts is exactly compensated by the extra joins.
+
+Write \(D=nt^2\). By Lemma~\ref{align}, twice the mismatch count is bounded below by the sum of the absolute differences in cardinalities of the degree threshold sets. Here that sum is \(2D\), since the main degrees are \(4t-1,3t-1\), and the marked degrees \(5t-1,6t-1\), with other auxiliary degrees \(5t-1\). A Hamiltonian cycle attains distance \(D\) by aligning the cliques along the cycle.
+
+Conversely suppose the distance is less than \(D+t/4\). At thresholds \(4t,\ldots,5t-1\) the degree sets are exactly the auxiliary vertices on both sides. If an auxiliary vertex were matched outside the auxiliary part, each of these \(t\) thresholds would contribute at least two above the cardinality bound. The distance would then be at least \(D+t\). Likewise thresholds one through \(3t-1\) prevent mixing isolates. If \(e\) edges in the cyclic main part are absent in its image, then the mismatch in the main part alone is \(D/2+2e\), since the edge counts differ by \(D/2\). The auxiliary parts contribute at least \(D/2\) by their sizes. Thus \(e<t/8\). Delete their endpoints from the cyclic part, leaving more than \(3t/4\) good vertices in each block.
+
+Good vertices in each consecutive pair map into a clique of size greater than \(t\), supported on exactly two adjacent blocks of \(F[K_t]\) by triangle-freeness. Successive supporting pairs differ since three blocks supply more than \(2t\) good vertices. They intersect in exactly one block, forcing each cyclic block's good vertices into one target block. Two cyclic blocks cannot share a target by capacity. This gives a Hamiltonian cycle.
+
+\subsection{Thresholds of order less than quadratic}
+For \(\epsilon<2\), choose an integer \(a\ge1\) with \(a(2-\epsilon)>\epsilon-1\) and put \(t=n^a\). At order \(6nt\) the threshold is \(o(D)\). Increase the order by isolates to the first \(N\) with \(cN^\epsilon\ge D\). Then \(N=\Theta(D^{1/\epsilon})\) is polynomial in \(n\), and the last threshold increment is \(O(N^{\epsilon-1})=o(t)\). This places the threshold inside the gap for sufficiently large instances.
+
+\subsection{Exact adjustment at quadratic scale}
+For even \(a\), compare \(K_{a,a}\) with two \(a\)-cliques joined by a perfect matching. Both have \(a^2\) edges. At most \(O_a=a^2/2+a\) are common because each clique contributes at most \(a^2/4\). Splitting both cliques evenly and matching across shores attains this. Delete \(j\) noncommon edges from each graph in this alignment. The upper bound remains attainable, giving every even distance \(D_a-2j\) between zero and \(D_a=a^2-2a\).
+
+We claim that taking disjoint unions with any pair of graphs of equal order and size and maximum degree \(\Delta<a/4\) adds their distance to \(D_a-2j\). If \(k\) auxiliary vertices are aligned to main vertices in each direction, with \(k_1,k_2\) lost from the two cliques, the auxiliary common count is at most
+
+\[ ((a-k_1)^2+(a-k_2)^2)/4+a\le O_a-ak/4 . \]
+The two mixed parts gain at most \(k\Delta\) common edges together, since each contains at most \(k\Delta/2\) edges from its \(k\) vertices in a graph of maximum degree \(\Delta\). The retained main alignment extends to a full one and thus cannot beat its separate optimum. Mixing is strictly worse.
+
+For \(c<1/4\) take \(t=32\) and \(N=6Knt\) for fixed integer \(K\) with \(2\sqrt c<1-1/K\). Let \(T\) be the greatest even integer at most \(cN^2\). Choose the least positive even \(a\) with \(D_a+D\ge T\). Then \(a=\sqrt c N+O(1)\), leaving room for the original construction with isolates, and \(a/4>6t-1\) eventually. Choose \(j=(D_a+D-T)/2\), valid since \(T>D\). The distance equals \(T\) for a Hamiltonian graph and exceeds it otherwise. Distances are even, proving the reduction.
+
+Fixed rational comparisons use integer powers and a permutation certifies membership. For arbitrary real constants use the threshold oracle on the adjustable pair with \(a=2\lfloor N/4\rfloor\) padded by isolates, which do not improve the best overlap since partial injections extend. This realizes all even values through \(N^2/4-O(N)\). Below quadratic scale query distance \(D\) to locate the first \(N\) by binary search up to \(n^B\) for fixed \(B>(1+2a)/\epsilon\), with \(a\) here the exponent in \(t=n^a\). At quadratic scale binary search the realizable distances for \(T\). No computability of the fixed reals is required for these oracle reductions.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} H. Sun and D. Vagnozzi, Three hardness results for graph similarity problems, Open Problems 6.1--6.3. \href{https://arxiv.org/html/2309.03810v3\#S6}{arXiv:2309.03810v3}.
+\bibitem{ref2} T. Akiyama, T. Nishizeki and N. Saito, NP-completeness of the Hamiltonian cycle problem for bipartite graphs (1980). \url{https://www.ecei.tohoku.ac.jp/alg/nishizeki/sub/j/DVD/PDF_J/J029.pdf}.
+\end{thebibliography}
+
+\end{document}

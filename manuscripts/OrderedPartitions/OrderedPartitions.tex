@@ -1,0 +1,268 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\hypersetup{pdftitle={Ordered Partitions and Real Zeros under Graph Substitution}}
+\newcommand{\bsig}{\overline{\sigma}}
+\newcommand{\btau}{\overline{\tau}}
+\begin{document}
+\paperheading{Ordered Partitions and Real Zeros under Graph Substitution}
+
+\paperabstract{Let $\bsig(G,x)$ be the generating polynomial for ordered partitions of $V(G)$ into nonempty independent sets, according to the number of sets. We prove that a graph $H$ is edgeless if and only if substitution into $H$ preserves the real-rootedness of $\bsig$. In fact, if we replace the ends of any edge of $H$ by two independent sets of size $m$, then the resulting polynomial has at least $c_H\sqrt{m/\log m}$ pairs of nonreal zeros for all sufficiently large $m$. We also determine when taking the join with a complete graph gives a polynomial with only real zeros. By considering two ways of ordering the vertices in each block of a partition, we give the combinatorial proof requested by Brenti in 1992 for an identity relating the augmented $\tau$-polynomial and the $w$-polynomial.}{graph substitution, ordered partition, chromatic polynomial, real zeros}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. For a graph $G$ of order $n\geq 1$, let $b_k(G)$ be the number of partitions of $V(G)$ into $k$ nonempty independent sets. By assigning distinct colors to these sets, we have $P(G,q)=\sum_{k=1}^n b_k(G)(q)_k$, where $P(G,q)$ is the chromatic polynomial of $G$ and $(q)_k=q(q-1)\cdots(q-k+1)$. The $\sigma$-polynomial and the augmented $\sigma$-polynomial of $G$ are defined by
+\[
+ \sigma(G,x)=\sum_{k=1}^n b_k(G)x^k
+ \qquad\text{and}\qquad
+ \bsig(G,x)=\sum_{k=1}^n k!b_k(G)x^k.
+\]
+In particular, the coefficient of $x^k$ in $\bsig(G,x)$ is the number of proper colorings of $G$ using all the colors in $[k]=\{1,\ldots,k\}$.
+
+Let $V(H)=[h]$, and let $G_1,\ldots,G_h$ be pairwise vertex-disjoint nonempty graphs. We denote by $H[G_1,\ldots,G_h]$ the graph obtained from their disjoint union by joining each vertex of $G_i$ to each vertex of $G_j$ whenever $ij\in E(H)$. Brenti \cite[Theorem~3.10]{B} proved that if the complement of $H$ is triangle-free and each $\sigma(G_i,x)$ has only real zeros, then so does $\sigma(H[G_1,\ldots,G_h],x)$. In particular, this holds for the disjoint union and the join of two graphs.
+
+Brenti \cite[p.~740]{B} asked for analogues of this result and the corresponding result on joins for $\bsig$. He proved that the assertion for disjoint unions holds \cite[Theorems~4.6 and~4.18]{B}. Brenti, Royle and Wagner \cite[p.~76]{BRW} observed that the join of two independent sets of size two is a counterexample for joins. We determine all the graphs $H$ for which the assertion holds. Let $N_m$ denote the edgeless graph of order $m$.
+
+\begin{theorem}\label{thm:sub}
+Let $H$ be a graph and $uv\in E(H)$. Let $H_m$ be obtained from $H$ by replacing each of $u$ and $v$ by a copy of $N_m$, leaving all the other vertices unchanged. There exists a constant $c_H>0$ such that $\bsig(H_m,x)$ has at least $c_H\sqrt{m/\log m}$ distinct pairs of nonreal conjugate zeros for all sufficiently large $m$.
+\end{theorem}
+
+\begin{corollary}\label{cor:sub}
+Let $H$ be a graph on $[h]$. Then $\bsig(H[G_1,\ldots,G_h],x)$ has only real zeros for all $G_1,\ldots,G_h$ such that each $\bsig(G_i,x)$ has only real zeros if and only if $H$ is edgeless.
+\end{corollary}
+
+\begin{proof}
+If $H$ is edgeless, the result follows by taking disjoint unions. Otherwise, apply Theorem~\ref{thm:sub} to an edge of $H$ and note that $\bsig(N_m,x)$ has only real zeros \cite[Theorem~4.6 and Corollary~4.13]{B}.
+\end{proof}
+
+For two graphs $G$ and $F$, let $G\vee F$ denote their join. The equality $\sigma(G\vee F,x)=\sigma(G,x)\sigma(F,x)$ follows immediately from the fact that each independent set of $G\vee F$ lies in one of the two graphs. For $\bsig$, even when $F$ is complete, the join may have only real zeros while one of the factors has nonreal zeros. The following result determines when this can happen for some complete graph. We allow $K_0$ to be the empty graph.
+
+\begin{theorem}\label{thm:join}
+For a graph $G$, the following statements are equivalent.
+\begin{enumerate}[label={\rm(\roman*)}]
+\item $\bsig(G\vee K_t,x)$ has only real zeros for some integer $t\geq 0$.
+\item $\bsig(G\vee K_t,x)$ has only real zeros for all sufficiently large integers $t$.
+\item $\sigma(G,x)$ has only real zeros and each of its nonzero zeros is simple.
+\end{enumerate}
+\end{theorem}
+
+In Section~2 we give a bijection for another question of Brenti \cite[p.~751]{B}. It also explains why the results above hold with the augmented $\tau$-polynomial or the $w$-polynomial in place of $\bsig$. The proofs of Theorems~\ref{thm:sub} and~\ref{thm:join} are given in Sections~3 and~4, respectively.
+
+\section{Two orderings of the blocks}
+
+Let $a(F)$ denote the number of acyclic orientations of a graph $F$. For an ordered partition $\pi=(B_1,\ldots,B_k)$ of $V(G)$, put $|\pi|=k$. By Brenti \cite[Theorem~5.3]{B}, the augmented $\tau$-polynomial of $G$ is given by
+\[
+ \btau(G,x)=\sum_{\pi} x^{|\pi|}\prod_{B\in\pi} a(G[B]),
+\]
+where the sum runs over all ordered partitions into nonempty sets. Thus each block is provided with an acyclic orientation of its induced subgraph.
+
+The $w$-polynomial is defined by $\sum_{q\geq 0}P(G,q)x^q=w(G,x)/(1-x)^{n+1}$. For each acyclic orientation $D$ of $G$, fix a bijection $\lambda_D\colon V(G)\to[n]$ such that $\lambda_D(u)<\lambda_D(v)$ for each arc $uv$ of $D$. Given an ordering $\rho=(v_1,\ldots,v_n)$ of $V(G)$, orient each edge from its earlier end to its later end and denote the resulting orientation by $D_\rho$. Let $A(\rho)$ denote the set of indices $i\in[n-1]$ for which $\lambda_{D_\rho}(v_i)<\lambda_{D_\rho}(v_{i+1})$, and put $a_\rho=|A(\rho)|$. By Brenti \cite[Theorem~4.3]{B}, $w(G,x)=\sum_{\rho}x^{a_\rho+1}$.
+
+Brenti \cite[Proposition~5.11]{B} proved that $\btau(G,1)=w(G,2)/2$ and asked for a combinatorial proof based on these two interpretations. The following bijections keep track of the positions separating consecutive blocks.
+
+\begin{proposition}\label{prop:cuts}
+The ordered partitions counted by $\btau(G,x)$ correspond bijectively to pairs $(\rho,S)$ with $S\subseteq A(\rho)$. Those counted by $\bsig(G,x)$ correspond bijectively to pairs $(\rho,S)$ with $S\subseteq[n-1]\setminus A(\rho)$. In both cases there are $n-|S|$ blocks.
+\end{proposition}
+
+\begin{proof}
+Given an ordered partition counted by $\btau(G,x)$, retain the orientations within its blocks and orient every edge between two blocks from the earlier block to the later one. The resulting orientation $D$ is acyclic, since a directed cycle would have to lie in a single block. List the vertices in each block in increasing order of $\lambda_D$, and concatenate these lists to obtain $\rho$. Then $D_\rho=D$. Let $S$ consist of the positions $i$ for which $v_i$ and $v_{i+1}$ belong to the same block. Clearly, $S\subseteq A(\rho)$.
+
+Conversely, given $\rho$ and $S\subseteq A(\rho)$, cut the list after $v_i$ for every $i\in[n-1]\setminus S$, and restrict $D_\rho$ to each resulting block. The labels increase in every block, so the two constructions are inverse to each other.
+
+For an ordered partition into independent sets, orient the edges between blocks as above and list the vertices in each block in decreasing order of $\lambda_D$. Again $D_\rho=D$, since there are no edges within the blocks. Conversely, if $S\subseteq[n-1]\setminus A(\rho)$, cut the list at the positions outside $S$. Each block is independent. Indeed, if $v_iv_j$ is an edge within a block and $i<j$, then $\lambda_{D_\rho}(v_i)<\lambda_{D_\rho}(v_j)$, contrary to the decreasing order of the labels. This proves the second assertion.
+\end{proof}
+
+In particular, there are $2^{a_\rho}$ choices of $S$ in the first bijection, which gives the desired proof of $\btau(G,1)=w(G,2)/2$. Counting by the number of blocks, we recover the identities of Brenti \cite[Theorems~4.6 and~5.9]{B},
+\begin{align*}
+ \btau(G,x)&=\sum_\rho x^{n-a_\rho}(1+x)^{a_\rho}
+ =\frac{x^{n+1}}{1+x}\,w\left(G,\frac{1+x}{x}\right),\\
+ \bsig(G,x)&=\sum_\rho x^{a_\rho+1}(1+x)^{n-1-a_\rho}
+ =(1+x)^n w\left(G,\frac{x}{1+x}\right).
+\end{align*}
+Since both changes of variable are real fractional linear transformations, the three polynomials have the same number of distinct pairs of nonreal conjugate zeros.
+
+\section{Replacing the ends of an edge}
+
+Let $H$, $uv$ and $H_m$ be as in Theorem~\ref{thm:sub}. Denote the two independent sets replacing $u$ and $v$ by $U$ and $V$, respectively. Their sets of colors are disjoint. We group the colorings according to the sizes of these two sets. At a suitable value of $|x|$, there are two consecutive sizes which contribute the most for each set. The four choices of the two sizes give a quadratic polynomial with two nonreal zeros.
+
+Put $F=H-\{u,v\}$, $f=|V(F)|$, $C=N_H(u)\cap N_H(v)$ and $c=\chi(H[C])$, where $\chi(H[\varnothing])=0$. For positive integers $r,s$ and $c\leq l\leq f$, take three disjoint sets of colors $R,T,L$ of sizes $r,s,l$, respectively. Let $F_l(r,s)$ be the number of proper colorings of $F$ with colors in $R\cup T\cup L$ such that
+\begin{enumerate}[label={\rm(\roman*)}]
+\item every color in $L$ is used,
+\item no neighbor of $u$ in $F$ receives a color in $R$, and no neighbor of $v$ in $F$ receives a color in $T$.
+\end{enumerate}
+In particular, the vertices in $C$ receive colors in $L$, which explains the lower bound on $l$. Put
+\[
+ M_l(r,s)=\frac{(r+s+l)!}{r!s!l!}\,F_l(r,s),
+ \qquad M(r,s)=M_c(r,s).
+\]
+Let $p_m(r)$ be the probability that a uniformly chosen map from $[m]$ to $[r]$ is onto. By considering the colors used on $U$, on $V$, and on neither of them, respectively, we obtain
+\begin{equation}\label{eq:colors}
+ \bsig(H_m,x)=\sum_{l=c}^f\sum_{r,s=1}^m M_l(r,s)p_m(r)p_m(s)(rs)^m x^{r+s+l}.
+\end{equation}
+Indeed, the multinomial coefficient chooses the three sets of colors. The numbers of colorings of $U$ and $V$ using all their prescribed colors are $r^mp_m(r)$ and $s^mp_m(s)$, respectively.
+
+\begin{lemma}\label{lem:quad}
+For all sufficiently large integers $d$, the polynomial
+\[
+ Q_d(z)=1+\alpha_d z+\beta_d z^2,\qquad
+ \alpha_d=\frac{M(d,d+1)+M(d+1,d)}{M(d,d)},\qquad
+ \beta_d=\frac{M(d+1,d+1)}{M(d,d)}
+\]
+is well defined. Moreover, $\alpha_d,\beta_d\to 4$ and
+\[
+ 1-\frac{\alpha_d^2}{4\beta_d}=\frac{1}{2d}+O(d^{-2}).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $a,b$ and $e$ be the numbers of vertices of $F$ adjacent to $u$ only, to $v$ only, and to neither of them, respectively. When $l=c$, each proper coloring of $H[C]$ from $L$ uses all of $L$. For each such coloring, first disregard the edges with at least one end outside $C$. This gives $(s+c)^a(r+c)^b(r+s+c)^e$ choices for the remaining vertices. By inclusion-exclusion over these edges, $F_c(r,s)$ is a polynomial with leading homogeneous part
+\[
+ P(H[C],c)\,s^a r^b(r+s)^e,
+\]
+where $P(H[\varnothing],0)=1$. Indeed, imposing equality on the ends of a nonempty set of these edges identifies two free vertices or fixes the color of a free vertex. Each resulting class has a list given by an intersection of the original lists, whose size is a linear polynomial or a constant. Thus each correction term has degree at most $a+b+e-1$.
+
+Consequently, $F_c(d,d)>0$ for all sufficiently large $d$. For $i,j\in\{0,1\}$, expansion of this polynomial gives
+\[
+ \frac{F_c(d+i,d+j)}{F_c(d,d)}
+   =1+\frac{(b+e/2)i+(a+e/2)j}{d}+O(d^{-2}).
+\]
+Here the homogeneous part of degree $a+b+e-1$ contributes the same term of order $1/d$ to the numerator and denominator after division by the leading term. The limits of $\alpha_d$ and $\beta_d$ now follow from the definition of $M$. Moreover,
+\[
+ \frac{\alpha_d^2}{4\beta_d}
+ =\frac{2d+c+1}{2d+c+2}\,
+ \frac{(F_c(d,d+1)+F_c(d+1,d))^2}
+ {4F_c(d,d)F_c(d+1,d+1)}.
+\]
+The second factor is $1+O(d^{-2})$ by the above expansion, which proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:scale}
+There exist constants $d_0$ and $\eta>0$ depending only on $H$ such that, for $d_0\leq d\leq\eta\sqrt{m/\log m}$ and $1/4\leq |z|\leq 1$,
+\[
+ \frac{\bsig(H_m,t_dz)}{M(d,d)d^{2m}(t_dz)^{2d+c}}
+ =Q_d(z)+O(m^{-2}),\qquad t_d=\left(\frac{d}{d+1}\right)^m,
+\]
+where the error is uniform in $d$ and $z$.
+\end{lemma}
+
+\begin{proof}
+Choose $d_0$ large enough that $F_c(d,d)>0$ for $d\geq d_0$. Put $b=d/(d+1)$ and $g(r)=rb^r$ for $r\geq 1$. Since $g(r+1)/g(r)=b(1+1/r)$ decreases with $r$, the maximum is attained at $d$ and $d+1$. Let $\delta_r=\min\{|r-d|,|r-d-1|\}$. The two ratios $g(d-1)/g(d)$ and $g(d+2)/g(d+1)$ are $1-1/d^2$ and $1-1/(d+1)^2$, respectively. Hence
+\[
+ \frac{g(r)}{g(d)}\leq \exp\left(-\frac{\delta_r}{4d^2}\right).
+\]
+Also, $b\leq \exp(-1/(4d^2))$. Therefore the contribution of the powers of $r,s$ and $t_d$ to each normalized term in \eqref{eq:colors} is
+\[
+ \left(\frac{g(r)g(s)}{g(d)^2}b^{l-c}\right)^m
+ \leq \exp\left(-\frac{mD}{4d^2}\right),
+ \qquad D=\delta_r+\delta_s+l-c.
+\]
+
+To bound the remaining factors, note that $F_l(r,s)\leq (2m+f)^f$ and $M(d,d)\geq\binom{2d}{d}\geq 2^{2d}/(2d+1)$. Using $\binom{r+s}{r}\leq 2^{r+s}$ and $\binom{r+s+l}{l}\leq (2m+f)^f$, we get
+\[
+ \frac{M_l(r,s)}{M(d,d)}|z|^{r+s-2d+l-c}
+ \leq (2m+f)^{2f}(2d+1)(2|z|)^{r+s-2d}
+ \leq O(m^{2f+1})\,2^{D+2}.
+\]
+The last inequality follows from $1/2\leq 2|z|\leq 2$ and $|r+s-2d|\leq D+2$. Choose $\eta$ so that $1/(4\eta^2)\geq 2f+7$. Then $\exp(-m/(4d^2))\leq m^{-2f-7}$. As there are at most $(f+1)m^2$ terms and $p_m(r)\leq 1$, the total contribution of the terms with $D\geq 1$ is $O(m^{-2})$.
+
+It remains to consider $l=c$ and $r,s\in\{d,d+1\}$. For either value of $r$, the union bound gives $1-p_m(r)\leq r(1-1/r)^m\leq r e^{-m/r}=O(m^{-2})$ uniformly in the stated range. Replacing both probabilities by $1$ in these four terms gives exactly $Q_d(z)$, whose coefficients are bounded by Lemma~\ref{lem:quad}. This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sub}]
+By Lemma~\ref{lem:quad}, the two zeros of $Q_d$ have real part tending to $-1/2$ and imaginary parts $\pm h_d$, where $h_d^2=(1-\alpha_d^2/(4\beta_d))/\beta_d\sim 1/(8d)$. Increase $d_0$ if necessary so that the two closed disks of radius $h_d/2$ centered at these zeros lie in $1/4\leq |z|\leq 1$ for every $d\geq d_0$. On the boundary of either disk we have $|Q_d(z)|\geq 3\beta_d h_d^2/4$, since the distance to the other zero is at least $3h_d/2$. This bound exceeds the error in Lemma~\ref{lem:scale} for all sufficiently large $m$ and all $d$ in the stated range. By Rouch\'e's theorem, $\bsig(H_m,t_dz)$ has one zero in each disk. The two disks are disjoint from the real axis and do not contain the origin.
+
+Finally, $t_d/t_{d+1}=(1-1/(d+1)^2)^m\leq \exp(-m/(4d^2))<1/4$ for all sufficiently large $m$. Thus the annuli $t_d/4\leq |x|\leq t_d$ are pairwise disjoint. Each such annulus contains a conjugate pair of nonreal zeros of $\bsig(H_m,x)$. Counting the integers $d$ in Lemma~\ref{lem:scale} proves the assertion.
+\end{proof}
+
+\section{The join with a complete graph}
+
+\begin{lemma}\label{lem:strict}
+If $p(x)=\sum_{k=0}^n a_k x^k$ is a nonzero polynomial with nonnegative coefficients and only real zeros, then $\sum_{k=0}^n a_k x^k/k!$ has only real zeros, and all its zeros other than $0$ are simple.
+\end{lemma}
+
+\begin{proof}
+For a positive integer $j$, put $T_jp=p+xp'/j$. Since $j x^{j-1}T_jp=(x^jp)'$, Rolle's theorem implies that $T_jp$ has only real zeros. Moreover, each multiple negative zero loses one in multiplicity, and every zero strictly between two consecutive distinct zeros of $x^jp$ is simple. Indeed, the inherited zeros of the derivative and one zero in each such interval already account for its degree.
+
+For $M>n$, apply $T_{n+1},\ldots,T_M$ to $p(x/M)$. The resulting polynomial has only real zeros. Its coefficient of $x^k$ is
+\[
+ a_k M^{-k}\prod_{j=n+1}^M\left(1+\frac{k}{j}\right)
+ =a_k\frac{n!}{(n+k)!}\frac{(M+1)\cdots(M+k)}{M^k}.
+\]
+As $M\to\infty$, the limit polynomial has degree $n$ and only real zeros by continuity. Applying $T_1,\ldots,T_n$ to it multiplies its $k$th coefficient by $(n+k)!/(n!k!)$. The resulting polynomial is the desired one. By the multiplicity observation, after these $n$ applications all its negative zeros are simple.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:join}]
+Each vertex of the added clique forms a singleton block in any partition into independent sets. Hence
+\[
+ \bsig(G\vee K_t,x)=x^t\sum_{k=1}^n (t+k)!\,b_k(G)x^k.
+\]
+If {\rm(i)} holds, Lemma~\ref{lem:strict} applied to the left-hand side gives {\rm(iii)}, since $\sigma(G\vee K_t,x)=x^t\sigma(G,x)$.
+
+Suppose that {\rm(iii)} holds and put $q=\chi(G)$. For $t\geq 1$, replacing $x$ by $x/t$ and removing the factor $t!(x/t)^t$ gives
+\[
+ \sum_{k=q}^n b_k(G)x^k\prod_{j=1}^k\left(1+\frac jt\right)
+ \longrightarrow \sigma(G,x)
+\]
+coefficientwise. Both sides have a zero of multiplicity $q$ at $0$. Each of the remaining $n-q$ zeros of the limit is real and simple. Choose disjoint intervals about these zeros, avoiding $0$, such that the limit polynomial takes opposite signs at the two ends of each interval. For all sufficiently large $t$ the same holds for the polynomial on the left. This proves {\rm(ii)}, and {\rm(ii)} clearly implies {\rm(i)}.
+\end{proof}
+
+For example, let $G$ be the complement of the disjoint union of $K_2$ and $K_{1,2}$. A partition into independent sets of $G$ is obtained by choosing a matching in its complement and putting the ends of each chosen edge in one block. Thus $\sigma(G,x)=x^3(x+1)(x+2)$ and
+\[
+ \bsig(G\vee K_t,x)=(t+3)!\,x^{t+3}
+ \big(2+3(t+4)x+(t+4)(t+5)x^2\big).
+\]
+The discriminant of the quadratic factor is $(t+4)(t-4)$. Consequently, $\bsig(G,x)$ has nonreal zeros, whereas $\bsig(G\vee K_t,x)$ has only real zeros precisely when $t\geq 4$.
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+\begin{thebibliography}{9}
+\bibitem{B}
+F. Brenti, Expansions of chromatic polynomials and log-concavity, \emph{Trans. Amer. Math. Soc.} \textbf{332} (1992), 729--756.
+\bibitem{BRW}
+F. Brenti, G. F. Royle and D. G. Wagner, Location of zeros of chromatic and related polynomials of graphs, \emph{Canad. J. Math.} \textbf{46} (1994), 55--80.
+\end{thebibliography}
+\end{document}

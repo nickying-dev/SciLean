@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Resolving Edge Colorings of Complete Graphs, Complete Bipartite Graphs and Sunlets}}
+\begin{document}
+\paperheading{Resolving Edge Colorings of Complete Graphs, Complete Bipartite Graphs and Sunlets}
+\paperabstract{In 2005, Chartrand, Saenpholphat and Zhang asked how sharp the known bounds on the resolving edge chromatic number of \(K_n\) are. We prove that this number is \(n+\Theta(\log n)\) for both \(K_n\) and \(K_{n,n}\). We distinguish edges of the same color by the colors missing at both ends. Splitting matchings gives the upper bound, and an entropy inequality gives the lower bound. For the sunlet with a cycle of length \(n\), the exact value is four for \(3\le n\le8\) and five thereafter. This disproves the conjecture on even sunlets posed by Sabeghi, Shoja, Erfanian and Tavakoli in 2026. We also exhibit a resolving eight-coloring of \(K_{5,5}\).}{resolving edge coloring, line graph, entropy, sunlet}
+
+\section{Edge codes and incident colors}
+A resolving edge coloring is a proper edge coloring for which the vector of distances in the line graph to the nonempty color classes distinguishes all edges. Write \(\chi_{re}\) for the minimum number of colors. Chartrand, Saenpholphat and Zhang~\cite[Section~4]{ref1} asked how close the known bounds are for complete graphs. Sabeghi, Shoja, Erfanian and Tavakoli~\cite[Section~5]{ref2} asked for sharper bounds and conjectured the value five for even sunlets. We determine the order of the excess over \(n\) for the complete graph, and the exact value on every sunlet.
+
+Let \(P(x)\) denote the set of colors incident with \(x\), and let \([k]\) denote the palette after unused colors are removed. For an edge \(xy\) of color \(c\) put
+\[
+   B(xy)=[k]\setminus(P(x)\cup P(y)).
+\]
+\begin{lemma}\label{lem:codes}
+If every color class has distance at most two from each edge, the coloring resolves the edges if and only if the pairs \((c,B(xy))\) are distinct. In any proper coloring, distinct pairs suffice for resolution.
+\end{lemma}
+\begin{proof}
+The zero coordinate of the code is \(c\). Its coordinates greater than one are precisely those in \(B(xy)\). When every distance is at most two, this information also determines the entire code.
+\end{proof}
+
+In \(K_n\) and \(K_{n,n}\) disjoint edges have distance two, so the hypothesis holds automatically. For sunlets we will deduce the same condition from the assumption that a resolving four-coloring exists. Thus the same data control both the information carried by a random edge in a dense graph and the number of available codes on a cycle with leaves.
+
+\section{The complete and complete bipartite graphs}
+\begin{theorem} For \(G=K_n\) or \(K_{n,n}\) one has \(\chi_{re}(G)=n+\Theta(\log n)\). For all large \(n\),
+\[ \Delta(G)+\frac12\log((n-1)/4)\le\chi_{re}(G)  \le\chi'(G)+(2/\log(8/3)+o(1))\log n . \] \end{theorem}
+All logarithms are natural. The lower bound measures the information in the distance vector of a randomly chosen edge. For the upper bound we start from an optimal ordinary edge coloring and split a small number of its matchings.
+
+\subsection{Entropy of an edge code}
+Suppose a resolving coloring uses \(k\) colors. For \(K_n\) let \(x_i\) be the fraction of vertices missed by the matching of color \(i\). For \(K_{n,n}\) take that fraction on either shore, the same on both. Then \(\sum_i x_i=k-\Delta(G)\). Choose an edge uniformly at random and record its color \(C\) and the indicators \(B_i\) that neither endpoint meets color \(i\). These data give its entire code since any two disjoint edges have distance two. The coordinate for \(C\) is zero. Each other coordinate \(i\) is two if \(B_i=1\) and one otherwise. Since the coloring resolves the graph, these data determine the edge.
+
+Writing \(q_i=\Pr(B_i=1)\), we have \(q_i\le x_i^2\) by sampling vertices without replacement in the clique, with equality in the bipartite case by independence. Writing \(h(q)=-q\log q-(1-q)\log(1-q)\), with \(0\log0=0\), we have \(h(q)\le2\sqrt q\), since \(-q\log q\le(2/e)\sqrt q\) and \(-(1-q)\log(1-q)\le q\). Subadditivity gives
+
+\[ \log |E(G)|\le H(C)+\sum_i h(q_i)  \le\log k+2(k-\Delta(G)). \]
+For \(k\le2n\) we have \(|E(G)|/k\ge(n-1)/4\), which gives the lower bound on rearranging. For \(k>2n\) the lower bound is immediate.
+
+\subsection{Splitting matchings}
+Decompose the clique into \(\chi'(G)\) matchings by a round-robin schedule, using a dummy vertex for odd \(n\). For the bipartite graph take the \(n\) perfect matchings given by cyclic shifts. Select \(r\) of the matchings. Independently assign each edge of each selected matching a fair bit and split its color according to that bit. Colors from distinct matchings remain distinct. This uses at most \(\chi'(G)+r\) colors.
+
+Two edges from distinct original matchings have different zero coordinates. We therefore need only fix two edges from the same original matching. A selected matching is good for them if it covers the four endpoints by four distinct edges. At most \(b=10\) matchings are bad in the clique, accounting for six internal pairs and four possible dummy pairs. In the bipartite graph we can take \(b=4\). Each good matching assigns two independent bits to the ends of each test edge. These four bits are independent by the choice of the matching. If the sums at the two test edges differ, one of the split colors is incident with precisely one test edge and has line-graph distances one and two, respectively. Such a color is necessarily nonempty. Equality of the sums has probability \(1/16+1/4+1/16=3/8\).
+
+Let failure mean equality in every good matching. Its probability is at most \((3/8)^{r-b}\). There are at most \(n^3/2\) test pairs, so
+
+\[ r=b+\lceil3\log n/\log(8/3)\rceil \]
+makes the expected number of failures at most one half. A deterministic polynomial-time implementation fixes the bits successively, each time choosing the smaller conditional expectation. A conditional failure probability is a product of terms computable by inspecting at most sixteen possibilities per matching. All these dyadic rationals have polynomial bit length. The final number of failures is an integer below one.
+
+For the sharper existence bound, each event uses at most \(4r\) independent variables. Each variable affects at most \(2n^2\) events, since a test pair must use one of its endpoints and each endpoint belongs to at most \(n\) original matchings, with fewer than \(n\) partners per matching. Thus the dependency degree is at most \(8rn^2\). Take
+
+\[ r=b+\left\lceil(2\log n+2\log\log n)/\log(8/3)\right\rceil . \]
+The failure probability is at most \(1/(n^2\log^2 n)\). Its product with \(e(8rn^2+1)\) tends to zero. The symmetric Lovász local lemma gives the desired coloring.
+
+\subsection{A counterexample on ten vertices}
+The formula \(m+n-1\) for complete bipartite graphs in Sabeghi et al.~\cite[Theorem~2]{ref2} cannot hold when \(m=n\). The lower-bound argument assumes that the coloring on deleting a chosen vertex uses a prescribed minimum palette. A resolving coloring of the full graph need not restrict to such a coloring. Moreover an edge incident with the deleted vertex may reuse a color absent at its other endpoint, so using fewer new colors does not force two of these edges to have the same color. The asymptotic construction disproves the claimed formula for all large balanced orders. Already on \(K_{5,5}\) the following matrix, indexed by the two shores, uses eight colors instead of the predicted nine.
+
+\[ \begin{pmatrix} 0&1&3&5&6\\7&0&2&3&4\\5&6&0&1&3\\3&4&6&0&2\\2&3&5&7&0 \end{pmatrix} \]
+Each row and column has distinct entries. For each position, record its entry and the complement of the union of its row and column color sets. The resulting 25 pairs are distinct by direct inspection, hence the coloring resolves the edges by Lemma~\ref{lem:codes}. These are exactly the data used in the entropy argument. Thus eight is an upper bound here, without any claim of optimality.
+
+\section{Sunlets}
+Let \(S_n\) be obtained by attaching one leaf to every vertex of \(C_n\). Write \(e_i=v_iv_{i+1}\) and \(f_i=v_iu_i\) for the cycle and pendant edges, with indices modulo \(n\). The proposed equality in~\cite[Section~5]{ref2} fails at six and eight. The degree argument below also corrects the value three for \(S_3\) in Remark~1 of that paper.
+
+\begin{theorem} We have \(\chi_{re}(S_n)=4\) for \(3\le n\le8\), and \(\chi_{re}(S_n)=5\) for \(n\ge9\). \end{theorem}
+\subsection{The four-color obstruction}
+Every edge has a degree-three endpoint. Thus in a three-coloring all codes are permutations of \((0,1,1)\). At least six edges need codes, so three colors cannot suffice.
+
+Suppose four colors suffice. Every code has a zero and at least two ones. Hence for each color \(b\) there are at most three edges at distance exactly two from its class, one for each possible color of such an edge. Indeed, the zero and the two force both remaining coordinates to equal one. Mark each cycle vertex incident with a \(b\)-edge. There is at least one mark. If a maximal run \(x_1,\ldots,x_t\) of unmarked vertices has \(t\ge3\), then the two pendant edges at its ends and the edges \(x_1x_2,x_{t-1}x_t\) are four distinct edges at distance exactly two from color \(b\). Indeed each is disjoint from every \(b\)-edge and meets a cycle edge leading to a mark. This is impossible.
+
+Consequently each cycle vertex lies at most one cycle step from a mark. Every edge lies at line-graph distance at most two from the class of \(b\). Lemma~\ref{lem:codes} now applies. There are four choices for the position of the zero, and then the missing set is empty or consists of just one other color. Thus there are at most \(4+4\cdot3=16\) codes, whence \(n\le8\).
+
+\Needspace{8\baselineskip}
+\subsection{Colorings}
+For \(n\ge4\) give \(e_0,e_1\) the unique colors 3 and 4, alternate 0 and 1 on the remaining cycle edges, and color every pendant edge 2. This is proper. The cycle edges form an isometric cycle in the line graph since the two neighbors of any pendant edge are adjacent. If distinct \(e_i,e_j\) have the same distances to both distinguished edges, reflection on the cycle gives \(i+j\equiv0\) and \(i+j\equiv2\pmod n\), an impossibility.
+
+The distance from \(f_i\) to \(e_k\) is one plus the minimum cycle distance from \(i\) to \(k,k+1\). Equivalently it is half a unit plus the circular distance from \(i\) to \(k+1/2\). The reflection fixing a midpoint \(k+1/2\) sends position \(i\) to \(2k+1-i\). Equal distances to both distinguished edges for two different pendant edges would force \(i+j\equiv1\) and \(i+j\equiv3\pmod n\). The zero coordinate already separates pendant and cycle edges.
+
+For the six smaller cases the following pairs of words list the colors of the cycle and pendant edges, respectively, starting at index zero.
+
+\[ \begin{array}{c|cc}  n&e&f\\ \hline 3&021&213\\ 4&0121&2330\\ 5&01321&23000\\ 6&012321&233100\\ 7&0123021&2331230\\ 8&02132031&21320310 \end{array} \]
+For a direct check, each triple \(e_{i-1},e_i,f_i\) has distinct colors. Form each code by putting zero at the edge's color, one at colors of the other edges in its incident triples, and two elsewhere. The latter entries are exact since each color misses at most two consecutive cycle vertices in these words. The numbers of distinct codes are \(6,8,10,12,14,16\), respectively. This establishes the claim.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} G. Chartrand, V. Saenpholphat and P. Zhang, \emph{Resolving edge colorings in graphs}, Ars Combin. 74 (2005), 33--47. \url{https://combinatorialpress.com/article/ars/Volume%20074/volume-74-paper-3.pdf#page=14}.
+\bibitem{ref2} N. Sabeghi, Z. Shoja, A. Erfanian and M. Tavakoli, \emph{Resolving edge colorings: Exact results and a tabu search heuristic}, Int. J. Math. Math. Sci. (2026), 8290780. \href{https://doi.org/10.1155/ijmm/8290780}{doi:10.1155/ijmm/8290780}.
+\end{thebibliography}
+
+\end{document}

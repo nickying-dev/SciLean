@@ -1,0 +1,129 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Total Roman Domination in Rooted Products}}
+\begin{document}
+\paperheading{Total Roman Domination in Rooted Products}
+\paperabstract{We determine the total Roman domination number of a rooted product in terms of the two factors. Our formula gives necessary and sufficient conditions for each of the six equalities in the questions posed by Cabrera Martínez, Cabrera García, Carrión García and Hernández Mira in 2020.}{total Roman domination, rooted product, domination number}
+
+\section{Introduction}
+Cabrera Martínez, Cabrera García, Carrión García and Hernández Mira~\cite{ref1} asked in Section~3 for conditions under which the total Roman domination number of a rooted product attains each of five bounds or equals its Roman domination number. We give a common formula for these six questions.
+
+Let \(G,H\) be finite simple graphs without isolated vertices and \(n=|V(G)|\ge2\). Identify each vertex of \(G\) with the root \(v\) of its own copy of \(H\). A Roman labeling uses labels 0, 1 and 2 and gives each zero a neighbor labeled 2. A total Roman labeling also gives every positive vertex a positive neighbor. Write \(\gamma_R,\gamma_{tR}\) for the minimum sums and \(\gamma,\gamma_t\) for domination and total domination numbers. Write \(\gamma_Q,\gamma_I\) for Roman minima when only twos, respectively only ones, require positive neighbors. The first is {quasi-total Roman domination}~\cite{ref2}. Since \(G\) has no isolated vertices, selecting all vertices or assigning label one everywhere gives the upper bound \(n\) for each of these parameters.
+
+Put \(T=\gamma_{tR}(H)\). For \(a=0,1,2\) write \(c_a\) for the minimum weight on \(H\) with root label \(a\), requiring both rules at every nonroot but neither at the root. Let \(s_a\) be the corresponding minimum when the two conditions are also imposed at the root. An infeasible minimum is infinite. Given all root labels, a zero with a neighboring two in \(G\), or a positive root with a positive neighbor in \(G\), costs \(c_a\). Every other root costs \(s_a\). These minima are independent across copies because only their roots have external neighbors.
+
+\begin{theorem} The total Roman domination number of the product is \(n(T-j)+P\) in the following mutually exclusive cases. All parameters in the last column are evaluated on \(G\).
+\[ \begin{array}{c|ccc|cc}  &c_0&c_2&s_2&j&P\\ \hline 1&T-2&T-1& * &2&\gamma_t\\ 2&T-2&T&T&2&\gamma_I\\ 3&T-2&T&T+1&2&\gamma_{tR}\\ 4&\ge T-1&T-1& * &1&0\\ 5&\ge T&\ge T& * &0&0\\ 6&T-1&T&T&1&\gamma\\ 7&T-1&T&T+1&1&\gamma_t\\ 8&T-1&T+1&T+1&1&\gamma_R\\ 9&T-1&T+1&T+2&1&\gamma_Q \end{array} \]
+An asterisk indicates that there is no further condition on \(s_2\). \end{theorem}
+\section{The possible costs at the root}
+Repair an unsupported zero root by raising a neighbor to two. If this neighbor was zero, it already had a neighboring two distinct from the root, so the raised vertex has a positive neighbor. Repair an unsupported positive root by raising a neighbor to one. Consequently \(c_0\ge T-2\), \(c_1,c_2\ge T-1\), and \(c_2\le s_2\le c_2+1\). Increasing the root label preserves nonroot feasibility, so \(c_{a+1}\le c_a+1\).
+
+If \(c_1=T-1\), the root has only zero neighbors and lowering it to zero maintains all nonroot conditions, since these neighbors require a two and the root previously had label one, giving \(c_0=T-2\). Conversely, when \(c_0=T-2\) every neighbor is zero, since a positive neighbor could be raised to two at cost at most one. Raising one neighbor to two, or raising both it and the root to one, gives \(s_0=s_1=T\). Moreover \(c_1=T-1\) and \(c_2\in\{T-1,T\}\). For \(c_0=T-1\) we instead get \(c_1=T\) and \(T-1\le c_2\le T+1\). This proves exhaustiveness.
+
+\section{Proof of the formula}
+Fix the labels on the roots. For the copy with root \(u\) let its charge be its minimum possible weight minus \(T-j\). Call a zero root unsupported if it has no neighboring two in \(G\), and a positive root isolated if it has no positive neighbor there. In case~4 every charge is nonnegative, and assigning two to every root gives zero charge since \(G\) has no isolated vertices. In case~5 all relaxed costs are at least \(T\), and taking a minimum total Roman labeling in each copy attains \(nT\).
+
+For later use, if a root labeled one has no positive neighbor outside its copy, its cost is at least \(T\). No assumption on the actual value of \(s_1\) is needed for this lower bound.
+
+In case 1 the positive roots and unsupported zeros form a dominating set \(S\). Indeed, every vertex outside \(S\) has a neighbor of label two. Each vertex in \(S\) costs at least one and each vertex isolated in \(G[S]\) costs at least two. In the latter assertion a root labeled two costs at least \(T\) before subtracting \(T-2\), since it is then required to satisfy the conditions inside its copy. Adding a neighbor for every such vertex gives total domination within the charge. Conversely, label a minimum total dominating set two and its complement zero. All roots obtain external support and the charge is exactly its size.
+
+In cases 2 and 3 we have \(c_a-(T-2)=a\) for all \(a\). An unsupported zero costs two, an isolated one costs two, and an isolated two costs two or three, respectively. Change unsupported zeros to ones, reserving one unit at each. Any one still isolated, and in case 3 any two still isolated, can pay to raise a zero neighbor to one. The new one has support immediately and earlier support is preserved. This gives the lower bounds \(\gamma_I,\gamma_{tR}\). For the upper bounds use their optimal labelings on \(G\). In case 2 even an isolated two costs just two.
+
+In cases 6 and 7 the set \(S\) of positive roots and unsupported zeros again dominates \(G\) and costs at least its size. In case 6 a minimum dominating set labeled two with all other roots zero realizes this bound since \(s_2=T\). In case 7 first attach an arbitrary neighbor to each two isolated in \(G[S]\), paid for by its extra unit. Any remaining isolated \(p\) is an original one or unsupported zero. Replace it by any neighbor \(q\). That neighbor was outside \(S\), hence originally a zero adjacent to a two. All original twos remain throughout. Thus \(q\) is supported, \(p\) becomes dominated, and all previously replaced vertices remain dominated since their replacements stay adjacent to twos. No vertex outside the original set loses its last dominating neighbor, since each such vertex had a neighbor labeled two. The number of isolated vertices decreases. This yields total domination. Conversely label a minimum total dominating set two and all remaining roots zero.
+
+In cases 8 and 9 we have \(c_a-(T-1)=a\) for all \(a\). Change unsupported zeros to ones at their prepaid cost of at least one. In case 9 support any remaining isolated two by raising a neighbor to one with its extra unit. These are the required Roman or quasi-total Roman lower bounds. Conversely start from a corresponding optimum on \(G\). Twos cost two, and supported ones cost one. For an isolated one use \(s_1=T\) if possible. Otherwise \(s_0=T\), because \(\min_a s_a=T\) and \(s_2>T\). Replace the isolated one by a self-supported zero. It supplied neither a positive neighbor to a positive vertex nor a two to a zero, so all other costs are preserved. This completes the proof.
+
+\section{Equality tests}
+For any target \(n(T-h)+X\) the necessary and sufficient condition is \(P-X=n(j-h)\). This follows by subtraction in the formula. In the first five questions take \((h,X)\) successively equal to \((0,0),(1,\gamma_{tR}),(1,0),(2,\gamma_{tR}),(2,\gamma_t)\). If \(j=h\) compare \(P=X\). For \(j-h=1\) require \((P,X)=(n,0)\), and for \(j-h=-1\) require \((0,n)\). No other difference can occur since \(0\le P,X\le n\).
+
+For comparison with ordinary Roman domination use the {three-value result of Cabrera Martínez, Peterin and Yero}~\cite{ref3}. Put \(R=\gamma_R(H)\) and let \(p_a\) be the relaxed costs for Roman labelings. The ordinary product value is \(n(R-k)+Q\), with \((k,Q)=(0,0)\) if \(p_0\ge R\). Otherwise \(p_0=R-1\), \(p_1=R\), and \(p_2=R\) or \(R+1\). Indeed, changing an unsupported zero to one gives a Roman labeling of \(H\) and costs one. Conversely, raising the root successively to one and two increases the relaxed minimum by at most one each time. Since a positive root already meets the Roman condition, both positive minima are at least \(R\). Use \((1,\gamma)\) or \((1,\gamma_R)\), respectively. Indeed in the former case positive roots and unsupported zeros dominate, while in the latter changing unsupported zeros to ones gives a Roman labeling within the charge. The reverse constructions use twos on a minimum dominating set or an optimal Roman labeling. Thus the sixth test is \(P-Q=n(R-k-T+j)\).
+
+For nonidentical rooted factors the initial cost rule remains valid copy by copy. Minimizing the sum of the chosen costs over the \(3^n\) root assignments gives an exact formula with no simultaneous search over the interiors.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Cabrera Martínez, S. Cabrera García, A. Carrión García and F. A. Hernández Mira, \emph{Total Roman domination number of rooted product graphs}, Mathematics 8 (2020), 1850. \url{https://www.mdpi.com/2227-7390/8/10/1850}.
+\bibitem{ref2} Quasi-total Roman domination, preprint (2019). \href{https://arxiv.org/abs/1903.09789}{arXiv:1903.09789}.
+\bibitem{ref3} Cabrera Martínez, Peterin and Yero, \emph{Roman domination in direct product graphs and rooted product graphs}, AIMS Math. 6 (2021), 11084--11096. \href{https://doi.org/10.3934/math.2021643}{doi:10.3934/math.2021643}.
+\end{thebibliography}
+
+\end{document}

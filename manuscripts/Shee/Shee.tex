@@ -1,0 +1,216 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={A Felicitous Labeling of the Disjoint Union of a Cycle and a Path}}
+\begin{document}
+\paperheading{A Felicitous Labeling of the Disjoint Union of a Cycle and a Path}
+\paperabstract{A graph with \(q\) edges is felicitous if its vertices can be assigned distinct labels from \(\{0,1,\ldots,q\}\) so that the sums of the labels of the two ends of the edges are distinct modulo \(q\). In 1987, Shee conjectured that the disjoint union of a cycle and a path of order at least four is felicitous. We prove this conjecture.}{felicitous labeling, cycle, path, \(\alpha\)-labeling}
+
+\section{Introduction}
+
+Let \(G\) be a graph with \(q\) edges. A \emph{felicitous labeling} of \(G\) is an injection \(f\colon V(G)\to\{0,1,\ldots,q\}\) such that the sums \(f(u)+f(v)\), where \(uv\in E(G)\), are pairwise distinct modulo \(q\). A graph is \emph{felicitous} if it admits a felicitous labeling.
+
+Let \(C_n\) and \(P_m\) denote the cycle of order \(n\) and the path of order \(m\), respectively. In 1987, Shee~\cite{S} conjectured that \(C_n\cup P_m\) is felicitous for \(n\ge 3\) and \(m\ge 4\), where the union is disjoint (see also~\cite[p.~136]{G}). Lee, Schmeichel and Shee~\cite{LSS} proved that \(C_n\cup P_m\) is felicitous when \(n\) is odd and \(m\in\{2,3\}\). For even \(n\), Figueroa-Centeno, Ichishima, Muntaner-Batle and Oshima~\cite{FIMO} proved the conjecture when \(m\ge \frac n2+2\) or \(n\le 10\).
+
+In this paper, we prove the following theorem, which settles the conjecture of Shee in the form stated in~\cite[Section~3]{FIMO}.
+
+\begin{theorem}\label{thm:main}
+For any two integers \(n\ge 3\) and \(m\ge 2\), the graph \(C_n\cup P_m\) is felicitous.
+\end{theorem}
+
+Let \(q=n+m-1\). Since \(C_n\cup P_m\) has \(q+1\) vertices, we have to use every integer in \(\{0,1,\ldots,q\}\) exactly once. Our idea is to delete a few edges so that each component of the resulting graph is a path. We label these paths in such a way that the sums on each path form an interval of consecutive integers and there is exactly one integer between any two successive intervals. It then suffices to choose the labels of the ends of the paths so that the deleted edges receive the missing sums modulo \(q\).
+
+\section{Labelings of paths}
+
+For two integers \(a\) and \(b\), let \([a,b]\) denote the set of integers \(i\) with \(a\le i\le b\). In particular, \([a,b]=\varnothing\) if \(a>b\). We identify each vertex with its label and call the sum of the labels of the ends of an edge its \emph{sum}.
+
+\begin{lemma}\label{lem:path}
+Let \(X=[a,a+u-1]\) and \(Y=[b,b+v-1]\) be disjoint intervals, where \(u,v\ge 0\), \(u+v\ge 1\) and \(|u-v|\le 1\). There is a path on \(X\cup Y\) alternating between \(X\) and \(Y\) with edge sums \([a+b,a+b+u+v-2]\). Moreover, we may prescribe its ends as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If \(u=v\), we may take \(a+i\) and \(b+v-1-i\) for any \(i\in[0,u-1]\).
+\item If \(u=v+1\), we may take \(a+i\) and \(a+u-1-i\) for any \(i\in[0,u-1]\) with \(2i\ne u-1\). The analogous assertion holds if \(v=u+1\).
+\end{enumerate}
+If \(u+v=1\), we regard the only vertex as both ends of the path.
+\end{lemma}
+
+\begin{proof}
+We may assume that \(u,v\ge 1\). By the result of Abrham~\cite{A} on \(\alpha\)-labelings of paths (see also~\cite[Lemma~2.4]{BDT}), there is a path alternating between \([0,u-1]\) and \([u,u+v-1]\) whose edge differences are \(1,2,\ldots,u+v-1\). If \(u=v\), its ends may be prescribed as \(i\) and \(u+i\). If \(u\ne v\), its ends may be prescribed as any two distinct vertices symmetric about the midpoint of the larger interval.
+
+Replace \(j\in[0,u-1]\) by \(a+j\) and \(u+k\in[u,u+v-1]\) by \(b+v-1-k\). An edge of difference \(u+k-j\) now has sum \(a+b+u+v-1-(u+k-j)\). Hence the sums are as desired. The assertion on the ends follows from the choice of the two replacements.
+\end{proof}
+
+We next describe how to apply Lemma~\ref{lem:path}. Let \((u_1,v_1),\ldots,(u_t,v_t)\) be pairs satisfying the conditions of the lemma, where \(\sum_{i=1}^t(u_i+v_i)=q+1\). Put \(T=\sum_{i=1}^t u_i\) and \(S_j=\sum_{i=1}^j(u_i+v_i)\) for \(0\le j\le t\). In particular, \(S_0=0\). We divide \([0,T-1]\) into consecutive intervals \(X_1,\ldots,X_t\) of orders \(u_1,\ldots,u_t\) and \([T,q]\) into consecutive intervals \(Y_1,\ldots,Y_t\) of orders \(v_1,\ldots,v_t\), in this order. We call the path given by Lemma~\ref{lem:path} on \(X_j\cup Y_j\) the \(j\)-th path. The positions in each interval are numbered starting from \(0\).
+
+The initial points of \(X_j\) and \(Y_j\) are \(\sum_{i<j}u_i\) and \(T+\sum_{i<j}v_i\), respectively. Thus the sums on the \(j\)-th path form the interval \([T+S_{j-1},T+S_j-2]\). As \(S_t=q+1\), the only integers in \([T,T+q-1]\) which do not occur are
+\begin{equation}\label{eq:gaps}
+ g_j=T+S_j-1,\qquad 1\le j<t.
+\end{equation}
+Consequently, if we can obtain \(C_n\cup P_m\) by adding \(t-1\) edges with sums congruent to \(g_1,\ldots,g_{t-1}\) in some order modulo \(q\), then the resulting labeling is felicitous.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Throughout the proof, all congruences are taken modulo \(q=n+m-1\). When we specify a list of pairs, the corresponding paths and the intervals \(X_j,Y_j\) are as in Section~2. We use Lemma~\ref{lem:path} to prescribe their ends.
+
+\subsection{The case where \(n\) is even}
+
+By Corollaries~3.3 and~3.4 of~\cite{FIMO}, we may assume that \(n\ge 12\) and \(2\le m\le\frac n2+1\), except when \((n,m)=(4,3)\). In this exceptional case, we label the cycle and the path by \((0,4,5,1)\) and \((6,2,3)\), respectively, in the order in which their vertices occur.
+
+\medskip\noindent
+\textbf{Case 1.} \(n=4s\).
+
+Write \(m=2h+r\), where \(r\in\{0,1\}\). Consider the four pairs
+\[
+ (s,s),\quad (s,s),\quad (h,h+r-1),\quad (1,0).
+\]
+Here \(T=2s+h+1\). We join the first two paths to form \(C_n\) and the last two paths to form \(P_m\).
+
+Since \(1\le h\le s\), we have \(-1\le h+r-2\le s-1\). Choose \(i,j\in[0,s-1]\) such that \(j-i=h+r-2\). Choose the end in \(X_1\) at position \(i\) and the end in \(Y_2\) at position \(j\). Then the other ends are at positions \(s-1-i\) in \(Y_1\) and \(s-1-j\) in \(X_2\), respectively. Join the ends in \(X_1\) and \(X_2\), and join the ends in \(Y_1\) and \(Y_2\). The two new edges have sums
+\begin{align*}
+ 2s-1+i-j&=2s+1-h-r\equiv T+4s-1=g_2,\\
+ 2T+2s-1-i+j&\equiv T-1\equiv T+4s+m-2=g_3.
+\end{align*}
+Finally, take \(2s\), the first vertex of \(X_3\), as an end of the third path. Join it to the only vertex \(2s+h\) of the fourth path. The sum is \(4s+h=T+2s-1=g_1\).
+
+\medskip\noindent
+\textbf{Case 2.} \(n=4s+2\).
+
+Suppose first that \(m=2\). Consider the three pairs \((s+1,s),(1,1),(s,s+1)\). The second path is \(P_2\). Since \(s\ge 3\), we may choose the ends of the first path at positions \(1,s-1\) in \(X_1\) and those of the third path at positions \(s,0\) in \(Y_3\). Join them in the indicated order to form \(C_n\). As \(Y_3\) starts at \(T+s+1\), the two sums are \(T+2s+2=g_2\) and \(T+2s=g_1\).
+
+We may now write \(m=2a+e\), where \(1\le a\le s\) and \(e\in\{1,2\}\). Consider the four pairs
+\[
+ (s+1,s),\quad (s+1,s),\quad (a,a),\quad (e-1,1).
+\]
+Here \(T=2s+a+e+1\). Choose \(i,j\in[0,s]\) with \(i-j=a\) and \(2i,2j\ne s\). Indeed, we may take \((i,j)=(a,0)\) unless \(2a=s\), in which case \(s\) is even and at least \(4\), and we take \((i,j)=(a+1,1)\).
+
+Choose the ends of the first path at positions \(s-i,i\) in \(X_1\) and those of the second path at positions \(j,s-j\) in \(X_2\). Join them in the indicated order to form \(C_n\). The sums are
+\[
+ 2s+1-a\equiv T+4s+1=g_2,\qquad
+ 2s+1+a\equiv T+4s+1+2a=g_3.
+\]
+To form \(P_m\), take the first vertices of \(Y_3\) and \(Y_4\) as ends of the last two paths and join them. The sum is \(2T+4s+a\equiv T+2s=g_1\). This completes the proof for even \(n\).
+
+\subsection{The case where \(n\) is odd}
+
+Let \(n=2k+1\). If \(m\in\{2,3\}\), take the two pairs \((k+1,k),(m-1,1)\). Choose \(0\) and \(k\) as the ends of the first path and join them. Since \(T=k+m\) and \(q=2k+m\), the sum is \(k\equiv T+2k=g_1\), as desired. For \((n,m)=(3,10)\), we may label the cycle by \((0,8,1)\) and the path by \((2,9,3,7,12,6,11,5,10,4)\).
+
+Suppose that \(m\ge 4\) and \((n,m)\ne(3,10)\). We shall obtain \(P_m\) by joining two paths \(B\) and \(D\). Write \(m=4h+r\), where \(0\le r\le 3\). We choose the pairs \((x,y)\) and \((z,w)\) for \(B\) and \(D\), respectively, as follows.
+\[
+\begin{array}{c|cccc}
+ r & 0 & 1 & 2 & 3\\ \hline
+ (x,y) & (h-1,h) & (h,h) & (h,h+1) & (h,h+1)\\
+ (z,w) & (h,h+1) & (h,h+1) & (h,h+1) & (h+1,h+1)
+\end{array}
+\]
+Let \(\ell=x+y\) and \(\delta=y-z\). Thus \(\delta=1\) if \(r=2\) and \(\delta=0\) otherwise. We take \(d=0\) if \(k>z\) and \(d=k\) if \(k\le z\). Consider the following paths in the indicated order, omitting \(C\) if \(d=k\).
+\[
+\begin{array}{c|cccc}
+ \text{Path} & A & B & C & D\\ \hline
+ \text{Pair} & (d+\delta,d+1-\delta) & (x,y) & (k-d,k-d) & (z,w)
+\end{array}
+\]
+We use the names of the paths as subscripts for their corresponding intervals. Since \(z=y-\delta\), we have \(T=k+\ell\). By~\eqref{eq:gaps}, the missing sums are
+\[
+ T+2d,\qquad T+2d+\ell,\qquad T+2k+\ell,
+\]
+where the last two coincide and are counted only once if \(d=k\).
+
+We first form \(C_n\). Suppose that \(d=0\). Then \(A\) consists of a single vertex. If \(\delta=0\), this vertex is \(T\). As \(y=z<k\), we may choose the ends of \(C\) at positions \(y\) in \(X_C\) and \(k-1-y\) in \(Y_C\). These ends are \(x+y=\ell\) and \(T+1+y+k-1-y=T+k\). Joining both to \(T\) gives the sums \(T+\ell\) and \(2T+k=T+2k+\ell\).
+
+If \(\delta=1\), the only vertex of \(A\) is \(0\). Since \(x=z<k\), we may choose the ends of \(C\) at positions \(k-1-x\) in \(X_C\) and \(x\) in \(Y_C\). They are \(1+x+k-1-x=k\) and \(T+y+x=T+\ell\). Join both to \(0\). Here \(m=2\ell\), and hence \(k\equiv T+2k+\ell\).
+
+Suppose next that \(d=k\). The path \(A\) has order \(2k+1\). If \(\delta=0\), take its ends to be \(T\) and \(T+k\). If \(\delta=1\), take its ends to be \(0\) and \(k\). Joining the ends gives the sum \(2T+k\) in the former case and \(k\) in the latter. As above, both give the required residue \(T+2k+\ell\) in the respective cases.
+
+It remains to join \(B\) and \(D\) by an edge of sum congruent to \(T+2d\). We choose the two ends to be joined at positions \(b\) in \(Y_B\) and \(c\) in \(Y_D\). Their labels are \(T+d+1-\delta+b\) and \(T+k+1-\delta+y+c\), respectively. Since \(q=2k+\ell+z+w\), the sum of these two labels is \(T+2d+q\) if
+\begin{equation}\label{eq:ends}
+ b+c=d+w-2+\delta.
+\end{equation}
+We verify that the positions can be chosen as required by Lemma~\ref{lem:path}.
+
+If \(d=0\), take \((b,c)=(y-1,0)\) when \(r\ne 3\) and \((b,c)=(0,h-1)\) when \(r=3\). In the former case \(y=h+\delta\), and in the latter case \(D\) has two intervals of equal order. Thus~\eqref{eq:ends} holds and the two positions are admissible.
+
+Let \(d=k\). Take \(b=y-1\) and take \(c=k\) if \(r\ne 3\) and \(c=k-1\) if \(r=3\). Again~\eqref{eq:ends} holds. We have \(0\le c\le h\) since \(k\le z\). The only possible obstruction is that \(r\ne 3\) and \(2k=h\), in which case \(c\) is the middle position of \(Y_D\).
+
+In this case replace \((b,c)\) by \((y-2,k+1)\). As \(h=2k\ge 2\), both positions are in the required intervals and \(k+1\) is no longer the middle position of \(Y_D\). If \(r=0\), then \(y=2k\) is even. If \(r=1\), then \(x=y\). In either case \(y-2\) is admissible. If \(r=2\), then \(y=2k+1\), so \(y-2\) is the middle position only when \(k=1\). This would give \((n,m)=(3,10)\), which was dealt with at the beginning of the proof. The replacement preserves~\eqref{eq:ends}, completing the proof of Theorem~\ref{thm:main}. \hfill\(\square\)
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{A} J. Abrham, Existence theorems for certain types of graceful valuations of snakes, \emph{Congr. Numer.} \textbf{93} (1993), 17--22.
+\bibitem{BDT} A. C. Burgess, P. Danziger and T. Traetta, On the Oberwolfach problem for single-flip \(2\)-factors via graceful labelings, \href{https://arxiv.org/abs/2010.07231}{arXiv:2010.07231}.
+\bibitem{FIMO} R. M. Figueroa-Centeno, R. Ichishima, F. A. Muntaner-Batle and A. Oshima, A magical approach to some labeling conjectures, \emph{Discuss. Math. Graph Theory} \textbf{31} (2011), 79--113.
+\bibitem{G} J. A. Gallian, A dynamic survey of graph labeling, 29th ed., \emph{Electron. J. Combin.} (2026), Article DS6.
+\bibitem{LSS} S. M. Lee, E. Schmeichel and S. C. Shee, On felicitous graphs, \emph{Discrete Math.} \textbf{93} (1991), 201--209.
+\bibitem{S} S. C. Shee, On harmonious and related graphs, \emph{Ars Combin.} \textbf{23A} (1987), 237--247.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,231 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Disjoint Clubs in Bipartite Graphs}}
+\begin{document}
+\paperheading{Disjoint Clubs in Bipartite Graphs}
+\paperabstract{An \(s\)-club is a vertex set inducing a connected graph of diameter at most \(s\). In 2024, Monti and Sinaimeri asked about the complexity of maximizing the number of vertices covered by disjoint \(s\)-clubs of order at least \(t\) in a bipartite graph. In 2026, they asked about partitioning a bipartite graph into at most \(k\) \(s\)-clubs for \(s\in\{4,6\}\) and every fixed \(k\ge2\). We prove that the partition problem is NP-complete for every fixed \(k\ge2\) and every fixed even \(s\ge4\). Maximizing coverage by disjoint clubs is APX-hard at diameter two with minimum order four, and at diameter three with every fixed minimum order at least five. At diameter three and minimum order four even deciding complete coverage is NP-complete. At minimum order three and diameter three we give an exact formula and a polynomial-time algorithm using matchings.}{bipartite graph, club partition, diameter, APX-hardness, matching}
+
+\section{Partition and packing}
+An \(s\)-club is a vertex set inducing a connected graph of diameter at most \(s\). We consider two questions of Monti and Sinaimeri~\cite[Section~5]{ref1}. In the partition problem, \(k\) bounds the number of clubs, with no minimum order. In the packing problem \(C_{t,s}\) denotes the maximum total order of disjoint \(s\)-clubs of order at least \(t\), with no bound on their number. These conventions give distinct problems even when we ask for full coverage. Polynomial verification in either case uses breadth-first search in each induced subgraph.
+
+\begin{lemma}\label{shore}
+In an \(s\)-club of a bipartite graph, distinct vertices on the same shore have induced distance at most \(2\lfloor s/2\rfloor\). In particular for \(s=2,3\) they must have a common neighbor in the club. Suppose pendant paths of lengths \(a,b\) at distinct bases belong to a club. The distance between the bases in that club is at most \(s-a-b\).
+\end{lemma}
+\begin{proof}
+Paths between vertices on the same shore have even length. Every path between pendant tips in the club uses both tails.
+\end{proof}
+
+Section~5 of the 2024 preprint~\cite{pre} listed partition into two clubs for \(s\ge3\) and the packing cases \((t,s)=(4,2)\) and \((t,3)\) with \(3\le t\le7\). The journal version~\cite[Section~5]{ref1} retains these packing cases and identifies the outstanding partition cases as \(s=4,6\) for every fixed \(k\ge2\). We settle this entire journal list. The last section gives its only polynomial case, separating minimum orders three and four at diameter three. The constructions use Lemma~\ref{shore} to turn diameter constraints into shared-neighbor requirements or constraints on leaves.
+
+\section{Partitions for even diameter bounds}
+\begin{theorem}
+For fixed \(k\ge2\) and fixed even \(s\ge4\), partition into at most \(k\) such clubs is NP-complete on connected bipartite graphs. The cases of interest are four and six, since larger even bounds are covered in the cited paper.
+\end{theorem}
+
+\subsection{The two parts of a satisfying assignment}
+We adapt the reduction from monotone 3-SAT in Lemma 1 of Monti and Sinaimeri~\cite{ref1}. Every clause consists of three positive or three negative literals. Duplicate a clause if necessary to have at least two of each sign. Formulas with only one sign are trivial. Make a left vertex per variable and two right endpoints per clause, both joined to its variables. For each pair of distinct clauses of one sign and every choice of one endpoint from each, add a left pair vertex joined to those two endpoints. For each sign \(z\) add right vertices \(u_z,v_z\) joined to all pair vertices of that sign. Join \(u_z\) also to every variable. This graph is connected.
+
+The anchors \(v_+,v_-\) have distance at least four, since they lie on the right and share no neighbor. The same distance bound holds for a clause endpoint and the anchor of opposite sign. Finally two endpoints of the same clause have precisely its variables as common neighbors.
+
+A satisfying assignment gives two parts by sign, placing each endpoint, pair vertex and \(u_z,v_z\) in the part of its sign. Place the true variables in the positive part and all others in the negative part. In either part any two left vertices share \(u_z\). Right vertices have pairwise distance at most two. Distinct clauses use a pair vertex, the same clause uses a satisfying variable, and each endpoint shares a pair vertex with both \(u_z,v_z\). Opposite sides have distance at most three via \(u_z\).
+
+\subsection{Unequal tail lengths}
+Write \(s=2a+2\) with \(a\ge1\). Attach a private path of length \(a\) at each right vertex and one of length \(a-1\) at each left vertex, allowing a zero-length path. At each anchor attach a second private path of length \(a\). A satisfying partition extends by keeping each path with its base. Right-right distances become at most \(2+2a\), left-left distances at most \(2+2(a-1)\), and cross distances at most \(3+2a-1\).
+
+Conversely any two tips at opposite anchors have distance at least \(2a+4\). Thus in a partition into at most two clubs the two tips at each anchor must stay together, separated by sign. Connectivity forces their entire paths and common base into that part. Every other tip has an anchor tip in its part, so its entire private path up to its base must stay there as well.
+
+The tip at a clause endpoint has distance at least \(2a+4>s\) from an opposite anchor tip, so it cannot share its part. Both endpoints of a clause consequently belong to its sign part. By Lemma~\ref{shore}, the bound on the tips leaves at most two steps between the endpoints in the base graph inside that part. This requires a common variable in that part. Reading the variable assignment now satisfies every clause.
+
+\subsection{More than two parts}
+For \(k>2\) attach to any vertex of the constructed graph one pendant path with \((s+1)(k-2)\) new vertices. A two-part solution extends by consecutive groups of \(s+1\) vertices. Conversely the new vertices at positions \(j(s+1)\), \(1\le j\le k-2\), are mutually farther than \(s\) and farther than \(s\) from the entire old graph. They use \(k-2\) parts disjoint from it. Restrict the remaining parts to the old graph. No shortest path there uses the pendant extension. The two-part conclusion follows. The graph remains bipartite and polynomial in size, and breadth-first search verifies each induced diameter.
+
+\section{Two packing reductions from independent sets}
+\begin{theorem}
+Computing \(C_{4,2}\) is APX-hard on subcubic bipartite graphs without four-cycles. The corresponding decision problem is NP-complete.
+\end{theorem}
+
+For both packing reductions we use APX-completeness of independent set on cubic graphs from {Alimonti and Kann}~\cite{ref2}. Write \(\alpha\) for the independence number.
+
+\subsection{Packing stars in an incidence graph}
+Subdivide each edge of a simple cubic graph \(F\) once, and denote the resulting graph by \(H\). Its two partite sets consist of the vertices and edges of \(F\), respectively. The graph \(H\) is subcubic and contains no four-cycle, since no pair of vertices of \(F\) is joined by two different edges.
+
+By parity a connected bipartite graph of diameter at most two is complete bipartite, since any two nonadjacent vertices from opposite parts have distance at least three. A complete bipartite graph with at least two vertices in each part contains a four-cycle. Thus any \(2\)-club of order at least four in \(H\) induces a star. Since only the original vertices have degree three, such a star is exactly \(H[N_H[v]]\) for some original vertex \(v\).
+
+Two of these stars intersect if and only if their centers are adjacent in \(F\). Consequently the map taking a packing to its centers is a bijection with the independent sets of \(F\), and \(C_{4,2}(H)=4\alpha(F)\). A packing covering \(p\) vertices gives an independent set of size \(p/4\), so the additive error is divided by four and the approximation ratio is preserved. This proves APX-hardness. For an integer \(k\), the condition \(\alpha(F)\ge k\) is equivalent to \(C_{4,2}(H)\ge4k\). A proposed packing is checked in polynomial time by testing disjointness and the diameters of the induced subgraphs. This proves NP-completeness.
+
+\begin{theorem}
+For each fixed \(t\ge5\), computing \(C_{t,3}\) is APX-hard for bipartite graphs with maximum degree \(t-2\) and girth at least eight. The threshold problem is NP-complete.
+\end{theorem}
+
+\subsection{A triangle-free cubic source}
+Let \(F\) be a simple cubic graph. Replace each edge of \(F\) by a path of three edges, giving \(D\). For \(m=|E(F)|\) we have \(\alpha(D)=\alpha(F)+m\). An original independent set extends by one interior vertex per path. Conversely if the chosen original vertices \(X\) span \(q\) original edges, at most \(m-q\) interior vertices can be chosen. Deleting at most one vertex per conflicting edge recovers an independent set of size at least the new solution size minus \(m\).
+
+Subdivide one edge of \(K_{3,3}\) once, with new vertex \(r\), obtaining \(Q\). Both \(Q\) and \(Q-r\) have independence number three. Without \(r\) one can take a whole side, while mixing sides permits just the missing pair. With \(r\), only \(K_{2,2}\) remains available. Join each of the \(2m\) degree-two vertices of \(D\) by an edge to \(r\) of a private copy of \(Q\). The resulting triangle-free cubic graph \(J\) has
+
+\[ \alpha(J)=\alpha(F)+7m\le43\alpha(F), \]
+using \(\alpha(F)\ge |V(F)|/4\). Recovery loses at most \(7m\) vertices and therefore does not increase the additive optimality gap. This is an L-reduction.
+
+\subsection{Diameter three}
+Attach \(t-5\) leaves per vertex of \(J\) to form \(K\), and subdivide every edge once to form \(B\). Old cubic vertices now have degree \(t-2\). The incidence graph is bipartite with girth at least eight.
+
+By Lemma~\ref{shore}, in a qualifying set any two vertices from \(K\) must be at distance two internally, so their edge in \(K\) must exist and the corresponding subdivision vertex must be present. Triangle-freeness permits at most two such vertices. With at most one, a connected set contains at most \(t-1\) vertices. Thus there are exactly two, say \(u,v\). Every edge vertex present sees at least one of them. There cannot be one seeing only \(u\) and another seeing only \(v\), since two edge vertices must also have a common neighbor inside the set. Consequently all edge vertices see a common center, say \(u\).
+
+The size is at most \(2+d_K(u)\le t\), forcing equality. Each set consists exactly of an old cubic center, all its incident edge vertices and one neighbor of the center in \(K\), called its tail. Conversely this set has diameter three.
+
+\subsection{Extending a set of centers}
+The centers of disjoint clubs form an independent set in \(J\), since adjacent centers require the same subdivision vertex. Conversely, let \(I\) be an independent set in \(J\). For each \(X\subseteq I\), exactly \(3|X|\) edges join \(X\) to \(N_J(X)\), and each vertex of \(N_J(X)\) receives at most three. Hence \(|N_J(X)|\ge |X|\). By Hall's theorem the vertices of \(I\) have distinct representatives in \(V(J)\setminus I\) adjacent to their respective centers. Use these representatives as tails. This choice works even when no leaves were added. Independent centers have disjoint sets of incident edges, so the resulting clubs are pairwise disjoint.
+
+It follows that \(C_{t,3}(B)=t\alpha(J)\). Taking the centers divides the additive error by \(t\), giving an L-reduction with constants \(t\) and \(1/t\). Together with \(\alpha(J)=\alpha(F)+7m\), the identity also gives the decision reduction. Verifying a packing by breadth-first search in each induced subgraph takes polynomial time, proving the theorem.
+
+\section{Full coverage at order four and diameter three}
+The last reduction needs the degree of every old center to be at least three. The following argument uses leaves at the two ends of edges to impose a choice at each variable.
+
+\begin{theorem}
+For bipartite graphs \(G\), deciding \(C_{4,3}(G)=|V(G)|\) is NP-complete.
+\end{theorem}
+\begin{proof}
+Start with a 3-SAT instance and create one copy of each variable for each occurrence. For a variable with \(r\ge2\) copies, add the clauses \(\neg x_i\lor x_{i+1}\) cyclically for \(1\le i\le r\). This forces equality of the copies. Every positive or negative literal of a new variable occurs at most twice, and all clauses have size at most three.
+
+For each new variable make a vertex \(v\) with one leaf. Give \(v\) two neighbors \(a_+,a_-\), each with its own leaf. For each sign, attach two further vertices to \(a_\pm\), one for each occurrence of that literal, padding unused positions with leaves. For each clause make a vertex \(c\) with two leaves and join it to the occurrence vertices of its literals. There are no other edges. The \(a_\pm\) and \(c\) vertices are on one shore, the \(v\) and occurrence vertices on the other, and all leaves go opposite their neighbors.
+
+Given a satisfying assignment, put \(v\) and the vertex \(a\) representing its true literal in one club with their two leaves and any padding leaves of \(a\). The other literal vertex forms a star with its leaf and its two occurrence or padding vertices. Each clause forms a star with its two leaves and all its true occurrence vertices. These clubs have diameter at most three and order at least four, and together partition the graph.
+
+Conversely, in a full packing every leaf must stay with its neighbor. The club of \(v\) must contain at least one literal vertex, as otherwise it could contain only \(v\) and its leaf. It cannot contain both literal vertices, whose leaves have distance at least four by Lemma~\ref{shore}. Assign the sign of its chosen literal to be true.
+
+Consider the other literal vertex \(a\). No clause vertex can be in its club. Indeed their two base vertices lie on the same shore and each has a leaf, forcing distance at least four between the two leaves. Since the club also excludes \(v\), it can contain only \(a\), its leaf and its two occurrence or padding vertices. All four must therefore be present. Thus no false occurrence vertex can serve a clause. Each clause vertex needs at least one occurrence vertex in its club to reach order four, so every clause is satisfied. This proves the converse and the reduction is polynomial.
+\end{proof}
+
+\section{Maximum coverage at order three and diameter three}
+
+A star with at least two leaves is now admissible. We also use a tree consisting of a center edge and one or more extra vertices, each attached to one of its ends. The diameter is at most three, and extra induced edges can only decrease distances. In both constructions the centers may subsequently accept any number of vertices adjacent to them.
+
+\begin{theorem}\label{formula}
+Let \(G\) be a connected bipartite graph of order \(n\ge3\). Let \(H\) be obtained by removing the leaves of \(G\) in one step. Write \(U\subseteq V(H)\) for the vertices with exactly one leaf neighbor in \(G\). If \(\mu\) is the maximum number of vertices of \(U\) incident to a matching of \(H\), then
+\[
+ C_{3,3}(G)=n-|U|+\mu .
+\]
+An optimal packing can be constructed in polynomial time.
+\end{theorem}
+
+For general inputs the optima add over connected components, with contribution zero for components of order at most two. To prove the upper bound, consider any packing. For each \(u\in U\) whose leaf is covered, \(u\) must be in the club with its leaf. By Lemma~\ref{shore}, two such vertices in one club are adjacent. There cannot be three since \(G\) is bipartite. If there are two, match them. If there is just one, match it to a neighbor in its club other than its leaf. Such a neighbor exists by connectivity and the minimum order, and belongs to \(H\) by definition of \(U\). The clubs are disjoint, so these choices form a matching of \(H\). At least \(|U|-\mu\) leaves remain uncovered.
+
+\subsection{Extending a collection of centers}
+
+The next lemma supplies the converse. Its set \(X\) will consist of centers of clubs already built, each capable of accepting additional neighbors. We write \(V(M)\) for the endpoints of a matching \(M\).
+
+\begin{lemma}\label{extension}
+Let a bipartite graph have disjoint vertex sets \(X,R\) whose union is its vertex set. Assume every vertex in \(R\) has at least two neighbors in \(X\cup R\). In polynomial time one can find a matching \(M\) in \(R\) and assign each vertex of \(R\setminus V(M)\) to an adjacent vertex of \(X\cup V(M)\) so that every edge of \(M\) receives at least one assignment to one of its ends.
+\end{lemma}
+\begin{proof}
+Call \(M\) feasible if every vertex of \(F=R\setminus V(M)\) has a neighbor in \(X\cup V(M)\). Start with a maximal matching in \(R\), which is feasible. Delete individual edges as long as feasibility persists.
+
+Build an auxiliary bipartite graph with shores \(M,F\), joining \(e\in M\) to \(w\in F\) if some end of \(e\) sees \(w\). If there is a matching saturating \(M\) in this graph, use the chosen distinct vertices as assignments to the respective edges and assign all other vertices of \(F\) arbitrarily. Otherwise take an inclusion-minimal family \(D\subseteq M\) failing Hall's condition. Its neighborhood \(Y\subseteq F\) has size \(|D|-1\), and every proper subfamily satisfies Hall's condition. Such \(D\) can be found by discarding an edge from the current family whenever the remaining family still cannot be saturated, using a polynomial matching test. Put
+\[
+ Z=X\cup V(M\setminus D).
+\]
+We claim that some edge \(e_0\in D\) has \emph{both} ends adjacent to \(Y\cup Z\).
+
+If \(|D|=1\), both ends have another neighbor by the degree assumption, necessarily in \(Z\). Otherwise every edge in \(D\) has a neighbor in \(Y\), and every member of \(Y\) sees at least two edges of \(D\). Indeed deleting any one edge leaves \(|D|-1\) edges whose neighborhood must still be all of \(Y\). Thus deleting a single edge \(e\in D\) cannot deprive any old vertex of \(F\) of its last neighbor among the centers. By the deletion step, at least one end of \(e\) has no neighbor in \(X\cup V(M\setminus\{e\})\). This end must have a neighbor in \(Y\), since its degree is at least two.
+
+Suppose the claim fails. For each \(e\in D\), precisely one end \(a_e\) sees \(Y\cup Z\). By the preceding paragraph it sees \(Y\) and has no neighbors among the other centers. All the \(a_e\) are on the same shore of the original graph. Otherwise grouping the edges of \(D\) according to the shore of \(a_e\) gives two proper subfamilies with disjoint neighborhoods in \(Y\), each satisfying Hall's condition. Their sizes would sum to at most \(|Y|\), a contradiction. The opposite ends \(b_e\) consequently all lie on one shore as well. Each \(b_e\) sees no vertex of \(Y\cup Z\), no other vertex of \(F\) by definition of \(Y\), and no \(a_f\) for \(f\ne e\) by the property of \(a_f\). It therefore has degree one, a contradiction.
+
+Choose \(e_0\) as claimed. Match the edges of \(D\setminus\{e_0\}\) bijectively to \(Y\) in the auxiliary graph. Replace each of these edges by an edge joining one of its ends to the assigned vertex of \(Y\), and drop \(e_0\). The result is a matching of size \(|M|-1\). The released ends of the replaced edges are adjacent to their retained mates. The ends of \(e_0\) see \(Y\cup Z\), now entirely made up of centers. The old vertices of \(F\setminus Y\) still see \(Z\). This proves feasibility.
+
+Repeat the deletion and auxiliary matching steps. Each unsuccessful round reduces the size of \(M\), proving polynomial termination and the lemma.
+\end{proof}
+
+\subsection{Constructing an optimal packing}
+
+Each vertex of \(U\) has a neighbor in \(H\), since it has degree at least two in \(G\) and only one leaf neighbor. Choose a matching \(M_0\) in \(H\) attaining \(\mu\) by giving each edge weight equal to its number of ends in \(U\) and using maximum-weight bipartite matching. Discard edges of weight zero. Every unmatched vertex of \(U\) has all its neighbors in \(H\) matched, since otherwise adding an edge would increase the weight.
+
+For each edge of \(M_0\) use its ends as centers, adding all their leaf neighbors in \(G\). There is at least one such leaf by positive weight. At every unmatched vertex with two or more leaf neighbors make a star with all its leaves. Call the set of these star centers and all endpoints of \(M_0\) the set \(X\). Each unmatched member of \(U\) is adjacent to a center and can be added to its club. Leave only that member's leaf uncovered at this step.
+
+The vertices of \(H\) still unassigned form a set \(R\). They have no leaf neighbors in \(G\), and each has degree at least two there. None is adjacent to an unmatched member of \(U\), all of whose neighbors in \(H\) are matched. Thus each has degree at least two in \(G[X\cup R]\). Apply Lemma~\ref{extension}. Make a new club from each center edge of \(M\) and all vertices assigned to it. Add vertices assigned to \(X\) to the corresponding existing clubs. Each new club has at least three vertices, and the diameter bounds persist. Exactly \(|U|-\mu\) leaves were omitted. This proves Theorem~\ref{formula}.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Monti and B. Sinaimeri, Disjoint covering of bipartite graphs with s-clubs, J. Graph Algorithms Appl. 30 (2026), 445–463. \href{https://doi.org/10.7155/jgaa.v30i1.3086}{doi:10.7155/jgaa.v30i1.3086}.
+\bibitem{pre} A. Monti and B. Sinaimeri, Disjoint covering of bipartite graphs with \(s\)-clubs, first preprint version (2024), Section~5. \href{https://arxiv.org/html/2409.14783v1\#S5}{arXiv:2409.14783v1}.
+\bibitem{ref2} P. Alimonti and V. Kann, Some APX-completeness results for cubic graphs, Theoret. Comput. Sci. 237 (2000), 123–134. \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,372 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdftitle={Forbidden Subgraphs and the Bandwidth of a Graph},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\ex}{\operatorname{ex}}
+\begin{document}
+\paperheading{Forbidden Subgraphs and the Bandwidth of a Graph}
+\paperabstract{For every $k\ge 1$ and $q\ge 2$, we determine the least constant $b_{k,q}$ such that a $K_{q+1}$-free graph of order $n$ and bandwidth at most $k$ has at most $b_{k,q}n$ edges. The same constant is best possible for $q$-partite graphs. In particular, we obtain the constant $2-\sqrt2$ in a problem posed by Chung and Trotter in 1984. We also prove a conjecture on triangle-free subgraphs of powers of cycles posed by Locke in 1998. More generally, if $F$ is a fixed graph of chromatic number $q+1$, then the maximum number of edges in an $F$-free graph of order $n$ and bandwidth at most $k$ is $(q-\sqrt{(q-1)^2+1}+o(1))kn$ when $k\to\infty$ and $k=o(n)$.}{bandwidth, Tur\'an number, power of a cycle, locally triangle-free digraph}
+
+\section{Introduction}
+
+For two graphs $H$ and $F$, let $\ex(H,F)$ denote the maximum number of edges in a subgraph of $H$ containing no copy of $F$. The $k$th power $H^k$ of $H$ is the graph on $V(H)$ in which two distinct vertices are adjacent if and only if their distance in $H$ is at most $k$. Let $P_n$ and $C_n$ denote the path and the cycle on $n$ vertices, respectively.
+
+A graph $G$ on $n$ vertices has \emph{bandwidth at most $k$} if its vertices can be ordered as $v_1,\ldots,v_n$ such that $|i-j|\le k$ whenever $v_iv_j\in E(G)$. Thus the maximum number of edges in a triangle-free graph on $n$ vertices with bandwidth at most $k$ is precisely $\ex(P_n^k,K_3)$. In 1984, Chung and Trotter~\cite{CT} proved that, for $k\to\infty$ and $k=o(n)$,
+\[
+  2-\sqrt{2}-o(1)\le \frac{\ex(P_n^k,K_3)}{kn}
+  \le \frac{5+\sqrt{3}}{11}+o(1).
+\]
+For the lower bound, they partitioned the vertices into consecutive blocks of size about $k/\sqrt{2}$ and took the edges of $P_n^k$ between consecutive blocks. They suggested that this construction might be asymptotically best possible.
+
+In 1992, Bondy and Locke~\cite{BL} considered the corresponding problem for powers of cycles. For $n>2k$, the graph $C_n^k$ has $kn$ edges. Let
+\[
+ t_k=\sup_{n>2k}\frac{\ex(C_n^k,K_3)}{kn}.
+\]
+When $2d$ divides $n$, partition $V(C_n)$ cyclically into blocks of $d$ consecutive vertices and color the blocks alternately with two colors. Let $b_k$ be the supremum of the proportion of edges of $C_n^k$ joining vertices of different colors over all such $n$ and $d$. Clearly, $t_k\ge b_k$. Bondy and Locke~\cite{BL} proved equality for $k\le 16$. In 1998, Locke~\cite[p.~66]{L} conjectured that $t_k=b_k$ for every $k$.
+
+Chung and Trotter~\cite[p.~189, (i) and (ii)]{CT} also proposed studying the maximum number of edges when the bandwidth is bounded and either the clique number or the chromatic number is bounded. We show that the two problems have the same answer up to an additive term depending only on the bandwidth.
+
+For a graph $H$, denote the maximum number of edges in a $q$-partite subgraph of $H$ by $M_q(H)$. Put $r=q-1$. For nonnegative integers $d$, write
+\[
+ T_r(d)=\sum_{i=0}^{d-1}\left\lfloor\frac{i}{r}\right\rfloor.
+\]
+Thus $T_r(d)$ is the sum of $\binom{\ell}{2}$ over the sizes $\ell$ of the parts of a balanced partition of $d$ elements into $r$ parts. Indeed, on increasing $d$ by one we add an element to a smallest part, of size $\lfloor d/r\rfloor$. Put
+\begin{equation}\label{eq:ck}
+ c_{k,q}=\min_{1\le d\le k}
+ \frac{T_r(d)+r\binom{k+1-d}{2}}{d},\qquad b_{k,q}=k-c_{k,q},
+\end{equation}
+where the minimum is taken over integers.
+
+\begin{theorem}\label{thm:main}
+Let $n,k$ be positive integers and let $q\ge 2$. Then
+\[
+ b_{k,q}n-\binom{k+1}{2}\le M_q(P_n^k)\le\ex(P_n^k,K_{q+1})\le b_{k,q}n.
+\]
+For $n>2k$, we have
+\[
+ M_q(C_n^k)\le\ex(C_n^k,K_{q+1})\le b_{k,q}n.
+\]
+If $q\le k$ and $d$ attains the minimum in~\eqref{eq:ck}, equality holds throughout the second display whenever $qd$ divides $n$. If $q>k$, the same holds whenever $k+1$ divides $n$.
+\end{theorem}
+
+\begin{corollary}\label{cor:CT}
+For every positive integer $k$,
+\[
+ t_k=b_k=1-\frac{c_{k,2}}{k}.
+\]
+If $k\to\infty$ and $k=o(n)$, then $\ex(P_n^k,K_3)=(2-\sqrt2+o(1))kn$.
+\end{corollary}
+\begin{proof}
+For $q=2$, the construction in the proof of Theorem~\ref{thm:main} is precisely the alternating block coloring, including the case $k=1$ with $d=1$. Since $b_k\le t_k$, this gives the first assertion. Also
+\[
+ c_{k,2}=\min_{1\le d\le k}\left(d+\frac{k(k+1)}{2d}-(k+1)\right)
+       =(\sqrt2-1)k+O(1),
+\]
+by the arithmetic-geometric mean inequality and the choice $d=\lceil\sqrt{k(k+1)/2}\rceil$ for the upper bound. The second assertion follows.
+\end{proof}
+
+The $q$-partite problem also arises in the study of sequences. D\k ebski, Lonc and Rz\k a\.zewski~\cite[Problem~2]{DLR} asked about the limiting minimum number of pairs of equal symbols at distance at most $k$, divided by the length of a $q$-ary sequence. For a sequence of length $n>k$, the minimum number of such pairs is $kn-\binom{k+1}{2}-M_q(P_n^k)$. Czajkowski~\cite{C} obtained the value $c_{k,q}$ for the limit, with the periodic construction used below. For the binary case, see also~\cite{T,I}. The upper bound in Theorem~\ref{thm:main} shows that even if we allow all $K_{q+1}$-free graphs in place of $q$-partite graphs, the limiting proportion of edges retained is the same.
+
+For a general forbidden graph we obtain the following result.
+
+\begin{theorem}\label{thm:F}
+Let $F$ be a fixed graph of chromatic number $q+1$, where $q\ge 2$, and put $\gamma_q=q-\sqrt{(q-1)^2+1}$. There is a constant $\eta>0$ depending only on $F$ such that for $n\ge k$,
+\[
+ \gamma_q kn-O_F(n+k^2)\le \ex(P_n^k,F)
+ \le \gamma_q kn+O_F(nk^{1-\eta}).
+\]
+The same bounds hold for $\ex(C_n^k,F)$ when $n>2k$.
+\end{theorem}
+
+Our proof of Theorem~\ref{thm:main} assigns a weight to each edge $v_i v_j$, $i<j$, using its length and the number of vertices strictly between its ends that are not adjacent to $v_j$. A vertex with many earlier neighbors receives a large total weight. To bound the weight sent by a vertex, we use the fact that its later neighbors induce a $K_q$-free graph. This graph need not be $(q-1)$-colorable. We prove that it admits a partition into $q-1$ sets with a weaker property which suffices for the upper bound.
+
+In the last section we determine when the two extremal functions for subgraphs of a transitive tournament considered by Maurer, Rabinovitch and Trotter~\cite{MRT} are equal.
+
+\section{Two lemmas}
+
+\begin{lemma}\label{lem:ordered}
+Let $H$ be a $K_{r+1}$-free graph with a given ordering of its vertices. We can partition $V(H)$ into $r$ sets, some possibly empty, so that every vertex with $a$ earlier vertices in its own set has at least $a$ earlier nonneighbors in $H$.
+\end{lemma}
+
+\begin{proof}
+For a graph $J$ let $\tau_j(J)$ be the minimum number of vertices whose deletion leaves a $K_j$-free graph. In particular, $\tau_1(J)=|V(J)|$. We process the vertices in the given order. Let $J$ be the subgraph induced by the vertices already processed, and let $s_1,\ldots,s_r$ be the current sizes of the sets. We maintain
+\[
+ s_1\ge\cdots\ge s_r,\qquad
+ \tau_j(J)\ge \sum_{\ell=j}^r s_\ell\quad(1\le j\le r).
+\]
+Initially all the sizes are zero. Let $v$ be the next vertex and suppose that $v$ has $e$ nonneighbors in $J$. Deleting them leaves a $K_r$-free graph, so $e\ge\tau_r(J)\ge s_r$. Take the least $i$ such that $s_i\le e$ and put $v$ into the $i$th set. The sizes remain nonincreasing and $v$ has the required number of earlier nonneighbors.
+
+For $j>i$ the lower bound is unchanged, and for $j=1$ it holds with equality. Let $J'$ be the graph induced by $V(J)\cup\{v\}$, and let $2\le j\le i$. A set meeting every $K_j$ in $J'$ either contains $v$ and meets every $K_j$ in $J$, or meets every $K_{j-1}$ in the neighborhood of $v$. In the latter case, adding the $e$ nonneighbors of $v$ gives a set meeting every $K_{j-1}$ in $J$. Thus, using the sizes before the insertion,
+\[
+ \tau_j(J')\ge\min\{\tau_j(J)+1,\tau_{j-1}(J)-e\}
+       \ge 1+\sum_{\ell=j}^r s_\ell,
+\]
+where the last inequality follows from $s_{j-1}>e$. This proves the lemma.
+\end{proof}
+
+We next construct the edge weights. In the following lemma $\ell$ will be the length of an edge, and $a$ the number of nonneighbors of its right end strictly between its ends.
+
+\begin{lemma}\label{lem:weights}
+Suppose $2\le q\le k$, $r=q-1$ and $c=c_{k,q}$. There are positive real numbers $\rho,u$ with $u-r\rho=c$ and nonnegative weights $W(\ell,a)$ for integers $0\le a<\ell\le k$ satisfying the following conditions.
+\begin{enumerate}[label=\rm(\roman*)]
+\item For fixed $\ell$, the weight $W(\ell,a)$ is nonincreasing in $a$.
+\item For $0\le h\le k$ and $0\le a_s\le h$ $(1\le s\le k-h)$,
+\[
+ \sum_{s=1}^{k-h} W(s+a_s,a_s)\ge u-h.
+\]
+\item For $1\le\ell_0<\cdots<\ell_m\le k$,
+\[
+ \sum_{i=0}^m W(\ell_i,i)\le \rho.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $d$ attain the minimum in~\eqref{eq:ck} and put $p=k-d$. We first choose real numbers $\rho$ and $u$ such that
+\begin{equation}\label{eq:choice}
+ p\le\rho\le p+1,\qquad
+ \left\lfloor\frac{d-1}{r}\right\rfloor\le u=c+r\rho\le \left\lfloor\frac d r\right\rfloor.
+\end{equation}
+To see that this is possible, put $T_r(0)=0$ and consider $T_r(x)+r\binom{k+1-x}{2}-cx$ for integers $0\le x\le k+1$. Its value at $x=d$ is zero and its values at $d-1$ and $d+1$ are nonnegative. For $d=k$ the latter assertion follows from $c\le T_r(k)/k\le\lfloor k/r\rfloor$. Taking differences gives
+\[
+ \left\lfloor\frac{d-1}{r}\right\rfloor-r(p+1)\le c
+ \le\left\lfloor\frac d r\right\rfloor-rp,
+\]
+as required.
+
+We have $c>0$, since $k>r$. Moreover, when $p=0$, the average $c=T_r(k)/k$ is strictly less than $\lfloor(k-1)/r\rfloor$. Hence $\rho>0$ and $u>p$ in all cases.
+
+Let $b=\lceil u\rceil$ and put $w_j=u-j$ for $0\le j<b$ and $w_b=0$. We claim that
+\begin{equation}\label{eq:interval}
+ \sum_{j=p}^{b-1}(j+1)(w_j-w_{j+1})=\rho d.
+\end{equation}
+Indeed, for each part of size $\ell$ in a balanced partition of $d$ elements into $r$ parts, we have $\ell-1\le u\le\ell$ by~\eqref{eq:choice}. Thus $\sum_{j=0}^{b-1}w_j=\ell u-\binom{\ell}{2}$. Summing over the parts gives
+\[
+ r\sum_{j=0}^{b-1}w_j=du-T_r(d)=r\left(\rho d+\binom{p+1}{2}\right)
+\]
+by~\eqref{eq:ck}. Since $\sum_{j=0}^{b-1}(j+1)(w_j-w_{j+1})=\sum_{j=0}^{b-1}w_j$ and $w_j-w_{j+1}=1$ for $j<p$, this proves~\eqref{eq:interval}.
+
+Partition $(0,d]$ from left to right into intervals $I_{b-1},\ldots,I_p$, open on the left and closed on the right, with
+\[
+ |I_j|=\frac{(j+1)(w_j-w_{j+1})}{\rho}.
+\]
+This is possible by~\eqref{eq:interval}. On $I_j$ put $f(t)=\rho/(j+1)$, and on $(d,k]$ put $f(t)=1$. The function $f$ is nondecreasing and at most one, since $\rho\le p+1$. For $0\le a\le k$, let $f_a$ be the restriction of $f$ to $(0,k-a]$, with its values on the intervals $I_j$ for $j<a$ replaced by zero. Define
+\[
+ W(\ell,a)=\int_{\ell-a-1}^{\ell-a} f_a(t)\,dt.
+\]
+Each interval $I_j$ contributes $w_j-w_{j+1}$ to the integral of $f$.
+
+To check the effect of the upper limit $k-a$, let $s_j$ be the right endpoint of $I_j$. Then $p+s_p=k$, and for $p\le j<b-1$ we have
+\[
+ (j+s_j)-(j+1+s_{j+1})=|I_j|-1=\frac{j+1}{\rho}-1\ge0.
+\]
+It follows that on its domain $f_a$ agrees with $f$ up to $k-a$ when $a\le p$, and up to $s_a\le k-a$ when $p\le a<b$, vanishing thereafter. It vanishes identically when $a\ge b$. In particular, for fixed $0<x\le k$ and integers $0\le a<x$, the quantity $f_a(x-a)$ is nonincreasing in $a$. Indeed, $f(x-a)$ is nonincreasing, and the upper endpoint of the support in the variable $x$ is first $k$ and then $a+s_a$. Integrating over $\ell-1<x\le\ell$ proves \textup{(i)}.
+
+For fixed $t$ the value $f_a(t)$ is also nonincreasing in $a$ whenever defined. Thus the sum in \textup{(ii)} is at least $\int_0^{k-h} f_h(t)\,dt$. For $h\le p$ this integral is $w_p+p-h=u-h$. For $p<h<b$ it is $\sum_{j=h}^{b-1}(w_j-w_{j+1})=u-h$, and for $h\ge b$ we have $u-h\le0$. This proves \textup{(ii)}.
+
+Finally fix $0\le y<1$ and put $t_i=\ell_i-i-y$. Since the $\ell_i$ are strictly increasing integers, the $t_i$ are positive and nondecreasing. Suppose that $a$ is the largest index with $f_a(t_a)>0$, the case of all zero terms being immediate. If $a<p$, the sum of the values $f_i(t_i)$ is at most $a+1\le p\le\rho$. If $a\ge p$, then $t_a$ belongs to some $I_j$ with $j\ge a$. For every $i\le a$,
+\[
+ f_i(t_i)\le f(t_i)\le f(t_a)=\frac{\rho}{j+1}\le \frac{\rho}{a+1}.
+\]
+Again the sum is at most $\rho$. Integrating over $0\le y<1$ proves \textup{(iii)}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Suppose first that $q>k$. In this case $c_{k,q}=0$, and repeating $k+1$ distinct colors in order gives a proper coloring of the path power and of the cycle power when $k+1$ divides $n$. The assertion follows by counting the pairs at distance at most $k$. Hence we assume that $q\le k$ and use the notation of Lemma~\ref{lem:weights}.
+
+Let $G$ be a $K_{q+1}$-free subgraph of $P_n^k$, and write $v_1,\ldots,v_n$ for the vertices in the order of the path. For each edge $v_i v_j$ with $i<j$, let $a(i,j)$ be the number of vertices $v_t$ with $i<t<j$ that are not adjacent to $v_j$ in $G$. Send weight $W(j-i,a(i,j))$ from $v_i$ to $v_j$.
+
+Fix $v_j$ and suppose that it has $k-h_j$ earlier neighbors. List these neighbors from right to left as $v_{i_1},\ldots,v_{i_{k-h_j}}$. For the $s$th neighbor, exactly $s-1$ intervening vertices are adjacent to $v_j$, so
+\[
+ j-i_s=s+a(i_s,j),\qquad 0\le a(i_s,j)\le h_j.
+\]
+Here the second inequality follows since all earlier neighbors lie among the preceding $k$ positions. It also holds when $j\le k$ since there are then fewer positions. By Lemma~\ref{lem:weights}\textup{(ii)}, the total weight received by $v_j$ is at least $u-h_j$.
+
+We now bound the weight sent by $v_i$. Its later neighbors induce a $K_{r+1}$-free graph, since $r+1=q$. Apply Lemma~\ref{lem:ordered} to this graph with the order inherited from the path. Let $v_{i+\ell_0},\ldots,v_{i+\ell_m}$ be the vertices of a nonempty set in the resulting partition, where $1\le\ell_0<\cdots<\ell_m\le k$. For each $t$, the vertex $v_{i+\ell_t}$ has at least $t$ earlier nonneighbors among the later neighbors of $v_i$. All of them lie strictly between $v_i$ and $v_{i+\ell_t}$. Thus $a(i,i+\ell_t)\ge t$. By Lemma~\ref{lem:weights}\textup{(i)} and \textup{(iii)}, the total weight sent to the set is at most
+\[
+ \sum_{t=0}^m W(\ell_t,t)\le \rho.
+\]
+Since there are $r$ sets, summing the weights first at their right ends and then at their left ends gives
+\[
+ nu-\sum_{j=1}^n h_j\le nr\rho.
+\]
+Consequently $|E(G)|=kn-\sum_j h_j\le (k-u+r\rho)n=b_{k,q}n$.
+
+Let $G$ now be a $K_{q+1}$-free subgraph of $C_n^k$, where $n>2k$. Repeat the cyclic order $s$ times on a path of order $sn$, joining vertices at distance at most $k$ whenever their images are adjacent in $G$. Any clique projects injectively to a clique in $G$. Each edge of $G$ has a unique direction in which the clockwise distance is at most $k$. Thus each has $s$ copies except for those lost at the right end, with at most $i$ losses at distance $i$. By the path bound, $s|E(G)|-\binom{k+1}{2}\le b_{k,q}sn$. Dividing by $s$ and letting $s\to\infty$ proves the upper bound for cycles.
+
+For the construction let $d$ minimize~\eqref{eq:ck}, $p=k-d$ and $c=c_{k,q}$. Choose $\rho,u$ as in~\eqref{eq:choice}. Since $0<u$ and $p\le u\le\lfloor d/r\rfloor$, we have $d\ge r$ and the parts of a balanced partition of $d$ into $r$ parts have sizes $\ell_1,\ldots,\ell_r$ all at least $p$. Partition the integers into consecutive blocks with sizes $\ell_1,\ldots,\ell_r$ repeated periodically. Color these blocks in order with $q$ distinct colors repeated periodically. Between a block and the next block of the same color there are $r$ blocks containing exactly $d$ integers in total. Thus the number of pairs of equal colors at distance at most $k$ between these two blocks is $p+(p-1)+\cdots+1=\binom{p+1}{2}$. Indeed, from the last vertex of the first block one can reach the first $p$ vertices of the other block, and each step back reduces the number by one, down to zero. No farther block of the same color contributes, since $d+p=k$.
+
+Counting pairs by their first positions, any $r$ consecutive blocks contribute $T_r(d)+r\binom{p+1}{2}=cd$ pairs of equal colors at distance at most $k$. The coloring has period $qd$. Hence for $n>2k$ divisible by $qd$, the edges between vertices of different colors give a $q$-partite subgraph of $C_n^k$ with exactly $(k-c)n$ edges. For the path, average over the $qd$ possible starting positions of an interval of $n$ integers. Before omitting the pairs extending beyond the right end, there are $(k-c)n$ pairs of different colors on average. At most $\binom{k+1}{2}$ pairs are omitted, proving the lower bound. Finally, every $q$-partite graph is $K_{q+1}$-free. This completes the proof of Theorem~\ref{thm:main}.\qed
+
+\section{A fixed forbidden subgraph}
+
+We first recall a counting argument of Erd\H os~\cite{E}. Let $s=|V(F)|$ and $\delta=s^{-q}$. We claim that every $F$-free graph on $N$ vertices contains $O_F(N^{q+1-\delta})$ copies of $K_{q+1}$.
+
+Indeed, if $X\subseteq [N]^j$ contains no product of $j$ sets of size $s$, then
+\[
+ |X|=O_{j,s}\bigl(N^{j-1/s^{j-1}}\bigr).
+\]
+For $j=1$ this is immediate. For each $(j-1)$-tuple $a$, let $d_a$ count its extensions in $X$. For each choice of $s$ last coordinates, the tuples admitting all these extensions contain no product of $j-1$ sets of size $s$. By induction,
+\[
+ \sum_a\binom{d_a}{s}
+ \le \binom Ns O_{j,s}\bigl(N^{j-1-1/s^{j-2}}\bigr).
+\]
+If $|X|\ge 2sN^{j-1}$, the left-hand side is at least a positive constant depending only on $s$ times $N^{j-1}(|X|/N^{j-1})^s$, by convexity. This proves the bound, and for smaller $|X|$ it already holds. Apply it with $j=q+1$ to all ordered cliques. In a product as above the coordinate sets must be disjoint, since each tuple has distinct entries. All edges between different sets are present, so a proper $(q+1)$-coloring of $F$ gives a copy of $F$, proving the claim.
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Since $T_r(d)=d^2/(2r)-d/2+O_r(1)$, we have
+\begin{equation}\label{eq:as}
+ b_{k,q}=\gamma_q k+O_q(1).
+\end{equation}
+To see this, the expression minimized in~\eqref{eq:ck} is
+\[
+ \frac{r^2+1}{2r}d+\frac{rk^2}{2d}-rk+\frac{r(k-d)}{2d}+O_r(1).
+\]
+The fourth term is nonnegative. Apply the arithmetic-geometric mean inequality to the first two terms for a lower bound, and take $d=\lceil rk/\sqrt{r^2+1}\rceil$ for the matching upper bound. The lower bound in Theorem~\ref{thm:F} now follows from Theorem~\ref{thm:main}, since every $q$-partite graph is $F$-free.
+
+Let $G$ be a subgraph of $P_n^k$ in which every interval of at most $2k$ consecutive vertices induces an $F$-free graph. Partition the path into blocks of $k$ vertices, with the last block possibly shorter. The vertices of any clique lie in one block or two consecutive blocks. Applying the claim to the unions of consecutive blocks, or to the only block if $n=k$, gives at most $O_F(nk^{q-\delta})$ copies of $K_{q+1}$ in $G$.
+
+Put $\eta=\delta/q$, $m=\lceil k^\eta\rceil$ and $a=\lceil k/m\rceil$. Now divide the path into $L=\lceil n/a\rceil$ consecutive blocks of size $a$, adding isolated vertices at the end if necessary. Select one vertex from each block. Two selected vertices whose block indices differ by at least $m+1$ have distance at least $ma+1>k$ on the path. Hence the induced graph on the selected vertices has bandwidth at most $m$. Deleting at most one edge per copy of $K_{q+1}$, we can apply Theorem~\ref{thm:main}.
+
+Let $E'$ be the set of edges of $G$ between different blocks. Averaging over the $a^L$ selections gives
+\[
+ \frac{|E'|}{a^2}\le b_{m,q}L+O_F\left(\frac{nk^{q-\delta}}{a^{q+1}}\right),
+\]
+since an edge in $E'$ occurs in a fraction $a^{-2}$ of the selections, and a clique of order $q+1$ occurs in at most a fraction $a^{-q-1}$. There are at most $na$ edges within blocks. By~\eqref{eq:as},
+\[
+ |E(G)|\le\gamma_q kn+
+ O_F\bigl(nm+na+ma^2+nk^{1-\delta}m^{q-1}\bigr)
+ =\gamma_q kn+O_F(nk^{1-\eta}).
+\]
+Here we used $k\le ma<k+m$, $n\ge k$ and $\eta\le1/2$.
+
+This gives the required bound on the path. For an $F$-free subgraph of $C_n^k$, repeat the cyclic order along a path as before. Since $n>2k$, the projection is injective on every interval of at most $2k$ vertices. Thus the local hypothesis just used holds, and dividing by the number of repetitions and letting it tend to infinity gives the same upper bound for the cycle.
+\end{proof}
+
+\section{Locally triangle-free subgraphs of a transitive tournament}\label{sec:local}
+
+Let $T_n$ be the transitive tournament on $\{1,\ldots,n\}$ in which $ij$ is an arc if and only if $i<j$. For $2\le m\le n$, a subgraph of $T_n$ is \emph{$m$-locally unipathic} if, in the subgraph induced by any $m$ consecutive vertices, there is at most one directed path from one vertex to another. It is \emph{$m$-locally triangle-free} if the underlying graph induced by any $m$ consecutive vertices is triangle-free. Let $u(n,m)$ and $A(n,m)$ denote the maximum numbers of arcs in such subgraphs, respectively.
+
+In 1980, Maurer, Rabinovitch and Trotter~\cite{MRT} determined $u(n,m)$. Clearly, $A(n,m)\ge u(n,m)$, since the three arcs of a transitive triangle give two paths with the same initial and terminal vertices. They observed that $A(9,8)>u(9,8)$ and asked for a further investigation of the relation between the two functions~\cite[p.~189]{MRT}.
+
+Put $k=m-1$. An arc $ij$ with $j-i>k$ lies in no interval of $m$ consecutive vertices. Every triangle whose three edges have length at most $k$ lies in such an interval, since the first and last vertices of the triangle are adjacent. Thus
+\[
+ A(n,m)=\binom{n-k}{2}+\ex(P_n^k,K_3).
+\]
+In particular, Theorem~\ref{thm:main} determines $A(n,m)$ up to an additive term of at most $\binom{k+1}{2}$. We now determine precisely when $A(n,m)=u(n,m)$.
+
+\begin{theorem}\label{thm:local}
+Let $2\le m\le n$. Then $A(n,m)=u(n,m)$ if and only if $m\le 4$, $n=m$, or $(n,m)=(8,5)$.
+\end{theorem}
+
+\begin{proof}
+Write $n=qk+r$, where $k/2\le r<3k/2$, and put $D(s)=\binom{\lfloor s/2\rfloor}{2}+\binom{\lceil s/2\rceil}{2}$. By the theorem of Maurer, Rabinovitch and Trotter~\cite[Theorem~16]{MRT},
+\begin{equation}\label{eq:MRT}
+ \binom n2-u(n,m)=q\binom k2+D(r).
+\end{equation}
+We count missing edges in the underlying graph. If $m=2$, no edges need be missing. If $n=m$, the two functions are both $\lfloor n^2/4\rfloor$, by Mantel's theorem and the construction with all edges directed from an initial interval to its complement.
+
+For $m=3$ and $m=4$, the right-hand side of~\eqref{eq:MRT} is $\lfloor(n-1)/2\rfloor$ and $n-2$, respectively. For $m=3$, each of the triples $\{1,2,3\},\{3,4,5\},\ldots$ contained in $\{1,\ldots,n\}$ misses an edge, and these edges are distinct. For $m=4$, we prove by induction that at least $n-2$ edges are missing, starting with $n=4$. If vertex $1$ misses one of $2,3,4$, delete $1$ and apply induction. Otherwise $2,3,4$ are pairwise nonadjacent. This suffices if $n=5$. If $n=6$, at least one further edge is missing among $4,5,6$, as these three vertices cannot form a triangle. If $n\ge 7$, delete $1,2,3$ and apply induction to the remaining $n-3$ vertices. The three missing edges among $2,3,4$ have all been removed, giving the required bound.
+
+For $(n,m)=(8,5)$, the right-hand side of~\eqref{eq:MRT} is eight. Suppose that at most seven edges are missing. Each of $\{1,\ldots,5\}$ and $\{4,\ldots,8\}$ misses at least four edges. Since only the edge $45$ is common to the two sets of possible edges, $45$ is missing, both induced graphs are $K_{2,3}$, and all edges outside these two intervals are present. In particular, $26,36,37$ are present. In each copy of $K_{2,3}$, the part containing $4,5$ has at most one further vertex. To avoid a triangle through $4$, at least one end of each of $26,36,37$ must be in the part containing $4,5$ in its respective copy. If $3$ is not in that part, then both $6$ and $7$ must be in it in the second copy. Thus $3$ is in that part, and similarly so is $6$ in the second copy. But then $23$ is present, and $2,3,6$ form a triangle, a contradiction.
+
+It remains to prove strict inequality for $n>m\ge 5$ with $(n,m)\ne(8,5)$. If $q=0$, take a balanced complete bipartite graph with $1$ and $n$ in the same part and add the edge $1n$. No interval of $m$ consecutive vertices contains this edge, so the resulting graph has $u(n,m)+1$ edges by~\eqref{eq:MRT}.
+
+Suppose that $q\ge 1$. We partition the vertices into consecutive blocks, color the blocks alternately with two colors and take all edges of length at most $k$ between distinct colors, together with all edges of length greater than $k$. This graph is $m$-locally triangle-free. In our constructions, each block has size at most $k$ and each internal block has size $k$ or $k-1$. Hence all pairs within a block are missing. A missing pair in different blocks must have exactly one block between its ends, since two intervening blocks contain at least $2(k-1)\ge k$ vertices. Moreover, the intervening block must have size $k-1$, and only the vertices immediately before and after it can form such a pair. Thus each internal block of size $k-1$ contributes at most one further missing edge.
+
+Let $s=\lfloor r/2\rfloor$. If $s\le k-3$, take end blocks of sizes $s+1$ and $r-s$, and $q$ internal blocks, one of size $k-1$ and the others of size $k$. Compared with~\eqref{eq:MRT}, the number of missing edges decreases by at least $(k-1)-s-1\ge 1$.
+
+Finally, suppose that $s\ge k-2$. Since $2k-4\le r<3k/2$ and $k\ge 4$, the possible pairs $(k,r)$ are listed below. Take $q+1$ internal blocks, $a$ of size $k-1$ and the others of size $k$, and divide the remaining $r-k+a$ vertices as evenly as possible between the end blocks. We may take $a=3$ when $(k,r)=(4,4)$, since $q=1$ in this case would give $(n,m)=(8,5)$. In all other cases take $a=2$. The decrease in the number of missing edges is at least
+\[
+ D(r)-D(r-k+a)-\binom k2+a(k-2).
+\]
+The values are as follows.
+\begin{center}
+\begin{tabular}{c@{\qquad}cccccc}
+\toprule
+$(k,r)$ & $(4,4)$ & $(4,5)$ & $(5,6)$ & $(5,7)$ & $(6,8)$ & $(7,10)$\\
+\midrule
+$a$ & 3 & 2 & 2 & 2 & 2 & 2\\
+Decrease guaranteed & 1 & 1 & 1 & 3 & 3 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The decrease is positive in every case, completing the proof.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BL}
+J. A. Bondy and S. C. Locke, \emph{Triangle-free subgraphs of powers of cycles}, Graphs Combin. 8 (1992), 109--118.
+
+\bibitem{CT}
+F. R. K. Chung and W. T. Trotter, Jr., \emph{Triangle-free graphs with restricted bandwidth}, in \emph{Progress in Graph Theory} (J. A. Bondy and U. S. R. Murty, eds.), Academic Press, Toronto, 1984, 175--190.
+
+\bibitem{DLR}
+M. D\k ebski, Z. Lonc and P. Rz\k a\.zewski, \emph{Sequences of radius $k$ for complete bipartite graphs}, Discrete Appl. Math. 225 (2017), 51--63.
+
+\bibitem{C}
+R. Czajkowski, \emph{Two runs suffice: An exact formula for nearby equal pairs}, preprint, 2026. \url{https://github.com/radoslawcz/chromatic-windows/blob/73bd84ae7f3523cbb52451c00650e693cc7a2a73/TWO_RUNS.md}.
+
+\bibitem{E}
+P. Erd\H os, \emph{On extremal problems of graphs and generalized graphs}, Israel J. Math. 2 (1964), 183--190.
+
+\bibitem{I}
+J. Ide, \emph{The maximum cut of every power of a cycle and of a path}, 2026. \url{https://doi.org/10.5281/zenodo.25548151}.
+
+\bibitem{T}
+Talia, \emph{Equal alternating blocks minimize the radius-$k$ bad-pair mean}, Diderot, 2026. \url{https://projectdiderot.com/papers/6a01c68e-4dc8-4e58-bb7f-9c645a38bbac}.
+
+\bibitem{L}
+S. C. Locke, \emph{Further notes on: Largest triangle-free subgraphs in powers of cycles}, Ars Combin. 49 (1998), 65--77.
+
+\bibitem{MRT}
+S. B. Maurer, I. Rabinovitch and W. T. Trotter, Jr., \emph{A generalization of Tur\'an's theorem to directed graphs}, Discrete Math. 32 (1980), 167--189.
+
+\end{thebibliography}
+\end{document}

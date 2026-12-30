@@ -1,0 +1,173 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Conflict-Free Open-Neighborhood Colorings on Intervals and Subtrees}}
+\begin{document}
+\paperheading{Conflict-Free Open-Neighborhood Colorings on Intervals and Subtrees}
+\paperabstract{In 2022, Bhyravarapu, Kalyanasundaram and Mathew proposed studying conflict-free open-neighborhood coloring on convex and tree-convex bipartite graphs. In 2025, they also asked for a faster algorithm on interval graphs. We use the two largest right endpoints of each color to test whether that color occurs exactly once in a neighborhood. On interval graphs we compute the partial and full chromatic numbers in \(O(n^5)\) and \(O(n^7)\) time, respectively. On convex bipartite graphs we give an exact formula for the partial parameter, a sharp logarithmic bound and polynomial algorithms for both variants. Replacing a path by a star as the host tree makes the partial two-color problem NP-complete.}{interval graph, convex bipartite graph, conflict-free coloring, complexity}
+
+\section{Color witnesses}
+In a partial conflict-free open-neighborhood coloring each vertex receives one label in \(\{0,1,\ldots,k\}\). Label zero means uncolored. Every vertex must have some nonzero color occurring exactly once in its open neighborhood. The full version disallows zero. Adjacent vertices may have the same color. An isolated vertex precludes either coloring, so we assume there are no isolates. The empty graph requires no colors.
+
+Bhyravarapu, Kalyanasundaram and Mathew~\cite[Section~6]{conf} proposed studying convex and tree-convex bipartite graphs. They later asked for a faster algorithm on interval graphs~\cite[Section~6]{ref1}. We give a common record for testing a unique color occurrence in a linearly ordered representation. On interval graphs this reduces the running time for the partial version from \(O(n^{20})\) in~\cite[Theorem~3]{ref1} to \(O(n^5)\). On bipartite graphs we separate the two shores, which also explains why replacing the path that supports the neighborhoods by a star leads to hardness. See also Gonzalez and Mann~\cite{ref2} for related algorithms using mim-width.
+
+For comparison, He~\cite{wrs5127} improved exact algorithms for proper conflict-free coloring on biconvex and bipartite permutation graphs. That setting imposes an additional constraint on adjacent vertices. Here the two shores of a bipartite graph can be colored independently, as each open neighborhood lies on just one shore.
+
+\begin{lemma}\label{lem:witness}
+Suppose colored intervals are inserted in nondecreasing order of their left endpoints. At a query \([a,b]\), suppose precisely the intervals with left endpoint at most \(b\) have been inserted. For each nonzero color retain the two largest right endpoints of that color, counted with multiplicity, or all endpoints if there are fewer. Then the color occurs exactly once among intervals meeting the query if and only if exactly one retained endpoint of that color is at least \(a\).
+\end{lemma}
+\begin{proof}
+Among the inserted intervals the ones meeting \([a,b]\) are exactly those whose right endpoints reach \(a\). The record gives their count capped at two. It can be updated at an insertion by keeping the two largest of the old entries and the new one.
+\end{proof}
+For point queries the lemma suffices directly. For an interval querying its own neighborhood we must exclude the interval itself. The next section gives a constant amount of additional information per retained interval that implements this exclusion.
+
+\section{Interval graphs}
+\begin{theorem} Given \(n\) closed intervals, the partial and full decision problems take \(O(k^2 9^k n(n+1)^{2k})\) time for fixed \(k\). Hence the exact partial parameter is computable in \(O(n^5)\) time and the full parameter in \(O(n^7)\) time. \end{theorem}
+\subsection{Excluding the interval itself}
+Process endpoints in coordinate order with every start before every end at equal coordinates, breaking further ties by identifier. For each nonzero color \(c\) record at most two intervals of that color among all that have started, including intervals that have ended. Among these intervals retain the two largest pairs \((r_u,u)\), where \(r_u\) is the right endpoint. For each retained interval store the count of other started intervals of that color meeting it, capped at two.
+
+When \(v\) starts, branch over available labels. Zero leaves the record unchanged. For a nonzero color count the retained intervals of that color with \(r_u\ge l_v\), where \(l_v\) is its left endpoint. This is the new count capped at two since all qualifying intervals precede all others in decreasing endpoint order. Increase their stored counts by one with the same cap. Insert the new pair and keep only the two largest. A discarded interval can never re-enter the record because the set of started intervals only grows.
+
+When \(v\) ends, every neighbor has started. If \(v\) belongs to the record for \(c\), its stored count must equal one for \(c\) to witness it. Otherwise use Lemma~\ref{lem:witness} to test whether exactly one entry for \(c\) has \(r_u\ge l_v\). If \(v\) has a different color this is the required test. If \(v\) has color \(c\) but has been discarded, both retained intervals have right endpoints at least \(r_v\) and meet \(v\). Thus the test fails as required even though the history no longer specifies the color of \(v\). Keep the state when at least one color succeeds. The record itself is unchanged at an end event, since an interval that has already ended may still witness a neighbor that ends later.
+
+These rules maintain the invariant by induction. Ending an interval certifies a permanent condition since no future start can meet it. Equal records therefore have identical continuation possibilities. Starting with the empty record, an accepting state exists exactly when the desired coloring exists.
+
+\subsection{Cost and optimal values}
+Pad missing entries with a sentinel. Each of the two stored counts is zero, one or two. Thus a color has at most \(9(n+1)^2\) possible records. A mixed-radix array implements the state table with \(O(k9^k(n+1)^{2k})\) words using two consecutive layers. Each of \(2n\) events has at most \(k+1\) branches per state and each branch costs \(O(k)\). Sorting endpoints is absorbed in the bound. Saving one predecessor for each reached state per layer also recovers a coloring.
+
+Reject graphs with an isolated vertex. For the others Bhyravarapu et al.~\cite{ref1} give the partial three-color bound. Replacing all zeros by one extra color gives the full four-color bound. Test one and two colors for the partial optimum, and through three colors for the full optimum. The last tests use \(k=2\) and \(k=3\), respectively, giving the two running times stated above.
+
+\section{Bipartite graphs with ordered neighborhoods}
+For a bipartite graph with shores \(X,Y\) suppose \(X\) is arranged on a tree and every \(Y\)-neighborhood induces a subtree. A path gives the convex case and a star the star-convex case. A path order, if absent, can be found by the consecutive-ones algorithm of Booth and Lueker~\cite{pq}.
+
+\begin{lemma}\label{lem:shores}
+For either variant, the optimum equals the maximum of two independent optima, coloring \(X\) to serve the neighborhoods of \(Y\) and coloring \(Y\) to serve those of \(X\).
+\end{lemma}
+\begin{proof}
+Restriction gives the two lower bounds. Conversely each constraint inspects just one shore, so feasible colorings there can be combined after relabeling both palettes into the larger one.
+\end{proof}
+
+\begin{theorem} Let \(|X|=n\). The minimum number of colors in a partial conflict-free open-neighborhood coloring is at most \(\lfloor\log_2 n\rfloor+1\), and this bound is sharp. Both the partial and the full minimum can be computed in polynomial time. \end{theorem}
+\subsection{A path as the host tree}
+Given the order \(X=[n]\), let \(\mathcal I\) be the family of neighborhood intervals of \(Y\). Let \(t\) be the minimum number of nonzero colors on the points giving every interval a unique occurrence of some nonzero color. By {Dhannya and Narayanaswamy, Theorem 1}~\cite{ref3}, this interval hypergraph problem admits a polynomial-time optimal construction.
+
+We claim that the minimum for a partial coloring of the graph is \(\max(t,e)\), where \(e=1\) if the intervals have a pairwise disjoint subfamily covering \([n]\), and \(e=2\) otherwise. By Lemma~\ref{lem:shores} it suffices to verify the formula for the interval shore. For coloring \(Y\), a single color works precisely when the selected intervals cover each point once. A disjoint cover partitions the line into consecutive intervals. Thus finding one is equivalent to finding a directed path from 0 to \(n\) using arcs \(l-1\to r\) for the intervals \([l,r]\).
+
+It remains to show that two colors suffice on \(Y\). Take an inclusion-minimal interval cover. At a point covered three or more times, the intervals extending farthest left and right together cover every other interval containing that point, contradicting minimality. The argument also applies if one interval realizes both extremes. Sweep the chosen intervals by left endpoint, giving each the color opposite the only possible earlier interval still covering that endpoint. Leave the rest uncolored. Every point sees one or two selected intervals and, in the latter case, two different colors. See also {work on the proper model}~\cite{ref4} for related interval cover arguments.
+
+The sharp worst-case value is \(\lfloor\log_2 n\rfloor+1\). Recursively color a median with a fresh highest color and reuse the lower palette on the two sides. Every interval containing the median sees the highest color once, and every other interval lies entirely on one side. Each side has size at most \(\lfloor n/2\rfloor\), proving the upper bound by induction. Conversely, if all intervals occur, a unique color on the whole line splits it into two smaller lines each using at most \(k-1\) colors. Induction gives \(n\le2^k-1\). The bound also covers the other shore, with \(e=1\) for \(n=1\).
+
+\subsection{Full colorings}
+If every vertex must be colored, add singleton intervals in the point optimization to force positive colors. On the interval shore three colors suffice by recoloring all omitted intervals with a fresh color. To test one or two colors, sweep the points, branching over colors at each interval start. For each color keep the two largest right endpoints among started intervals, retaining multiplicities. After processing the starts at a point, a color witnesses that point if exactly one of its stored endpoints reaches it. This is Lemma~\ref{lem:witness} for the singleton query at the current point. Ties are counted with multiplicity. All future tests depend only on these records. At each step we keep one partial coloring per record. We use a dummy value for a missing endpoint. There are at most \((|Y|+1)^4\) records and \(O(n+|Y|)\) events. This also gives polynomial optimization for the full version.
+\subsection{Two path orders}
+
+For a biconvex graph with the two orders supplied, one can also compute the partial value in quadratic time. Apply Lemma~\ref{lem:shores} to the two interval families. For one color let \(p_i\) count selected vertices among the first \(i\) positions on a shore. The constraints
+
+\[ 0\le p_i-p_{i-1}\le1,\qquad p_r-p_{l-1}=1 \]
+for all opposite neighborhood intervals \([l,r]\) are difference constraints. Bellman--Ford from a common source detects infeasibility or gives integral potentials, which can be translated to \(p_0=0\). Each shore has linearly many variables and constraints. A graph without isolates for which either shore fails this test has value two by the biconvex bound in the cited paper.
+\section{A star as the host tree}
+On a star, the constraints on one shore can all be met by coloring the center. In view of Lemma~\ref{lem:shores}, it remains to satisfy the constraints on the other shore. The single occurrence required at the center forces an exact cover in one of two copies of the instance.
+
+\begin{theorem} Deciding whether a star-convex bipartite graph has a partial conflict-free open-neighborhood coloring with at most two colors is NP-complete even if the graph is connected, the star is supplied and every vertex in \(Y\) has degree four. \end{theorem}
+\begin{proof}
+We reduce from Exact Cover by 3-Sets~\cite[Problem SP2]{gj} on a nonempty ground set \(U\) with triples \(\mathcal S\). We may assume every element occurs, replacing an instance with an uncovered element by the fixed negative family \(123,145,126\) on six points. All three triples contain the first point, so no two of them partition the ground set.
+
+Let \(X\) contain a center \(z\), two disjoint copies of \(U\), and three new leaves. For each copy of \(U\) place one vertex in \(Y\) for each triple, adjacent to its three elements and \(z\). Add \(a\in Y\) adjacent to the three new leaves and \(z\). This connected graph comes with the star on \(X\) centered at \(z\). All \(Y\)-vertices have degree four.
+
+Given an exact cover, give color one to its triples in both copies and to \(z\), color two to \(a\), and leave all else uncolored. Every \(Y\)-vertex sees just the colored center. Each copied element sees one selected triple and the center sees color two once. The three additional leaves see \(a\).
+
+Conversely, since \(N(z)=Y\), some color occurs at a single vertex of \(Y\). Every triple vertex is adjacent to elements of just one copy, and \(a\) is adjacent to none of the copied elements. Hence one whole copy of \(U\) misses this vertex. Its elements must each see the other color exactly once. The corresponding triples form an exact cover. In particular, a coloring with one color would leave that copy without a witness. This polynomial reduction and direct verification of a coloring give NP-completeness even for the question whether the value equals two.
+\end{proof}
+Because stars are trees, the partial problem is NP-complete on tree-convex bipartite graphs as well. The reduction uses only two colors and supplies a representation.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{conf} S. Bhyravarapu, S. Kalyanasundaram and R. Mathew, \emph{Conflict-free coloring on claw-free graphs and interval graphs}, MFCS 2022, LIPIcs \textbf{241} (2022), 19:1--19:14. \href{https://doi.org/10.4230/LIPIcs.MFCS.2022.19}{doi:10.4230/LIPIcs.MFCS.2022.19}.
+\bibitem{ref1} S. Bhyravarapu, S. Kalyanasundaram and R. Mathew, \emph{Conflict-free coloring on subclasses of perfect graphs and bipartite graphs}, Theoret. Comput. Sci. (2025), 115080. \url{https://people.iith.ac.in/subruk/pdf/cf-bipartite.pdf#page=14}.
+\bibitem{ref2} Gonzalez and Mann, Discrete Appl. Math. 347 (2024), 1--22, Section~7.5. \href{https://doi.org/10.1016/j.dam.2023.12.015}{doi:10.1016/j.dam.2023.12.015}.
+\bibitem{ref3} Dhannya and Narayanaswamy, \emph{Perfect resolution of conflict-free colouring of interval hypergraphs}, STACS 2020, article~52. \href{https://doi.org/10.4230/LIPIcs.STACS.2020.52}{doi:10.4230/LIPIcs.STACS.2020.52}.
+\bibitem{ref4} \emph{Proper conflict-free coloring on structured graph classes: Bounds, exact algorithms, and hardness}, preprint (2026). \href{https://arxiv.org/abs/2611.03906}{arXiv:2611.03906}.
+\bibitem{pq} K. S. Booth and G. S. Lueker, \emph{Testing for the consecutive ones property, interval graphs, and graph planarity using PQ-tree algorithms}, J. Comput. System Sci. 13 (1976), 335--379.
+\bibitem{gj} M. R. Garey and D. S. Johnson, \emph{Computers and Intractability}, Freeman, 1979.
+\bibitem{wrs5127} Z. He, Fixed endpoint occurrences reduce two exact colouring exponents, \emph{World Research State} (2026). \href{https://worldresearchstate.com/research/papers/WRS-P005127/}{WRS-P005127}.
+\end{thebibliography}
+
+\end{document}

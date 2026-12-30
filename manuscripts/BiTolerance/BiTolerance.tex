@@ -1,0 +1,234 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Partially ordered sets},pdftitle={The Dimension of Posets of Given Height and Interval Dimension},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\sd}{\operatorname{Sdim}}
+\newcommand{\id}{\operatorname{Idim}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lgm}{\log_2}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\ve}{\mathbf v}
+\begin{document}
+\paperheading{The Dimension of Posets of Given Height and Interval Dimension}
+
+\paperabstract{In 1997, Trotter asked for an estimate of the maximum dimension of a bi-tolerance order of height \(h\). We prove that this maximum is \(2\log_2 h+O(1)\). More generally, for all \(d,h\ge2\), the maximum dimension of a poset of height \(h\) and interval dimension at most \(d\) is \(d\log_2 h+O(d)\), where the implicit constant is absolute.}{order dimension, interval dimension, bi-tolerance order, trapezoid order, shift graph}
+
+\section{Introduction}
+
+All posets considered in this paper are finite. The \emph{height} of a poset \(P\) is the maximum number of elements in a chain of \(P\). An \emph{interval order} is a poset whose elements can be assigned closed real intervals \([a_x,b_x]\) so that \(x<y\) if and only if \(b_x<a_y\). The dimension \(\dim(P)\) and the interval dimension \(\id(P)\) of \(P\) are the minimum numbers of linear orders and of interval orders, respectively, on the ground set of \(P\) whose intersection is \(P\).
+
+Let \(D_d(h)\) be the maximum dimension of a poset of height \(h\) and interval dimension at most \(d\). All logarithms are to base two. F\"uredi, Hajnal, R\"odl and Trotter~\cite{FHRT} proved that \(D_1(h)=\log\log h+(\frac12+o(1))\log\log\log h\).
+
+In 1997, Trotter~\cite[p.~277]{T} asked for an estimate of the maximum dimension of a bi-tolerance order of height \(h\). In the terminology of~\cite[pp.~274--275]{T}, the bi-tolerance orders, also called trapezoid orders, are precisely the posets of interval dimension at most two. Thus the question is to estimate \(D_2(h)\). We prove the following result.
+
+\begin{theorem}\label{thm:main}
+For integers \(d,h\ge2\),
+\[
+ \frac{dh}{h-1}(\log h-\gamma)\ \le\ D_d(h)\ \le\ d\lceil\log h\rceil+1,
+ \qquad
+ \gamma=\sum_{k=1}^{\infty}\frac{\log k}{k(k+1)}.
+\]
+In particular, \(D_2(h)=2\log h+O(1)\).
+\end{theorem}
+
+For the upper bound we write the indices of the levels of \(P\) in binary. Each digit gives one linear extension for each interval order in a representation of \(P\).
+
+For the lower bound we use a set of lattice points in \(\Z^d\). Through each point sufficiently far from the boundary we take \(d\) rows, one for each coordinate. Along the \(j\)-th row only the \(j\)-th coordinate remains fixed, and in this coordinate we put a family of intervals. By Ramsey's theorem, the reversals in a linear extension give a coloring of pairs of positions on each row. The main observation is that two rows through a common point cannot use the same linear extension for reversals across this point. To use this observation, we estimate the sum, over all cuts of an ordered set, of the numbers of colors appearing across the cuts.
+
+\section{The upper bound}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Let \(P\) have height \(h\) and interval dimension at most \(d\). For \(1\le j\le d\), take intervals \(I_j(x)=[a_j(x),b_j(x)]\) such that
+\begin{equation}\label{eq:order}
+ x<y\quad\Longleftrightarrow\quad b_j(x)<a_j(y)\text{ for every }1\le j\le d.
+\end{equation}
+Let \(r(x)\) be one less than the maximum number of elements in a chain ending at \(x\). Thus \(0\le r(x)<h\), and \(x<y\) implies \(r(x)<r(y)\).
+
+Write the numbers \(r(x)\) in binary with \(m=\lceil\log h\rceil\) digits, allowing initial zeros. For each \(j\) and each digit, choose \(b_j(x)\) if the digit of \(r(x)\) is zero and \(a_j(x)\) otherwise. Order the elements by increasing chosen values, breaking ties first by decreasing \(r(x)\) and then arbitrarily. These \(dm\) orders are linear extensions by~\eqref{eq:order}. Add one more linear extension by increasing \(r(x)\), reversing the first of the \(dm\) orders on each set of elements with the same value of \(r(x)\).
+
+It remains to consider incomparable elements \(x,y\) with \(r(x)<r(y)\). The last order puts \(x\) before \(y\). Choose \(j\) with \(b_j(x)\ge a_j(y)\). In the first digit at which \(r(x)\) and \(r(y)\) differ, read from the left, the former has zero and the latter has one. The corresponding order for \(j\) puts \(y\) before \(x\), as desired.
+\end{proof}
+
+
+\section{Colors across cuts}
+
+Consider a coloring of the pairs \((s,t)\), \(0\le s<t\le m\), in which \((s,t)\) and \((t,u)\) have different colors whenever \(s<t<u\). This is a proper coloring of the shift graph on the two-element subsets of \(\{0,\ldots,m\}\). For \(0\le i<m\), let \(C_i\) be the set of colors of the pairs \((s,t)\) with \(s\le i<t\).
+
+\begin{lemma}\label{lem:cuts}
+Every such coloring satisfies
+\[
+ \sum_{i=0}^{m-1}|C_i|\ge(m+1)(\log(m+1)-\gamma).
+\]
+\end{lemma}
+\begin{proof}
+For each color take the union of all closed intervals \([s,t]\) for which \((s,t)\) has this color. Consider all the connected components of these unions, keeping components of different colors separate. Let \(\mathcal I\) be the resulting family of intervals, and let \(\ell(I)\) denote the length of \(I\). Since a component of length \(\ell\) covers exactly \(\ell\) of the unit intervals \([i,i+1]\), we have
+\begin{equation}\label{eq:cost}
+ \sum_{i=0}^{m-1}|C_i|=\sum_{I\in\mathcal I}\ell(I).
+\end{equation}
+
+Fix a positive integer \(k\). For each \(s\in\{0,\ldots,m\}\), let \(b_s\) be the number of components of length at least \(k\) containing \(s\). Assign one binary digit to each color. At \(s\) prescribe the digits of the \(b_s\) corresponding colors as follows. For a color \(c\), prescribe one if some pair \((s,t)\) has color \(c\), and zero otherwise. The prescriptions at \(s\) involve distinct colors, since two components of the same color are disjoint.
+
+Let \(A\) be a nonempty residue class modulo \(k\) in \(\{0,\ldots,m\}\). If \(s,t\in A\) and \(s<t\), the color of \((s,t)\) has a component of length at least \(k\) containing both \(s\) and \(t\). The corresponding digit is prescribed to be one at \(s\) and zero at \(t\), since no pair \((t,u)\) can have this color. Thus the sets of binary strings satisfying the prescriptions at the elements of \(A\) are pairwise disjoint. The fraction of strings satisfying those at \(s\) is \(2^{-b_s}\). Consequently,
+\[
+ 2^{-\sum_{s\in A}b_s/|A|}\le \frac{1}{|A|}\sum_{s\in A}2^{-b_s}\le\frac{1}{|A|},
+ \qquad\text{so}\qquad
+ \sum_{s\in A}b_s\ge |A|\log|A|.
+\]
+Each \(I\in\mathcal I\) contains \(\ell(I)+1\) integers. Summing over the residue classes and applying convexity of \(x\log x\), with \(0\log0=0\), we obtain
+\[
+ \sum_{\substack{I\in\mathcal I\\ \ell(I)\ge k}}(\ell(I)+1)
+ =\sum_{s=0}^m b_s\ge(m+1)\log\frac{m+1}{k}.
+\]
+Multiply by \(1/(k(k+1))\) and sum over all positive integers \(k\). A component of length \(\ell\) contributes
+\((\ell+1)\sum_{k=1}^{\ell}1/(k(k+1))=\ell\).
+The series on the right converges absolutely and has sum \((m+1)(\log(m+1)-\gamma)\). Now~\eqref{eq:cost} proves the lemma.
+\end{proof}
+
+
+\section{The lower bound}
+
+Put \(m=h-1\) and fix an integer \(M>m\). Let
+\[
+ B_M=\left\{\mathbf z=(z_1,\ldots,z_d)\in\Z^d:
+ |z_i|\le M\ (1\le i<d),\quad
+ 0\le \sum_{i=1}^d z_i<(d-1)m\right\}.
+\]
+There are \((d-1)m\) choices of \(z_d\) for any fixed \(z_1,\ldots,z_{d-1}\) in the indicated range. Thus
+\begin{equation}\label{eq:size}
+ |B_M|=(d-1)m(2M+1)^{d-1}.
+\end{equation}
+
+For each \(j\) let \(\ve_j\) have zero in coordinate \(j\) and one in every other coordinate. A \emph{row in direction \(j\)} is a set
+\[
+ R=\{\mathbf z_0,\ldots,\mathbf z_{m-1}\}\subseteq B_M,\qquad
+ \mathbf z_s=\mathbf z_0+s\ve_j.
+\]
+Denote by \(\calR_j\) the family of these rows. Distinct rows in \(\calR_j\) are disjoint, since the sum of the coordinates increases by \(d-1\) at each step and thus no line in this direction contains more than \(m\) points of \(B_M\). Moreover,
+\begin{equation}\label{eq:rows}
+ m|\calR_j|\ge |B_{M-m}|.
+\end{equation}
+Indeed, every point of \(B_{M-m}\) belongs to a row in direction \(j\). On its line there are exactly \(m\) consecutive lattice points whose coordinate sums lie in \([0,(d-1)m)\), and their first \(d-1\) coordinates have absolute value at most \(M\).
+
+For each \(R\in\calR_j\), also put \(\mathbf z_m=\mathbf z_0+m\ve_j\). We use \(m+1\) positions \(0,\ldots,m\) on this row. Thus the point \(\mathbf z_i\) of \(R\) corresponds to the cut between positions \(i\) and \(i+1\). Take a sufficiently large integer \(n\ge2h\). For each position \(s\) and each \(1\le a<b\le n\) take an element \(x=x(j,R,s,a,b)\). Write \(z_{s,i}\) for the \(i\)-th coordinate of \(\mathbf z_s\), and put
+\begin{equation}\label{eq:intervals}
+ I_i(x)=
+ \begin{cases}
+ \left[z_{s,j}+\dfrac{a}{n+1},z_{s,j}+\dfrac{b}{n+1}\right],&i=j,\\[5pt]
+ [z_{s,i},z_{s,i}],&i\ne j.
+ \end{cases}
+\end{equation}
+Define \(P\) by~\eqref{eq:order} using these intervals. Clearly, \(\id(P)\le d\).
+
+We claim that \(P\) has height \(h\). Let \(w(x)=\sum_{i=1}^{d}\lfloor a_i(x)\rfloor\). For \(x\) as in~\eqref{eq:intervals}, we have \(w(x)=\sum_i z_{s,i}\), so \(0\le w(x)<(d-1)(m+1)\). If \(x<y\), none of these summands decreases. In each of the \(d-1\) coordinates where the interval of \(y\) is an integer point, the corresponding summand increases by at least one. Hence \(w(y)\ge w(x)+d-1\), and the height is at most \(m+1\). On any row the elements with \((a,b)=(2s+1,2s+2)\) at position \(s\) form a chain of size \(m+1=h\).
+
+Let \(L_1,\ldots,L_t\) be a minimum family of linear orders whose intersection is \(P\). We show how these orders give a coloring as in Lemma~\ref{lem:cuts} on each row. Fix \(j\) and \(R\in\calR_j\). For a triple \(a<b<c\) in \([n]\) and positions \(s<u\), the two elements
+\begin{equation}\label{eq:reversal}
+ x=x(j,R,s,a,b),\qquad y=x(j,R,u,b,c)
+\end{equation}
+are incomparable, since their intervals meet in coordinate \(j\). Choose one index \(p\) such that \(y< x\) in \(L_p\). Color the triple by the list of these indices over all pairs \(s<u\). By the upper bound already proved, the number of colors is bounded in terms of \(d\) and \(h\) alone. By Ramsey's theorem there are four indices \(a<b<c<e\) such that all four triples give the same list. This choice can be made separately for each row.
+
+Give the pair \((s,u)\) the color in the corresponding position of this list. If \(s<u<v\), the pairs \((s,u)\) and \((u,v)\) must have different colors. Indeed, use the triple \(a<b<c\) for the first and \(b<c<e\) for the second. A common color would put
+\[
+ x(j,R,v,c,e)\ \text{ before }\ x(j,R,u,b,c)\ \text{ before }\ x(j,R,s,a,b).
+\]
+This is impossible, as \(x(j,R,s,a,b)<x(j,R,v,c,e)\) in \(P\).
+
+For \(\mathbf z=\mathbf z_i\in R\), let \(C(R,\mathbf z)\) be the set of colors of pairs \((s,u)\) with \(s\le i<u\). Lemma~\ref{lem:cuts} gives
+\begin{equation}\label{eq:rowbound}
+ \sum_{\mathbf z\in R}|C(R,\mathbf z)|\ge h(\log h-\gamma).
+\end{equation}
+
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{0.85pt}
+\begin{picture}(228,148)
+\put(84,44){\color{gray}\framebox(60,60){}}
+\put(84,44){\circle*{3.2}}\put(80,39){\makebox(0,0)[rt]{\(\mathbf z\)}}
+\put(114,74){\makebox(0,0){\(\mathbf z+[0,1]^2\)}}
+\put(114,14){\multiput(0,0)(3,3){21}{\circle*{1.2}}}
+\put(54,74){\multiput(0,0)(3,3){21}{\circle*{1.2}}}
+\linethickness{1.3pt}
+\put(92,14){\line(1,0){22}}\put(114,134){\line(1,0){22}}
+\put(54,52){\line(0,1){22}}\put(174,74){\line(0,1){22}}
+\put(92,14){\circle*{3.5}}\put(114,14){\circle*{3.5}}
+\put(114,134){\circle*{3.5}}\put(136,134){\circle*{3.5}}
+\put(54,52){\circle*{3.5}}\put(54,74){\circle*{3.5}}
+\put(174,74){\circle*{3.5}}\put(174,96){\circle*{3.5}}
+\put(103,8){\makebox(0,0)[t]{\(x\)}}\put(125,140){\makebox(0,0)[b]{\(y\)}}
+\put(47,63){\makebox(0,0)[r]{\(x'\)}}\put(181,85){\makebox(0,0)[l]{\(y'\)}}
+\end{picture}
+\caption{Two pairs across the cuts at \(\mathbf z\) for \(d=2\). The dotted lines indicate \(x<y'\) and \(x'<y\).}
+\label{fig:grid}
+\end{figure}
+
+
+We claim that for a fixed \(\mathbf z\) the sets \(C(R,\mathbf z)\), over all rows \(R\) containing \(\mathbf z\), are pairwise disjoint. To see this, take two such rows in directions \(j\) and \(k\), where \(j\ne k\). Consider a pair \((x,y)\) as in~\eqref{eq:reversal} across the cut at \(\mathbf z\) on the first row, and a pair \((x',y')\) across the corresponding cut on the second row. See Figure~\ref{fig:grid} for the case \(d=2\).
+
+Write \(\mathbf z=(z_1,\ldots,z_d)\). In coordinate \(j\), the intervals of \(x,y\) are contained in \((z_j,z_j+1)\). In each other coordinate \(i\), the interval of \(x\) is a point at most \(z_i\) and that of \(y\) is a point at least \(z_i+1\). The analogous statement holds for \(x',y'\) with \(k\) in place of \(j\). Since \(j\ne k\), we have \(x<y'\) and \(x'<y\). Thus no linear extension can reverse both pairs, proving the claim.
+
+Summing~\eqref{eq:rowbound} over the rows and using~\eqref{eq:rows}, we obtain
+\[
+ D_d(h)|B_M|\ge t|B_M|
+ \ge\sum_{j=1}^d\sum_{R\in\calR_j}\sum_{\mathbf z\in R}|C(R,\mathbf z)|
+ \ge\frac{d|B_{M-m}|}{m}\,h(\log h-\gamma),
+\]
+where we may assume \(\log h\ge\gamma\), as otherwise the desired lower bound is trivial. By~\eqref{eq:size}, \(|B_{M-m}|/|B_M|\to1\) as \(M\to\infty\) for fixed \(d,h\). This proves Theorem~\ref{thm:main}.
+
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{FHRT}
+Z. F\"uredi, P. Hajnal, V. R\"odl and W. T. Trotter, \emph{Interval orders and shift graphs}, in Sets, Graphs and Numbers (Budapest, 1991), Colloq. Math. Soc. J\'anos Bolyai 60 (1992), 297--313. \href{https://trotter.math.gatech.edu/papers/73.pdf}{Author's copy}.
+
+\bibitem{T}
+W. T. Trotter, \emph{New perspectives on interval orders and interval graphs}, in Surveys in Combinatorics, London Math. Soc. Lecture Note Ser. 241 (1997), 237--286. \href{https://trotter.math.gatech.edu/papers/103.pdf}{Author's copy}.
+
+\end{thebibliography}
+\end{document}

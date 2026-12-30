@@ -1,0 +1,297 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={The Knight Game on a Torus}}
+\begin{document}
+\paperheading{The Knight Game on a Torus}
+
+\paperabstract{In the knight game, pressing a square changes its state and the states of all squares a knight's move away. Motivated by a question posed by Singmaster in 1985, we determine the nullity of the move matrix on every rectangular torus. When the two side lengths are chosen from $2^r-1$ and $2^r+1$, we give an exact formula in terms of three linear recurrences of orders two, two and four. In particular, the nullity is $2^r+O(2^{r/2})$ for each of the three choices. We also give a formula for cylinders.}{knight graph, Lights Out, torus, nullity}
+
+\section{Introduction}
+
+In 1985, Singmaster~\cite[pp.~39--42]{S} discussed two games on the XL-25. Each square of a $5\times5$ board has a light and a button. In the first game, pressing a button changes the state of the light on its square and those on the four squares sharing a side with it. In the second game the four neighbors are replaced by the eight squares a knight's move away. In either case a square off the board is ignored. Singmaster asked what happens if we identify opposite sides of the board. The first game on a torus has been studied extensively. In particular, Goshima and Yamagishi~\cite{GY} related the nullities on the two square tori of sides $2^r-1$ and $2^r+1$. We consider the second game.
+
+Let $A$ be the move matrix of the knight game on $\mathbb Z_m\times\mathbb Z_n$. Its column indexed by a square records the lights changed by pressing that square. We work over $\mathbb F_2$, since pressing a button twice leaves all the lights unchanged. For $m,n\ge5$, $A$ is the identity matrix plus the adjacency matrix of the toroidal knight graph. For smaller sides we count the eight displacements with multiplicity, so that two changes of the same light cancel.
+
+Let $d(m,n)$ denote the nullity of $A$. If $b$ records the lights whose states we wish to change, we need to solve $Ax=b$. Since $A$ is symmetric, this is possible if and only if $b$ is orthogonal to $\ker A$. Thus precisely $2^{mn-d(m,n)}$ patterns can be reached from a given pattern, each by $2^{d(m,n)}$ sets of buttons. In particular, every pattern can be reached if and only if $d(m,n)=0$.
+
+For an odd positive integer $j$, put
+\[
+ \mathcal U_j=\{x+x^{-1}:x^j=1,\ x\ne 1\},
+\]
+where $x$ belongs to an algebraic closure of $\mathbb F_2$. Each element has precisely two preimages, $x$ and $x^{-1}$. Indeed, these are the two roots of $X^2+(x+x^{-1})X+1$.
+
+\begin{theorem}\label{th:torus}
+Let $m=2^a M$ and $n=2^b N$, where $M,N$ are odd. Then
+\[
+ d(m,n)=4\cdot 2^{\min\{a,b\}}
+ \big|\{(u,v)\in\mathcal U_M\times\mathcal U_N:uv(u+v)=1\}\big|.
+\]
+\end{theorem}
+
+In Section~2 we give an equivalent formula involving only greatest common divisors of polynomials in one variable over $\mathbb F_2$. For the following families we can dispense with these computations altogether.
+
+For a formal power series $L$ with integer coefficients and $L(0)=1$, define $S_r(L)$ by
+\[
+ \frac{zL'(z)}{L(z)}=\sum_{r\ge1}S_r(L)z^r.
+\]
+Put
+\[
+ A_r=S_r(1+2z^2),\qquad B_r=S_r(1+2z+2z^2),\qquad
+ C_r=S_r(1+z+2z^3+4z^4).
+\]
+
+\begin{theorem}\label{th:r}
+For $Q=2^r$, $r\ge1$, and $\epsilon,\delta\in\{1,-1\}$, we have
+\[
+ d(Q-\epsilon,Q-\delta)
+ = Q-2+A_r+(\epsilon+\delta)(B_r-2)+\epsilon\delta(C_r-1).
+\]
+In particular, $d(Q-\epsilon,Q-\delta)=Q+O(\sqrt Q)$, and the nullity is positive for every $r\ge6$.
+\end{theorem}
+
+For example, $d(31,31)=0$, whereas $d(31,33)=d(33,33)=40$. We prove Theorem~\ref{th:r} by counting the pairs in Theorem~\ref{th:torus} with prescribed traces. To evaluate the resulting sums we group the roots of monic polynomials over $\mathbb F_2$ according to their minimal polynomials. The coefficients of the three polynomials $L$ can then be found by considering monic polynomials of degree at most four.
+
+\section{The nullity on a rectangular torus}
+
+\begin{proof}[Proof of Theorem~\ref{th:torus}]
+Let $K$ be an algebraic closure of $\mathbb F_2$. Extending the field to $K$ does not change the rank. Identify the square $(i,j)$ with the monomial $x^iy^j$ in
+\[
+ R=K[x,y]/(x^m-1,y^n-1).
+\]
+A translation is multiplication by a monomial. Writing $u=x+x^{-1}$ and $v=y+y^{-1}$, we see that $A$ acts by multiplication by
+\[
+ f=1+(x^2+x^{-2})(y+y^{-1})+(x+x^{-1})(y^2+y^{-2})=1+uv(u+v).
+\]
+This is the polynomial description of a translation invariant game on a torus, as in Zaidenberg~\cite{Z}. The dimension of $R/(f)$ is the codimension of the image of $A$, which equals $d(m,n)$.
+
+Since $x^m-1=(x^M-1)^{2^a}$ and $x^M-1$ has simple roots, the Chinese remainder theorem decomposes $R$ into factors
+\[
+ K[X,Y]/(X^{2^a},Y^{2^b}),\qquad X=x-\alpha,\quad Y=y-\beta,
+\]
+one for each pair $\alpha^M=\beta^N=1$. In a factor with $f(\alpha,\beta)\ne0$, $f$ is a unit, since its nonconstant part is nilpotent. Suppose that $f(\alpha,\beta)=0$. Then $u,v$ are both nonzero at this point, so $\alpha,\beta\ne1$. Both partial derivatives
+\[
+ f_x=v^2(1+x^{-2}),\qquad f_y=u^2(1+y^{-2})
+\]
+are nonzero there.
+
+For completeness, work in $K[[X,Y]]$ before imposing the two powers. There is a series $g(X)$ with zero constant term such that $f(\alpha+X,\beta+g(X))=0$. Indeed, the coefficient of $X^j$ in this equation determines the coefficient of $X^j$ in $g$ successively, since the multiplier is $f_y(\alpha,\beta)\ne0$. Its linear coefficient is $-f_x(\alpha,\beta)/f_y(\alpha,\beta)\ne0$. Subtracting the identity just obtained shows that $f(\alpha+X,\beta+Y)$ is $Y-g(X)$ times a unit with constant term $f_y(\alpha,\beta)$. The contribution of the factor is therefore
+\[
+ \dim_K K[[X]]/(X^{2^a},g(X)^{2^b})=\min\{2^a,2^b\}.
+\]
+Passing to series is harmless since both $X$ and $Y$ are nilpotent in the factor. Each pair $(u,v)$ in the theorem arises from four choices of $(\alpha,\beta)$, which proves the formula.
+\end{proof}
+
+For odd $j$, let $P_j$ be the monic polynomial whose simple roots are the elements of $\mathcal U_j$, with $P_1=1$. It belongs to $\mathbb F_2[t]$, since squaring permutes these roots. Pairing each nontrivial $j$th root of unity with its inverse gives
+\[
+ x^{(j-1)/2}P_j(x+x^{-1})=1+x+\cdots+x^{j-1}.
+\]
+Thus the polynomials can be formed without finding the roots. For $M>1$, reduce $P_N(y)$ modulo $y^2+ty+t^{-1}$ over $\mathbb F_2[t]/(P_M)$, and write the remainder as $Ay+B$. Here $t$ is invertible since $0\notin\mathcal U_M$. Then
+\begin{equation}\label{eq:gcd}
+ \frac{d(m,n)}{4\cdot 2^{\min\{a,b\}}}
+ =\deg\gcd(P_M,tB^2+t^2AB+A^2)+\deg\gcd(P_M,A,B).
+\end{equation}
+Indeed, at each root $u$ of $P_M$ the quadratic has two distinct roots. The product of the two remainder values is $B^2+uAB+A^2/u$. Its vanishing counts $u$ once if at least one root lies in $\mathcal U_N$. Both roots lie there precisely when $A(u)=B(u)=0$, which explains the second summand.
+
+In particular, the move matrix is invertible if one side is a power of two. There are also arbitrarily large odd square boards with this property. For example, $d(11^j,11^j)=0$ for all $j\ge1$. Otherwise, for some root $\zeta$ of order $11^i$, $1\le i\le j$, the nine terms of $f$ evaluated at two powers of $\zeta$ would sum to zero. Reduce all exponents modulo $11^i$ and cancel equal terms in pairs. We obtain a nonzero binary polynomial of degree less than $11^i$ with at most nine terms vanishing at $\zeta$. But the order of $2$ modulo $11^i$ is $10\cdot 11^{i-1}$. Indeed, the order modulo $11$ is $10$, $11$ divides $2^{10}-1$ exactly once, and raising a number congruent to $1$ modulo $11$ to its eleventh power increases the exponent of $11$ in its difference from $1$ by one, by the binomial theorem. Hence the minimal polynomial of $\zeta$ has degree $10\cdot11^{i-1}$ and equals $\sum_{h=0}^{10}x^{h11^{i-1}}$. Its nonzero multiples of degree less than $11^i$ have at least eleven terms, since the eleven translates of the multiplier have disjoint supports. This is a contradiction.
+
+\section{Side lengths one less or one more than a power of two}
+
+Fix $Q=2^r$. Let $\operatorname{Tr}$ denote the trace from $\mathbb F_Q$ to $\mathbb F_2$ and write $\psi(t)=(-1)^{\operatorname{Tr}(t)}$. We first express the desired number in terms of three sums over $\mathbb F_Q$.
+
+\begin{lemma}\label{lem:sum}
+Put
+\[
+ a_r=\sum_{t\in\mathbb F_Q}\psi(t^3),\qquad
+ b_r=\sum_{t\in\mathbb F_Q}\psi(t^3+t),\qquad
+ c_r=\sum_{t\in\mathbb F_Q^*}\psi(t^3+t^{-1}).
+\]
+Then
+\[
+ d(Q-\epsilon,Q-\delta)
+ =Q-2+a_r+(\epsilon+\delta)(b_r-2)+\epsilon\delta(c_r-1).
+\]
+\end{lemma}
+
+\begin{proof}
+If $x^{Q-\epsilon}=1$, then $x^Q$ is $x$ or $x^{-1}$, so $x+x^{-1}\in\mathbb F_Q$. Conversely, for $u\in\mathbb F_Q^*$ the two roots of $x^2+ux+1=0$ lie in $\mathbb F_Q$ or are interchanged by the map $x\mapsto x^Q$. In the latter case each has $(Q+1)$st power one. Dividing by $u^2$, we have $(x/u)^2+x/u=1/u^2$. The map $z\mapsto z^2+z$ has kernel $\{0,1\}$ and image the elements of trace zero, since the trace of $z^2$ equals that of $z$ and the trace is onto. Hence
+\[
+ u\in\mathcal U_{Q-\epsilon}\quad\Longleftrightarrow\quad\psi(1/u)=\epsilon.
+\]
+For $D=\{(u,v)\in(\mathbb F_Q^*)^2:uv(u+v)=1\}$, Theorem~\ref{th:torus} now gives
+\[
+ d(Q-\epsilon,Q-\delta)=
+ \sum_{(u,v)\in D}\big(1+\epsilon\psi(1/u)\big)\big(1+\delta\psi(1/v)\big).
+\]
+
+For fixed $u\ne0$ the equation becomes $(v/u)^2+v/u=1/u^3$. Thus $u$ occurs $1+\psi(1/u^3)$ times in $D$. Putting $t=1/u$ and using $\sum_t\psi(t)=0$, we obtain
+\[
+ |D|=Q-2+a_r,\qquad \sum_{(u,v)\in D}\psi(1/u)=b_r-2.
+\]
+The same holds with $v$ in place of $u$. Finally $1/u+1/v=(u+v)^2$ on $D$, and $(u,v)\mapsto(u+v,v)$ permutes $D$. Hence
+\[
+ \sum_{(u,v)\in D}\psi(1/u+1/v)
+ =\sum_{(u,v)\in D}\psi(u)
+ =\sum_{t\in\mathbb F_Q^*}\psi(1/t)(1+\psi(t^3))=c_r-1.
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:r}]
+Let $h(t)$ be one of $t^3,t^3+t,t^3+t^{-1}$. In the last case we exclude zero from the sums and monic polynomials divisible by $t$ from the following argument. For a monic polynomial $P$ over $\mathbb F_2$, let
+\[
+ \lambda(P)=(-1)^{\sum_{P(\alpha)=0}h(\alpha)},
+\]
+counting roots with multiplicity. The exponent belongs to $\mathbb F_2$, since squaring permutes the roots. The function $\lambda$ is multiplicative. By unique factorization,
+\[
+ L_h(z)=\sum_{P\ \mathrm{monic}}\lambda(P)z^{\deg P}
+      =\prod_{p\ \mathrm{monic\ irreducible}}(1-\lambda(p)z^{\deg p})^{-1}.
+\]
+Taking the logarithmic derivative and multiplying by $z$, we see that
+\[
+ S_r(L_h)=\sum_{d\mid r}d\sum_{\deg p=d}\lambda(p)^{r/d}.
+\]
+The inner sum is over the irreducible polynomials in the product. Each such $p$ has $d$ distinct roots in $\mathbb F_Q$. For each root $\alpha$ the trace of $h(\alpha)$ is the sum over these $d$ roots repeated $r/d$ times. Thus the last display gives $a_r,b_r,c_r$, respectively.
+
+It remains to compute $L_h$. Write $P=t^j+e_1t^{j-1}+\cdots+e_j$, where $j\ge1$, and put $e_0=1$ and $e_i=0$ for $i>j$. By Newton's identities the sum of the cubes of the roots is $e_1+e_1e_2+e_3$. Their sum is $e_1$, and the sum of their inverses is $e_{j-1}$ when $e_j=1$. For the first two choices of $h$, changing $e_3$ reverses the sign for every $j\ge3$. For the last choice it does so whenever $j\ge5$, since $e_{j-1}$ and $e_j$ are then unchanged. For the remaining degrees, summing the signs gives
+\[
+ \begin{array}{c|rrrrr}
+ h\ \backslash\ j &0&1&2&3&4\\ \hline
+ t^3 &1&0&2&0&0\\
+ t^3+t &1&2&2&0&0\\
+ t^3+t^{-1}&1&1&0&2&4
+ \end{array}
+\]
+For example, in the last row and degree four the exponent reduces to $e_1(1+e_2)$, and summing first over $e_1$ leaves four contributions of $1$. These are precisely the coefficients defining $A_r,B_r,C_r$. The formula follows from Lemma~\ref{lem:sum}.
+
+If $L(z)=\prod_i(1-\theta_i z)$, then $S_r(L)=-\sum_i\theta_i^r$. All the $\theta_i$ above have absolute value $\sqrt2$. For the last polynomial, this follows by factoring it as
+\[
+ (1+\alpha z+2z^2)(1+\beta z+2z^2),
+ \qquad \alpha,\beta=\frac{1\pm\sqrt{17}}2.
+\]
+Indeed, $\alpha^2,\beta^2<8$. Thus the difference between the nullity and $Q$ is at most $10\sqrt Q+7$, which is less than $Q$ for $Q\ge128$. For the smaller values we obtain the following table by the defining recurrences.
+\[
+ \begin{array}{c|rrrrrr}
+ r &1&2&3&4&5&6\\ \hline
+ d(Q-1,Q-1)&0&0&0&24&0&72\\
+ d(Q-1,Q+1)&0&8&0&0&40&80\\
+ d(Q+1,Q+1)&0&8&24&0&40&80
+ \end{array}
+\]
+This completes the proof.
+\end{proof}
+
+\section{Cylindrical boards}
+
+Singmaster also mentioned cylindrical boards in his bibliography~\cite{S2}. Suppose that the first coordinate is taken modulo $m$, whereas the second coordinate belongs to $\{1,\ldots,n\}$. We give a formula involving a matrix of order two over a polynomial ring.
+
+Write $m=2^aM$ with $M$ odd and put $H=(x^m-1)/(x-1)^{2^a}$ in $\mathbb F_2[x]$. If $H=1$, the nullity is zero. Otherwise let $u=x+x^{-1}$ in $R=\mathbb F_2[x]/(H)$. This is a unit since $x^2+1=(x-1)^2$. Starting with $w_{-1}=w_0=0$ and arbitrary $w_1,w_2\in R$, put
+\[
+ w_{j+2}=uw_{j+1}+u^{-1}w_j+uw_{j-1}+w_{j-2}\qquad (1\le j\le n).
+\]
+Let $D$ be any polynomial matrix representing the linear map $(w_1,w_2)\mapsto(w_{n+1},w_{n+2})$ modulo $H$, and let $d_1,d_2$ be its Smith diagonal entries over $\mathbb F_2[x]$, allowing zero entries.
+
+\begin{proposition}
+If $H\ne 1$, the nullity on the cylinder is $\deg\gcd(H,d_1)+\deg\gcd(H,d_2)$.
+\end{proposition}
+
+\begin{proof}
+Represent each row by a polynomial modulo $x^m-1$ and again write $u=x+x^{-1}$. With the two rows beyond each end set to zero, a play leaves all lights unchanged precisely when
+\[
+ w_j+u^2(w_{j-1}+w_{j+1})+u(w_{j-2}+w_{j+2})=0
+ \qquad(1\le j\le n).
+\]
+Modulo $(x-1)^{2^a}$, the coefficient $u$ is nilpotent, so the matrix is the identity plus a nilpotent matrix and has zero nullity. This proves the assertion for $H=1$. On the remaining factor $R$ the equations give the stated recurrence. A choice of the first two rows extends uniquely, and the last two boundary conditions hold exactly when the choice is in the kernel of $D$ modulo $H$. This also covers $n=1$, when the first boundary condition at the far end is $w_2=0$.
+
+The row and column operations reducing $D$ to Smith form are invertible modulo $H$. Multiplication by $d_i$ in $R$ has kernel the multiples of $H/\gcd(H,d_i)$, a space of dimension $\deg\gcd(H,d_i)$ over $\mathbb F_2$. Adding the two dimensions proves the formula.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{GY}
+M. Goshima and M. Yamagishi, On the dimension of the space of harmonic functions on a discrete torus, \emph{Exp. Math.} \textbf{19} (2010), 421--429.
+
+\bibitem{S}
+D. Singmaster, The XL-25, \emph{Cubic Circular} \textbf{7/8} (1985), 39--42. \url{https://www.jaapsch.net/puzzles/cubic7.htm}.
+
+\bibitem{S2}
+D. Singmaster, \emph{Sources in Recreational Mathematics: An Annotated Bibliography}, 8th preliminary ed., 2004, entry on the XL-25. \url{https://www.puzzlemuseum.com/singma/singma6/SOURCES/singma-sources-edn8-2004-03-19.htm}.
+
+\bibitem{Z}
+M. Zaidenberg, Convolution equations on lattices: Periodic solutions with values in a prime characteristic field, \href{https://arxiv.org/abs/math-ph/0606070}{arXiv:math-ph/0606070}, 2006.
+
+\end{thebibliography}
+
+\end{document}

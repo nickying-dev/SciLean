@@ -1,0 +1,113 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Sharp Complementary Bounds for the Quasi-Total Strong Differential}}
+\begin{document}
+\paperheading{Sharp Complementary Bounds for the Quasi-Total Strong Differential}
+\paperabstract{In 2021, Cabrera Martínez, Estrada-Moreno and Rodríguez-Velázquez asked for Nordhaus--Gaddum bounds on the quasi-total strong differential. For every graph \(G\) of order \(n\ge4\), we prove that the sum of the quasi-total strong differentials of \(G\) and its complement lies between \(n-2\) and \(2n-6\), and that their product lies between zero and \((n-3)^2\). We show that all four bounds on the sum and product are sharp at every order.}{quasi-total strong differential, 2-domination, Nordhaus--Gaddum bound}
+
+\section{Introduction}
+Write \(N_e(S)=N(S)\setminus S\). Let \(S_w\) consist of vertices \(x\in S\) for which some outside vertex has \(x\) as its unique neighbor in \(S\). The quasi-total strong differential \(f(G)\) maximizes \(|N_e(S)|-|S_w|\) subject to \(S_w\subseteq N(S)\). We answer Section 6(a) of {Cabrera Martínez, Estrada-Moreno and Rodríguez-Velázquez}~\cite{ref1}.
+
+\begin{theorem}
+For \(n\ge4\), writing \(H=\overline G\), we have
+
+\[ n-2\le f(G)+f(H)\le2n-6,\qquad 0\le f(G)f(H)\le(n-3)^2. \]
+All four bounds are sharp at every order.
+\end{theorem}
+
+A two-dominating set gives each outside vertex at least two neighbors inside. Its weak set is empty, so \(f(G)\ge n-\gamma_2(G)\), where \(\gamma_2\) is its minimum size. {Volkmann, Theorem 3.1}~\cite{ref2} gives \(\gamma_2(G)+\gamma_2(H)\le n+2\), proving the lower sum bound. Empty sets give nonnegativity. An edgeless graph and its complement attain both lower bounds.
+
+\section{Near extremizers}
+If \(S\) has just one vertex, then either it has no outside neighbor or its vertex is weak and the admissibility condition fails. Thus a set giving a positive value has size at least two, so \(f(G)\le n-2\), with equality exactly when there is a two-dominating pair. Further, \(f(G)\ge n-3\) implies a two-dominating set of size at most three or a universal vertex. Indeed \(|N_e(S)|\le n-|S|\), so a set attaining at least \(n-3\) has size at most three. If it has size three, then all outside vertices must be dominated and no vertex of \(S\) can be weak. Thus \(S\) two-dominates. A two-vertex witness with no weak member misses at most one outside vertex, which can be added. Otherwise exactly one member is weak and every outside vertex is dominated. Each outside vertex has either both members as neighbors or the unique weak member as its only neighbor in the pair. Thus that member sees every outside vertex and its partner by admissibility, so is universal. Conversely a universal vertex together with any partner gives at least \(n-3\).
+
+If \(A\) two-dominates \(G\) and \(|A|=2\), there is no isolate in \(G\). Hence \(H\) has no universal vertex. A two-dominating set \(T\) of size at most three in \(H\) would have to contain \(A\), since any point of \(A\setminus T\) sees at most the other member in \(H[T\cup A]\). But a point outside \(T\) then sees at most one member of \(T\) in \(H\). Consequently \(f(G)=n-2\) forces \(f(H)\le n-4\). Otherwise either the symmetric case applies or both values are at most \(n-3\). This proves the upper sum bound, and the arithmetic-geometric mean inequality gives the product bound.
+
+\section{Attainment}
+For the self-complementary path \(P_4\), the lower and upper bounds on the sum both equal two. Hence each value is one. For \(n\ge5\) take a path \(a_1,b_1,c,b_2,a_2\) and add \(n-5\) independent vertices adjacent just to \(a_1,c\). Then \(\{a_1,a_2,c\}\) two-dominates the graph and \(\{b_1,b_2,c\}\) two-dominates its complement. Each differential is at least \(n-3\), giving both upper equalities. At orders one and two both values vanish. At order three exactly one graph has a vertex of degree two, so the two values are one and zero.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Cabrera Martínez, A. Estrada-Moreno and J. A. Rodríguez-Velázquez, \emph{From the quasi-total strong differential to quasi-total Italian domination in graphs}, Symmetry 13 (2021), 1036, Section~6(a). \href{https://doi.org/10.3390/sym13061036}{doi:10.3390/sym13061036}.
+\bibitem{ref2} L. Volkmann, \emph{A Nordhaus--Gaddum-type result for the 2-domination number}, J. Combin. Math. Combin. Comput. 64 (2008), 227--235, Theorem~3.1. \url{https://combinatorialpress.com/article/jcmcc/Volume%20064/vol-064-paper%2019.pdf}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,115 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Restricted Star Coloring is NP-Complete on Chordal Graphs}}
+\begin{document}
+\paperheading{Restricted Star Coloring is NP-Complete on Chordal Graphs}
+\paperabstract{Settling a question left open by Shalu and Antony in 2021, we prove that deciding whether a chordal graph has a restricted star coloring with \(k\) colors is NP-complete when \(k\) is part of the input. We first encode the choices in a proper three-coloring by lists on a split graph and then enforce the lists while preserving chordality.}{restricted star coloring, chordal graph, split graph, NP-completeness}
+
+\section{A split graph with lists}
+A restricted star coloring with colors \(0,\ldots,k-1\) is proper and requires the lower-colored neighbors of each vertex to have distinct colors. We address the chordal case left open by Shalu and Antony~\cite{ref1}.
+
+\begin{theorem}
+Restricted star colorability on chordal graphs is NP-complete when \(k\) is part of the input.
+\end{theorem}
+
+We reduce from three-colorability. Given a simple graph \(H\), make Boolean variables \(x_{u,j}\) for \(u\in V(H)\), \(j\in\{1,2,3\}\). Require at least one false choice at each vertex, and at least one true variable in each pair \(x_{u,j},x_{v,j}\) with \(uv\in E(H)\). Taking any \(j\) with \(x_{u,j}\) false as the color of \(u\) gives a proper three-coloring, since the pair conditions forbid a common false choice on an edge, and conversely making just the chosen color false satisfies all requirements.
+
+Use a clique of variable vertices and an independent set of clause vertices, each adjacent exactly to its variables. Variable \(i\) has two private colors \(L_i<H_i\), all these pairs disjoint. True selects \(L_i\). Positive pair clauses list the corresponding high colors and negative triples list the low ones. In a proper list coloring, each clause must use a color avoided by the corresponding variable. For a positive pair the use of \(H_i\) forces the variable to take \(L_i\) and hence to be true. For a negative triple the use of \(L_i\) similarly forces the variable to be false. This gives a satisfying assignment. Conversely choose an unused color of a witnessing variable at each clause. No clause color is used on the clique. A low color can appear at only one clause, and two clauses repeating \(H_i\) have just variable \(i\) as a common neighbor, of color \(L_i\). Thus no lower color repeats at a higher center. This proves hardness with lists on split graphs.
+
+\section{Rank constraints}
+To impose \(f(v)\le r\), attach \(k\) private cliques each of size \(k-r-1\), all joined to \(v\). If \(f(v)=b>r\), each clique requires at least \(b-r\) lower colors, since there are only \(k-1-b\) colors higher than \(b\). The \(k\) cliques would therefore require at least \(k(b-r)>b\) distinct lower colors, a contradiction. For \(b\le r\) color each clique with distinct colors above \(b\). This uses no lower colors at \(v\). Write \(U_r(v)\) for this operation, where \(0\le r<k\). For \(r=k-1\) no vertices need be added.
+
+Make a clique \(z_0,\ldots,z_r\) with \(U_j(z_j)\) for each \(j\). Then \(f(z_j)=j\) by induction. The vertex \(z_r\) already sees every lower color, so a further neighbor must have color above \(r\). Every such choice extends over the clique and its attachments.
+
+For \(1\le c<k\), apply \(U_c\) to a fresh \(p\) and join it to the last vertex of a private forced clique ending at \(c-1\). This gives \(f(p)=c\) and already uses lower color \(c-1\). Joining \(p\) to a core vertex \(w\) therefore excludes exactly \(c-1,c\) at \(w\) from the standpoint of this attachment. Every other choice extends by using high colors in the private cliques. We still need to check the lower neighbors of the core vertices.
+
+
+\section{Eliminating lists}
+Index the \(P\) original colors in order starting at zero, set \(k=3P\), and represent color \(i\) by \(3i\). For each core vertex \(w\) and every \(i\), attach a private \(p\) of rank \(3i+2\). This excludes both intermediate colors \(3i+1,3i+2\). If \(i\) is absent from its list, also attach a private \(p\) of rank \(3i+1\), excluding \(3i\). Thus all colors used at the original vertices are multiples of three. Dividing them by three gives a coloring from the original lists and preserves their order, so it also preserves the restricted star condition. Conversely after multiplying core colors by three, all new neighbors at a fixed core vertex have distinct intermediate colors disjoint from all core colors. They introduce no repeated lower color, and every attachment extends.
+
+The initial split graph is chordal. Gluing cliques at single vertices and attaching components by bridges preserves chordality. A forced clique and the original clique may therefore have size depending on \(k\). Each rank bound uses \(O(k^2)\) vertices, a forced clique uses \(O(k^3)\), and there are \(O(k)\) attachments per core vertex. This polynomial construction reduces ordinary three-colorability. Verifying a coloring and checking the lower neighbors puts the problem in NP.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Shalu and Antony, \emph{The complexity of restricted star colouring} (2021). \href{https://arxiv.org/pdf/2108.02979\#page=23}{arXiv:2108.02979}.
+\end{thebibliography}
+\end{document}

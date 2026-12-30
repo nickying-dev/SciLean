@@ -1,0 +1,114 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={An Arithmetic Obstruction to Leech Labelings of Complete Graphs}}
+\begin{document}
+\paperheading{An Arithmetic Obstruction to Leech Labelings of Complete Graphs}
+\paperabstract{In 2022, Varghese, Lakshmanan and Arumugam conjectured that no complete graph of order greater than three admits a Leech labeling. We prove this conjecture. Counting the occurrences of an edge among the simple paths gives a divisibility condition on the order.}{Leech labeling, complete graph, path}
+
+\section{Introduction}
+A Leech labeling assigns positive integer weights to the edges so that the sums along all nonempty simple paths, identifying a path with its reverse, are precisely the integers from 1 to the number of paths, each once. The cases \(K_4,K_5\) were proved in the original article, which also reports \(K_6\) without a proof. We prove Conjecture 6 of Varghese, Lakshmanan and Arumugam~\cite{ref1}. The counting method is related to the argument for geodesics in {Manattu and Lakshmanan, Section 2}~\cite{ref2}.
+
+\begin{theorem} No complete graph \(K_n\) with \(n\ge4\) has a Leech labeling. \end{theorem}
+\section{Proof of the theorem}
+Put
+
+\[ m=\binom n2,\qquad A=(n-2)!\sum_{j=0}^{n-2}\frac1{j!}. \]
+There are \(n!/(n-\ell-1)!\) ordered lists of \(\ell+1\) distinct vertices. Each path appears in its two orientations. Hence there are \(n!/(2(n-\ell-1)!)\) paths of length \(\ell\), so their total number is \(M=mA\). Each edge lies in the same number \(t\) of paths by symmetry. Summing lengths and using \(j=n-\ell-1\) gives
+
+\[ mt=(n-1)M-\frac{n!}{2}\sum_{j=1}^{n-2}\frac{j}{j!}=(n-2)M+m. \]
+Here \(\sum_{j=1}^{n-2}j/j!=\sum_{j=0}^{n-2}1/j!-1/(n-2)!\), so \(t=(n-2)A+1\).
+
+Suppose now that the graph admits a Leech labeling of total edge weight \(S\). The sum of all path weights is \(M(M+1)/2\), while each edge weight contributes exactly \(t\) times. Counting all path weights by edges gives \(2tS=mA(mA+1)\). Since \(t\) and \(A\) are coprime, \(t\) divides \(m(mA+1)\). Multiplying by \(n-2\) and using \((n-2)A\equiv-1\pmod t\) gives
+
+\[ t\mid m(m-n+2). \]
+For \(n=4,5,6\), the respective divisors \(11,49,261\) fail to divide \(24,70,165\). For \(n\ge7\),
+
+\[ t\ge2(n-2)(n-2)!>n^4/4>m(m-n+2)>0. \]
+Indeed the middle comparison begins with \(1200>2401/4\), and the ratio of consecutive factorial expressions is \((n-1)^2/(n-2)>2\), whereas \((1+1/n)^4<2\). This contradicts divisibility. The order restriction is sharp, since weights \(1,2,4\) work on a triangle.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. Varghese, A. Lakshmanan S. and S. Arumugam, \emph{Two extensions of Leech labeling to the class of all graphs} (2022), Conjecture~6. \href{https://doi.org/10.1080/09728600.2022.2084354}{doi:10.1080/09728600.2022.2084354}.
+\bibitem{ref2} Manattu and Lakshmanan, preprint on geodesic Leech labellings (2025), Section~2. \href{https://arxiv.org/html/2502.16628v1\#S2}{arXiv:2502.16628v1}.
+\end{thebibliography}
+
+\end{document}

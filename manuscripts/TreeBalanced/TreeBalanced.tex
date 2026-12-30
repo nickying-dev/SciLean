@@ -1,0 +1,184 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Balanced Domination in Trees and Bipartite Graphs}}
+\begin{document}
+
+\paperheading{Balanced Domination in Trees and Bipartite Graphs}
+\paperabstract{Answering a question posed by Xu, Sun, Li and Li in 2021, we characterize the \(d\)-balanced trees by prescribing degrees in a forest and pairing neighbors of vertices outside the forest. The balanced domination number of a tree can be computed in quadratic time and in linear time for trees of bounded degree. We also prove that deciding whether a graph admits a nonzero balanced dominating function and deciding whether it admits one of positive weight are both NP-complete, even for connected bipartite graphs of maximum degree at most ten.}{balanced domination, tree, prescribed degree, bipartite graph, NP-completeness}
+
+\section{Introduction}
+A balanced dominating function on a graph \(G\) is a function \(f:V(G)\to\{-1,0,1\}\) such that \(\sum_{u\in N[v]} f(u)=0\) for every \(v\in V(G)\). Its weight is \(\sum_{v\in V(G)} f(v)\). The maximum weight is the balanced domination number \(\gamma_b(G)\). Since both \(f\) and \(-f\) are feasible whenever either is, \(\gamma_b(G)=0\) if and only if every balanced dominating function has weight zero. Such a graph is called \(d\)-balanced.
+
+Xu, Sun, Li and Li~\cite[Problem~4.1]{ref1} asked for a characterization of the \(d\)-balanced caterpillars and, more generally, of all \(d\)-balanced trees. Nikolić and Đukanović~\cite{ref2} studied several classes of trees, including caterpillars and full binary trees. Z. He~\cite{he} gave a matching criterion for subcubic trees and described the possible signs along the spine of a caterpillar. We consider arbitrary trees. In this case a vertex may have several neighbors of its own sign, and there may be several ways to pair the nonzero neighbors of a vertex labeled zero.
+
+We first observe how the leaves affect the equations and the weight. We shall use the same observation to study the decision problems suggested by Xu et al.~\cite[Problem~4.3]{ref1}.
+
+\begin{lemma}\label{leaves}
+Let \(G\) be obtained from a graph \(H\) by attaching \(\ell_v\ge0\) new leaves to each \(v\in V(H)\). Put \(w_v=1-\ell_v\). A labeling \(x:V(H)\to\{-1,0,1\}\) extends to a balanced dominating function on \(G\) if and only if
+\begin{equation}\label{eq:leaves}
+ w_vx_v+\sum_{u\in N_H(v)}x_u=0\quad\text{for each }v\in V(H).
+\end{equation}
+The extension is unique and has weight \(\sum_{v\in V(H)}w_vx_v\).
+\end{lemma}
+\begin{proof}
+The equation at each new leaf adjacent to \(v\) forces its label to be \(-x_v\). Substitution gives~\eqref{eq:leaves}, and the contribution of \(v\) and its new leaves to the weight is \(x_v-\ell_vx_v=w_vx_v\).
+\end{proof}
+
+\section{A characterization of the \texorpdfstring{\(d\)}{d}-balanced trees}
+Both trees of order at most two are \(d\)-balanced, since each closed neighborhood is the whole vertex set. Let \(T\) be a tree of order at least three. Delete all its leaves in one step to obtain a tree \(H\), possibly of order one. For each \(v\in V(H)\), let \(\ell_v\) be the number of deleted leaves adjacent to \(v\) and put \(w_v=1-\ell_v\).
+
+For \(S\subseteq V(H)\), write \(d_S(v)=|N_H(v)\cap S|\). Consider all sets \(S\) satisfying the following conditions.
+\begin{enumerate}[label=(\roman*)]
+\item There is a set \(M\subseteq E(H[S])\) such that each \(v\in S\) is incident to precisely \((d_S(v)-w_v)/2\) edges of \(M\).
+\item For every \(v\in V(H)\setminus S\), \(d_S(v)\) is even.
+\end{enumerate}
+The set \(M\) is unique whenever it exists. Indeed, the symmetric difference of two such sets has even degree at every vertex, and a nonempty forest has a vertex of degree one.
+
+For each \(v\notin S\) in \(H\), partition \(N_H(v)\cap S\) into pairs, and let \(P\) denote the collection of these pairings. Form \(F\) from \(H[S]\) by joining the vertices in each pair. The graph \(F\) is a forest. Otherwise, replacing every added edge of a cycle by the corresponding two edges of \(H\) would give a closed trail in \(H\), since the pairs at each vertex are disjoint. The same argument excludes parallel edges.
+
+Give the edges of \(M\) sign \(+1\) and all other edges of \(F\) sign \(-1\). Choose a root in each component of \(F\). Let \(\sigma(v)\) be the product of the signs on the path from the root to \(v\), taking the empty product to be one.
+
+\begin{theorem}\label{tree}
+With \(S=\varnothing\) allowed and \(\mathcal C(F)\) denoting the set of components of \(F\), we have
+\[
+ \gamma_b(T)=\max_{S,P}\ \sum_{C\in\mathcal C(F)}
+                  \left|\sum_{v\in V(C)}w_v\sigma(v)\right|.
+\]
+In particular, \(T\) is \(d\)-balanced if and only if in each component the two sign classes have equal total weight for every choice of \(S\) and \(P\).
+\end{theorem}
+\begin{proof}
+Let \(f\) be a balanced dominating function on \(T\), and put \(x=f|_{V(H)}\) and \(S=\{v\in V(H):x_v\ne0\}\). For \(v\in S\), let \(a\) and \(b\) count its neighbors in \(S\) of the same and opposite signs, respectively. Multiplying~\eqref{eq:leaves} by \(x_v\) gives \(a-b=-w_v\). Since \(a+b=d_S(v)\), the edges joining vertices of the same sign give exactly the set \(M\) in~(i). For \(v\in V(H)\setminus S\), equation~\eqref{eq:leaves} gives equally many positive and negative neighbors. Pairing each positive neighbor with a negative one gives~(ii) and a choice of \(P\).
+
+It follows that across each edge of \(F\) the product of the labels is its prescribed sign. Thus on each component \(C\) the labels are \(\varepsilon_C\sigma(v)\) for a common \(\varepsilon_C\in\{-1,1\}\). Lemma~\ref{leaves} bounds the weight by the sum of absolute values in the theorem.
+
+Conversely, choose \(S,P\) as above and assign \(\varepsilon_C\sigma(v)\) on each component \(C\), independently choosing the sign \(\varepsilon_C\). Give all remaining vertices of \(H\) label zero. At vertices of \(S\), condition~(i) gives \(a-b=-w_v\). At each remaining vertex the two labels in every pair cancel. Hence~\eqref{eq:leaves} holds throughout \(H\). By Lemma~\ref{leaves} the labeling extends to \(T\), and choosing each \(\varepsilon_C\) to make its contribution nonnegative attains the stated sum. This proves both assertions.
+\end{proof}
+
+\subsection{Computing the balanced domination number}
+We can compute \(\gamma_b(T)\) without enumerating \(S\) and \(P\). Root \(H\). For \(a,b\in\{-1,0,1\}\), let \(W_v(a,b)\) be the maximum of \(\sum_u w_ux_u\) over the subtree rooted at \(v\), subject to~\eqref{eq:leaves} throughout this subtree, with parent label \(a\) and \(x_v=b\). Use \(-\infty\) if there is no such labeling. At a leaf of the rooted tree the value is \(w_vb\) if \(a+w_vb=0\), and \(-\infty\) otherwise.
+
+If the children of \(v\) are \(u_1,\ldots,u_k\), then
+\[
+ W_v(a,b)=w_vb+
+   \max_{\substack{c_1,\ldots,c_k\in\{-1,0,1\}\\\sum_j c_j=-a-w_vb}}
+     \ \sum_{j=1}^k W_{u_j}(b,c_j).
+\]
+Indeed, once the labels \(c_j\) of the children are fixed, their subtrees are independent, and the constraint on their sum is precisely the equation at \(v\). At the root \(r\) the answer is \(\max_b W_r(0,b)\).
+
+For each \(b\), process the children successively, keeping the largest sum of their contributions for each possible sum of their labels. After \(j\) children there are at most \(2j+1\) sums, and each permits three choices for the next label. The time at \(v\) is \(O(1+k^2)\). Since the numbers of children sum to \(|V(H)|-1\), the total time is quadratic in \(|V(T)|\), and linear for trees of bounded degree.
+
+\section{The decision problems}
+Problem~4.3 of Xu et al.~\cite{ref1} asks about the existence of a balanced dominating set. With the defining equations alone, the zero function always works. We consider the two nontrivial decisions of whether a function can be nonzero and whether its weight can be positive.
+
+\begin{theorem}
+Deciding whether a graph has a nonzero balanced dominating function and deciding whether it has one of positive total weight are both NP-complete on connected bipartite graphs of maximum degree at most ten. The maximum weight is either zero or two on the instances constructed below.
+\end{theorem}
+
+\subsection{Encoding truth assignments}
+We reduce from positive one-in-three SAT, NP-complete by Schaefer's dichotomy~\cite{ref3}. Introduce a common ternary variable \(t\) and variables \(x_i,y_i,z_i\) per Boolean variable, imposing
+
+\[ x_i+y_i-t=0,\qquad x_i-y_i-z_i=0. \]
+For every clause impose \(x_i+x_j+x_k-t=0\). At \(t=0\) we have \(z_i=2x_i\), forcing all values zero. For \(t=\pm1\), the first two entries are either \((t,0)\) or \((0,t)\). Taking \(x_i=t\) as true gives exactly the desired assignments, with \(z_i\) uniquely determined.
+
+\subsection{Realization by a graph}
+Make a base vertex for each variable and a separate occurrence vertex for every signed occurrence. Connect their values in a chain of equations beginning with the positive base. Consecutive opposite signs use an equation \(p+q=0\). Equal signs use \(p+w=w+q=0\) through a private variable. Thus each occurrence has the required signed value and each private variable is uniquely determined. The original equations now use positive sums of occurrence values. Every occurrence belongs to one original equation and at most two equations of its chain. Hence every variable vertex participates in at most three equations, each involving at most four distinct vertices.
+
+
+For each equation on \(d\) vertices add a center \(c\) adjacent to those vertices and to \(d+2\) private leaves. By Lemma~\ref{leaves}, the equation at this center is
+
+\[ \sum p-(d+1)c=0. \]
+Since each summand has absolute value at most one, the sum has absolute value at most \(d\). Hence \(c=0\) and the required equation holds. Each ordinary variable vertex gets one private leaf cancelling its own value. Its equation is automatic and its contribution with its leaf is zero.
+
+For the base of \(t\) replace the leaf by a new neighbor \(h\) and attach two leaves to each of these two vertices. Writing \(h\) also for the label of the new vertex, the two closed neighborhood sums are \(t+h-2t\) and \(t+h-2h\), since all adjacent equation centers have label zero. Thus \(h=t\), and these two vertices together with their four leaves contribute \(t+h-2t-2h=-2t\). Hence every solution extends uniquely, with nonzero solutions of both signs precisely for satisfiable inputs. The optimal weight is then two, and otherwise zero.
+
+All equation centers lie opposite the variable vertices in the bipartition. The remaining attachments are trees, and the common variable connects the construction for nonempty instances. Center degrees are \(2d+2\le10\), and variable degrees are at most four. The size is linear in the formula length. The labels certify either decision in linear time, completing the proof.
+
+As a consequence, recognizing \(d\)-balanced graphs is coNP-complete even on this class, since the complementary problem asks whether a balanced dominating function of positive weight exists.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Xu, Sun, Li and Li, \emph{On the balanced domination of graphs}, Czechoslovak Math. J. 71 (2021), 933--946, Problems~4.1 and~4.3. \href{https://doi.org/10.21136/CMJ.2021.0055-20}{doi:10.21136/CMJ.2021.0055-20}.
+\bibitem{ref2} Nikolić and Đukanović, \emph{Balanced domination in convex polytopes, trees, and grid graphs}, Sections~3 and~5. \href{https://arxiv.org/abs/2511.06539}{arXiv:2511.06539}.
+\bibitem{he} Z. He, \emph{Balanced domination on binary trees and caterpillars}, WRS-P012097 (2026). \href{https://worldresearchstate.com/research/papers/WRS-P012097/}{World Research State}.
+\bibitem{ref3} T. J. Schaefer, \emph{The complexity of satisfiability problems} (1978). \href{https://doi.org/10.1145/800133.804350}{doi:10.1145/800133.804350}.
+\end{thebibliography}
+\end{document}

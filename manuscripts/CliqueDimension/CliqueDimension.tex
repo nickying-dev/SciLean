@@ -1,0 +1,631 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdftitle={Clique Dimension and the Double Competition Number},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\cdim}{\operatorname{cd}}
+\newcommand{\dk}{\operatorname{dk}}
+\newcommand{\ec}{\theta_e}
+\newcommand{\vc}{\theta_v}
+\newcommand{\Gnp}{G(n,1/2)}
+\begin{document}
+\paperheading{Clique Dimension and the Double Competition Number}
+
+\paperabstract{The double competition number of a graph \(G\) is the minimum number of isolated vertices to be added to \(G\) to obtain the double competition graph of a digraph. We prove that its maximum over all graphs of order \(n\) is \(\Theta(n^{4/3}/(\log n)^{1/3})\), whereas for almost all such graphs it is \(\Theta(n^{4/3}/(\log n)^{2/3})\). In 1998, F\"uredi asked whether this maximum is \(o(n^{4/3})\). Our bounds answer his question affirmatively, disprove his first conjecture and prove his second. More generally, for every fixed \(t\ge 2\), we determine the order of the clique dimension in \(t\) rounds for almost all graphs and the exponent of \(n\) in its maximum. We also answer a question posed by F\"uredi in 1990 on the clique dimension when the number of rounds is unrestricted. In this case both the maximum and the value for almost all graphs are \(n/2+\Theta(\sqrt n)\).}{double competition number, clique dimension, edge clique cover, random graph}
+
+\section{Introduction}
+
+The \emph{double competition graph} of a digraph \(D\) has vertex set \(V(D)\), where two distinct vertices are adjacent if they have both a common in-neighbor and a common out-neighbor in \(D\). Let \(I_k\) be the graph consisting of \(k\) isolated vertices. Following F\"uredi~\cite{F90,F98}, let \(\dk(G)\) be the least \(k\) such that \(G\cup I_k\) is the double competition graph of some digraph. If the digraph is required to be acyclic, we denote the corresponding number by \(\dk_a(G)\).
+
+Throughout this paper, all graphs are simple, and all logarithms are to base two. As usual, a statement holds for almost all graphs of order \(n\) if it holds with probability tending to one for \(\Gnp\). Write \(\dk(n)=\max_{|V(G)|=n}\dk(G)\). As noted by F\"uredi~\cite[p.~252]{F98}, Kim asked how large \(\dk(G)\) can be for a graph \(G\) of order \(n\). In 1990, F\"uredi~\cite{F90} proved that \(\dk(G)=\Omega(n^{4/3}/(\log n)^{4/3})\) for almost all graphs and that \(\dk_a(G)=O(n^{5/3})\) for every graph. In 1998, he improved the latter bound to \(2n^{4/3}\) and obtained the upper bound \(O(n^{4/3}/(\log n)^{2/3})\) for almost all graphs~\cite{F98}. He asked whether \(\dk(n)=o(n^{4/3})\) and conjectured that the upper bound for almost all graphs holds for every graph and is tight up to a constant factor for almost all graphs. We answer his question in the affirmative, disprove Conjecture~1 and prove Conjecture~2 of~\cite{F98}.
+
+\begin{theorem}\label{thm:dk}
+We have \(\dk(n)=\Theta(n^{4/3}/(\log n)^{1/3})\). For almost all graphs \(G\) of order \(n\), we have \(\dk(G)=\Theta(n^{4/3}/(\log n)^{2/3})\). Both assertions also hold when the representing digraph is required to be acyclic.
+\end{theorem}
+
+In fact, we prove a more general result. For a graph \(H\), let \(\ec(H)\) and \(\vc(H)\) be the minimum numbers of cliques covering its edges and vertices, respectively. By assigning each vertex to one of the cliques covering it, we may take a minimum vertex clique cover to be a partition. For an integer \(t\ge 1\), the \emph{clique dimension of \(G\) in \(t\) rounds} is
+\[
+ \cdim_t(G)=\min\left\{\sum_{i=1}^t\ec(H_i):
+   V(H_i)=V(G)\text{ for all }i,\ 
+   E(G)=\bigcap_{i=1}^t E(H_i)\right\}.
+\]
+For a graph with at least one edge, \(\cdim_2(G)\) is also the cointersection number studied by Dau and Milenkovic~\cite{DM}. Indeed, the two sets assigned to a vertex in their representation are the sets of indices of the cliques containing it in the two covers.
+
+F\"uredi~\cite[Problem~5.2]{F90} asked for estimates of \(\cdim_t(n)=\max_{|V(G)|=n}\cdim_t(G)\). In particular, he suggested the lower bound \(\Omega(n^{1+c^t})\) for some absolute constant \(c>0\). For \(t=1\), Erd\H{o}s, Goodman and P\'osa~\cite{EGP} proved that \(\cdim_1(n)=\lfloor n^2/4\rfloor\), and Frieze and Reed~\cite{FR} proved that \(\cdim_1(G)=\Theta(n^2/(\log n)^2)\) for almost all graphs. We obtain the following result.
+
+\begin{theorem}\label{thm:main}
+Let \(t\ge 2\) be fixed. For every graph \(G\) of order \(n\),
+\[
+ \cdim_t(G)=O_t\left(\left(\frac{n^{2^t}}{\log n}\right)^{1/(2^t-1)}\right).
+\]
+For almost all graphs \(G\) of order \(n\),
+\[
+ \cdim_t(G)=\Theta_t\left(\left(\frac{n^{2^t}}{(\log n)^2}\right)^{1/(2^t-1)}\right).
+\]
+In particular, \(\cdim_t(n)=n^{2^t/(2^t-1)+o(1)}\). For \(t=2\) the first bound is tight up to a constant factor.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dk} assuming Theorem~\ref{thm:main}]
+We use F\"uredi's inequalities~\cite{F90}
+\[
+ \frac12\cdim_2(G)-n\le\dk(G)\le\dk_a(G)\le\cdim_2(G).
+\]
+Indeed, given a digraph representing \(G\cup I_k\), its out-neighborhoods restricted to \(V(G)\) form a family of at most \(n+k\) sets, as do its in-neighborhoods. Two vertices of \(G\) are adjacent precisely when each family has a set containing both. This proves the first inequality. Conversely, for each clique of an edge clique cover of \(H_1\) add a new vertex with that clique as its out-neighborhood, and for each clique of such a cover of \(H_2\) add a new vertex with that clique as its in-neighborhood. Take no other arcs. The resulting digraph is acyclic and all new vertices are isolated in its double competition graph. Now the assertion follows from Theorem~\ref{thm:main} with \(t=2\).
+\end{proof}
+
+F\"uredi~\cite[Problem~5.4]{F90} also asked for estimates of \(\cdim(n)=\max_{|V(G)|=n}\cdim(G)\), where \(\cdim(G)=\min_{t\ge1}\cdim_t(G)\). We determine both the leading term and the order of the error term.
+
+\begin{theorem}\label{thm:free}
+We have \(\cdim(n)=n/2+\Theta(\sqrt n)\). For almost all graphs \(G\) of order \(n\), we have \(\cdim(G)=n/2+\Theta(\sqrt n)\).
+\end{theorem}
+
+For the lower bound in Theorem~\ref{thm:main} for almost all graphs, we show that every sufficiently large vertex set contains a vertex with many non-neighbors in each \(H_i\), where the vertex may depend on \(i\). This allows us to encode the cliques of \(H_i\) by successively removing non-neighbors. The difficulty is that \(H_i\) is itself to be encoded. We first record a small sample of its cliques and then show that the cost of recording the errors made using this sample is sufficiently small.
+
+For the maximum in two rounds, we partition the vertices into six parts and use a smaller edge probability within the parts than between the parts. Here we need to bound the number of ways in which a clique of one graph can meet a given set in one part. We use the chain rule for entropy to assign weights to the vertices of the set. If two parts both admit too many choices, the edges between these parts have more total weight than the cliques in the other graph can cover.
+
+For the upper bound, we extend the construction in~\cite{F98}. We partition the vertex set into parts and use one round for edges between parts. In a part in which large cliques are plentiful, a clique cover saves a logarithmic factor. In a sparse part we obtain a saving by considering several vertices outside the part together and grouping the vertices in the part according to their neighbors among these vertices.
+
+\section{A counting lemma for clique covers}
+
+Put \(L=\lceil\log n\rceil\), where \(n\) is sufficiently large. We use the convention that a set of size at most one induces a clique. In particular, an edge clique cover of size at most \(m\) can be written as a list of length \(m\) by adding empty sets. For integers \(0\le a\le b\), we shall use
+\begin{equation}\label{eq:bin}
+ \log\binom ba\le C b^{1/4}a^{3/4},
+\end{equation}
+where \(C\) is an absolute constant. For \(a>0\), this follows from \(\binom ba\le (eb/a)^a\) and \(\log(ex)=O(x^{1/4})\) for \(x\ge1\).
+
+\begin{lemma}\label{lem:code}
+Let \(L^2\le s\le u\le n\) and \(n\le m\le n^2\) be integers. Let \(H\) be a graph on a given set of \(u\) vertices with \(\ec(H)\le m\). Suppose that every \(W\subseteq V(H)\) of size at least \(s\) satisfies
+\begin{equation}\label{eq:miss}
+ \Delta(\overline H[W])\ge L\left(\frac{|W|}{s}\right)^2.
+\end{equation}
+Then the number of possibilities for \(H\) is at most \(2^{C(ms+(ms)^{1/4}u^{3/2})}\), where \(C\) is an absolute constant.
+\end{lemma}
+
+\begin{proof}
+Fix a total order of the vertices, and let \(S_1,\ldots,S_m\) be an edge clique cover of \(H\). By~\eqref{eq:miss}, each \(S_i\) has fewer than \(s\) vertices. Select each of the \(m\) cliques independently with probability \(1/L\), and let \(H_0\) consist of the edges in the selected cliques. Put \(q_i=e(\overline H_0[S_i])\). A pair in exactly \(r\) of the cliques contributes \(r(1-1/L)^r\le L\) to the expectation of \(\sum_i q_i\). As the expected number of selected cliques is \(m/L\), by Markov's inequality we can choose at most \(4m/L\) cliques with
+\begin{equation}\label{eq:err}
+ \sum_{i=1}^m q_i\le 4u^2L.
+\end{equation}
+Listing the selected cliques by their sizes and vertex sets takes \(O(ms)\) bits. This determines \(H_0\), which also satisfies~\eqref{eq:miss} since \(H_0\subseteq H\).
+
+We now describe how to record \(S_i\) when \(H_0\) is known. Initially \(W=V(H)\). We shall successively remove vertices from \(W\). For each \(j\ge0\), the removals with \(2^js\le |W|<2^{j+1}s\) just before the removal form one stage, possibly empty. We consider these stages in decreasing order of \(j\), starting with \(j=\lfloor\log(u/s)\rfloor\).
+
+At the beginning of the stage we record the set of remaining vertices of \(S_i\) having degree greater than \(L2^{j/2}\) in \(\overline H_0[S_i]\), where degrees are taken in the original set \(S_i\). This set has size at most \(2q_i/(L2^{j/2})\). By~\eqref{eq:bin}, we can specify it by giving its size and its position in the lexicographic list of subsets of \(W\) of that size, using at most
+\[
+ O\left(L+(2^js)^{1/4}\left(\frac{q_i}{L2^{j/2}}\right)^{3/4}\right)
+ =O\left(L+2^{-j/8}s^{1/4}(q_i/L)^{3/4}\right)
+\]
+bits. Here and below, a size at most \(n\) takes \(O(L)\) bits.
+
+While \(|W|\) is in the indicated range, choose a vertex \(v\) of maximum degree in \(\overline H_0[W]\), breaking ties by the fixed order. If \(v\notin S_i\) or \(v\) was recorded at the beginning of the stage, remove \(v\) alone. Otherwise put \(v\) on a list and remove \(v\) together with all its non-neighbors in \(H_0[W]\).
+
+The ordered list of the latter vertices determines the removals, since we can compute the next vertex from \(W\) and \(H_0\) and check whether it is next on the list. For each \(v\) on the list, the number \(d\) of its non-neighbors in \(H_0[W]\) at its removal satisfies \(d\ge L2^{2j}\) by~\eqref{eq:miss}. The sets removed are disjoint, so there are at most \(2^{j+1}s/(L2^{2j})\) vertices on the list. Thus the list, including its length, takes \(O(L+2^{-j}s)\) bits.
+
+It remains to record which of the \(d\) non-neighbors removed with each listed vertex \(v\) belong to \(S_i\). Since \(v\) was not recorded at the beginning of the stage, the number \(a\) of these vertices is at most \(L2^{j/2}\). By~\eqref{eq:bin}, recording their number and their positions among the \(d\) non-neighbors takes
+\[
+ O(L+d^{1/4}a^{3/4})=O(L+d\,2^{-9j/8})
+\]
+bits, since \(a/d\le 2^{-3j/2}\). As the sum of the values of \(d\) in the stage is at most \(2^{j+1}s\), the total cost for these subsets is \(O(2^{-j/8}s)\) bits.
+
+When \(|W|<s\), record the remaining members of \(S_i\) with at most \(s\) bits. This completes the description. There are at most \(L+1\) stages. Summing the geometric series and using \(s\ge L^2\), the description of \(S_i\) takes
+\(O(s+s^{1/4}(q_i/L)^{3/4})\) bits. All counts can be given in fixed length, and the length of each subset index is determined by its count and the current set. Thus the description recovers every \(S_i\), and hence \(H\). By H\"older's inequality and~\eqref{eq:err}, the number of bits used altogether is at most
+\[
+ O\left(ms+(ms)^{1/4}\left(\sum_i q_i/L\right)^{3/4}\right)
+ =O\left(ms+(ms)^{1/4}u^{3/2}\right).
+\]
+This proves the lemma.
+\end{proof}
+
+
+\section{The lower bound for almost all graphs}
+
+To apply Lemma~\ref{lem:code}, we consider a more general representation in which some nonedges are allowed to occur in all the rounds. This is needed since deleting one round may introduce extra edges. For \(G\subseteq H\) on the same vertex set, let \(H-G\) be the graph with edge set \(E(H)\setminus E(G)\).
+
+\begin{lemma}\label{lem:induction}
+For each fixed positive integer \(t\) there is a constant \(C_t\) such that almost all graphs \(G\) of order \(n\) have the following property. Let \(U\subseteq V(G)\), let \(n\le m\le n^2\) be an integer, and let \(H_1,\ldots,H_t\) be graphs on \(U\) with \(\ec(H_i)\le m\) for each \(i\). If \(H=\bigcap_{i=1}^tH_i\) contains \(G[U]\) and \(\Delta(H-G[U])\le D\), then
+\begin{equation}\label{eq:ind}
+ |U|\le C_t m^{1-1/2^t}\big(L(L+D)\big)^{1/2^t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume \(D\) is an integer between 0 and \(n\), taking the actual maximum degree if necessary. Put \(u=|U|\). We shall repeatedly use the following counting observation. Suppose that for each choice of \(U,m,D\), a class of graphs on \(U\) is specified independently of \(G\) and contains at most \(2^{u^2/4}\) graphs. The probability that \(G[U]\) belongs to the corresponding class for some such choice with \(u\ge 100L\) is at most
+\[
+ \sum_{u\ge100L}^{n} (n+1)^3 n^u 2^{u^2/4-\binom u2}=o(1).
+\]
+Here \(G\) is chosen from \(\Gnp\). Thus, to exclude a violation of~\eqref{eq:ind} for fixed \(t\), it suffices to count the possible induced graphs for each choice of the parameters. The assertion is immediate for \(u<100L\) since \(m\ge n\).
+
+First suppose \(t=1\). With probability tending to one, every set of \(k\ge100L\) vertices spans at least \(k^2/10\) nonedges. Indeed, the number of nonedges in a fixed set has distribution \(\operatorname{Bin}(\binom{k}{2},1/2)\), so the assertion follows by the Chernoff bound and a union bound over at most \(n^k\) sets for each \(k\). On this event, every clique of \(H_1\) has size \(O(L+D)\), since a clique of size \(k\) contains at most \(kD/2\) nonedges of \(G[U]\). We can therefore specify \(H_1\) by a list of \(m\) cliques using \(O(mL(L+D))\) bits. We can also specify the edges of \(H_1-G[U]\) with \(O(uDL+L)\) bits by listing their endpoints. As \(u\le m\), these descriptions use at most \(u^2/4-1\) bits in total whenever~\eqref{eq:ind} fails for a sufficiently large \(C_1\). The counting observation proves the assertion for \(t=1\).
+
+Let \(t\ge2\), and suppose that the property holds for \(t-1\). Write \(r=2^{t-1}\) and put
+\[
+ s=\left\lceil 2C_{t-1}m^{1-1/r}\big(L(L+D)\big)^{1/r}\right\rceil,
+\]
+where we take \(C_{t-1}\ge1\). It suffices to prove \(u^2=O_t(ms)\), and we may assume \(s\le u\) since \(u\le m\). Then \(s\ge L^2\) for sufficiently large \(n\).
+
+Fix \(i\in\{1,\ldots,t\}\) and \(W\subseteq U\) with \(w=|W|\ge s\). Put \(d=\Delta(\overline H_i[W])\). On omitting \(H_i[W]\) from the intersection, each new edge is a nonedge of \(H_i[W]\). Thus the intersection of the remaining \(t-1\) graphs on \(W\) contains \(G[W]\) with extra edges of maximum degree at most \(D+d\). Restricting an edge clique cover to \(W\) does not increase its size. By induction,
+\[
+ w\le C_{t-1} m^{1-1/r}\big(L(L+D+d)\big)^{1/r}
+ \le\frac{s}{2}\left(1+\frac{d}{L+D}\right)^{1/r}.
+\]
+It follows that \(d\ge (L+D)((2w/s)^r-1)\ge L(w/s)^2\). Hence each \(H_i\) satisfies~\eqref{eq:miss}.
+
+By Lemma~\ref{lem:code}, the logarithm of the number of possibilities for the \(t\) graphs is \(O_t(ms+(ms)^{1/4}u^{3/2})\). Also \(s\le m\) implies \(L(L+D)\le m\), and hence \(s\ge L(L+D)\) by the definition of \(s\). Listing the edges of \(H-G[U]\) therefore costs \(O(ms)\) bits. Consequently the logarithm of the number of possible graphs \(G[U]\), divided by \(u^2\), is at most
+\[
+ O_t\left(\frac{ms}{u^2}+\left(\frac{ms}{u^2}\right)^{1/4}\right).
+\]
+The restrictions just used to count these graphs depend only on \(U,m,D\) and the fixed constants. If \(u^2\) is larger than a sufficiently large constant times \(ms\), the last bound is less than \(1/4\). The counting observation, together with the induction hypothesis, completes the proof.
+\end{proof}
+
+Taking \(U=V(G)\), \(D=0\) and \(m=\max\{n,\cdim_t(G)\}\) in Lemma~\ref{lem:induction}, we have \(n^{2^t}\le C_t^{2^t}m^{2^t-1}L^2\) for almost all graphs. Here one may use the trivial representation by one copy of \(G\) and \(t-1\) complete graphs to see that \(m\le n^2\) for large \(n\). Since \(t\) is fixed, the resulting lower bound for \(m\) exceeds \(n\) for large \(n\), proving the lower bound in Theorem~\ref{thm:main}.
+
+\section{A lower bound for the maximum}\label{sec:gap}
+
+For a uniformly random graph, an induced subgraph on \(w\) vertices with \(w\) large has many edges and relatively small cliques. To obtain a larger lower bound, we use two different edge probabilities. The edges between different parts will require many bits to specify. Within each part we shall use the fact that even a moderately large set of vertices contains few cliques.
+
+\begin{theorem}\label{thm:gap}
+There is a constant \(c>0\) such that
+\[
+ \cdim_2(n)\ge c\frac{n^{4/3}}{(\log n)^{1/3}}
+\]
+for all sufficiently large \(n\).
+\end{theorem}
+
+Let \(L=\lceil\log n\rceil\), \(g=\lceil\sqrt L\rceil\), \(q=2^g\), \(p=1/q\) and \(Q=qL^{20}\). Thus \(Q=n^{o(1)}\). Partition the \(n\) vertices into six parts of sizes differing by at most one. Independently join two vertices with probability \(p\) if they belong to the same part, and with probability \(1/2\) otherwise. Let \(G\) be the resulting graph.
+
+\begin{lemma}\label{lem:sparse}
+With probability tending to one, the following properties hold.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*]
+\item For sets \(X,Y\) in two different parts with \(|X|,|Y|\ge 100L\), we have \(e_G(X,Y)\ge |X||Y|/4\).
+\item Within any one part, every set of \(w\ge 100g\) vertices spans at most \(w^2/8\) edges. In particular, every clique has fewer than \(100g\) vertices.
+\item Within any one part, every set of at most \(4Q\) vertices contains at most \(2^{K g}\) cliques for an absolute constant \(K\ge 1\), including the empty clique.
+\item Let \(n\le m\le n^2\), \(s=\sqrt m\) and \(w_0=\lceil s qL^{12}\rceil\). Suppose that \(G=H_1\cap H_2\) where \(\ec(H_i)\le m\) for \(i=1,2\). For every set \(W\) of \(w\ge w_0\) vertices in one part,
+\[
+ \Delta(\overline H_i[W])\ge \frac{w^2}{1000 m Lq},\qquad i=1,2.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~{\rm(i)}, apply the Chernoff bound and sum \(\exp(-xy/16)n^{x+y}\) over \(x,y\ge100L\). For~{\rm(ii)}, the probability for any fixed \(w\)-set in one part to span more than \(w^2/8\) edges is at most \(2^{\binom w2}p^{w^2/8}\). Multiplying by \(n^w\) and summing over \(w\ge100g\) gives \(o(1)\).
+
+For~{\rm(iii)}, we first observe that, with probability tending to one, every set of \(w\le4Q\) vertices in one part spans at most \(wL^{22}\) edges. Indeed, for a fixed set, the probability of having at least \(wL^{22}\) edges is at most
+\[
+ \left(\frac{epw}{2L^{22}}\right)^{wL^{22}}\le
+ \left(\frac{2e}{L^2}\right)^{wL^{22}}.
+\]
+This follows by choosing the edges, with the probability taken to be zero if there are too few pairs. Similarly, every set of \(w\le 2L^{22}\) vertices in one part spans at most \(10gw\) edges with probability tending to one. Here the corresponding bound for a fixed set is
+\[
+ \left(\frac{epw}{20g}\right)^{10gw}\le 2^{-5g^2w}.
+\]
+Both bounds allow a union bound over at most \(n^w\) sets of size \(w\).
+
+Now order the vertices of a set of size at most \(4Q\) by successively removing a vertex of minimum degree. Each vertex has at most \(2L^{22}\) later neighbors. In each such neighborhood the same procedure gives an ordering with at most \(20g\) later neighbors per vertex. A clique is specified by its first vertex and a clique in its later neighborhood. Thus the number of cliques, including the empty one, is at most
+\(1+4Q(1+2L^{22}2^{20g})=2^{O(g)}\).
+
+For~{\rm(iv)}, assume~{\rm(ii)} and suppose for example that \(\Delta(\overline H_1[W])<d=w^2/(1000mLq)\). Every clique of \(H_2[W]\) has size at most \(4d\). Indeed, \(d\ge qL^{23}/1000>100g\), and a clique of size \(k>4d\) would span at most \(kd/2\) nonedges in \(G\), contrary to~{\rm(ii)}. We can specify \(H_2[W]\) by listing at most \(m\) sets of size at most \(4d\), and then obtain \(G[W]\) by deleting at most \(wd/2\) edges. This takes at most \(20mdL\le w^2/(50q)\) bits for large \(n\): list the sizes of the sets, their elements and the endpoints of the deleted edges. A given graph on \(W\) occurs with probability at most \((1-p)^{\binom w2}\le 2^{-w^2/(3q)}\). Summing over the two choices of \(i\), the at most \(n^2\) choices of \(m\), all \(w\ge\sqrt n\) and at most \(n^w\) choices of \(W\), we obtain \(o(1)\).
+\end{proof}
+
+
+For a nonnegative function \(x\) on the vertex set write \(x(T)=\sum_{v\in T}x(v)\). The next lemma enables us to record a small sample of two edge clique covers while retaining information about all the sets in each cover.
+
+\begin{lemma}\label{lem:sample}
+Let \(m=\lfloor c n^{4/3}/g^{2/3}\rfloor\) for a fixed \(c>0\). Suppose that \(\mathcal C_1,\mathcal C_2\) are edge clique covers of \(H_1,H_2\), respectively, each of size \(m\). For \(i=1,2\) we may select a subfamily \(\mathcal C_i^0\) of \(\mathcal C_i\) with the following properties, where \(H_i^0\) consists of the edges of the selected cliques.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*]
+\item \(|\mathcal C_1^0|+|\mathcal C_2^0|\le 10m/L^2\).
+\item \(\sum_{i=1}^2\sum_{S\in\mathcal C_i}e(\overline H_i^0[S])\le 10n^2 L^2\).
+\item Let \(x,y\) be functions on the vertex set with values in \(\{0,1/n,\ldots,1\}\). If \(x(T)y(T)\le16Q^2\) for every \(T\in\mathcal C_i\) and \(x(T)y(T)\le K^2g^2\) for every \(T\in\mathcal C_i^0\), then \(\sum_{T\in\mathcal C_i}x(T)y(T)\le 2K^2mg^2\).
+\end{enumerate}
+Here \(K\) is as in Lemma~\ref{lem:sparse}, and repetitions in the covers are allowed.
+\end{lemma}
+
+\begin{proof}
+Independently select each clique in each cover with probability \(L^{-2}\). The expected total number of selected cliques is \(2m/L^2\). A pair in exactly \(r\) cliques of one cover contributes \(r(1-L^{-2})^r\le L^2\) in expectation to the sum in~{\rm(ii)} for that cover. Hence~{\rm(i)} and~{\rm(ii)} hold simultaneously with probability at least \(1/2\) by Markov's inequality.
+
+Fix \(i,x,y\) with every product at most \(16Q^2\) in \(\mathcal C_i\), but with their sum greater than \(2K^2mg^2\). The terms at most \(K^2g^2\) contribute at most \(K^2mg^2\). Thus more than \(K^2mg^2/(16Q^2)\) terms exceed \(K^2g^2\). The probability that none of their cliques is selected is at most \(\exp(-K^2mg^2/(16Q^2L^2))\). Since \(Q=n^{o(1)}\), the magnitude of the exponent is \(n^{4/3-o(1)}\). Summing over the two covers and at most \((n+1)^{2n}\) pairs of functions gives \(o(1)\), proving~{\rm(iii)}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Fix \(m\) as in Lemma~\ref{lem:sample} with \(c\) sufficiently small, and put \(s=\sqrt m\). Suppose that the properties of Lemma~\ref{lem:sparse} hold and \(G=H_1\cap H_2\) with \(\ec(H_i)\le m\) for \(i=1,2\). Fix edge clique covers \(\mathcal C_i\) of \(H_i\), padded to length \(m\), and take the samples in Lemma~\ref{lem:sample}. Fix \(i\in\{1,2\}\) and write \(j=3-i\).
+
+First, at most one part contains a clique of \(H_i\) of size greater than \(300sg\). Indeed, suppose \(A,B\) are such cliques in distinct parts. Each \(T\in\mathcal C_j\) meets each of \(A,B\) in a clique of \(G\) within one part, and hence in fewer than \(100g\) vertices. By Lemma~\ref{lem:sparse}{\rm(i)} and the covering of the edges between \(A,B\) by \(\mathcal C_j\),
+\[
+ \frac{|A||B|}{4}\le e_G(A,B)\le m(100g)^2,
+\]
+a contradiction.
+
+Next, for a set \(W\) in one part with \(\Delta(\overline H_i^0[W])\le Q\), let
+\[
+ \mathcal F_i(W)=\{S\subseteq W:S\cap T\text{ is a clique of }G
+      \text{ for every }T\in\mathcal C_j^0\}.
+\]
+Observe that every \(T\in\mathcal C_j\), whether selected or not, satisfies \(|T\cap W|\le 4Q\). Indeed, each nonedge of \(G[T\cap W]\) is a nonedge of \(H_i[T\cap W]\) and hence of \(H_i^0[T\cap W]\). If \(k=|T\cap W|>4Q\), this gives at most \(kQ/2\) nonedges, contrary to Lemma~\ref{lem:sparse}{\rm(ii)}.
+
+We claim that at most one part contains a set \(W\) as above with
+\begin{equation}\label{eq:large-family}
+ \log|\mathcal F_i(W)|>10Ksg.
+\end{equation}
+To see this, choose \(S\) uniformly from \(\mathcal F_i(W)\). Fix an order on the vertices of \(W\) and let \(z(v)\) be the conditional entropy in bits of the indicator of \(v\in S\), given the indicators for all preceding vertices. Put \(z(v)=0\) outside \(W\). By the chain rule, \(z(W)=\log|\mathcal F_i(W)|\), and \(0\le z(v)\le1\). For every selected \(T\in\mathcal C_j^0\),
+\[
+ z(T)\le \mathsf H(S\cap T)\le Kg,
+\]
+where \(\mathsf H\) denotes entropy. The first inequality follows by conditioning on only the preceding vertices in \(T\) in the chain rule for \(S\cap T\). The second holds since \(S\cap T\) is a clique in \(T\cap W\), which contains at most \(2^{Kg}\) cliques by Lemma~\ref{lem:sparse}{\rm(iii)}. Round each \(z(v)\) down to a multiple of \(1/n\), obtaining a function \(x\) with \(x(W)\ge z(W)-1\).
+
+Suppose that \(W,W'\) in distinct parts both satisfy~\eqref{eq:large-family} and the maximum degree condition, and let \(x,y\) be the corresponding functions. For every \(T\in\mathcal C_j\) we have \(x(T)y(T)\le16Q^2\), since \(|T\cap W|,|T\cap W'|\le4Q\). On the selected cliques this product is at most \(K^2g^2\). As all edges between the two sets are covered by \(\mathcal C_j\), Lemma~\ref{lem:sample}{\rm(iii)} gives
+\begin{equation}\label{eq:capacity}
+ \sum_{\substack{u\in W,\ v\in W'\\uv\in E(G)}}x(u)y(v)
+ \le \sum_{T\in\mathcal C_j}x(T)y(T)\le 2K^2mg^2.
+\end{equation}
+On the other hand, put \(X_a=\{u\in W:x(u)\ge a\}\) and \(Y_b=\{v\in W':y(v)\ge b\}\) for \(a,b\in[0,1]\). The left side of~\eqref{eq:capacity} equals \(\int_0^1\int_0^1 e_G(X_a,Y_b)\,da\,db\). By Lemma~\ref{lem:sparse}{\rm(i)}, restricting both sets to sizes at least \(100L\) gives the lower bound
+\[
+ \frac14(x(W)-100L)(y(W')-100L)>2K^2mg^2,
+\]
+since \(\int_0^1 |X_a|\,da=x(W)\), the contribution from smaller sets is at most \(100L\), and both totals exceed \(10Ksg-1\). This contradiction proves the claim.
+
+We have excluded at most two parts for each \(i\). Thus we can choose two distinct parts \(A,B\) such that for \(X=A,B\) and \(i=1,2\), all cliques of \(H_i[X]\) have size at most \(300sg\), and
+\begin{equation}\label{eq:entropy-cap}
+ \log|\mathcal F_i(W)|\le10Ksg\qquad
+ \text{whenever }W\subseteq X\text{ and }\Delta(\overline H_i^0[W])\le Q.
+\end{equation}
+
+We count the possibilities for the edges between \(A\) and \(B\), given the graphs within the six parts. First record the intersections of the selected cliques of both covers with \(A,B\). By Lemma~\ref{lem:sample}{\rm(i)} and the size bound \(300sg\), this costs \(O(msg/L)\) bits. In particular, \(H_i^0[X]\) is now known for each \(i,X\).
+
+For each \(S\) obtained by intersecting a member of \(\mathcal C_i\) with \(X\), record the vertices of \(S\) of degree greater than \(L^5\) in \(\overline H_i^0[S]\). By Lemma~\ref{lem:sample}{\rm(ii)}, over all these sets this takes \(O(mL+n^2/L^2)\) bits, including the sizes of these lists. Start with \(W=X\) and, while \(\Delta(\overline H_i^0[W])>Q\), choose a vertex \(v\) of maximum degree in \(\overline H_i^0[W]\) using a fixed rule for ties. If \(v\notin S\) or \(v\) belongs to the list just recorded, remove only \(v\). Otherwise record \(v\) and the at most \(L^5\) vertices of \(S\) among its non-neighbors in \(H_i^0[W]\), and remove \(v\) and all its non-neighbors. As in Lemma~\ref{lem:code}, the ordered list of these latter choices determines the successive sets \(W\) and the membership in \(S\) of every removed vertex.
+
+For \(w=|W|\ge w_0=\lceil s q L^{12}\rceil\), each recorded choice removes at least \(w^2/(1000mLq)\) vertices by Lemma~\ref{lem:sparse}{\rm(iv)}. Thus when \(2^k w_0\le w<2^{k+1}w_0\) there are at most \(2000mLq/(2^k w_0)\) such choices. Summing over \(k\ge0\) gives \(O(s/L^{11})\) choices. For \(w<w_0\) there are at most \(w_0/Q=O(s/L^8)\) more. Recording all these choices takes \(O(L+s/L^2)\) bits per set.
+
+At termination \(S\cap W\in\mathcal F_i(W)\), since the intersection of a clique of \(H_i\) and one of \(H_j\) is a clique of \(G\). This family is determined by \(G[X]\), \(W\), and the recorded intersections of the selected cliques with \(X\). By~\eqref{eq:entropy-cap}, we can specify \(S\cap W\) by its index in this family using \(O(sg)\) bits.
+
+The intersections with the two parts are recorded in the order of the original covers. Hence they determine all edges between the parts in both \(H_i\) and thus in \(G\). For each choice of \(A,B\), given the graphs within the parts, the number of bits needed is at most
+\[
+ O\left(msg+\frac{n^2}{L^2}+mL\right)
+ \le C c^{3/2} n^2+o(n^2)
+\]
+for an absolute constant \(C\). For sufficiently small \(c\) and sufficiently large \(n\), this is less than \(|A||B|/2\). On the other hand, conditional on the graphs within the parts, the edges between two specified parts are independent and uniform. The probability of such a description tends to zero even after summing over the fifteen possible pairs of parts. Together with Lemma~\ref{lem:sparse}, this proves the theorem.
+\end{proof}
+
+
+\section{Clique covers of the parts}
+
+We next prove the upper bound for arbitrary graphs in two rounds. In addition to the edge clique covers we shall need vertex clique covers in order to deal with more rounds. Throughout this and the next section, put
+\[
+ f=\left\lfloor\frac{\sqrt L}{100}\right\rfloor,\qquad
+ q=2^{2f},\qquad
+ s=\left\lceil(n^2/f)^{1/3}\right\rceil.
+\]
+Thus \(q=n^{o(1)}\), \(s=n^{2/3+o(1)}\) and \(n^2/(sf)\le s^2\).
+
+\begin{lemma}\label{lem:partition}
+The vertex set of every graph \(G\) of order \(n\) can be partitioned into parts with the following properties.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*]
+\item Each part of the first type has size \(sq\) and spans at most \(s^2\) edges.
+\item There are \(O(n/(sf))\) parts of the second type. For each such part \(Y\), we have \(\vc(G[Y])=O(s)\) and \(\ec(G[Y])=O(s^2)\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As long as possible, take a set of \(sq\) vertices spanning at most \(s^2\) edges as a part of the first type and remove it. Let \(R\) be the remaining set and put \(N=|R|\). If \(N<n^{9/10}\), divide \(R\) into \(\lceil N/s\rceil\) parts of size at most \(s\). These parts satisfy~{\rm(ii)}, since \(N/s+1=O(n/(sf))\).
+
+Suppose \(N\ge n^{9/10}\). Put \(\rho=q^{-2}\), \(\eta=\rho/(100L)\) and \(b=\lceil n^{1/2}\rceil\). Each set \(Z\subseteq R\) with \(|Z|\ge sq\) spans at least \(\rho|Z|^2\) edges. Indeed, every \(sq\)-subset spans more than \(s^2\) edges, and averaging over these subsets gives
+\(e(G[Z])>s^2\binom{|Z|}{2}/\binom{sq}{2}\ge\rho|Z|^2\).
+
+Partition \(R\) uniformly at random into \(\lceil N/(sf)\rceil\) parts of prescribed sizes differing by at most one, each of size between \(sf/2\) and \(sf\). We show that there is such a partition in which every set \(W\) of \(w\ge b\) vertices in one part spans at least \(\eta w^2/4\) edges. Otherwise, in a set violating this bound, more than half of the vertices have degree at most \(\eta w\) in \(G[W]\). Denote the set of these vertices by \(W'\).
+
+Start with \(Z=R\). As long as \(|Z|\ge sq\), take a vertex of maximum degree in \(G[Z]\), breaking ties by a fixed order. If this vertex does not belong to \(W'\), remove it from \(Z\). If it belongs to \(W'\), record it and remove it and its neighbors from \(Z\). Every time a vertex is recorded, the size of \(Z\) decreases by at least \(\rho |Z|\). Thus at most \(k=\lceil 2L/\rho\rceil\) vertices are recorded, since \(n(1-\rho)^k<1\). At most \(k(1+\eta w)\) vertices of \(W'\) are removed. As \(k=n^{o(1)}\) and \(k\eta\le 1/25\) for large \(n\), the final set \(Z\) contains at least \(w/4\) vertices of \(W'\).
+
+The final set \(Z\) is determined by the ordered list of recorded vertices. Indeed, each current vertex is recorded precisely when it is next on this list. Consequently there are at most \(n^{k+1}\) possible final sets, each of size less than \(sq\). For any one of them and a random part \(Y\) of size \(m\le sf\), with \(a=\lceil b/4\rceil\), we have
+\[
+ \Pr(|Y\cap Z|\ge a)\le\binom ma\left(\frac{sq}{N}\right)^a
+ \le\left(\frac{em\,sq}{aN}\right)^a.
+\]
+The first inequality follows by choosing \(a\) positions in a random ordering of \(Y\). The base in the last expression is at most \(n^{-1/15+o(1)}\). Summing over all possible final sets and all parts gives \(o(1)\), since \(k=n^{o(1)}\). This proves the assertion about the partition.
+
+Fix a part \(Y\) of size \(m\) in such a partition and put \(h=\lceil n^{11/20}\rceil\). Every subset of \(Y\) of size at least \(h\) contains a clique of size \(f\). To see this, successively choose a vertex of maximum degree in the current set and restrict the set to its neighbors. As long as the current set has size at least \(b\), at least an \(\eta/2\) fraction remains. This can be done \(f\) times, since
+\[
+ f\log(2/\eta)=4f^2+f\log(200L)<L/25
+ \quad\text{and hence}\quad h(\eta/2)^f\ge b.
+\]
+Taking disjoint \(f\)-cliques until fewer than \(h\) vertices remain, we obtain \(\vc(G[Y])\le m/f+h=O(s)\).
+
+For the edge clique cover, let \(J\) be the graph on \(Y\) consisting of the edges not yet covered. Suppose that \(e(J)\ge m^2/f^2\). We claim that some clique of \(G[Y]\) contains at least \(f^2\) edges of \(J\). We use dependent random choice. Choose \(20f\) vertices of \(Y\) independently and uniformly with replacement, and let \(A\) be their common neighborhood in \(J\). By convexity,
+\[
+ \mathbb E|A|=\sum_{v\in Y}\left(\frac{d_J(v)}{m}\right)^{20f}
+ \ge m(2/f^2)^{20f}=n^{2/3-o(1)}.
+\]
+The expected number of \(f\)-subsets of \(A\) with fewer than \(h\) common neighbors in \(J\) is at most \(\binom mf(h/m)^{20f}=o(1)\), since \(m=n^{2/3+o(1)}\) and \(h/m=n^{-7/60+o(1)}\). Thus we can choose \(A\) so that its size minus the number of these subsets is at least \(h\). Delete one vertex from each of them. In the remaining set take an \(f\)-clique of \(G[Y]\). Its common neighborhood in \(J\) has size at least \(h\) and therefore contains another \(f\)-clique of \(G[Y]\). The two cliques are disjoint, and all the edges between them belong to \(J\), proving the claim.
+
+Each application of the claim covers at least \(f^2\) new edges. When fewer than \(m^2/f^2\) edges remain, cover them separately. This gives \(\ec(G[Y])\le 2m^2/f^2=O(s^2)\), as desired.
+\end{proof}
+
+
+\section{The construction in two rounds}
+
+For disjoint vertex sets \(Y_1,\ldots,Y_b\) with graphs \(J_i\) on \(Y_i\), their join is obtained from their disjoint union by adding all edges between different sets. We shall use the following observation, which is the transversal construction in~\cite{F98}.
+
+\begin{lemma}\label{lem:join}
+If \(\vc(J_i)\le p\) and \(\ec(J_i)\le m\) for \(1\le i\le b\), then the join \(J\) satisfies \(\vc(J)\le p\) and \(\ec(J)\le m+4\max\{b,p\}^2\).
+\end{lemma}
+
+\begin{proof}
+In each \(J_i\), partition the vertices into \(p\) cliques, allowing empty sets. The unions of corresponding cliques form a partition of \(V(J)\) into at most \(p\) cliques. Similarly, by taking the unions of corresponding cliques in edge clique covers of size \(m\), we cover all edges within the parts.
+
+Take a finite field of order \(r\) with \(\max\{b,p\}\le r\le2\max\{b,p\}\), using a power of two. Assign distinct field elements \(z_i\) to the parts. In each part label the \(p\) cliques of its vertex partition by distinct elements of the field and take unused labels to represent empty sets. For each pair \((a,c)\) of field elements take the union, over all \(i\), of the cliques labeled \(az_i+c\) in \(J_i\). This is a clique in \(J\). Any two labels in different parts can be prescribed simultaneously, since \(z_i\ne z_j\) for \(i\ne j\). Hence these \(r^2\) cliques cover all remaining edges.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Every graph \(G\) of order \(n\) is the intersection of two graphs \(H_1,H_2\) on \(V(G)\) with \(\ec(H_i)=O(s^2)\) and \(\vc(H_i)=O(s)\) for \(i=1,2\).
+\end{lemma}
+
+\begin{proof}
+Take the partition in Lemma~\ref{lem:partition}. In each part \(Y\) of the first type, partition its \(sq\) vertices further into \(s\) classes of size \(q\). We specify the choice of the classes below. Let \(H_1\) contain precisely the edges of \(G\) between different parts, and let \(H_2\) contain all pairs between different parts. Within each part of the second type let \(H_1\) be complete and let \(H_2\) agree with \(G\). Within a part \(Y\) of the first type put
+\[
+ \begin{split}
+ E(H_1[Y])&=E(G[Y])\cup\{xy:x,y\text{ are in different classes of }Y\},\\
+ E(H_2[Y])&=E(G[Y])\cup\{xy:x,y\text{ are in the same class of }Y\}.
+ \end{split}
+\]
+Thus \(H_1\cap H_2=G\). For a part \(Y\) of the first type, \(\vc(H_2[Y])\le s\) and \(\ec(H_2[Y])\le s+s^2\), since we can take the classes and the individual edges of \(G[Y]\). There are at most \(n/(sq)+O(n/(sf))=O(s)\) parts altogether. Lemmas~\ref{lem:partition} and~\ref{lem:join} therefore give the required bounds for \(H_2\).
+
+To cover the vertices of \(H_1\), use each part of the second type and, in each part of the first type, use \(q\) disjoint sets containing one vertex from each class. This uses \(O(n/(sf))+n/s=O(s)\) cliques. To cover the edges within the parts of \(H_1\), again take each part of the second type. In each part of the first type, the edges within classes can be covered separately, using at most \(nq\) cliques in total. For the edges between classes of one part, choose one vertex uniformly and independently from each class. This gives a clique and covers each specified pair in different classes with probability \(q^{-2}\). Repeating \(\lceil 4q^2 L\rceil\) times leaves fewer than one uncovered pair in expectation, since \(n^2(1-q^{-2})^{4q^2 L}<1\). Thus all the edges within the parts can be covered by \(O(n/(sf)+nq+nqL/s)=O(s^2)\) cliques.
+
+Now consider edges of \(H_1\) between parts. For each part \(Y\) of the second type and each vertex \(x\notin Y\), take \(\{x\}\cup(N_G(x)\cap Y)\). This covers all such edges incident with at least one part of the second type, using \(O(n^2/(sf))=O(s^2)\) cliques.
+
+It remains to cover the edges between parts of the first type. In each such part, arrange its vertices in \(q\) rows of length \(s\). Partition each row into sets of size \(f\), except possibly for a smaller last set. Permute the entries of each row independently and uniformly at random and use the columns as the classes. Thus every set \(X\) of our row partition is a clique of \(H_1\), since no two of its vertices belong to the same column.
+
+Fix such an \(X\) and a different part \(Y\) of the first type. For \(P\subseteq X\), let \(Y_P=\{y\in Y:N_G(y)\cap X=P\}\), and let \(a_P\) be the maximum of \(|C\cap Y_P|\) over the columns \(C\) of \(Y\). For a fixed column the random variable \(|C\cap Y_P|\) is a sum of independent indicators, one for each row, with mean \(\mu_P=|Y_P|/s\). If \(Z\) denotes this sum, then \(\mathbb E[2^Z]\le e^{\mu_P}\). Hence
+\[
+ \Pr(Z> 2\mu_P+10L)\le e^{\mu_P}2^{-2\mu_P-10L}\le n^{-10}.
+\]
+There are at most \(n^3 2^f\) choices of \(X,Y,P\) and a column in \(Y\). Thus there is a choice of the columns such that, for all \(X,Y\),
+\[
+ \sum_{P\subseteq X} a_P\le 2q+10L2^f=O(q).
+\]
+Here we used \(q=2^{2f}\) and \(L=o(2^f)\).
+
+For every \(P\subseteq X\), distribute \(Y_P\) into \(a_P\) sets meeting every column at most once, by assigning distinct sets to the vertices of \(Y_P\) in each column. Adjoining \(P\) to each of these sets gives a clique of \(H_1\). They cover every edge between \(X\) and \(Y_P\). Thus we need \(O(q)\) cliques for each \(X,Y\). There are \(O(n/f)\) choices of \(X\) and at most \(n/(sq)\) choices of \(Y\). The number of cliques needed is therefore \(O(n^2/(sf))=O(s^2)\). This proves the lemma.
+\end{proof}
+
+
+\section{The upper bounds in more rounds}
+
+For \(a\in\{1,2\}\) and \(t\ge1\), write
+\[
+ B_t(n,a)=\left(\frac{n^{2^t}}{(\log n)^a}\right)^{1/(2^t-1)}.
+\]
+We prove that \(G\) is the intersection of \(t\) graphs \(H_i\) with \(\ec(H_i)=O_t(B_t(n,a))\) and \(\vc(H_i)=O_t(\sqrt{B_t(n,a)})\) for each \(i\), in the following two cases.
+\begin{enumerate}[label=\rm(\roman*),leftmargin=*]
+\item \(a=1\), \(t\ge2\) and \(G\) is any graph of order \(n\).
+\item \(a=2\), \(t\ge1\) and \(G\) is chosen from \(\Gnp\). In this case we show that for every fixed \(K>0\) the probability of failure is \(O_{t,K}(n^{-K})\).
+\end{enumerate}
+
+For~{\rm(i)}, the initial case \(t=2\) follows from Lemma~\ref{lem:two}, since \(s^2=O(B_2(n,1))\). For~{\rm(ii)}, let \(t=1\). Frieze and Reed~\cite{FR} proved that \(\ec(G)=O(n^2/(\log n)^2)\) with probability tending to one. We recall why the probability of failure can be taken to be smaller than any fixed negative power of \(n\). Expose the graph by the \(n\) independent choices of the edges from each vertex to the vertices preceding it. Altering one choice changes \(\ec(G)\) by at most \(n\), since for every graph \(J\) and vertex \(v\) of \(J\),
+\(\ec(J-v)\le\ec(J)\le\ec(J-v)+d_J(v)\). The bounded differences inequality gives
+\[
+ \Pr\big(|\ec(G)-\mathbb E\ec(G)|\ge z\big)\le 2\exp(-2z^2/n^3).
+\]
+Taking \(z=n^2/(\log n)^2\), we see from the result of Frieze and Reed that \(\mathbb E\ec(G)=O(z)\), and the same inequality gives the required probability bound.
+
+Moreover, with the same probability estimate every set of \(u\ge n^{1/3}\) vertices spans at least \(u^2/10\) edges, by the Chernoff bound and a union bound over all such sets. In any set of at least \(n^{1/2}\) vertices, successively choosing a vertex of maximum degree and keeping its neighbors gives a clique of size \(\lfloor(\log n)/20\rfloor\), since at least one fifth of the vertices remain at each choice until the size drops below \(n^{1/3}\). Taking disjoint cliques of this size and then single vertices gives \(\vc(G)=O(n/\log n)\), as desired.
+
+For the induction, put \(M=B_t(n,a)\) and \(x=n^2/M\). Divide the vertices into \(b=\lceil n/x\rceil\) parts of sizes differing by at most one. Each size \(y\) is \(\Theta(x)\), and \(\log x=\Theta_t(\log n)\). We have
+\[
+ x^{2^{t-1}}=\frac{n^{2^t}}{M^{2^{t-1}}}=M^{2^{t-1}-1}(\log n)^a,
+\]
+so \(B_{t-1}(y,a)=\Theta_t(M)\). Apply the induction hypothesis inside each part. In~{\rm(ii)} each induced graph has distribution \(G(y,1/2)\). Since \(x\ge n^{2/3}\) for \(t\ge2\), taking the exponent \(2K+4\) in the induction hypothesis and summing the failure probabilities over the parts gives \(O_{t,K}(n^{-K})\).
+
+Let the first graph be obtained from \(G\) by making every part complete. Its vertices can be covered by \(b\) cliques. Its edges can be covered by the parts together with each vertex and its neighbors in each later part, using at most \(b+nb=O(M)\) cliques. In each of the remaining \(t-1\) rounds take the join of the corresponding graphs in the parts. By induction the local edge and vertex clique covers have sizes \(O_t(M)\) and \(O_t(\sqrt M)\), respectively. Since \(b=O(M/n)=O(\sqrt M)\), Lemma~\ref{lem:join} gives the required bounds for all these joins. The first graph determines the edges between parts, and the remaining graphs determine the edges within the parts. Their intersection is therefore \(G\). Together with Theorem~\ref{thm:gap} and the lower bound in Section~3, this completes the proof of Theorem~\ref{thm:main}.
+
+For fixed \(t\ge3\), it remains to determine the order of \(\cdim_t(n)\). In particular, does \(\cdim_t(n)\) exceed the clique dimension in \(t\) rounds of almost all graphs by an unbounded factor, as it does for \(t=1,2\)?
+
+
+\section{The clique dimension with no restriction on the number of rounds}
+
+We now prove Theorem~\ref{thm:free}. It is convenient to write a round of \(k\) cliques by assigning a set \(S_v\subseteq[k]=\{1,\ldots,k\}\) to each vertex \(v\). The \(j\)th clique consists of all the vertices \(v\) with \(j\in S_v\). Thus two vertices are adjacent in this round if and only if their sets intersect. We call the elements of \([k]\) labels.
+
+\begin{lemma}\label{lem:freeup}
+Every graph \(G\) of order \(n\) satisfies \(\cdim(G)\le n/2+O(\sqrt n)\).
+\end{lemma}
+
+\begin{proof}
+Put \(a=\lceil\sqrt n\rceil\) and \(b=\lceil n/(2a)\rceil\). Partition \(V(G)\) into \(b\) parts of size at most \(2a\). Arrange the vertices in each part in two rows indexed by \(0,1\) and \(a\) columns indexed by \([a]\), leaving some positions empty if necessary.
+
+We use one round for each part. In the round for the \(i\)th part, use \(a\) column labels and four additional labels \(A,B,D_0,D_1\). A vertex in row \(r\) and column \(h\) of this part receives \(A,D_r,h\). For a vertex \(y\) in row \(r\) of another part, say the \(j\)th part, put
+\[
+ r_i(y)=
+ \begin{cases}
+ r,& i<j,\\
+ 1-r,& i>j.
+ \end{cases}
+\]
+Give \(y\) the labels \(B,D_{1-r_i(y)}\) and precisely the column labels of its neighbors in row \(r_i(y)\) of the \(i\)th part. Thus \(y\) is adjacent to every vertex in the other row of the \(i\)th part and has precisely its neighbors in \(G\) in the designated row. Both the \(i\)th part and its complement induce cliques in this round.
+
+For two vertices in parts \(i,j\) with \(i<j\), their adjacency is determined by the \(i\)th round if they are in rows with the same index and by the \(j\)th round otherwise. In all the other rounds the two vertices are adjacent. We have therefore obtained exactly the edges between different parts at a cost of
+\(b(a+4)=n/2+O(\sqrt n)\).
+
+We explain how to handle the edges within the parts simultaneously. Suppose that the vertices are partitioned into sets \(V_1,\ldots,V_\ell\), where \(\ell\le n\), and for each \(j\) a set \(X_j\subseteq V_j\) of size at most \(d\) is given. There is a round with \(d+O(\log n)\) labels in which the edges between \(X_j\) and \(V_j\setminus X_j\) are precisely those of \(G\) for all \(j\), and all other pairs are adjacent. Indeed, in each \(X_j\) assign distinct labels from \([d]\), and to each vertex of \(V_j\setminus X_j\) give the labels of its neighbors in \(X_j\). Use two more labels to make \(\bigcup_j X_j\) and its complement cliques. For each digit of a binary representation of the indices \(j\) of length \(\lceil\log(n+1)\rceil\), take two new labels. Assign the first to the vertices of \(X_j\) for indices with digit zero and to the vertices of \(V_j\setminus X_j\) for indices with digit one. Assign the second to all remaining vertices. Each pair in different sets \(V_j\) on opposite sides now shares a label at a digit where the indices differ, and no pair between \(X_j\) and \(V_j\setminus X_j\) has received a common new label.
+
+Put \(d=\lceil\sqrt{2a}\rceil\). Divide each of the original parts into \(d\) sets of size at most \(d\), allowing empty sets. In the \(h\)th of \(d\) rounds, apply the preceding observation with the original parts as the \(V_j\)'s and their \(h\)th sets as the \(X_j\)'s. This determines all adjacencies between different sets of the same part. Finally, use the nonempty sets of this division as the \(V_j\)'s. In another \(d\) rounds take as \(X_j\) the singleton consisting of the \(h\)th vertex of \(V_j\), or the empty set if \(|V_j|<h\). These rounds determine all the remaining adjacencies. The additional cost is \(O(d^2+d\log n)=O(\sqrt n)\), as desired.
+\end{proof}
+
+A direct count using \(nk\) bits for a round with \(k\) labels gives only a lower bound of \(n/2-O(1)\) for almost all graphs. We shall save \(\Omega(k\sqrt n)\) bits in each round. For rounds with few labels, we use the edges of \(G\) in a fixed sparse graph. For the other rounds, we first take a matching of nonedges. If the matching is small, its endpoints can be used to specify the neighborhoods of all remaining vertices.
+
+Fix a graph \(J\) on \([n]\) in which each vertex is joined to the next \(d=\lfloor n^{9/20}\rfloor\) vertices in a cyclic ordering. Then \(J\) is \(2d\)-regular for large \(n\). We shall be given a subgraph \(F\) of \(J\) with at least \(nd/3\) edges.
+
+
+\begin{lemma}\label{lem:few}
+For \(1\le k\le 2.1L\), the number of graphs \(H\) on \([n]\) containing \(F\) with \(\ec(H)\le k\) is at most \(2^{nk-n^{0.56}}\).
+\end{lemma}
+\begin{proof}
+Choose the \(nk\) incidences of vertices and labels independently with probability \(1/2\). For each \(e=uv\in E(F)\), let \(A_e\) be the event \(S_u\cap S_v=\varnothing\). Put \(p=(3/4)^k\) and \(q=(5/8)^k\). Then \(\Pr(A_e)=p\), and \(\Pr(A_e\cap A_f)=q\) when \(e,f\) have a common endpoint. Indeed, for each label, either the common endpoint does not receive it, or it alone among the three vertices receives it.
+
+Put \(D=\min\{2d,1+\lfloor p/(4q)\rfloor\}\). There is a subgraph \(F'\) of \(F\) with maximum degree at most \(D\) and \(\Omega(nD)\) edges. To see this, properly color the edges of \(F\) greedily with \(4d\) colors and take the \(D\) largest color classes. Fix an ordering of \(E(F')\). For \(e\in E(F')\), let \(B\) be the event that no \(A_f\) occurs for earlier edges \(f\) disjoint from \(e\), and let \(I\) be the set of earlier edges meeting \(e\). Conditional on the nonoccurrence of all earlier events, the probability of \(A_e\) is at least
+\[
+ \Pr(A_e\mid B)-\sum_{f\in I}\Pr(A_e\cap A_f\mid B)
+ \ge p-2(D-1)q\ge p/2.
+\]
+For the first inequality, replace the denominator of the conditional probability by the larger number \(\Pr(B)\) and use the union bound. For the second, \(A_e\) is independent of \(B\). Also \(A_e\cap A_f\) is decreasing in the incidences and \(B\) is increasing, so Harris's inequality~\cite{H} gives \(\Pr(A_e\cap A_f\mid B)\le q\).
+
+Consequently the probability of covering \(F\) is at most
+\[
+ (1-p/2)^{e(F')}\le \exp(-\Omega(nDp)).
+\]
+Here \(nDp=\Omega(\min\{nd(3/4)^k,n(9/10)^k\})\), which is at least \(n^{0.57}\) for large \(n\) since \(k\le2.1L\). Multiplying by \(2^{nk}\) proves the lemma.
+\end{proof}
+
+For a family \(\mathcal S\) of subsets of \([k]\), let \(\mathcal U(\mathcal S)\) be the family of all unions of members of \(\mathcal S\), including the empty union. In what follows, we consider graphs \(H\) satisfying
+\begin{equation}\label{eq:restr}
+ \alpha(H)\le 2.05L\qquad\text{and}\qquad
+ K_{3L,3L}\not\subseteq\overline H.
+\end{equation}
+
+\begin{lemma}\label{lem:union}
+Suppose that the sets \(S_v\subseteq[k]\) represent a graph satisfying~\eqref{eq:restr}. For \(B\subseteq[n]\), write \(\mathcal U=\mathcal U(\{S_v:v\in B\})\). Then
+\[
+ |\mathcal U|\le
+ \begin{cases}
+ (1-2^{-L^{2/3}})2^k,& 2.1L<k<100L^2,\\
+ (3/4)2^k,& k\ge100L^2.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Choose \(U\subseteq[k]\) uniformly at random. If both \(U\) and its complement contain nonempty sets \(S_v\) for at least \(3L\) vertices each, these two groups of vertices give a \(K_{3L,3L}\) in \(\overline H\). We shall use this observation in both cases.
+
+First let \(k\ge100L^2\). With probability \(1-o(1)\), each of \(U\) and its complement has at least \(k/3\) elements and neither contains any \(S_v\) of size greater than \(3L\). Indeed, this follows from the Chernoff bound and \(2n\,2^{-3L}=o(1)\). To express either set as a union we would need at least \(k/(9L)>3L\) nonempty sets \(S_v\) contained in it. Thus with probability \(1-o(1)\) at most one of \(U\) and its complement belongs to \(\mathcal U\). By symmetry this gives the desired bound.
+
+Now let \(2.1L<k<100L^2\), and suppose the asserted bound fails. Let \(P_0=\{j\in[k]:S_v=\{j\}\text{ for some }v\in B\}\). Choosing one such vertex for each \(j\in P_0\) gives an independent set in \(H\). Hence \(|[k]\setminus P_0|\ge k-2.05L>0.05L\). Put \(r=\lceil\sqrt{3L}\rceil\). With probability \(1-o(1)\) both \(U\) and its complement contain at least \(r\) labels outside \(P_0\).
+
+Furthermore, with probability \(1-o(1)\) every set obtained from \(U\) or its complement by deleting at most \(2r\) labels belongs to \(\mathcal U\). Indeed, for a fixed set \(R\) of at most \(2r\) labels, each possible value of \(U\setminus R\) has at most \(2^{2r}\) preimages. The probability of any failure is therefore at most
+\[
+ 2\sum_{j=0}^{2r}\binom kj 2^{2r}2^{-L^{2/3}}=o(1),
+\]
+since \(r\log k=O(\sqrt L\log L)=o(L^{2/3})\).
+
+Fix a choice for which both properties hold, and let \(W\) be either \(U\) or its complement. Take a set \(P\) of \(r\) labels in \(W\setminus P_0\). For each \(j\in P\), at least \(r\) vertices \(v\in B\) satisfy \(S_v\subseteq W\) and \(S_v\cap P=\{j\}\). Otherwise, from each such \(S_v\) choose a label other than \(j\), which is possible since \(j\notin P_0\). Delete these chosen labels and \(P\setminus\{j\}\) from \(W\). The remaining set contains \(j\), yet no \(S_v\) from \(B\) contained in this set contains \(j\). This contradicts the property just proved, since we have deleted fewer than \(2r\) labels. The groups of vertices for the different \(j\)'s are disjoint. Hence both \(U\) and its complement contain nonempty sets \(S_v\) for at least \(r^2\ge 3L\) vertices each, a contradiction.
+\end{proof}
+
+
+\begin{lemma}\label{lem:many}
+For \(2.1L<k\le n\), the number of graphs \(H\) on \([n]\) satisfying~\eqref{eq:restr} and \(\ec(H)\le k\) is at most \(2^{nk-c k\sqrt n}\) for an absolute constant \(c>0\).
+\end{lemma}
+\begin{proof}
+Put
+\[
+ h=
+ \begin{cases}
+ \lceil n\,2^{-L^{3/4}}\rceil,& k<100L^2,\\
+ \lceil\sqrt n/10\rceil,& k\ge100L^2.
+ \end{cases}
+\]
+First suppose \(\overline H\) contains a matching of size \(h\). Choose sets \(S_v\) independently and uniformly from the subsets of \([k]\). When \(k\ge100L^2\), any fixed matching of size \(h\) occurs in the complement with probability \((3/4)^{kh}\). There are at most \(n^{2h}\) such matchings, giving probability at most \(2^{-\Omega(kh)}\).
+
+For \(k<100L^2\), we first bound the number of vertices with \(|S_v|<1.01L\). For each vertex the probability is at most \(2^{-c_0 L}\) for an absolute constant \(c_0>0\) by the Chernoff bound, since \(k>2.1L\). Put \(a=\lceil h/2\rceil\). The probability that at least \(a\) vertices have this property is at most
+\[
+ \binom na 2^{-c_0La}\le 2^{-\Omega(hL)},
+\]
+as \(\log(en/a)=O(L^{3/4})\). Otherwise a matching of size \(h\) contains a matching of size \(a\) in which both endpoints of every edge have sets of size at least \(1.01L\). For a given pair, after revealing the first set of size at least \(1.01L\), the probability that the second misses it is at most \(2^{-1.01L}\). Thus the probability of such a matching is at most
+\[
+ \binom{\binom n2}{a}2^{-1.01La}\le 2^{-\Omega(hL)},
+\]
+because \(\log(en^2/a)\le L+O(L^{3/4})\). In this range \(hL/(k\sqrt n)\to\infty\). Multiplying the probability estimates by \(2^{nk}\) gives the required bound when the matching exists.
+
+Now suppose that a maximum matching in \(\overline H\) has fewer than \(h\) edges. Let \(B\) be the set of its endpoints. Then \(V(H)\setminus B\) is a clique in \(H\). Recording \(B\) costs \(O(hL)\) bits. If \(k\ge\sqrt n\), we may list the adjacencies of the vertices in \(B\) directly, at a cost of at most \(2hn\) more bits. As \(h=\lceil\sqrt n/10\rceil\), the total is at most \(nk/2\) for large \(n\).
+
+Suppose \(k<\sqrt n\). Fix a representation and record the sets of the vertices in \(B\) using \(k|B|\) bits. For each \(v\notin B\), it suffices to give the member
+\[
+ U_v=\bigcup_{\substack{u\in B\\ S_u\cap S_v=\varnothing}} S_u
+ \quad\text{of }\mathcal U(\{S_u:u\in B\}).
+\]
+Indeed, \(uv\) is a nonedge for \(u\in B\) if and only if \(S_u\subseteq U_v\), since \(U_v\) is disjoint from \(S_v\). By Lemma~\ref{lem:union}, the logarithm of the number of possible graphs is at most
+\[
+ nk+O(hL)-(n-2h)\delta,
+ \qquad
+ \delta=
+ \begin{cases}
+ 2^{-L^{2/3}},& k<100L^2,\\
+ 1/4,& k\ge100L^2.
+ \end{cases}
+\]
+Here we used \(\log(1-\delta)\le-\delta\). In both cases \(hL=o(n\delta)\) and \(n\delta=\Omega(k\sqrt n)\). This completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:free}]
+It remains to prove the lower bound for almost all graphs. With probability tending to one, a graph \(G\) chosen from \(\Gnp\) satisfies~\eqref{eq:restr} and \(F=G\cap J\) has at least \(nd/3\) edges. Indeed, for \(u=\lfloor2.05L\rfloor+1\) the probability of violating~\eqref{eq:restr} is at most
+\(n^u2^{-\binom u2}+n^{6L}2^{-9L^2}=o(1)\), and the assertion about \(F\) follows from the Chernoff bound.
+
+Fix \(F\) and positive integers \(k_1,\ldots,k_t\) with \(m=\sum_i k_i\le n\). In any representation \(G=\bigcap_{i=1}^t H_i\) with \(\ec(H_i)\le k_i\), each \(H_i\) contains \(F\) and satisfies~\eqref{eq:restr}. By Lemmas~\ref{lem:few} and~\ref{lem:many}, the logarithm of the number of possible graphs \(G\) for these choices is at most
+\[
+ \sum_i (nk_i-c k_i\sqrt n)=m(n-c\sqrt n)
+\]
+for some absolute constant \(c>0\). There are at most \(2^{nd}\) choices of \(F\) and at most \(2^n\) ordered lists of positive integers of sum at most \(n\). Thus for \(m\le n/2+c\sqrt n/4\), the logarithm of the total number of graphs under consideration is at most
+\[
+ nd+n+(n/2+c\sqrt n/4)(n-c\sqrt n)\le\binom n2-\Omega(n^{3/2}),
+\]
+as \(d=o(\sqrt n)\). Their proportion tends to zero. This proves the theorem by Lemma~\ref{lem:freeup}.
+\end{proof}
+
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{DM}
+H. Dau and O. Milenkovic, \emph{Latent network features and overlapping community discovery via Boolean intersection representations}, IEEE/ACM Trans. Networking 25 (2017), 3219--3234. \href{https://doi.org/10.1109/TNET.2017.2728638}{doi:10.1109/TNET.2017.2728638}.
+
+\bibitem{EGP}
+P. Erd\H{o}s, A. W. Goodman and L. P\'osa, \emph{The representation of a graph by set intersections}, Canad. J. Math. 18 (1966), 106--112.
+
+\bibitem{FR}
+A. Frieze and B. Reed, \emph{Covering the edges of a random graph by cliques}, Combinatorica 15 (1995), 489--497. \href{https://arxiv.org/abs/1103.4870}{arXiv:1103.4870}.
+
+\bibitem{F90}
+Z. F\"uredi, \emph{Competition graphs and clique dimensions}, Random Structures Algorithms 1 (1990), 183--189. \href{https://doi.org/10.1002/rsa.3240010205}{doi:10.1002/rsa.3240010205}.
+
+\bibitem{F98}
+Z. F\"uredi, \emph{On the double competition number}, Discrete Appl. Math. 82 (1998), 251--255. \href{https://doi.org/10.1016/S0166-218X(97)00117-0}{doi:10.1016/S0166-218X(97)00117-0}.
+
+\bibitem{H}
+T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. 56 (1960), 13--20.
+
+\end{thebibliography}
+\end{document}

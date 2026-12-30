@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Packing Coloring Remains NP-Complete on Trees of Pathwidth Five or Less}}
+\begin{document}
+\paperheading{Packing Coloring Remains NP-Complete on Trees of Pathwidth Five or Less}
+\paperabstract{We show that the trees in the reduction of Fiala and Golovach have pathwidth at most five. Consequently, Packing Coloring with a variable number of colors is NP-complete on trees of pathwidth at most five, even when a path decomposition is given. This answers Question~14 posed by Kim, Lidický, Masařík and Pfender in 2017.}{packing coloring, pathwidth, tree, NP-completeness}
+
+\section{A structural correction}
+A packing coloring assigns positive integers so that two vertices receiving \(i\) are farther apart than \(i\). Kim, Lidický, Masařík and Pfender~\cite[Section~1.2]{ref1} asked whether the problem admits a fixed-parameter algorithm in the pathwidth. In their discussion of an earlier reduction they attributed unbounded pathwidth to the presence of large stars. Stars themselves have pathwidth at most one. We show that the complete construction also has bounded pathwidth, answering Question 14.
+
+\begin{theorem}
+Packing colorability with an input palette \(\{1,\ldots,k\}\) is NP-complete on trees of pathwidth at most five, even with a decomposition supplied.
+\end{theorem}
+
+A path decomposition is a sequence of vertex sets, called bags, covering all vertices, such that the ends of each edge occur together in a bag and the bags containing a given vertex are consecutive. Its width is the maximum bag size minus one. The minimum possible width is the pathwidth.
+
+The reduction and its satisfiability equivalence are due to Fiala and Golovach~\cite{ref2}. We follow Constructions 1–4 and Lemma 4 of their {technical report}~\cite{ref3}.
+
+\section{A path decomposition of the constructed trees}
+\begin{lemma}
+Let \(P\) be a path in a tree \(T\), possibly consisting of one vertex. If every component of \(T-V(P)\) has pathwidth at most \(w\) for some \(w\ge1\), then \(T\) has pathwidth at most \(w+1\).
+\end{lemma}
+\begin{proof}
+Traverse the path in order. At vertex \(v\) concatenate decompositions of components attached there, adding \(v\) to every bag. Use a singleton if necessary, and place a two-vertex bag between consecutive path vertices. Each component has a unique attachment, so this covers all edges and each vertex appears consecutively. The largest bag has size at most \(w+2\), as required.
+\end{proof}
+To apply the lemma recursively we allow an arbitrary pendant path extending the designated root leaf in the first three constructions. This accounts for the connecting paths remaining after the next deletion.
+
+\entry{The tree \(S_t\) has a center with stars attached. Take the center alone or the path from the extension tip to the center. A star has bags consisting of its center and one leaf at a time. All remaining components are stars or singletons, giving width at most two.}
+\entry{For \(T_i\) with \(i<k\), the roots of \(S_i,S_k\) are linked by a path carrying further copies of \(S_j\) on individual paths. The new root in \(S_i\) is at distance four from the old root. Follow its extension through the center, the link and the center of \(S_k\). Remaining components are paths, stars or extended \(S_j\) trees. The bound is three. For \(i=k\) the first bound suffices.}
+\entry{In \(T_L\) the attached \(T_j\) trees connect by paths to distinct leaf neighbors of a single internal vertex \(u\) of \(S_{d+1}\). The new root has distance three from \(u\). Removing \(u\) leaves extended \(T_j\) trees and subtrees of the extended base, of widths at most three. The singleton path gives width four.}
+\entry{In the final tree \(T_\Phi\) deleting the new central vertex separates the extended variable and clause trees \(T_L\). One more application gives width five.}
+These operations construct the decomposition in polynomial time, independently of degrees and connecting lengths. The cited reduction thus yields hardness at constant pathwidth. Pairwise distance checks certify membership in NP. An XP algorithm in pathwidth would imply a polynomial algorithm on these instances, hence \(\mathrm P=\mathrm{NP}\).
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Kim, Lidický, Masařík and Pfender, \emph{Notes on complexity of packing coloring}, Section~1.2, Question~14. \href{https://arxiv.org/pdf/1712.08373\#page=3}{arXiv:1712.08373}.
+\bibitem{ref2} Fiala and Golovach, \emph{Complexity of the packing coloring problem for trees}. \href{https://doi.org/10.1016/j.dam.2008.09.001}{doi:10.1016/j.dam.2008.09.001}.
+\bibitem{ref3} Fiala and Golovach, technical report (2008), Constructions~1--4 and Lemma~4. \url{https://iti.mff.cuni.cz/series/2008/376.pdf#page=4}.
+\end{thebibliography}
+\end{document}

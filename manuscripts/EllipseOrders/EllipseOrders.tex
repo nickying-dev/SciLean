@@ -1,0 +1,311 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Partially ordered sets},pdftitle={Containment Orders of Plane Ellipses},pdfauthor={},bookmarksopen=false}
+\setlength{\emergencystretch}{5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}%
+}
+\newcommand{\paperheading}[1]{\begin{center}{\Large\bfseries\boldmath #1\par}\end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\inct}{\Subset}
+\newcommand{\Proper}{\subsetneq}
+\newcommand{\area}{\operatorname{area}}
+\begin{document}
+\paperheading{Containment Orders of Plane Ellipses}
+
+\paperabstract{In 1999, Fishburn and Trotter asked how the containment orders of plane ellipses depend on the directions of the axes. For finite posets, requiring a horizontal major axis is equivalent to requiring either axis to be horizontal. We prove that these two requirements are different for countable posets. In fact, every order embedding of the rational axis-parallel ellipses into the axis-parallel ellipses is induced by an affine transformation. We also show that allowing arbitrary directions gives a strictly larger class even for finite posets of height two, and determine up to a constant factor how many distinct subsets of the lower level can occur as predecessor sets.}{containment order, ellipse, order embedding, poset of height two}
+
+\section{Introduction}
+
+Throughout this paper, an ellipse is a closed elliptical disk with positive semiaxes. Let \(\E\) be the family of all ellipses in the plane, let \(\A\) be the family of ellipses whose axes are parallel to the coordinate axes, and let \(\Hh\) be the family of ellipses in \(\A\) whose horizontal semiaxis is at least as long as the vertical one. Let \(\C\) be the family of circular disks. For such a family \(\mathcal F\), we say that a poset \(P\) is an \(\mathcal F\)-order if to each \(x\in P\) we can assign \(F_x\in\mathcal F\) so that \(x<y\) if and only if \(F_x\Proper F_y\).
+
+Fishburn and Trotter~\cite[pp.~180--181]{FT} asked whether the three families \(\Hh,\A,\E\) give different containment orders, and how they compare with the containment orders of other planar figures. In their survey the ground set of a poset is allowed to be countable. We compare the three families with each other and with circular disks.
+
+\begin{theorem}\label{thm:classes}
+For finite posets the classes of \(\C\)-, \(\Hh\)-, \(\A\)- and \(\E\)-orders satisfy
+\[
+ \C\text{-orders}\ \subsetneq\ \Hh\text{-orders}
+ \ =\ \A\text{-orders}\ \subsetneq\ \E\text{-orders}.
+\]
+Both strict inclusions hold even for posets of height two. For countable posets all three inclusions are strict.
+\end{theorem}
+
+The equality in Theorem~\ref{thm:classes} follows by stretching the plane horizontally by a sufficiently large factor. This argument does not apply to a family with unbounded ratios of the vertical semiaxis to the horizontal one. To show that no other representation works in general, we prove the following result.
+
+For \(z=(x,y)\in\R^2\) and \(a,b>0\), put
+\[
+ E(z;a,b)=\left\{(s,t)\in\R^2:
+ \frac{(s-x)^2}{a^2}+\frac{(t-y)^2}{b^2}\le1\right\}.
+\]
+Let \(\A_{\mathbb Q}\) consist of the members of \(\A\) with \(x,y,a,b\) rational.
+
+\begin{theorem}\label{thm:rigidity}
+Suppose that \(f:\A_{\mathbb Q}\to\A\) satisfies
+\(X\Proper Y\) if and only if \(f(X)\Proper f(Y)\).
+Then there is an invertible affine map \(T:\R^2\to\R^2\) whose linear part permutes the two coordinate directions, such that \(f(X)=T(X)\) for every \(X\in\A_{\mathbb Q}\).
+\end{theorem}
+
+In particular, \(\A_{\mathbb Q}\) with the order of proper inclusion is not an \(\Hh\)-order, since under any such map the ratios of the vertical semiaxis to the horizontal one remain unbounded.
+
+For the finite examples, we count the different subsets cut out on an antichain by taking all its members properly contained in one ellipse. The number of parameters gives an upper bound by a polynomial sign count. For the lower bound we use small disks near selected points of a circle and vary an equation of the circle. We choose the sizes of the perturbations so that the resulting ellipses also form an antichain.
+
+For Theorem~\ref{thm:rigidity}, we first prove that \(f\) extends continuously to \(\A\). The main point is that if the limits from inside and outside differ at one ellipse, then they differ at many ellipses tangent to it. Applying this twice gives a set of positive measure, which is impossible by monotonicity. We then recover the four ends of the axes from pairs of contact points and determine the affine map from their images.
+
+\section{Finite orders of height two}
+
+For \(\mathcal F\in\{\C,\Hh,\A,\E\}\), let \(N_{\mathcal F}(m)\) be the largest possible number of distinct sets
+\[
+ \{i\in[m]:X_i\Proper Y\},\qquad Y\in\mathcal Y,
+\]
+where \(X_1,\ldots,X_m\) are incomparable members of \(\mathcal F\), \(\mathcal Y\) is a finite antichain in \(\mathcal F\), and no member of \(\mathcal Y\) is contained in any \(X_i\).
+
+\begin{theorem}\label{thm:traces}
+We have \(N_{\C}(m)=\Theta(m^3)\), \(N_{\Hh}(m)=N_{\A}(m)=\Theta(m^4)\) and \(N_{\E}(m)=\Theta(m^5)\).
+\end{theorem}
+
+\begin{proof}
+Alon and Scheinerman~\cite{AS} used polynomial sign conditions to count labeled containment orders, and Sauermann~\cite{S} obtained matching bounds in the exponent for a number of families. Here we fix the lower level and count the distinct subsets of that level.
+
+A circular disk, an axis-parallel ellipse and an arbitrary ellipse are specified by \(3,4,5\) real parameters, respectively. In the last case use the center and the three entries of a symmetric positive definite matrix \(M\) in the inequality \((v-z)^{\mathsf T}M(v-z)\le1\). In each case the relation \(X\Proper Y\) is semialgebraic in the parameters of the two sets by the Tarski--Seidenberg theorem. Indeed, it says that each point of \(X\) belongs to \(Y\) and some point of \(Y\) does not belong to \(X\). Thus for fixed \(X_1,\ldots,X_m\), the set of indices is determined by the signs of \(O(m)\) polynomials of bounded degree in the parameters of \(Y\). By the bound on realizable sign conditions~\cite{BPR}, there are \(O(m^d)\) possibilities when there are \(d\) parameters. A common horizontal stretch gives \(N_{\Hh}(m)=N_{\A}(m)\).
+
+We give one construction for the three lower bounds. Let \(d=3,4,5\), and let \(\mathcal P_d\) be the linear span of the first \(d\) polynomials in the list
+\[
+ 1,\quad s,\quad t,\quad s^2-t^2,\quad 2st .
+\]
+Their restrictions to the unit circle are linearly independent, since they give \(1,\cos\theta,\sin\theta,\cos 2\theta,\sin 2\theta\). Hence there are \(d\) points \(u_1,\ldots,u_d\) on the unit circle and polynomials \(P_1,\ldots,P_d\) in \(\mathcal P_d\) with \(P_i(u_j)=1\) for \(i=j\) and \(P_i(u_j)=0\) otherwise. Indeed, the vectors of evaluations at points of the circle span \(\R^d\), so we may choose \(d\) of them as a basis.
+
+Each \(P_i\) takes both signs on the circle. Otherwise every zero of the restriction is a multiple zero. A nonzero trigonometric polynomial of degree at most \(h\) has at most \(2h\) zeros counted with multiplicity, as is seen by multiplying by \(e^{\mathrm i h\theta}\) and regarding the result as a polynomial in \(e^{\mathrm i\theta}\). For \(d=3\) we have two distinct zeros and \(h=1\), and for \(d=4,5\) we have at least three distinct zeros and \(h=2\).
+
+Put \(l=\lfloor m/d\rfloor\). Choose positive numbers \(w_1,\ldots,w_d\) so that for any distinct vectors \(k,k'\in\{0,\ldots,l\}^d\), the polynomial
+\(\sum_i w_i(k_i-k'_i)P_i\) takes both signs on the circle. To do so, take \(w_i=\delta^{i-1}\) for a sufficiently small \(\delta>0\). At two points where the first nonzero term takes opposite signs, it dominates the remaining terms for small \(\delta\). There are only finitely many pairs \(k,k'\).
+
+For \(\varepsilon>0\) put
+\[
+ Y_k=\{v\in\R^2:\|v\|^2-1\le\varepsilon P_k^*(v)\},\qquad
+ P_k^*=\sum_{i=1}^d w_i k_iP_i .
+\]
+For sufficiently small \(\varepsilon\), these are circular disks if \(d=3\), axis-parallel ellipses if \(d=4\) and ellipses if \(d=5\). Indeed, the quadratic part remains positive definite after moving the right side to the left, and the origin is an interior point. For a unit vector \(u\), let \(R_k(u)u\) be the point of \(\partial Y_k\) on the ray in direction \(u\). Substituting into the equation of the boundary gives
+\[
+ R_k(u)=1+\frac{\varepsilon}{2}P_k^*(u)+O(\varepsilon^2).
+\]
+This follows by differentiating at \(\varepsilon=0\), where the derivative of \(R^2-1\) with respect to \(R\) is \(2\). Applying the formula at the two directions chosen for each pair \(k,k'\) shows that the \(Y_k\)'s form an antichain for all sufficiently small \(\varepsilon\).
+
+For \(1\le i\le d\) and \(1\le j\le l\), take the point
+\[
+ v_{ij}=\left(1+\frac{\varepsilon}{2}w_i(j-1/2)\right)u_i .
+\]
+Since \(P_k^*(u_i)=w_i k_i\), the point \(v_{ij}\) is in the interior of \(Y_k\) for \(j\le k_i\) and outside \(Y_k\) otherwise. Replace these points by sufficiently small pairwise disjoint circular disks. All the required inclusions and exclusions persist because the families are finite. If \(dl<m\), add \(m-dl\) disjoint small disks far from all the other sets. The \((l+1)^d\) sets \(Y_k\) give distinct subsets of these \(m\) disks, proving the lower bounds.
+\end{proof}
+
+For large \(m\) the construction with \(d=4\) gives a poset of height two which is an \(\A\)-order but not a \(\C\)-order, and the construction with \(d=5\) gives an \(\E\)-order which is not an \(\A\)-order. Indeed, in any representation the sets of predecessors of the upper elements among the \(m\) lower elements must remain distinct. The polynomial sign bound applies without any restriction on the lower sets \(X_i\), even if some coincide. Deleting the upper element with empty predecessor set, if present, removes at most one pattern. This proves the finite assertions of Theorem~\ref{thm:classes}.
+
+In fact, the construction with \(d=5\) requires \(\Omega(m)\) different directions of the major axes of the upper ellipses in every representation. To see this, assign a common direction to all upper circular disks. For each fixed direction, rotating the whole family makes the upper ellipses in this direction axis-parallel. With the lower ellipses fixed, the same polynomial sign bound gives \(O(m^4)\) patterns for these upper ellipses, with a constant independent of the direction. The assertion follows since there are \(\Omega(m^5)\) patterns in total.
+
+\section{Contact points and continuity}
+
+We identify \(\A\) with the open set \(\R^2\times(0,\infty)^2\) of its parameters. Convergence in these parameters is equivalent to Hausdorff convergence to a member of \(\A\), since the extrema of the two coordinates determine the center and semiaxes. Write \(X\inct Y\) if \(X\) is contained in the interior of \(Y\). A point in \(\partial X\cap\partial Y\) is called a contact point when \(X\subseteq Y\). The two outward unit normals at such a point agree.
+
+For a unit vector \(u=(u_1,u_2)\), write
+\[
+ h_{a,b}(u)=\sqrt{a^2u_1^2+b^2u_2^2},\qquad
+ w_{a,b}(u)=\frac{(a^2u_1,b^2u_2)}{h_{a,b}(u)} .
+\]
+The point of \(E(z;a,b)\) with outward normal \(u\) is \(p=z+w_{a,b}(u)\), as follows from its equation. Relative to this point the ellipse is given by
+\begin{equation}\label{eq:normal}
+ p+v\in E(z;a,b)
+ \quad\Longleftrightarrow\quad
+ 2u\cdot v+\lambda_1v_1^2+\lambda_2v_2^2\le0,\qquad
+ (\lambda_1,\lambda_2)=
+ \left(\frac{h_{a,b}(u)}{a^2},\frac{h_{a,b}(u)}{b^2}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:normal}
+For fixed \(p,u\), all pairs of positive coefficients in~\eqref{eq:normal} give ellipses in \(\A\) with the indicated point and normal. One of these ellipses is contained in another if and only if both of its coefficients are at least the corresponding coefficients of the other. If both inequalities are strict, the two ellipses have only one contact point.
+\end{lemma}
+\begin{proof}
+The first assertion follows by completing squares. In each unit direction \(v\) with \(u\cdot v<0\), the length of the segment of the ray from \(p\) contained in the ellipse is \(-2u\cdot v/(\lambda_1v_1^2+\lambda_2v_2^2)\). Comparing these lengths gives the inequality of the two quadratic forms on this half-circle, and hence by continuity and symmetry on the whole circle. Evaluation at the coordinate directions gives the two coefficient inequalities. The converse and the last assertion follow from~\eqref{eq:normal}.
+\end{proof}
+
+In particular, if \(X\Proper Y\) have a contact point, every ellipse between them has that point and normal, so the interval \([X,Y]\) in the inclusion order is a product of two intervals with the coordinate orders reversed. If \([X,Y]\) is not a chain, both intervals are nondegenerate, and the contact point is unique.
+
+\begin{lemma}\label{lem:strict}
+If \(X,Y\in\A_{\mathbb Q}\) and \(X\inct Y\), then \(f(X)\inct f(Y)\).
+\end{lemma}
+\begin{proof}
+Between \(X\) and \(Y\) we can find six rational ellipses \(A_1,A_2,A_3,B_1,B_2,B_3\) with \(A_i\Proper B_j\) precisely when \(i\ne j\), and no other comparabilities among them. Indeed, a slight enlargement of \(X\) is still strictly inside \(Y\). Translate and rescale the coordinates to make this enlargement the unit disk. For three equally spaced unit vectors \(u_i\), take disks with centers \(\varepsilon u_i\) and radii \(1\), and disks with centers \(-\varepsilon u_i\) and radii \(1+3\varepsilon/2\), respectively. The distances between centers of the two types are \(2\varepsilon\) for equal indices and \(\varepsilon\) otherwise. For small \(\varepsilon>0\) we may transform back and perturb the six sets to rational parameters, since all the comparisons are strict.
+
+If \(f(X),f(Y)\) had a contact point, the images of these six ellipses would belong to a product of two chains by Lemma~\ref{lem:normal}. This is impossible. In the usual coordinate orders, each \(A_i\) would have to exceed \(B_i\) in some coordinate. Two indices would use the same coordinate, contradicting both cross comparisons. Here the two images for equal indices cannot coincide, since they have different strict predecessors.
+\end{proof}
+
+
+\begin{lemma}\label{lem:continuous}
+The map \(f\) extends to a continuous order embedding \(F:\A\to\A\). For \(X,Y\in\A\), we have \(X\inct Y\) if and only if \(F(X)\inct F(Y)\).
+\end{lemma}
+
+\begin{proof}
+For \(X\in\A\), choose rational ellipses \(X_i^-\) increasing to \(X\) and \(X_i^+\) decreasing to \(X\), with \(X_i^-\inct X\inct X_i^+\). Such sequences are obtained by small dilations about the center followed by rational approximations. Let \(F^-(X)\) and \(F^+(X)\) be the respective limits of their images. These limits exist in \(\A\), since the four coordinate extrema are monotone and bounded and all the images contain the same nondegenerate ellipse \(f(X_1^-)\). They are independent of the sequences, since every rational ellipse strictly inside \(X\) is eventually strictly inside \(X_i^-\), and the analogous assertion holds from outside. In particular, both maps preserve inclusion and \(F^-(X)\subseteq F^+(X)\). By inserting two rational ellipses strictly between \(X\) and \(Y\) and applying Lemma~\ref{lem:strict}, we obtain
+\begin{equation}\label{eq:inside}
+ X\inct Y\quad\Longrightarrow\quad F^+(X)\inct F^-(Y).
+\end{equation}
+
+Let \(D=\{X:F^-(X)\ne F^+(X)\}\). The set \(D\) is measurable. Indeed, \(\area F^-(X)\) is the supremum of \(\area f(Z)\) over rational \(Z\inct X\), and \(\area F^+(X)\) is the corresponding infimum over rational \(Z\) with \(X\inct Z\). The defining conditions are open in \(X\), and \(D\) is where the two areas differ. Fixing the center and the ratio \(a/b\), we obtain disjoint nonempty intervals
+\((\area F^-(X),\area F^+(X))\) for \(X\in D\) by~\eqref{eq:inside}. There are at most countably many such intervals. By Fubini's theorem in the coordinates \((x,y,a/b,b)\), the set \(D\) has measure zero.
+
+Write \(F(X)=F^-(X)=F^+(X)\) for \(X\notin D\). If \(Z,Y\notin D\), \(Z\subseteq Y\) and their boundaries meet, then \(F(Z)\subseteq F(Y)\) and their boundaries meet as well. Otherwise \(F(Z)\inct F(Y)\), so for sufficiently large \(i\) we would have \(f(Z_i^+)\inct f(Y_i^-)\). This is impossible since \(Z_i^+\nsubseteq Y_i^-\).
+
+Suppose now that \(X=E(z;a,b)\in D\). For \(u=u(\theta)=(\cos\theta,\sin\theta)\) and \(s,t>0\) consider
+\begin{equation}\label{eq:tangent}
+ T(X;\theta,s,t)=E\big(z+w_{a,b}(u)-w_{s,t}(u);s,t\big).
+\end{equation}
+It has the same point and normal as \(X\) in direction \(u\). Use the two ranges
+\[
+ \frac{9}{20}<s/a,t/b<\frac12
+ \qquad\text{or}\qquad
+ 2<s/a,t/b<\frac{21}{10}.
+\]
+In the first range \(T(X;\theta,s,t)\) is inside \(X\), and in the second it contains \(X\). In either case the contact point is unique. Indeed, the ratio \(h_{s,t}(u)/h_{a,b}(u)\) lies between \(s/a\) and \(t/b\), so the two coefficients in~\eqref{eq:normal} both increase in the first range and both decrease in the second. We refer to these two families as the inner and outer ellipses at \(\theta\).
+
+If at some \(\theta\) there are an inner ellipse \(Z\notin D\) and an outer ellipse \(Y\notin D\), then \(F(Z)\) and \(F(Y)\) have a contact point. Since
+\[
+ F(Z)\subseteq F^-(X)\subsetneq F^+(X)\subseteq F(Y),
+\]
+this is also a contact point of \(F^-(X),F^+(X)\). Distinct directions give distinct points, since an inner ellipse at one direction is strictly inside any outer ellipse at another direction, and~\eqref{eq:inside} applies. Two distinct ellipses have only finitely many common boundary points. Indeed, substituting a trigonometric parametrization of one boundary in the equation of the other gives a nonzero trigonometric polynomial of degree at most two. Thus, except for finitely many directions, either all the inner ellipses or all the outer ellipses at that direction belong to \(D\).
+
+It follows that a set of positive measure of triples \((\theta,s,t)\) in the two ranges gives \(Y=T(X;\theta,s,t)\in D\), where \(0\le\theta<2\pi\). Repeating this argument at each such \(Y\) and applying Fubini's theorem, we see that a set of positive measure of the six parameters \((\theta,s,t,\phi,c,d)\) gives
+\begin{equation}\label{eq:twice}
+ T(T(X;\theta,s,t);\phi,c,d)\in D.
+\end{equation}
+
+We show that this contradicts the fact that \(D\) has measure zero. For fixed \(s,t\) the map in~\eqref{eq:twice} from \((\theta,\phi,c,d)\) to the four parameters of the final ellipse has nonsingular derivative whenever \(u(\theta)\) and \(u(\phi)\) are not parallel. To see this, differentiation gives
+\[
+ \frac{d}{d\theta}w_{a,b}(u(\theta))
+ =\frac{a^2b^2}{h_{a,b}(u(\theta))^3}(-\sin\theta,\cos\theta).
+\]
+When \(a,b\) are replaced by \(s,t\) in the first range, the positive coefficient decreases, since its ratio to the original is at most \((1/2)^4/(9/20)^3<1\). In the second range it increases, since the ratio is at least \(2^4/(21/10)^3>1\). The same holds for the second application of~\eqref{eq:tangent}. Consequently the two derivatives of the final center with respect to \(\theta,\phi\) are nonzero vectors perpendicular to \(u(\theta),u(\phi)\), respectively. The last two output coordinates are \(c,d\), proving the assertion.
+
+The exceptional parallel directions have measure zero. Elsewhere the inverse function theorem gives a smooth local inverse. On a countable cover by such neighborhoods the inverse maps null sets to null sets, since a smooth map is locally Lipschitz. Therefore for each fixed \(s,t\) the set of \((\theta,\phi,c,d)\) in~\eqref{eq:twice} has measure zero. Fubini's theorem gives the desired contradiction.
+
+We have proved \(D=\varnothing\). For rational \(X\), the set \(f(X)\) lies between the two limits and equals \(F(X)\). Continuity follows by bounding the images of ellipses near any \(X\) between \(f(X_i^-)\) and \(f(X_i^+)\) for each fixed \(i\). If \(X\nsubseteq Y\), we can choose rational \(Z\inct X\) and \(Y'\) with \(Y\inct Y'\) and \(Z\nsubseteq Y'\), using an interior point of \(X\) outside \(Y\). Then \(F(X)\subseteq F(Y)\) would give \(f(Z)\inct f(Y')\) by~\eqref{eq:inside}, a contradiction. Thus \(F\) reflects inclusion and is injective. Together with the contact point property proved above, this gives the lemma.
+\end{proof}
+
+
+\section{The images of the axes}
+
+\begin{lemma}\label{lem:homeo}
+For each \(X\in\A\) there is a homeomorphism \(\psi_X:\partial X\to\partial F(X)\) with the following property. If \(X\subseteq Y\) and \(p\in\partial X\cap\partial Y\), then \(\psi_X(p)=\psi_Y(p)\).
+\end{lemma}
+
+\begin{proof}
+For \(p\in\partial X\), let \(Z_p\) and \(Y_p\) be the images of \(X\) under the homotheties with center \(p\) and ratios \(1/2\) and \(2\), respectively. The interval \([Z_p,Y_p]\) is not a chain, since both coefficients in~\eqref{eq:normal} change strictly and we can vary them independently between the two pairs of values. Its image is contained in \([F(Z_p),F(Y_p)]\), which is therefore not a chain either. By Lemma~\ref{lem:continuous} the two images have a contact point, and by Lemma~\ref{lem:normal} this point is unique. Denote it by \(\psi_X(p)\). It belongs to \(\partial F(X)\). The same argument gives uniqueness of the contact point for each of the pairs \(F(Z_p),F(X)\) and \(F(X),F(Y_p)\).
+
+If \(p\ne q\), then \(Z_p\inct Y_q\), so \(\psi_X(p)\ne\psi_X(q)\). The map is continuous, since \(F(Z_p)\) and \(F(Y_p)\) depend continuously on \(p\), and every limit of their contact points must be their unique contact point at the limit. A continuous injection from a circle to a circle is onto, since a circle cannot be embedded in the line obtained by removing a point. Hence \(\psi_X\) is a homeomorphism.
+
+If \(X\subseteq Y\) have a contact point \(p\), write \(Z_X,Z_Y\) for their inner homothetic copies at \(p\), and \(W_X,W_Y\) for the outer ones. A common homothety preserves inclusion, so \(Z_X\subseteq Z_Y\) and \(W_X\subseteq W_Y\). The ellipses \(Z_X,W_Y\) have a contact point, so their images do also. Since
+\[
+ Z_X\subseteq X\subseteq W_X\subseteq W_Y
+ \qquad\text{and}\qquad
+ Z_X\subseteq Z_Y\subseteq Y\subseteq W_Y,
+\]
+this point lies on the boundaries of all six images. By uniqueness for \(F(Z_X),F(W_X)\) and \(F(Z_Y),F(W_Y)\), it equals both \(\psi_X(p)\) and \(\psi_Y(p)\).
+\end{proof}
+
+\begin{lemma}\label{lem:axes}
+After a fixed permutation of the coordinates and changes of their signs in the image plane, \(\psi_X\) takes the right, left, top and bottom points of \(X\) to the corresponding points of \(F(X)\), for every \(X\in\A\).
+\end{lemma}
+\begin{proof}
+Write \(X=E((x,y);a,b)\). We first show that two distinct points of \(\partial X\) are contact points with a common larger member of \(\A\) if and only if they are reflections of each other in one of the two axes of \(X\).
+
+Indeed, let \(p,u\) be the first point and its normal. In~\eqref{eq:normal} the larger ellipse has both coefficients at most the corresponding coefficients of \(X\), with at least one strict inequality. At the second contact point at least one coordinate of the displacement from \(p\) must therefore be zero. This gives the required reflection. Conversely, if the two points have the same first coordinate, decrease only \(\lambda_1\) in~\eqref{eq:normal}, keeping it positive. Both points remain on the boundary of the larger ellipse. The case of the other coordinate is the same.
+
+Each point other than the four endpoints of the axes thus has two distinct partners, whereas an endpoint has just one. By Lemma~\ref{lem:homeo}, a point with two partners maps to a point with two partners. By surjectivity the four endpoints map onto the four endpoints. As \(\psi_X\) preserves or reverses cyclic order, the induced permutation can be realized by permuting the coordinate directions and changing their signs. This permutation does not depend on \(X\). Indeed, for each of the four endpoints the construction in Lemma~\ref{lem:homeo} varies continuously with \(X\), and the four image endpoints are distinct. The permutation is therefore locally constant on the connected space \(\A\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity}]
+Use the coordinates given by Lemma~\ref{lem:axes}. If two concentric ellipses have the same horizontal semiaxis, one contains the other and they share the right and left endpoints. Their images also share these endpoints by Lemmas~\ref{lem:homeo} and~\ref{lem:axes}, and hence have the same center. The same holds when the vertical semiaxis is fixed. By varying one semiaxis at a time, we see that the center of the image depends only on the original center.
+
+In fact, the second coordinate of the image center depends only on \(y\). To see this, take two distinct centers \((x,y)\) and \((x+h,y)\). We exhibit nested ellipses at these centers with two contact points off their axes. Fix \(a,b>0\), put \(X=E((x,y);a,b)\) and choose \(t\) with \(0<|t|<1\) and \(ht<0\). Write \(u=(v_1-x)/a\), \(w=(v_2-y)/b\) for the coordinates of a point \(v\). Let
+\begin{equation}\label{eq:double}
+ Y=\{v:u^2+w^2-\varepsilon(u-t)^2\le1\},
+ \qquad \varepsilon=\frac{h}{h-at}\in(0,1).
+\end{equation}
+Completing the square shows that \(Y\) has center \((x+h,y)\) and semiaxes \(a'=ar/\sqrt{1-\varepsilon}\) and \(rb\), where \(r=\sqrt{1-ht/a}>1\). It contains \(X\) and the two boundaries meet at \(u=t\), \(w=\pm\sqrt{1-t^2}\). These points are in the two quadrants on the same side of the vertical axis of \(X\). By Lemma~\ref{lem:axes} their images lie in the corresponding quadrants of \(F(X)\), and are contact points with \(F(Y)\). They therefore have the same first coordinate and are reflected in the horizontal axis of each of the two image ellipses. In particular, their midpoint has the second coordinate of both image centers. This proves the assertion. Interchanging the coordinates gives the corresponding assertion for the first coordinate. Write the image center as \((g(x),j(y))\).
+
+Fix \(y\). The first coordinate of the right endpoint of \(F(X)\) depends only on \(x+a\). Indeed, any two ellipses with the same right endpoint have a common larger ellipse with this right endpoint, obtained by decreasing both coefficients in~\eqref{eq:normal} below the two pairs of coefficients. Now use Lemmas~\ref{lem:homeo} and~\ref{lem:axes}. Denote this first coordinate by \(R_y(x+a)\), and similarly write \(L_y(x-a)\) for the first coordinate of the left endpoint. These functions are continuous by Lemma~\ref{lem:continuous}. Taking the midpoint gives
+\begin{equation}\label{eq:mid}
+ R_y(x+a)+L_y(x-a)=2g(x)\qquad(x\in\R,\ a>0).
+\end{equation}
+For any \(s,t,h\in\R\) with \(s>t+|h|\), apply~\eqref{eq:mid} to the two pairs of right and left coordinates \((s+h,t)\) and \((s,t+h)\). We obtain \(R_y(s+h)-R_y(s)=L_y(t+h)-L_y(t)\). For fixed \(h\), choosing \(t\) sufficiently small shows that the left side is independent of \(s\), and choosing \(s\) sufficiently large gives the analogous conclusion for the right side. By additivity and continuity the common increment is linear in \(h\). Thus \(R_y,L_y\) are affine with the same slope. Since their average in~\eqref{eq:mid} is \(g(x)\), the slope is independent of \(y\). It is positive, since the right endpoint increases strictly as the horizontal semiaxis grows with the center and vertical semiaxis fixed. Indeed, the two image ellipses are then distinct, concentric and have the same vertical semiaxis.
+
+Applying the same argument to the second coordinate, we have positive constants \(\alpha,\beta\), constants \(\gamma,\eta\), and functions \(d,e\) such that
+\begin{equation}\label{eq:affine}
+ F(E((x,y);a,b))=
+ E\big((\alpha x+\gamma,\beta y+\eta);\alpha a+d(y),\beta b+e(x)\big).
+\end{equation}
+We show that \(e(x)=0\) for every \(x\). In~\eqref{eq:double}, keep \(x,y,h,a,t\) fixed and vary \(b>0\). The centers and horizontal semiaxes of the images are fixed by~\eqref{eq:affine}. The ratio of their vertical semiaxes is
+\[
+ R=\frac{\beta rb+e(x+h)}{\beta b+e(x)} .
+\]
+This ratio is uniquely determined by the centers and horizontal semiaxes. Indeed, translate the common horizontal axis to the first coordinate axis and scale the second coordinate to make the inner vertical semiaxis one. If two ratios \(R_1<R_2\) were possible, the ellipse with ratio \(R_2\) would contain in its interior every point of the ellipse with ratio \(R_1\) off the horizontal axis. It could not have the required two contact points off that axis. Hence \(R\) is independent of \(b\) and equals its limit \(r\) as \(b\to\infty\). This gives \(e(x+h)=r e(x)\). Choosing two different values of \(t\) in~\eqref{eq:double} gives two different values of \(r\), and hence \(e(x)=0\). By symmetry \(d(y)=0\) for every \(y\). Formula~\eqref{eq:affine} now gives the required affine map.
+\end{proof}
+
+
+\Needspace{9\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{AS}
+N. Alon and E. R. Scheinerman, \emph{Degrees of freedom versus dimension for containment orders}, Order 5 (1988), 11--16.
+
+\bibitem{BPR}
+S. Basu, R. Pollack and M.-F. Roy, \emph{An asymptotically tight bound on the number of semi-algebraically connected components of realizable sign conditions}, Combinatorica 29 (2009), 523--546. \href{https://arxiv.org/abs/math/0603256}{arXiv:math/0603256}.
+
+\bibitem{FT}
+P. C. Fishburn and W. T. Trotter, \emph{Geometric containment orders: A survey}, Order 15 (1999), 167--182. \href{https://trotter.math.gatech.edu/papers/106.pdf}{Author's copy}.
+
+\bibitem{S}
+L. Sauermann, \emph{On the speed of algebraically defined graph classes}, Adv. Math. 380 (2021), 107593. \href{https://arxiv.org/abs/1908.11575}{arXiv:1908.11575}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,247 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Combinatorics},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\hypersetup{pdftitle={Wazir Tours with the Square Numbers in One Row}}
+\begin{document}
+\paperheading{Wazir Tours with the Square Numbers in One Row}
+\paperabstract{In 1985, Jelliss conjectured that, for each \(n\equiv2\pmod4\), the \(n\times n\) grid admits a Hamiltonian path \(v_1,\ldots,v_{n^2}\) such that the vertices \(v_{i^2}\), \(1\le i\le n\), lie in one row. We prove that, for \(n\ge2\), such a path exists if and only if \(n\) is even and \(n\notin\{4,8\}\). Moreover, for each even \(n\ge12\), we construct at least \(2^{3\lfloor n/12\rfloor-1}\) geometrically distinct paths.}
+{Hamiltonian path, grid graph, wazir tour, square number}
+
+\section{Introduction}
+
+A wazir moves one square horizontally or vertically. A \emph{wazir tour} of the \(n\times n\) board is a numbering of its squares from \(1\) to \(n^2\) such that squares with consecutive numbers have a common side. Equivalently, a wazir tour is an ordered Hamiltonian path of the \(n\times n\) grid. We are interested in tours in which \(1^2,2^2,\ldots,n^2\) occur in the same row. Their order in the row is not prescribed.
+
+In 1985, Jelliss~\cite{J85} gave such tours for \(n=2,6,10,14\) and conjectured that they exist for every \(n\equiv2\pmod4\). He also asked whether the tour is unique in each case. Later, Jelliss~\cite{J89} gave a second tour for \(n=10\). See also~\cite[p.~17]{J19}. In this paper, we determine all possible orders of the board. We regard two paths as geometrically distinct if no rotation or reflection of the board takes one edge set to the other.
+
+\begin{theorem}\label{thm:main}
+Let \(n\ge2\). There is a wazir tour of the \(n\times n\) board with all the square numbers in the same row if and only if \(n\) is even and \(n\notin\{4,8\}\). Among the feasible orders, the tour is unique up to symmetry precisely for \(n=2,6\). For every even \(n\ge12\), there are at least \(2^{3\lfloor n/12\rfloor-1}\) geometrically distinct tours.
+\end{theorem}
+
+Jelliss observed that the \(2i\) squares strictly between \(i^2\) and \((i+1)^2\) on the path lie on the same side of the row containing the square numbers. In fact, these sides alternate. By deleting one further row on one side, we obtain two rectangles of the same size, each partitioned into paths of orders \(4,8,\ldots,2n-4\). This gives a short proof for the small boards. For the construction, we prescribe the positions of the square numbers so that the paths on one side are nested. On the other side, we use two sets of nested rectangles and join the remaining squares by a single path.
+
+\section{The two sides of the row}
+
+Let \(R\) be the row containing the square numbers and let \(x_i\) be the column containing \(i^2\). Thus \(x_1,\ldots,x_n\) is a permutation of \(1,\ldots,n\). The order of a path is its number of vertices.
+
+\begin{lemma}\label{lem:row}
+If such a tour exists, then \(n=2m\) for some positive integer \(m\). Up to reflection, there are \(m\) rows below \(R\) and \(m-1\) rows above \(R\). For \(m\ge2\), the rectangle above \(R\) and the rectangle obtained from the part below \(R\) by deleting the row next to \(R\) each have a partition into paths of orders \(4,8,\ldots,4m-4\). Number the rows of each rectangle from the side nearest to \(R\). The ends of the path of order \(4j\) are in the first row, in columns
+\[
+ (x_{2j},x_{2j+1})\quad\text{above},\qquad
+ (x_{2j+1},x_{2j+2})\quad\text{below}.
+\]
+Moreover, we may assume that \(x_2=x_1+1\).
+\end{lemma}
+\begin{proof}
+Every square of \(R\) contains a square number. Since no two of these numbers are consecutive, both moves at each internal vertex of the tour on \(R\) must be vertical. They go to opposite sides of \(R\). Thus the paths between consecutive visits to \(R\) alternate between the two sides. By reflection, we may assume that the portion between \(1\) and \(4\) is below \(R\).
+
+Put \(m=\lfloor n/2\rfloor\). The number of squares below \(R\) is
+\[
+ \sum_{j=1}^{m}2(2j-1)=2m^2.
+\]
+If \(n=2m+1\), then \(n\) does not divide \(2m^2\), a contradiction. Hence \(n=2m\), and the two sides have the indicated numbers of rows.
+
+Above \(R\), the portion strictly between \((2j)^2\) and \((2j+1)^2\) has order \(4j\). Below \(R\), the corresponding orders are \(4j-2\) for \(1\le j\le m\). Each of the \(m\) paths below \(R\) has two ends in the row next to \(R\), so these ends occupy the entire row. The first path has order two, and hence \(x_1\) and \(x_2\) are consecutive. Reflecting the board if necessary, we have \(x_2=x_1+1\). Deleting this row removes the first path and both ends of each remaining path. Each remaining end must have been joined vertically to the deleted end, which proves the assertion.
+\end{proof}
+
+We call the two rectangles in Lemma~\ref{lem:row} the upper and lower rectangles. In each rectangle there are precisely two squares of the first row which are not ends of the paths. Their columns are \(x_1,x_n\) in the upper rectangle and \(x_1,x_2\) in the lower rectangle.
+
+\section{The construction}
+
+We give the construction for \(n=2m\), where \(m=3\) or \(m\ge5\). In this section we use \emph{all} \(m\) rows below \(R\), numbered downwards from \(1\) to \(m\). The \(m-1\) rows above \(R\) are numbered upwards from \(1\) to \(m-1\). Set \(x_1=m+1\), \(x_{2m}=m\), and for \(1\le i<m\) put
+\[
+ (x_{2i},x_{2i+1})=
+ \begin{cases}
+ (m+i+1,m-i),&i\text{ odd},\\
+ (m-i,m+i+1),&i\text{ even}.
+ \end{cases}
+\]
+These pairs use all columns other than \(m,m+1\), each exactly once.
+
+Above \(R\), go up \(i\) rows in column \(x_{2i}\), go horizontally to column \(x_{2i+1}\) and return to \(R\) in that column. This takes \(2i+(2i+1)=4i+1\) moves, as required. The paths are disjoint and cover the upper rectangle, since the \(i\)th path uses row \(i\) from column \(m-i\) to column \(m+i+1\), together with the two end columns of this interval in the preceding \(i-1\) rows.
+
+Below \(R\), let \(P_j\) denote the path strictly between \((2j-1)^2\) and \((2j)^2\). It remains to partition this part of the board into \(P_1,\ldots,P_m\) such that \(P_j\) has order \(4j-2\) and its ends are in row \(1\) in columns \(x_{2j-1},x_{2j}\). Indeed, the two additional vertical moves then give \(4j-1\) moves from \((2j-1)^2\) to \((2j)^2\).
+
+We use the following elementary observation. Suppose that a vertical edge of a path is next to two consecutive boundary squares of a rectangle disjoint from the path. If the rectangle has a Hamiltonian path between these squares, we can replace the edge by this path and the two horizontal edges joining the corresponding ends. In particular, we can insert any rectangle of height two in this way, by traversing one row and returning along the other. We write \([a,b]\) for the set of integers from \(a\) to \(b\), and in a product of intervals we give the columns first.
+
+\medskip
+\noindent\textbf{The paths with even \(j<m\).}
+The ends of \(P_j\) are in columns \(m-j+1,m-j\). Use the two columns down to row \(j+1\), joining them in that row. If \(j>2\), insert the rectangle
+\[
+ [m-j+2,m-1]\times[j,j+1]
+\]
+along the last vertical edge of column \(m-j+1\). The order is \(2(j+1)+2(j-2)=4j-2\). The union of these paths up to \(P_j\) is \([m-j,m-1]\times[1,j+1]\), since at each stage we add two columns on the left and two rows at the bottom.
+
+\medskip
+\noindent\textbf{The paths with odd \(j<m\).}
+Now the ends are in columns \(m+j,m+j+1\). The following choice will be used for the first few paths. Use these two columns down to row \(j\), joining them in that row. For \(j>1\), insert
+\[
+ [m+1,m+j-1]\times[j-1,j]
+\]
+along the last vertical edge of column \(m+j\). The order is \(2j+2(j-1)=4j-2\). The odd-indexed paths constructed so far cover \([m+1,m+j+1]\times[1,j]\).
+
+If \(m=3\) or \(5\), use this choice for all odd \(j<m\). The remaining squares are columns \(2m\) and \(m\), together with the last two rows strictly between these columns. Go down column \(2m\), traverse the intervening columns in order from right to left, using both squares of each in turn, and go up column \(m\). Since there are \(m-1\) intervening columns and \(m-1\) is even, the traversal starts and ends in the bottom row. This gives \(P_m\) of order \(2m+2(m-1)=4m-2\). For \(m=5\), a second tour can be obtained by replacing \(P_3\) and \(P_5\) by the paths below. Here \(ab\) denotes column \(a\), row \(b\), with column \(10\) written as \(0\).
+\[
+\begin{array}{c|l}
+P_3&81,\ 82,\ 72,\ 73,\ 83,\ 84,\ 94,\ 93,\ 92,\ 91\\
+P_5&01,\ 02,\ 03,\ 04,\ 05,\ 95,\ 85,\ 75,\ 74,\ 64,\ 65,\ 55,\ 54,\ 53,\ 63,\ 62,\ 52,\ 51
+\end{array}
+\]
+
+Suppose next that \(m\ge6\). Put \(s=\lfloor m/6\rfloor\), \(d=6s\), \(p=2s\) and \(M=2\lfloor m/2\rfloor\). We use the preceding choice only for \(j\le d-3\). The paths already constructed on the right cover \([m+1,m+d-2]\times[1,d-3]\). To leave room for \(P_m\), we extend the next two columns to row \(d\) and use a rectangle of height three.
+
+\begin{lemma}\label{lem:three}
+Let \(q\ge1\). A rectangle of height three and width \(2q\) has at least \(2^{q-1}\) Hamiltonian cycles containing both vertical edges in each of its two extreme columns. Consequently, there are at least \(2^q\) ways to insert this rectangle along three consecutive vertices of a neighbouring vertical path.
+\end{lemma}
+\begin{proof}
+Divide the rectangle into \(q\) pairs of consecutive columns and take the boundary cycle of each pair. At each interface, delete the two facing vertical edges between rows \(1,2\) or between rows \(2,3\), and insert the two horizontal edges between their corresponding ends. Proceeding from left to right, we join two cycles into one at each interface. The choices are independent since the two interfaces of a pair use different columns. The horizontal edges at each interface determine the choice made there. Finally, either of the two vertical edges in the extreme column next to the given path may be deleted to obtain a Hamiltonian path for the insertion. The two choices use different edges joining the rectangle to the given path.
+\end{proof}
+
+For \(j=d-1\), use columns \(m+d-1,m+d\) down to row \(d\), joining them in that row. Insert
+\[
+ [m+p+1,m+d-2]\times[d-2,d]
+\]
+along column \(m+d-1\) by Lemma~\ref{lem:three}. Its width is \(d-p-2=4s-2\). The resulting path has order \(2d+3(d-p-2)=4d-6\), as required. This leaves the rectangle
+\[
+ A=[m+1,m+p]\times[d-2,d]
+\]
+unused in the first \(d\) rows of the first \(d\) columns to the right of column \(m\).
+
+For each of \(j=d+1,d+3,\ldots,M-1\), use columns \(m+j,m+j+1\) down to row \(j+1\), joining them in that row. Insert \([m+2,m+j-1]\times[j,j+1]\) along column \(m+j\). Again the order is \(2(j+1)+2(j-2)=4j-2\). At each such stage we leave the two squares of column \(m+1\) in rows \(j,j+1\) unused. Thus in \([m+1,m+M]\times[1,M]\) the only unused squares are those of \(A\) and the \(M-d\) squares of column \(m+1\) below \(A\).
+
+\medskip
+\noindent\textbf{The last path.}
+If \(m\) is even, the even-indexed paths cover \([2,m-1]\times[1,m-1]\). Outside the right-hand rectangle just considered, the remaining squares form a path down column \(1\), along row \(m\) and up column \(m\). If \(m\) is odd, the even-indexed paths cover \([1,m-1]\times[1,m]\), and the corresponding path goes down column \(2m\), along row \(m\) and up column \(m\). In both cases the first column of this path is \(x_{2m-1}\), and its order is \(4m-2-M\).
+
+Along column \(m\), insert \(A\) by Lemma~\ref{lem:three} and then the remaining \(M-d\) squares two at a time, one vertical pair for each of the rows \(j,j+1\) specified above. This is possible since these pairs and \(A\) use disjoint sets of rows. As \(|A|=3p=d\), we obtain \(P_m\) of order \(4m-2\). For example, when \(m=8\), the following array gives the index of the path containing each square below \(R\).
+\[
+\begin{array}{@{}c@{}}
+\texttt{8664422811335577}\\
+\texttt{8664422833335577}\\
+\texttt{8664422833335577}\\
+\texttt{8664444888555577}\\
+\texttt{8664444888555577}\\
+\texttt{8666666888555577}\\
+\texttt{8666666887777777}\\
+\texttt{8888888887777777}
+\end{array}
+\]
+
+The two applications of Lemma~\ref{lem:three} give at least \(2^{2s-1}2^s=2^{3s-1}\) different paths. To see that these paths are geometrically distinct, note that their ends are the same two adjacent squares of \(R\). The only nonidentity symmetry preserving this pair is reflection in the vertical axis, which interchanges the ends. The first two moves from the square numbered \(1\) are vertical and horizontal, whereas the first two moves from the other end are both vertical. Hence this reflection cannot take one of our paths to another. The same argument applies to the two paths for \(m=5\).
+
+\section{The small boards}
+
+It remains to consider \(n=2,4,6,8\). The case \(n=2\) is immediate. We use the two rectangles of Lemma~\ref{lem:row}. In each, the path of order four either occupies four consecutive squares of row \(1\) or occupies two consecutive columns in rows \(1,2\). Indeed, in the latter case it must use two vertical edges and one horizontal edge. We refer to these two possibilities as a row and a square, respectively.
+
+For \(n=4\), each rectangle consists of a single row. In the upper rectangle, \(x_2\) is an end column, whereas in the lower rectangle it is an internal column. This is impossible.
+
+For \(n=6\), each rectangle has two rows. A square must occupy the first or last two columns, since the remaining path has to be connected. A row must occupy columns \(2,\ldots,5\), since otherwise a corner in the second row would have only one available neighbour and could not be an end.
+
+Suppose that the upper path of order four is a square. As \(x_2=x_1+1\), we have \(x_3=x_1+2\). If the lower path of order four is a row, its two internal columns are \(x_1,x_2\), so \(x_1=3\). Otherwise it is a square in columns \(x_1+2,x_1+3\), which must be \(5,6\), again giving \(x_1=3\). But the upper square would then occupy columns \(4,5\), a contradiction.
+
+Hence the upper path of order four is a row. Its internal columns are \(x_1,x_6\), so \(x_1=4\), \(x_2=5\), \(x_3=2\) and \(x_6=3\). The lower path of order four is consequently a square in columns \(1,2\). This gives \(x_4=1\) and \(x_5=6\). The upper path of order eight is forced. The lower one spans a \(2\times4\) rectangle and has its ends in the two extreme columns of the first row. It crosses each cut between consecutive columns exactly once, since the number of crossings is odd and at most two. Thus it uses the vertical edge of each column, and is unique.
+
+We now consider \(n=8\). Each rectangle has three rows and the three paths have orders \(4,8,12\).
+
+\begin{claim}\label{cl:four}
+If the path of order four is a row, it occupies columns \(3,\ldots,6\).
+\end{claim}
+\begin{proof}
+By reflection, it suffices to rule out initial columns \(1\) and \(2\). In the first case, the eight squares in rows \(2,3\) of columns \(1,\ldots,4\) contain no end. There are only two edges by which the paths can leave these squares. Thus all eight squares belong to one path, which must use both edges. From their ends in column \(5\), at least two and three more vertices, respectively, counting these ends, are needed to reach row \(1\). This gives at least \(13\) vertices.
+
+In the second case, the first five columns contain just one end of the remaining paths. At most two edges can cross from column \(5\) to column \(6\). Since the number used is odd, exactly one is used. Thus one path contains all \(15-4=11\) remaining squares of the first five columns. It needs at least two more vertices to reach row \(1\) on the other side, again a contradiction.
+\end{proof}
+
+\begin{claim}\label{cl:square}
+If the path of order four is a square, there are one or two columns on its shorter side. The squares on that side all belong to the same path. If there are two such columns, this path has order twelve.
+\end{claim}
+\begin{proof}
+The two squares immediately below the given square must each have degree two in their path. Thus the square cannot touch a vertical side of the board, and the two squares below it join the parts on its left and right. The path through them is the only one meeting both parts. The other path lies in one part, so all vertices of the other part belong to the crossing path. If this latter part has \(a\) columns, the crossing path has at least \(3a+2+3\) vertices, since it must reach row \(1\) in the opposite part. Hence \(a\le2\), and if \(a=2\) the path has order twelve.
+\end{proof}
+
+Suppose first that the upper path of order four is a square. Then \(x_3=x_1+2\). If the lower path of order four is a row, Claim~\ref{cl:four} gives \(x_1=4\) and \(x_4=3\). Otherwise, the lower square occupies columns \(x_1+2,x_1+3\). The two first-row squares which are not ends are both to its left. By Claim~\ref{cl:square}, the shorter side has just one end and the longer side has three. The shorter side must therefore be on the right and have one column. Hence \(x_1=4\) and \(x_4=7\).
+
+In either case the upper square occupies columns \(5,6\). By Claim~\ref{cl:square}, the path of order twelve contains columns \(7,8\) and has just four vertices to the left of the square. Starting at column \(4\) in row \(3\), these four vertices can reach row \(1\) only in column \(3\) or \(4\). Column \(4\) is \(x_1\), so the end is in column \(3\). Consequently neither \(3\) nor \(7\) can be \(x_4\), since \(x_4\) is an end column of the upper path of order eight.
+
+Finally, suppose that the upper path of order four is a row. By Claim~\ref{cl:four}, we have \(x_1=5\), \(x_2=6\), \(x_3=3\) and \(x_8=4\). The lower path of order four cannot be a row, since its internal columns would have to be \(5,6\). It is therefore a square in columns \(2,3\), since one of its ends is in column \(3\) and column \(4\) is already \(x_8\). Now \(x_5,x_6,x_7\) are \(1,7,8\) in some order. The lower path of order eight joins columns \(x_5,x_6\). These columns have opposite parity, and they cannot be \(1,8\), since a path of order eight between them would have to stay in the first row. Thus they are \(7,8\).
+
+Joining these adjacent ends gives a cycle of length eight. If it meets \(w\) columns and \(h\) rows, then \(2(w-1)+2(h-1)\le8\) and \(wh\ge8\). Since \(h\le3\), we have \((w,h)=(4,2)\) or \((3,3)\). In the first case the cycle fills the first two rows in columns \(5,\ldots,8\), leaving the bottom right corner with only one neighbour. In the second case exactly one square in columns \(6,\ldots,8\) is left for the path of order twelve. This square has at most one neighbour on that path and cannot be an end, since the two ends are in columns \(1,4\). Both cases are impossible. This completes the proof of Theorem~\ref{thm:main}.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{J85} G.~P. Jelliss, Wazir tours with squares in a row, \emph{Chessics} \textbf{2} (1985), no.~21, p.~56. \url{https://www.mayhematics.com/che/chessics_21.pdf}
+\bibitem{J89} G.~P. Jelliss, Tours \& paths, \emph{The Games and Puzzles Journal} \textbf{1} (1988--1989), no.~8--9, p.~143. \url{https://www.mayhematics.com/gpj/gpjournal_08.pdf}
+\bibitem{J19} G.~P. Jelliss, \emph{Knight's Tour Notes}, No.~2, Walker Tours, 2019. \url{https://www.mayhematics.com/ktn/KTN2_Walkers.pdf}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,411 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Ferrers Completions, Threshold Covers and Partitions}}
+\begin{document}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\paperheading{Ferrers Completions, Threshold Covers and Partitions}
+\paperabstract{In 2026, Marmulla and Brandes asked how many Ferrers digraphs have a given underlying threshold digraph. We count these completions according to the number of loops, both on a fixed vertex set and up to isomorphism. We also characterize threshold digraphs by two vertex additions. A medial completion orders the in-neighborhoods and out-neighborhoods simultaneously. We use this order to answer a question posed by Erd\H os, Ordman and Zalcstein in 1987 on the difference between the threshold partition and covering numbers of a graph. For every sufficiently large \(n\), we construct an \(n\)-vertex graph whose edges can be covered by \(O(n^{15/16})\) threshold graphs but require at least \(n-O(n^{15/16})\) in a partition. The same lower bound holds when each edge is replaced by two opposite arcs and the arcs are partitioned into subdigraphs admitting medial Ferrers completions.}{threshold graph, threshold digraph, Ferrers digraph, edge cover, edge partition}
+
+\section{Introduction}
+A finite loopless simple digraph \(D\) may have arcs in both directions between two vertices. It is a \emph{threshold digraph} if there are real functions \(f,g\) on its vertices such that, for \(i\ne j\),
+\[
+ i\to j\quad\Longleftrightarrow\quad f(i)+g(j)\ge 1.
+\]
+A \emph{Ferrers digraph} may have loops. Its adjacency matrix has row supports totally ordered by inclusion, or equivalently column supports totally ordered by inclusion. We call it a \emph{completion} of \(D\) if deleting its loops gives \(D\). A loop contributes to both the row and the column of its vertex.
+
+Marmulla and Brandes~\cite[Section~8]{ref1} proposed counting the distinct Ferrers digraphs with a given underlying threshold digraph. They also raised questions about recursive constructions of threshold digraphs and nesting of the neighborhoods of vertices in an independent set. We use the order representation of Reilly, Scheinerman and Zhang~\cite{ref2} to identify the optional loops. A partition of the vertices with optional loops yields a product formula for the count. The same order representation gives necessary and sufficient conditions for two vertex additions. On an independent set, the in-neighborhoods form a chain, as do the out-neighborhoods. These chains need not have a common order, even up to reversal.
+
+Following Marmulla and Brandes~\cite[Definition~16]{ref1}, a completion is \emph{medial} if no pair of vertices has its two row supports and two column supports strictly ordered in opposite directions. It is \emph{hierarchical} if no pair has both comparisons strict in the same direction. A tie in either comparison is allowed in both definitions. We count completions of either kind in polynomial time.
+
+In a medial completion the vertices with loops form an ordered bidirected clique. Both neighborhoods of every remaining vertex are initial segments of this clique. This connects the completion problem with the difference between covering and partitioning a graph by threshold subgraphs.
+
+An undirected graph \(G\) is a \emph{threshold graph} if its vertices can be assigned real weights such that two distinct vertices are adjacent exactly when their weights have positive sum. Equivalently, its vertices split into a clique \(C\) and an independent set \(I\) such that, in some order of \(C\), every vertex of \(I\) has an initial segment as its neighborhood. Indeed, order the positive-weight vertices by nonincreasing weight. Conversely, if \(C=\{v_1,\ldots,v_k\}\) has such an order, assign weight \(k+1-i\) to \(v_i\) and weight \(d(x)-k\) to each \(x\in I\).
+
+Write \(\tc(G)\) and \(\tp(G)\) for the minimum numbers of threshold subgraphs needed to cover and to partition the edges of \(G\), respectively. We allow isolated vertices in every part and set both numbers to zero for an edgeless graph. Erd\H os, Ordman and Zalcstein~\cite{EOZ} constructed a graph on \(10\) vertices with threshold covering number \(2\) and threshold partition number \(3\). Disjoint copies give examples with \(\tp(G)-\tc(G)=|V(G)|/10\). They asked how large this linear coefficient can be and whether the upper bound for the difference obtained from their estimate for \(\tp(G)\) can be improved~\cite[p.~154]{EOZ}. Their separate question about the ratio \(\tp(G)/\tc(G)\) has an unbounded answer even for split graphs with \(\tc(G)=2\)~\cite{Ratio}.
+
+Write \(\overleftrightarrow{G}\) for the digraph obtained by replacing every edge of \(G\) by two opposite arcs. Denote by \(\tc_m(G)\) and \(\tp_m(G)\) the minimum numbers of subdigraphs admitting at least one medial Ferrers completion needed to cover and to partition the arcs of \(\overleftrightarrow{G}\), respectively. The loops used in completions are excluded from the cover or partition. The two directions of an edge may lie in different parts. Put
+\[
+ D(n)=\max_{|V(G)|=n}\bigl(\tp(G)-\tc(G)\bigr),\qquad
+ D_m(n)=\max_{|V(G)|=n}\bigl(\tp_m(G)-\tc_m(G)\bigr).
+\]
+\begin{theorem}\label{thm:main}
+There is a constant \(C>0\) such that for every \(n\ge1\),
+\[
+ n-Cn^{15/16}\le D_m(n)\le D(n)\le n+2-2\sqrt{n+1}.
+\]
+In particular, \(\lim_{n\to\infty}D_m(n)/n=\lim_{n\to\infty}D(n)/n=1\).
+\end{theorem}
+Thus the supremum of the linear coefficients in the question of Erd\H os, Ordman and Zalcstein is \(1\).
+
+The upper bound follows from the clique number and the independence number. For the lower bound we replace each vertex of an edge-colored triangle-free graph by a clique. For an edge of color \(a\), we join two copies of a prescribed set \(S_a\) in the corresponding cliques. A cover can reuse the same clique edges. In an arc partition the bidirected cliques given by the loops of any two parts intersect in at most one vertex. This restricts which sets \(S_a\) can be expressed locally as unions of initial segments. The key estimate counts the elements that never occur first in the local orders. We bound their occurrences using a projective norm graph and then use the eigenvalues of the color classes to bound the number of parts.
+
+\section{Counting Ferrers completions}
+
+Write \(A_{ij}\) for the given off-diagonal entries and \(\ell_i\) for a diagonal entry to be chosen. We recall the auxiliary digraph of Reilly, Scheinerman and Zhang~\cite[Definition~7 and Theorem~8]{ref2}. Introduce row symbols \(R_i\) and column symbols \(C_j\). For \(i\ne j\), orient the pair as \(R_i\to C_j\) if \(A_{ij}=1\), and as \(C_j\to R_i\) otherwise. The pairs \(R_i,C_i\) are missing. Denote the resulting digraph by \(B_D\).
+
+\begin{lemma}\label{order}
+A threshold representation, a Ferrers completion and acyclicity of \(B_D\) are equivalent.
+\end{lemma}
+\begin{proof}
+A threshold representation orders the symbols by increasing \(1-f(i)\) for rows and \(g(j)\) for columns, placing rows first at ties. All arcs point forward. Conversely, in a topological order let \(p\) be the position divided by \(2|V(D)|+1\). Then \(f(i)=1-p(R_i)\) and \(g(j)=p(C_j)\) give the required representation.
+For a full matrix, incomparable rows are witnessed by a two-by-two submatrix with ones on one diagonal and zeros on the other. We call this a checkerboard. The same obstruction detects incomparable columns and corresponds to a directed four-cycle in the full bipartite orientation. Any shortest directed cycle in a complete bipartite orientation has length four, since a longer one has a chord between opposite parts and either direction of the chord gives a shorter cycle. Hence a full matrix is Ferrers exactly when its orientation is acyclic. A topological order of \(B_D\) directs the missing pairs forward to give a completion. Conversely deleting diagonal arcs from an acyclic full orientation preserves acyclicity.
+\end{proof}
+Assume now that \(B_D\) is acyclic. If \(R_i\) reaches \(C_i\), the bit \(\ell_i\) is forced to one. Reverse reachability forces zero. Otherwise either value is attainable, since adding just that orientation preserves acyclicity and we may complete along a topological order. Call the latter vertices free and denote their set by \(W\). Write \(p\) for the number of forced ones. Counting topological orders can count a given completion many times. The following equivalence relation records precisely the choices that change the matrix.
+
+\subsection{Interchangeable vertices}
+For \(i,j\in W\) write \(i\sim j\) if \(i=j\) or \(A_{ij}=A_{ji}\).
+
+\begin{lemma}\label{blocks}
+This is an equivalence relation. Distinct members of the same class agree on every incoming and outgoing incidence with vertices outside the pair. Within each nonsingleton class all off-diagonal entries are constant.
+\end{lemma}
+\begin{proof}
+Suppose \(A_{ij}=A_{ji}=b\) and \(k\) is outside the pair. If \(A_{ik}=b\) and \(A_{jk}=1-b\), setting \(\ell_i=1-b\) gives a checkerboard on rows \(i,j\) and columns \(i,k\). This contradicts freedom of \(i\). Exchanging \(i,j\) excludes the opposite discrepancy. Transposition gives the corresponding statement for incoming arcs. For three distinct vertices with \(i\sim j\sim k\), applying these equalities first to \(i,j\) and then to \(j,k\) makes all six off-diagonal entries on the triple equal. This proves transitivity and constancy.
+\end{proof}
+Call these classes blocks. Give each block its constant type \(b\), choosing type zero for singletons. Between distinct blocks the arcs run in exactly one direction, uniformly by Lemma~\ref{blocks}.
+
+\begin{theorem}
+Write \(s_C=|C|\) and \(b_C\) for the size and type of each block. The loop enumerator over distinct labeled completions \(F\) is
+\[ \sum_F z^{\sum_i\ell_i(F)}  = z^p  \prod_{C:\,b_C=0}(1+s_C z)  \prod_{C:\,b_C=1}(z^{s_C}+s_C z^{s_C-1}). \]
+In particular there are \(\prod_C(s_C+1)\) labeled completions. Up to isomorphism there are \(2^q\) completions, where \(q\) is the number of blocks.
+
+\end{theorem}
+\begin{proof}
+A two-by-two submatrix involves at most two free bits. If it involves at most one, any assignment to that bit occurs in some completion and therefore cannot produce a checkerboard there. With two free bits it must use the same pair \(i,j\) for its rows and columns. Unequal off-diagonal entries preclude a checkerboard. Equal entries \(b\) forbid exactly the assignment \(\ell_i=\ell_j=1-b\). Thus, within each block, at most one bit differs from its type, and every collection of these choices is feasible. This proves the polynomial and the labeled count.
+The directed quotient on the blocks is a tournament. A triangle \(i\to j\to k\to i\) of single arcs would give the directed cycle
+\[ R_i\to C_j\to R_k\to C_i\to R_j\to C_k\to R_i. \]
+Thus the tournament is transitive, since whenever two successive arcs fail transitivity they form a triangle with the reverse arc. Its order is unique. Every automorphism of \(D\) preserves freedom and the block relation, hence fixes each block setwise. All permutations within a block are automorphisms by Lemma~\ref{blocks}. Two completions are isomorphic precisely when an automorphism of \(D\) carries one loop set to the other, as deleting loops recovers \(D\). Each block gives two independent orbits according as it has an exceptional bit or none. Thus the loop enumerator up to isomorphism is
+\[
+ z^p\prod_{C:\,b_C=0}(1+z)
+       \prod_{C:\,b_C=1}(z^{s_C}+z^{s_C-1}).
+\]
+Evaluating at \(z=1\) gives the asserted count.
+
+\end{proof}
+If \(B_D\) has a cycle the count is zero. Otherwise reachability takes \(O(n^3)\) graph operations on \(2n\) symbols by repeated searches. Grouping free vertices takes \(O(n^2)\) further operations. Multiplying the displayed polynomials has polynomial bit complexity, since the counts are bounded by \(2^n\). Independent uniform choices among the \(s_C+1\) possibilities in each block give an exactly uniform labeled completion.
+
+\subsection{Medial and hierarchical completions}
+We now use the two comparisons defined in the introduction.
+
+\begin{proposition}
+The loop enumerators restricted to either class are computable in polynomial time.
+\end{proposition}
+\begin{proof}
+The comparisons for \(i,j\) depend only on \(\ell_i,\ell_j\). Check all forced pairs first. If they pass, record for each free vertex the bits that pass its comparisons with every forced vertex. Within one block, two equal bits in a feasible completion must both equal the type of the block. The two rows then agree, as do the two columns. Different bits give strict inclusion in the same direction for rows and columns by symmetry of the block and identical external neighborhoods. Hence medial comparison imposes no further internal restriction. Hierarchical comparison requires a uniform bit within each block.
+For \(i,j\) in different blocks with \(i\to j\), the row of \(i\) contains the row of \(j\) and the column of \(i\) is contained in the column of \(j\). Indeed these inclusions hold at coordinates \(i,j\) by the one-way arc. On the other coordinates any violation of the row inclusion would contradict comparability for \((\ell_i,\ell_j)=(1,0)\), when the row of \(i\) has a strict advantage at \(i\). A violation of the column inclusion would similarly contradict comparability for \((0,1)\) at \(j\). Both assignments are available by the product formula.
+
+Thus all cross-block pairs pass the hierarchical test. Multiply the loop polynomials of the feasible uniform choices in each block after the forced-vertex checks and include \(z^p\). For the medial test a cross-block pair needs equal rows or equal columns. At coordinates \(i,j\) these alternatives require \((0,1)\) or \((1,0)\), respectively. Three free blocks are therefore impossible, since one bit from each would have to be pairwise different. With two blocks the bits must be uniform within the blocks and opposite between them, giving at most two assignments to test directly. With one block test its at most \(n+1\) choices, and with no blocks test the unique completion. For each accepted assignment add its loop monomial. All tests take polynomial time.
+
+\end{proof}
+
+\section{Vertex additions and neighborhood inclusion}
+The order representation also gives an iterative construction. Starting from a threshold digraph, we will insert a new row and column. One of the two new symbols will be a source in the auxiliary digraph.
+
+Let \(N^+\) and \(N^-\) denote the outgoing and incoming neighborhoods in the current loopless digraph on \(V\). The following two operations add a vertex \(x\), leaving all old arcs unchanged.
+
+\textbf{Operation O.} Send arcs from \(x\) to all of \(V\) and receive arcs at \(x\) precisely from \(S\subseteq V\). The admissibility condition is
+
+\[ N^+(a)\setminus\{b\}\subseteq N^+(b)\setminus\{a\}  \quad(a\notin S,\ b\in S). \]
+\textbf{Operation I.} Receive no arcs at \(x\) and send arcs from \(x\) precisely to \(T\subseteq V\). The admissibility condition is
+
+\[ N^-(b)\setminus\{a\}\subseteq N^-(a)\setminus\{b\}  \quad(a\in T,\ b\notin T). \]
+\begin{theorem}
+Starting with the empty digraph these operations generate precisely the threshold digraphs. For each prescribed form of extension of a threshold digraph its admissibility condition is necessary and sufficient.
+\end{theorem}
+\begin{proof}
+In operation O, \(R_x\) is a source of the augmented auxiliary digraph. Any new cycle must use \(C_x\), which points to \(R_a\) for \(a\notin S\) and receives arcs from \(R_b\) for \(b\in S\). A cycle therefore exists exactly when the old digraph has a directed path from a row outside \(S\) to a row in \(S\). In the sequence of rows along such a path some consecutive pair crosses that boundary. The corresponding segment \(R_a\to C_j\to R_b\) has \(j\ne a,b\) and witnesses \(a\to j\) and absence of \(b\to j\). Conversely any such segment closes a cycle via \(C_x\). Excluding all of them is exactly the first inclusion test.
+In operation I the source is \(C_x\). A cycle through \(R_x\) would require a path from a column in \(T\) to a column outside it. A crossing segment \(C_a\to R_j\to C_b\) says precisely that \(j\to b\) and \(j\) has no arc to \(a\), for \(j\ne a,b\). Each such segment closes a cycle via \(R_x\). Its exclusion gives the second test. Lemma~\ref{order} now proves both extension criteria.
+
+In any nonempty threshold digraph take the first symbol of a topological order of \(B_D\). If it is \(R_x\), vertex \(x\) sends arcs to all other vertices. If it is \(C_x\), vertex \(x\) receives no arcs. Deleting \(x\) preserves the threshold property. By necessity of the tests the reverse step is admissible, and induction gives the construction.
+
+\end{proof}
+A sequence can also be recovered directly on the graph. For each ordered pair maintain the number of witnesses to failure of each inclusion, initially computed in \(O(n^3)\) time. At a deletion, subtract the contribution of the removed vertex for every surviving pair. The update, selection by degree, and the test of the relevant pairs cost \(O(n^2)\) per deletion. Any vertex of one of the two prescribed forms can be removed on a threshold input by heredity and necessity. Failure to find such a vertex or to pass its test certifies a negative instance. This gives a cubic implementation using only neighborhoods.
+
+\subsection{Two orders on an independent set}
+Let \(I\) be an independent set of a threshold digraph, so no arc joins two vertices of \(I\). Both families \(\{N^+(i):i\in I\}\) and \(\{N^-(i):i\in I\}\) are chains. Indeed restrict the row and column comparisons of a Ferrers completion to coordinates outside \(I\). This removes the diagonal entries and leaves all the neighbors of vertices of \(I\).
+
+The two inclusions need not admit one common order or two reverse orders. Take three vertices \(C\) with weights \((f,g)=(0.8,0.8)\) and two vertices of each of the four types
+
+\[ X=(0.1,0.1),\quad Y=(0.3,0.1),\quad  Z=(0.1,0.3),\quad W=(0.3,0.3). \]
+The threshold rule makes \(C\) a bidirected clique and the eight remaining vertices independent. Their respective pairs of outgoing and incoming neighborhoods are \((\varnothing,\varnothing),(C,\varnothing),(\varnothing,C),(C,C)\). Types \(X,W\) force strict agreement and \(Y,Z\) force strict disagreement. Even in a different partition into a bidirected clique and an independent set, at most one of the eight can join the clique and at most one member of \(C\) can leave it. All four types remain represented in the periphery, and the strict comparisons persist. This last assertion concerns two-part partitions only. The separate chain property holds for every independent set.
+
+\section{From medial completions to threshold covers}
+We now turn to the additional structure that a medial completion gives to a threshold digraph. It supplies both a particular independent set and an order of all vertices that compares the two neighborhoods simultaneously.
+
+\begin{lemma}\label{medial}
+Let \(D\) be a loopless digraph admitting a medial Ferrers completion \(F\). Its vertices have an order in which the vertices with loops in \(F\) form an initial segment \(C\). In \(D\), the set \(C\) induces a bidirected clique, \(V(D)\setminus C\) is independent, and both the in-neighbors and the out-neighbors of each vertex outside \(C\) form initial segments of \(C\).
+\end{lemma}
+\begin{proof}
+Order the vertices by decreasing row supports of \(F\), breaking ties by decreasing column supports. Since the two comparisons cannot be strict in opposite directions, the column supports are nonincreasing in this order as well. Thus every entry weakly decreases when either index increases. For \(i<j\), both entries in positions \((i,j)\) and \((j,i)\) lie between the two diagonal entries. This proves the assertions about the clique and the independent set. The two initial segments follow by reading the corresponding column and row.
+\end{proof}
+\begin{corollary}\label{support}
+For every graph \(G\), we have \(\tc_m(G)=\tc(G)\) and \(\tp_m(G)\le\tp(G)\).
+\end{corollary}
+\begin{proof}
+For every digraph in Lemma~\ref{medial}, the undirected graph obtained by ignoring directions is threshold. Indeed, the union of two initial segments of the same order is an initial segment. Forgetting directions in an arc cover therefore gives an edge cover of the same size.
+
+Conversely, in a threshold graph take the ordered clique \(C\) from the introduction. Put both arcs on each edge and a loop at each vertex of \(C\). List \(C\) first, followed by the remaining vertices in order of nonincreasing degree. The rows are nested in this order, and symmetry gives the same order on the columns. This is a medial completion. Doubling every edge of a cover or a partition now proves the two assertions.
+\end{proof}
+
+\subsection{The upper bound}
+
+Let \(G\) be a graph on \(n\) vertices. Write \(t=\tc(G)\), \(p=\tp(G)\) and \(b=n-p\). Let \(\alpha\) and \(\omega\) be the independence number and the clique number of \(G\), respectively.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+By Corollary~\ref{support}, \(D_m(n)\le D(n)\). Take a cover by \(t\) threshold graphs and a partition into a clique and an independent set in each of them. Every edge has an end in at least one of these cliques. Hence the vertices outside their union form an independent set in \(G\), which gives \(n\le\alpha+t\omega\).
+
+If \(A\) is a maximum independent set, we can partition \(E(G)\) into at most \(n-\alpha\) stars by assigning each edge to one of its ends outside \(A\). Similarly, keeping a maximum clique as one part and assigning every other edge to an end outside it gives \(p\le n-\omega+1\). Thus \(b\ge\alpha\) and \(b+1\ge\omega\). It follows that
+\[
+ n+1\le b+1+t(b+1)=(b+1)(t+1).
+\]
+Consequently, \(b+t+2\ge2\sqrt{n+1}\), as desired.
+\end{proof}
+
+\subsection{A construction from an edge-colored graph}\label{construction}
+
+Let \(H\) be a triangle-free graph on \(r\) vertices with an edge-coloring by a set \(A\) of \(d\) colors. Let \(X\) be a set of size \(k\), and let \(S_a\subseteq X\) for each \(a\in A\). Construct a graph \(G\) by replacing each vertex \(v\) of \(H\) by a clique \(X_v=\{(v,x):x\in X\}\). For each edge \(uv\) of color \(a\), join every vertex of \(S_a^u=\{(u,x):x\in S_a\}\) to every vertex of \(S_a^v\). There are no other edges between the cliques. For \(B\subseteq V(H)\), let \(e_a(B)\) denote the number of edges of color \(a\) with both ends in \(B\).
+
+\begin{lemma}\label{lem:partition}
+We have \(\tc(G)\le r(d+1)\). Moreover, given a partition of the arcs of \(\overleftrightarrow{G}\) into \(p\) nonempty subdigraphs admitting medial Ferrers completions, one can assign to each \(v\in V(H)\) a family \(\mathcal C_v\) of ordered subsets of \(X\) such that
+\begin{enumerate}[label=\rm(\roman*)]
+\item \(\sum_{v\in V(H)}|\mathcal C_v|=p\), and any two members of \(\mathcal C_v\) intersect in at most one element,
+\item if \(B_a\) consists of those \(v\) for which \(S_a\) cannot be written as a union of initial segments of the members of \(\mathcal C_v\), then \(\sum_{a\in A}e_a(B_a)\le p\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use each \(X_v\) as one part of a cover. For every \(v\in V(H)\) and \(a\in A\), take the clique \(S_a^v\) and join it to all the vertices of \(S_a^u\) for which \(uv\) has color \(a\). Include no edges among these latter vertices. This is a threshold graph, and these subgraphs together cover all the edges.
+
+Now consider such an arc partition. In each part take the ordered bidirected clique \(C\) given by Lemma~\ref{medial}. It is nonempty since the part has an arc. The first vertex of \(C\) is adjacent in at least one direction to every other nonisolated vertex of the part. If this first vertex lies in \(X_v\), assign the part to \(v\) and include the ordered set \(C\cap X_v\), identified with a subset of \(X\), in \(\mathcal C_v\). We count the sets with multiplicity. Since both arcs between any two vertices in \(C\) belong to the part, two such sets for distinct parts intersect in at most one element. This proves (i).
+
+Mark an edge \(uv\) of \(H\) if the clique \(C\) of some part meets both \(X_u\) and \(X_v\). As \(H\) is triangle-free, each \(C\) meets at most two of the cliques \(X_v\), so at most \(p\) edges are marked. We claim that for each unmarked edge \(uv\) of color \(a\), at least one of \(u,v\) is outside \(B_a\).
+
+Suppose to the contrary that \(u,v\in B_a\). For each member of \(\mathcal C_u\), take its longest initial segment contained in \(S_a\). Their union misses some \(x\in S_a\), since \(u\in B_a\). Similarly, choose \(y\in S_a\) missed at \(v\). Consider the part containing the arc \((u,x)\to(v,y)\). It is assigned to \(u\) or \(v\), since otherwise its first vertex is adjacent to both ends and gives a triangle in \(H\). We consider the two possibilities.
+
+If the part is assigned to \(u\), then \(C\) meets \(X_u\). Since \(uv\) is unmarked, \((v,y)\) is outside \(C\). Thus \((u,x)\) belongs to \(C\), and every vertex of \(C\cap X_u\) up to and including \((u,x)\) sends an arc to \((v,y)\). These vertices all lie in \(S_a^u\), contradicting the choice of \(x\). If the part is assigned to \(v\), then \((u,x)\) is outside \(C\). Its outgoing neighborhood contains every vertex of \(C\cap X_v\) up to and including \((v,y)\). These vertices lie in \(S_a^v\), contradicting the choice of \(y\). The location of the opposite arc plays no role. Hence every edge counted in (ii) is marked. Since each edge has just one color, (ii) follows.
+\end{proof}
+
+\section{Proof of the lower bound}
+
+Let \(s\ge16\) be a power of \(2\), and set
+\[
+ k=s^3(s-1),\qquad d=12s^3.
+\]
+The following estimate uses the fact that only elements missing from the first positions of the orders need to be counted.
+
+\begin{lemma}\label{lem:sets}
+There is a family \((S_a)_{a\in A}\) of \(d\) sets on a \(k\)-element set \(X\) with the following property. Let \(t\) ordered subsets of \(X\) be given, with every two intersecting in at most one element. Let \(\delta\) be the proportion of \(a\in A\) for which \(S_a\) cannot be written as a union of initial segments of these ordered subsets. Then
+\[
+ \frac{t}{k}\ge 1-2\delta-\frac{12}{s}.
+\]
+\end{lemma}
+\begin{proof}
+Take \(X=\F_{s^3}\times\F_s^*\), choose \(W\subseteq\F_s^*\) of size \(12\), and put \(A=\F_{s^3}\times W\). Write \(L=s^2+s+1\), \(R=12L\), and let \(N(z)=z^L\) be the norm from \(\F_{s^3}\) to \(\F_s\). For \(a=(u,b)\in A\) put
+\[
+ S_a=\{(x,y)\in X:N(x+u)=yb\}.
+\]
+Each \(S_a\) has size \(s^3-1\), since every \(x\ne -u\) determines a unique \(y\in\F_s^*\). Each point belongs to \(R\) sets, since every nonzero norm value has \(L\) preimages and there are \(12\) choices of \(b\). Thus \(d(s^3-1)=kR\). The sets are neighborhoods in the projective norm graph of Alon, R\'onyai and Szab\'o~\cite{ARS}. There are no loops in characteristic two. The \(K_{4,7}\)-free property of this graph~\cite[Theorem~5]{ARS} implies that any four distinct points lie together in at most six sets.
+
+Two distinct points \((x,y),(x',y')\) belong together to at most \(36s\) sets. Indeed, a common set requires \(x\ne x'\). Fix \(b\in W\), put \(c=x'-x\) and \(z=(x+u)/c\). Then
+\[
+ N(z)=\frac{yb}{N(c)},\qquad N(z+1)=\frac{y'b}{N(c)}.
+\]
+The monic cubic
+\[
+ P_z(T)=(T+z)(T+z^s)(T+z^{s^2})
+\]
+has coefficients in \(\F_s\) by invariance under the \(s\)-power Frobenius. Its values at \(0\) and \(1\) are prescribed by the two norm equations. There are exactly \(s\) monic cubics over \(\F_s\) with these values, since the constant coefficient and the sum of the other two nonleading coefficients are fixed. Each cubic gives at most three possible values of \(z\), as \(-z\) is a root. Each \(z\) determines \(u\), so the bound follows by summing over \(b\).
+
+We may assume \(1\le t\le k\), since for \(t=0\) every set fails and for \(t>k\) the assertion is immediate. Let \(U\) be the set of elements that never occur in the first position of any of the \(t\) orders. Write \(h=|U|\), so \(h\ge k-t\). Let \(\ell_i\) be the number of elements of \(U\) in the \(i\)-th order and put \(\ell=\sum_i\ell_i\). Each pair of elements of \(U\) occurs together in at most one order. Hence
+\[
+ \frac{\ell^2}{t}\le\sum_i\ell_i^2
+ =\ell+2\sum_i\binom{\ell_i}{2}\le\ell+h(h-1),
+ \qquad \ell\le t+h\sqrt t.
+\]
+
+Count the \(hR\) incidences between elements of \(U\) and sets \(S_a\). The sets that fail to be unions of initial segments contribute at most \(\delta d(s^3-1)=\delta kR\). For each remaining \(a\), take in each original order the longest initial segment contained in \(S_a\). Their union is \(S_a\). Thus every element of \(U\cap S_a\) occurs in at least one of these segments, always after the first position.
+
+In any one order, the second and third positions each contribute to at most \(36s\) such incidences, since the first two elements must belong to \(S_a\). Each later position occupied by an element of \(U\) contributes at most six, since the first four elements must belong to \(S_a\). Consequently
+\[
+ hR\le\delta kR+72st+6\ell
+ \le\delta kR+(72s+6)t+6h\sqrt t.
+\]
+As \(6\sqrt t\le6\sqrt k<R/2\), this gives
+\[
+ k-t\le h\le 2\delta k+\frac{144s+12}{R}\,t
+ \le 2\delta k+\frac{12k}{s}.
+\]
+The last inequality uses \(R=12(s^2+s+1)\) and \(t\le k\).
+\end{proof}
+
+We next construct a triangle-free graph in which every color occurs sufficiently often inside large vertex sets. We use a Cayley graph over a field of characteristic two, as in Alon's construction of triangle-free graphs with small independence number~\cite{Alon}.
+
+\begin{lemma}\label{lem:colors}
+Let \(Q=16s^4\) and \(r=Q^3\). There is a triangle-free graph \(H\) on \(r\) vertices with an edge-coloring by \(A\) such that, for every \(a\in A\) and \(B\subseteq V(H)\),
+\[
+ e_a(B)\ge \frac{Q|B|}{4}\left(\frac{s|B|}{r}-3\right).
+\]
+\end{lemma}
+\begin{proof}
+Let \(F=\F_Q\), and let \(\Tr:F\to\F_2\) be the absolute trace. Since \(s|A|=12s^4<Q\), we can take pairwise disjoint sets \(Y_a\subseteq F^*\), \(a\in A\), each of size \(s\). On the vertex set \(F^3\), join two vertices by an edge of color \(a\) if their difference is of the form
+\[
+ x(1,y,y^2),\qquad y\in Y_a,\qquad \Tr(xy^3)=1.
+\]
+Since \(x\ne0\), the first two coordinates of the difference determine \(x\) and \(y\). The definition is symmetric since the characteristic is two. For each \(y\ne0\), exactly \(Q/2\) values of \(x\) satisfy the trace condition. Thus each color class is regular of degree \(sQ/2\).
+
+If there is a triangle, the three differences along it sum to zero. The vectors \((1,y,y^2)\) for any three distinct values of \(y\) are linearly independent by the Vandermonde determinant. The same holds for two distinct values of \(y\). Thus all three values of \(y\) must coincide, since otherwise some vector occurs only once and has a nonzero coefficient. But then the three coefficients \(x_1,x_2,x_3\) sum to zero, whereas \(\sum_{i=1}^3\Tr(x_i y^3)=1\) in \(\F_2\), a contradiction.
+
+Fix \(a\in A\) and let \(M_a\) be the adjacency matrix of the edges of color \(a\). For \(z=(z_0,z_1,z_2)\in F^3\), put \(f_z(y)=z_0+z_1y+z_2y^2\). The characters \(w\mapsto(-1)^{\Tr(z\cdot w)}\) form an orthogonal basis, since for each nonzero \(z\) the two values of \(\Tr(z\cdot w)\) occur equally often. Summing a character over the neighbors of \(w\) shows that its eigenvalue is
+\[
+ \sum_{y\in Y_a}\ \sum_{\Tr(xy^3)=1}(-1)^{\Tr(xf_z(y))}.
+\]
+The inner sum is \(Q/2\) if \(f_z(y)=0\), is \(-Q/2\) if \(f_z(y)=y^3\), and is zero otherwise. Indeed, in the last case the two nonzero linear forms \(x\mapsto\Tr(xy^3)\) and \(x\mapsto\Tr(xf_z(y))\) over \(\F_2\) are distinct and hence independent. Since \(f_z(y)-y^3\) has at most three roots, every eigenvalue is at least \(-3Q/2\).
+
+Write the indicator vector of \(B\) as \(\mathbf1_B=\frac{|B|}{r}\mathbf1+w\), where \(w\) is orthogonal to \(\mathbf1\). Since \(\|w\|^2\le |B|\), we obtain
+\[
+ 2e_a(B)=\mathbf1_B^{\mathsf T}M_a\mathbf1_B
+ =\frac{sQ}{2}\frac{|B|^2}{r}+w^{\mathsf T}M_aw
+ \ge \frac{sQ}{2}\frac{|B|^2}{r}-\frac{3Q}{2}|B|.
+\]
+This proves the lemma.
+\end{proof}
+
+\subsection{Counting the parts}
+
+Apply the construction in Section~\ref{construction} to the sets in Lemma~\ref{lem:sets} and the graph in Lemma~\ref{lem:colors}. The resulting graph \(G\) has \(rk\) vertices. By Corollary~\ref{support} and Lemma~\ref{lem:partition},
+\[
+ \tc_m(G)=\tc(G)\le r(d+1)\le \frac{13rk}{s},
+\]
+since \(d=12s^3\), \(k=s^3(s-1)\) and \(s\ge16\).
+
+Let \(p=\tp_m(G)\) and apply Lemma~\ref{lem:partition} to a minimum arc partition. For each \(v\in V(H)\) put \(t_v=|\mathcal C_v|\) and \(\delta_v=|\{a\in A:v\in B_a\}|/d\). Their mean failure proportion is
+\[
+ \beta=\frac1r\sum_{v\in V(H)}\delta_v=\frac{1}{rd}\sum_{a\in A}|B_a|.
+\]
+Applying Lemma~\ref{lem:sets} at each \(v\) and summing gives
+\begin{equation}\label{eq:beta}
+ \frac{p}{rk}=\frac1r\sum_{v\in V(H)}\frac{t_v}{k}
+ \ge 1-2\beta-\frac{12}{s}.
+\end{equation}
+On the other hand, by Lemmas~\ref{lem:partition} and~\ref{lem:colors} and the Cauchy--Schwarz inequality,
+\[
+ p\ge \sum_{a\in A}e_a(B_a)
+ \ge \frac Q4\left(\frac sr\sum_{a\in A}|B_a|^2-3\sum_{a\in A}|B_a|\right)
+ \ge \frac{Qrd}{4}\beta(s\beta-3).
+\]
+If \(\beta\ge4/s\), then \(p\ge Qrd/s>rk\), since \(Qd/s=192s^6>k\). This is impossible, as \(\tp_m(G)\le\tp(G)\le rk\) by Corollary~\ref{support} and the star partition. Hence \(\beta<4/s\), and~\eqref{eq:beta} gives
+\[
+ \tp(G)\ge\tp_m(G)\ge rk\left(1-\frac{20}{s}\right).
+\]
+In particular \(\tp_m(G)-\tc_m(G)\ge rk(1-33/s)\).
+
+The orders obtained so far are
+\[
+ n_s=rk=4096s^{15}(s-1),\qquad s=16,32,64,\ldots.
+\]
+Here \(n_s/s=O(n_s^{15/16})\). For arbitrary \(n\), take disjoint copies of the constructed graphs, repeatedly choosing the largest \(n_s\) not exceeding the remaining number of vertices. Add fewer than \(n_{16}\) isolated vertices at the end. Both \(\tc_m\) and \(\tp_m\) are additive under disjoint union. Indeed, the undirected support of each nonempty part is threshold by Lemma~\ref{medial}, so the part has just one nontrivial component. Conversely, parts on one component can be extended by isolated vertices, using zero rows and columns in the corresponding completions.
+
+Since \(n_{2s}/n_s=2^{15}(2s-1)/(s-1)\) is bounded above and bounded away from \(1\), each order occurs a bounded number of times. A geometric sum therefore bounds the total of the error terms by \(O(n^{15/16})\). The resulting graph has \(\tc(G)=O(n^{15/16})\) and \(\tp_m(G)\ge n-O(n^{15/16})\). Increasing the constant for the finitely many small orders proves the theorem.\qed
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+G. Marmulla and U. Brandes, On relations between neighborhoods of threshold and Ferrers digraphs, \emph{J. Graph Algorithms Appl.} \textbf{30} (2026), 207--235. \href{https://doi.org/10.7155/jgaa.v30i1.3099}{doi:10.7155/jgaa.v30i1.3099}.
+
+\bibitem{ref2}
+E. Reilly, E. Scheinerman and Y. Zhang, Random threshold digraphs, \emph{Electron. J. Combin.} \textbf{21} (2014), P2.48. \href{https://doi.org/10.37236/4050}{doi:10.37236/4050}.
+
+\bibitem{Alon}
+N. Alon, Explicit Ramsey graphs and orthonormal labelings, \emph{Electron. J. Combin.} \textbf{1} (1994), R12.
+
+\bibitem{ARS}
+N. Alon, L. R\'onyai and T. Szab\'o, Norm-graphs: variations and applications, \emph{J. Combin. Theory Ser. B} \textbf{76} (1999), 280--290. \href{https://doi.org/10.1006/jctb.1999.1906}{doi:10.1006/jctb.1999.1906}.
+
+\bibitem{EOZ}
+P. Erd\H os, E.~T. Ordman and Y. Zalcstein, Bounds on threshold dimension and disjoint threshold coverings, \emph{SIAM J. Algebraic Discrete Methods} \textbf{8} (1987), 151--154. \href{https://doi.org/10.1137/0608012}{doi:10.1137/0608012}.
+
+\bibitem{Ratio}
+MathNotSlop, Unbounded threshold partition-to-cover ratio for split graphs, \url{https://github.com/alexlegeartis/MathNotSlop/tree/main/results/combinatorics/erdos-ordman-zalcstein-unbounded-threshold-partition-ratio}.
+
+\end{thebibliography}
+\end{document}

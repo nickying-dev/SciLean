@@ -1,0 +1,258 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\setlength{\emergencystretch}{5em}
+\hypersetup{pdftitle={Induced Subgraphs of Common Factor Graphs}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\cf}{\theta_{\mathrm e}}
+
+\begin{document}
+\paperheading{Induced Subgraphs of Common Factor Graphs}
+\paperabstract{Let \(f(G)\) be the least integer \(k\) for which the vertices of \(G\) can be assigned distinct integers in \(\{2,\ldots,k\}\) such that two vertices are adjacent if and only if their labels have a common prime factor. We determine \(f(G)\) for paths and cycles and prove that deciding whether \(f(G)\le k\) is NP-complete even when \(k\) is given in unary. These results answer two questions posed by Fajtlowicz in 1996. We further prove that, for all sufficiently large \(n\), the maximum of \(f(G)\) over all graphs of order \(n\) is attained by a complete bipartite graph. The logarithm of this maximum is \(2n\log n-2n+o(n)\).}{common factor graph, induced subgraph, edge clique cover, NP-completeness}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. For a positive integer \(k\ge 2\), let \(\PR[k]\) be the graph with vertex set \(\{2,\ldots,k\}\) in which two distinct integers are adjacent if and only if they have a common prime factor. For a graph \(G\), let \(f(G)\) be the least integer \(k\) such that \(G\) is isomorphic to an induced subgraph of \(\PR[k]\). We call the corresponding assignment of distinct integers to the vertices of \(G\) a representation of \(G\).
+
+Eggleton~\cite{Eggleton} studied the problem of finding the shortest initial segment of \(2,3,\ldots\) whose common factor graph contains a given graph as an induced subgraph. In his notes following item 446 of \emph{Written on the Wall}, Fajtlowicz~\cite{F} recorded an argument of Staton showing that every graph has such a representation. In fact, assign distinct primes to the vertices and edges of \(G\). Label each vertex with the product of its own prime and the primes assigned to its incident edges. The vertex primes distinguish the labels, and the edge primes give precisely the required adjacencies.
+
+In February 1996, Fajtlowicz~\cite[p.~92]{F} asked whether there is a simple sequence of graphs of bounded maximum degree, or with independence number tending to infinity, for which one can determine \(f(G)\) exactly or obtain a sufficiently sharp asymptotic formula. He also asked for the complexity of deciding whether \(f(G)\le k\). We answer both questions. Let \(p_i\) be the \(i\)-th prime, and let \(P_n\) and \(C_n\) be the path and the cycle of order \(n\), respectively.
+
+\begin{theorem}\label{th:path}
+For every \(m\ge 2\), \(f(P_{m+1})=\max_{1\le i\le \lfloor m/2\rfloor}p_i p_{m+1-i}\).
+For every \(m\ge 4\), \(f(C_m)=\max_{1\le i\le \lfloor(m-1)/2\rfloor}p_{i+1}p_{m+1-i}\).
+\end{theorem}
+
+\begin{theorem}\label{th:hard}
+Given a graph \(G\) and a positive integer \(k\), deciding whether \(f(G)\le k\) is NP-complete. This remains true when \(k\) is given in unary and the input graphs are restricted to either of the following classes separately.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Connected graphs of diameter three.
+\item Graphs of maximum degree at most six.
+\end{enumerate}
+\end{theorem}
+
+Fajtlowicz~\cite[p.~93]{F} also recorded Staton's suggestion that the maximum of \(f(G)\) over the graphs of order \(n\) might be attained by the star. Batta and Hajdu~\cite{BH} obtained upper and lower bounds for the smallest \(k\) such that the common factor graph on \(\{1,\ldots,k\}\) contains every graph of order \(n\) as an induced subgraph. The only difference between this graph and \(\PR[k]\) is the isolated vertex \(1\). Our next result shows that a complete bipartite graph attains the maximum for all sufficiently large \(n\). Throughout the paper, logarithms are natural.
+
+\begin{theorem}\label{th:extreme}
+Let \(F(n)=\max\{f(G):|V(G)|=n\}\). For all sufficiently large \(n\),
+\[
+ F(n)=\max_{1\le r\le \lfloor n/2\rfloor} f(K_{r,n-r}).
+\]
+Moreover, \(\log F(n)=2n\log n-2n+o(n)\), and every maximizing \(r\le n/2\) satisfies \(r=(1+o(1))\frac{n}{2\log n}\).
+\end{theorem}
+
+By Lemma~\ref{lem:trianglefree} below, \(f(K_{1,n-1})=\prod_{j=1}^{n-1}p_j\) for \(n\ge 3\). In particular, the star is not extremal for large \(n\). Since no vertex of \(K_{r,n-r}\) can receive the label \(1\), the same value \(F(n)\) is obtained if the label \(1\) is allowed. The main point in the proof of Theorem~\ref{th:extreme} is to partition the edges of \(G\) into triangles and single edges in such a way that the labels of the vertices lying in many parts can be bounded by those in a representation of a complete bipartite graph.
+
+\section{Paths and cycles}
+
+The set of prime factors of a label determines all its adjacencies. This gives the usual representation of a graph by intersecting sets~\cite{EGP}. For triangle-free graphs, the following simple observation will be useful.
+
+\begin{lemma}\label{lem:trianglefree}
+Let \(G\) be a triangle-free graph with \(m\) edges and no component of order one or two. Then
+\[
+ f(G)=\min_{\varphi}\ \max_{v\in V(G)}\ \prod_{e\ni v}\varphi(e),
+\]
+where the minimum is taken over all bijections \(\varphi\) from \(E(G)\) to \(\{p_1,\ldots,p_m\}\).
+\end{lemma}
+
+\begin{proof}
+In any representation of \(G\), choose for each edge a prime dividing the labels of its two ends. Since the vertices whose labels are divisible by a given prime form a clique, the chosen primes are distinct. At each vertex, the product of the primes chosen for its incident edges divides its label. Replacing the \(i\)-th smallest chosen prime by \(p_i\) does not increase any of these products.
+
+Conversely, given such a bijection \(\varphi\), label each vertex by the product of the primes assigned to its incident edges. Two vertices share a prime factor if and only if they are adjacent. If two different vertices have the same label, they have the same nonempty set of incident edges. The only possible edge in this set joins the two vertices, so they form a component of order two, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:path}]
+By Lemma~\ref{lem:trianglefree}, it suffices to arrange the indices \(1,\ldots,m\) on the edges in order so as to minimize the largest product of the primes at two consecutive positions. In a path, each label at an end is a factor of the label at its neighbor.
+
+Consider first a path and fix \(1\le i\le\lfloor m/2\rfloor\). Suppose that each product is less than \(p_i p_{m+1-i}\). Then the neighbors of each of the \(i\) largest indices in the ordering must belong to \(\{1,\ldots,i-1\}\). Deleting these \(i-1\) positions leaves at most \(i\) nonempty intervals of consecutive positions. Each of the \(i\) largest indices forms an interval by itself. Since \(m-(i-1)-i\ge 1\), there is at least one more interval, a contradiction.
+
+For the reverse inequality, take alternately the largest and the smallest unused index, starting with \(m\). The consecutive pairs are of the form \((m+1-i,i)\) or \((i,m-i)\). In the latter case, \(p_i p_{m-i}<p_i p_{m+1-i}\). This proves the formula for paths.
+
+For a cycle, fix \(1\le i\le\lfloor(m-1)/2\rfloor\). If every product is less than \(p_{i+1}p_{m+1-i}\), then deleting the \(i\) smallest indices leaves each of the \(i\) largest indices isolated in the cyclic ordering. There are at most \(i\) nonempty intervals left, whereas \(m-2i\ge 1\) other indices remain. This is again a contradiction.
+
+Now take alternately the smallest and the largest unused index, starting with \(1\), and join the last position to the first. The product across this last pair is at most \(p_2p_m\). The pairs \((m+1-i,i+1)\) give precisely the products in the asserted maximum. Each pair \((i,m+1-i)\) gives a smaller product than \((m+1-i,i+1)\) whenever the latter pair occurs. If \(m=2h\), the only remaining pair is \((h,h+1)\), and \(p_h p_{h+1}<p_h p_{h+2}\). This completes the proof.
+\end{proof}
+
+\section{The complexity of deciding whether a representation exists}
+
+An edge clique cover of a graph \(G\) is a family of cliques whose edge sets cover \(E(G)\). Let \(\cf(G)\) be the minimum size of such a cover.
+
+\begin{lemma}\label{lem:cover}
+Let \(G\) be a graph with at least one edge and \(s\) isolated vertices. If \(c=\cf(G)\), then
+\[
+ f(G)\ge \max\{2p_c,p_{c+s}\}.
+\]
+Moreover, \(G\) has an edge clique cover of size \(c\) in which every vertex \(v\) belongs to at most \(d_G(v)\) cliques.
+\end{lemma}
+
+\begin{proof}
+Consider a representation of \(G\) with largest label \(k\). Each prime dividing at least two labels determines a clique. These cliques cover \(E(G)\), so there are at least \(c\) such primes. Since two distinct multiples of each of these primes are at most \(k\), each prime is at most \(k/2\). Each isolated vertex needs a prime dividing no other label, which gives the second bound.
+
+Among all edge clique covers of size \(c\), choose one minimizing the sum of the orders of its cliques. For each clique \(Q\) containing \(v\), some edge of \(Q\) incident with \(v\) is covered only by \(Q\). Otherwise we could delete \(v\) from \(Q\). These edges are distinct for different cliques containing \(v\), as desired.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:hard}]
+The labels form a certificate of polynomial length. We can check distinctness and all adjacencies by comparing labels and computing greatest common divisors. Thus the problem belongs to NP.
+
+By Hoover~\cite[Theorem~2(1)]{Hoover}, given a graph \(H\) of maximum degree at most six and an integer \(b\), deciding whether \(\cf(H)\le b\) is NP-complete. We may delete all isolated vertices of \(H\) without changing \(\cf(H)\). We may also assume that \(H\) has \(m\ge 1\) edges and that \(1\le b\le m\), since the other cases are immediate.
+
+Let \(V(H)=\{v_1,\ldots,v_h\}\), \(c=\cf(H)\), \(B=p_{1+m+2h}\), and \(T=B^{12}\). Fix an edge clique cover \(Q_1,\ldots,Q_c\) of \(H\) as in Lemma~\ref{lem:cover}. Only the proof of the reduction uses this cover. The two graphs constructed below depend only on \(H\).
+
+For \textup{(i)}, take a clique on \(x_1,\ldots,x_T\) disjoint from \(H\). Add a new leaf \(y_i\) at \(x_i\) for \(1\le i\le T\), and add \(v_i x_i\) for \(1\le i\le h\). Denote the resulting graph by \(A\). Every vertex outside the clique has a neighbor in it, and any two leaves have distance three. Thus \(A\) has diameter three. The \(T\) pendant edges and the \(h\) edges \(v_i x_i\) belong to no triangle. Each of them requires a separate clique, and the remaining edges require exactly \(c+1\) cliques. Consequently, \(\cf(A)=c+1+h+T\). We claim that
+\[
+ f(A)=2p_{c+1+h+T}.
+\]
+
+By Lemma~\ref{lem:cover}, it suffices to give a representation attaining this bound. Reserve the prime \(2\) for the clique on \(x_1,\ldots,x_T\). Assign the next \(c\) primes \(a_1,\ldots,a_c\) to \(Q_1,\ldots,Q_c\), the next \(h\) primes \(r_1,\ldots,r_h\) to \(v_i x_i\) in order, and the next \(T\) primes \(q_1<\cdots<q_T\) to the pendant edges in order. Use the labels
+\[
+ L(v_i)=r_i\prod_{j:v_i\in Q_j}a_j,\qquad
+ L(y_i)=q_i,\qquad
+ L(x_i)=
+ \begin{cases}
+  2r_iq_i&\text{if }i\le h,\\
+  2q_i&\text{if }i>h.
+ \end{cases}
+\]
+The labels of the \(x_i\)'s are even and distinguished by the \(q_i\)'s. The remaining labels are odd, with the \(y_i\)'s receiving distinct primes and the \(v_i\)'s receiving composite labels distinguished by the \(r_i\)'s. Each prime occurs precisely on the vertices of its assigned clique or edge. Since \(c\le m\), we have \(q_h\le B\). Thus \(L(v_i)\le B^7\), and \(L(x_i)\le B^3\) for \(i\le h\). All these labels are at most \(T\), and the largest remaining label is \(2q_T\). This proves the claim.
+
+For \textup{(ii)}, let \(D\) be the disjoint union of \(H\) and \(T\) isolated vertices. We claim that \(f(D)=p_{c+T}\). The lower bound follows from Lemma~\ref{lem:cover}. For the upper bound, give the isolated vertices the labels \(p_{c+1},\ldots,p_{c+T}\). Initially give each \(v\in V(H)\) the label \(\prod_{j:v\in Q_j}p_j\). Vertices with a common initial label form a clique, since this label is greater than one. Hence each class of equal labels has size at most seven. Within each such class of size \(t\), replace the exponent of the smallest prime in the common label by \(1,\ldots,t\), respectively. This distinguishes the labels without changing their sets of prime factors. Each new label on \(H\) is at most \(B^{6+6}=T<p_{c+T}\), as required.
+
+It follows that \(\cf(H)\le b\) if and only if \(f(A)\le 2p_{b+1+h+T}\), and also if and only if \(f(D)\le p_{b+T}\). Since \(p_j=O(j\log(j+1))\), the two constructions and the two bounds have polynomial size even with unary encoding. The required primes can be generated in polynomial time by a sieve. This completes the proof.
+\end{proof}
+
+\section{An extremal problem for common factor graphs}
+
+A partition of \(E(G)\) into cliques will mean a family of cliques of order at least two whose edge sets partition \(E(G)\). For such a partition \(\mathcal{Q}\), let \(d_{\mathcal{Q}}(v)\) denote the number of members of \(\mathcal{Q}\) containing \(v\).
+
+\begin{lemma}\label{lem:partition}
+Every graph \(G\) of order \(n\ge 1\) admits a partition \(\mathcal{Q}\) of its edges into triangles and single edges and a set \(U\subseteq V(G)\) of size less than \(n/10\) such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \(d_{\mathcal{Q}}(v)\le 19n/20\) for every \(v\notin U\),
+\item \(d_{\mathcal{Q}}(u)\ge 2\) for every \(u\in U\), and each member of \(\mathcal{Q}\) meeting \(U\) also meets \(V(G)\setminus U\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose a maximal family of edge-disjoint triangles of \(G\). The spanning subgraph \(J\) formed by the remaining edges is triangle-free. Take these triangles and the individual edges of \(J\) as an initial partition \(\mathcal{P}\). Since each triangle through \(v\) accounts for two edges at \(v\),
+\[
+ d_{\mathcal{P}}(v)=\frac{d_G(v)+d_J(v)}{2}.
+\]
+If \(\Delta(J)\le 9n/10\), we may take \(\mathcal{Q}=\mathcal{P}\) and \(U=\varnothing\).
+
+Suppose that \(\Delta(J)>9n/10\), and let \(U=\{v:d_J(v)>4n/5\}\). Any two vertices of \(U\) have more than \(3n/5\) common neighbors in \(J\). Since \(J\) is triangle-free, \(U\) is independent in \(J\). In particular, \(U\) avoids the neighborhood in \(J\) of a vertex of maximum degree, so \(|U|<n/10\).
+
+For each edge \(uv\in E(G[U])\), choose a common neighbor \(x\) of \(u\) and \(v\) in \(J\) so that the pairs of edges \(ux,vx\) thus chosen are disjoint as sets of edges. This can be done greedily. When we consider \(uv\), fewer than \(2|U|\) choices are excluded by earlier edges incident with \(u\) or \(v\), and the other earlier edges exclude none since \(x\notin U\).
+
+Remove from \(\mathcal{P}\) every triangle containing at least two vertices of \(U\). If such a triangle has its third vertex outside \(U\), keep its two edges to this vertex as single edges. All edges of \(G[U]\) are now uncovered. For each such edge \(uv\), replace the chosen single edges \(ux,vx\) by the triangle \(uvx\). The choices made above ensure that the resulting family \(\mathcal{Q}\) partitions \(E(G)\). Every member meeting \(U\) has a vertex outside \(U\). Moreover, the edges of \(J\) incident with a given \(u\in U\) still belong to different members of \(\mathcal{Q}\). Thus \(d_{\mathcal{Q}}(u)\ge d_J(u)>4n/5\).
+
+For \(v\notin U\), the initial value of \(d_{\mathcal{P}}(v)\) is at most \(9n/10\). It can increase only when a triangle through \(v\) and two vertices of \(U\) is replaced by two single edges. There are at most \(|U|/2\) such triangles through \(v\), since they use distinct edges from \(v\) to \(U\). Hence \(d_{\mathcal{Q}}(v)\le 9n/10+|U|/2<19n/20\).
+\end{proof}
+
+\begin{lemma}\label{lem:comparison}
+Let \(G\) be a graph of order \(n\ge 2\), and let \(U\) and \(\mathcal{Q}\) be as in Lemma~\ref{lem:partition}. Put \(r=|U|\) and \(M_n=p_{n^2}^{19n/20+1}\). If \(r=0\), then \(f(G)\le M_n\). Otherwise,
+\[
+ f(G)\le\max\{f(K_{r,n-r}),M_n\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(W=V(G)\setminus U\). If \(U\ne\varnothing\), consider the complete bipartite graph with parts \(U\) and \(W\). By Lemma~\ref{lem:trianglefree}, we can assign the first \(r(n-r)\) primes to its edges so that at each vertex the product of the incident primes is at most \(f(K_{r,n-r})\). Write \(q_{uw}\) for the prime on \(uw\), where \(u\in U\) and \(w\in W\).
+
+To each \(Q\in\mathcal{Q}\) meeting \(U\), assign the smallest of the primes \(q_{uw}\) with \(u\in U\cap V(Q)\) and \(w\in W\cap V(Q)\). Such a prime exists by Lemma~\ref{lem:partition}\textup{(ii)}. Different members receive different primes because their edge sets are disjoint. Give each remaining member and each vertex of \(W\) a distinct fresh prime. All these primes can be taken among the first \(n^2\) primes, since \(r(n-r)+\binom{n}{2}+n\le n^2\). If \(U=\varnothing\), only the latter assignment is needed.
+
+Label each vertex by the product of the primes of the members containing it, and multiply the label of each vertex of \(W\) by its own prime. Clearly the adjacencies are correct, and the labels on \(W\) are distinguished by their private primes. Two vertices of \(U\) lie together in at most one member of the partition, while each lies in at least two. Thus their labels are distinct as well.
+
+Every vertex of \(W\) receives a label at most \(M_n\) by Lemma~\ref{lem:partition}\textup{(i)}. For \(u\in U\), choose from each member \(Q\) containing \(u\) a vertex \(w\in W\cap V(Q)\). The chosen vertices are distinct, since the edges \(uw\) belong to different members. The prime of \(Q\) is at most \(q_{uw}\), so the label of \(u\) is at most \(\prod_{w\in W}q_{uw}\le f(K_{r,n-r})\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:extreme}]
+For \(1\le r\le n/2\), put \(m=r(n-r)\) and \(S_m=\sum_{j=1}^m\log p_j\). We first show that, uniformly in \(r\) as \(n\) tends to infinity,
+\begin{equation}\label{eq:balance}
+ \frac{S_m}{r}\le\log f(K_{r,n-r})\le \frac{S_m}{r}+O(\log n).
+\end{equation}
+By Lemma~\ref{lem:trianglefree}, we may use the first \(m\) primes on the edges of \(K_{r,n-r}\). The sum of the logarithms of the labels in the part of size \(r\) is \(S_m\), which proves the lower bound.
+
+For the upper bound, partition the edges into \(n-r\) matchings of size \(r\). To see this, index the two parts by \(0,\ldots,r-1\) and \(0,\ldots,n-r-1\), and group the edges by the difference of their indices modulo \(n-r\). Assign the first \(r\) primes to the first matching, the next \(r\) primes to the second matching, and so on. Each vertex receives at most one prime from each block of \(r\) consecutive primes. Consequently, the logarithm of its label is at most
+\[
+ \sum_{j=1}^{n-r}\log p_{jr}
+ \le \frac{S_m}{r}+\sum_{j=1}^{n-r}\big(\log p_{jr}-\log p_{(j-1)r+1}\big)
+ \le \frac{S_m}{r}+\log p_m.
+\]
+Since \(p_m=O(m\log(m+1))\), this proves~\eqref{eq:balance}.
+
+By the prime number theorem, \(p_m=(1+o(1))m\log m\). Stirling's formula and partial summation give
+\[
+ \frac{S_m}{m}=\log m+\log\log m-1+o(1).
+\]
+Indeed, summing \(\log p_j=\log j+\log\log j+o(1)\) for \(2\le j\le m\), the first sum is \(m\log m-m+o(m)\), and the second is \(m\log\log m+o(m)\) since \(\int_2^m 1/\log t\,dt=o(m)\). The error after division by \(m\) is uniform here, as \(m\ge n-1\).
+
+Taking \(r=\lfloor n/(2\log n)\rfloor\) gives \(\log m+\log\log m=2\log n+o(1)\). Thus~\eqref{eq:balance} implies
+\[
+ \frac{1}{n}\log f(K_{r,n-r})=2\log n-2+o(1).
+\]
+On the other hand, \(\log M_n=(19/10+o(1))n\log n\). Hence \(M_n<f(K_{r,n-r})\) for this choice of \(r\) and all sufficiently large \(n\). Lemma~\ref{lem:comparison} now proves the asserted equality for \(F(n)\).
+
+To estimate the maximum, put \(x=2r\log n/n\). Since \(m\le rn\) and \(\log m\le 2\log n\), we have \(\log m+\log\log m\le 2\log n+\log x\). It follows from~\eqref{eq:balance} that
+\begin{align*}
+ \frac{1}{n}\log f(K_{r,n-r})
+ &\le\left(1-\frac{x}{2\log n}\right)(2\log n+\log x-1)+o(1)\\
+ &=2\log n-1+\log x-x+\frac{x(1-\log x)}{2\log n}+o(1).
+\end{align*}
+For \(x>0\), both \(\log x-x\le-1\) and \(x(1-\log x)\le 1\). This yields the matching upper bound. Finally, \(\log x-x\) has a unique maximum at \(1\) and tends to \(-\infty\) as \(x\) tends to zero or infinity. Therefore every maximizing choice of \(r\) satisfies \(x=1+o(1)\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also developed the arguments presented here and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BH} G. Batta and L. Hajdu, \emph{Minimal common factor graphs containing all graphs of order \(k\)}, Discrete Math. 349 (2026), 114974. \href{https://doi.org/10.1016/j.disc.2025.114974}{doi:10.1016/j.disc.2025.114974}.
+\bibitem{Eggleton} R. B. Eggleton, \emph{Common factors of integers: A graphic view}, Discrete Math. 65 (1987), 141--147. \href{https://doi.org/10.1016/0012-365X(87)90136-1}{doi:10.1016/0012-365X(87)90136-1}.
+\bibitem{EGP} P. Erd\H{o}s, A. W. Goodman and L. P\'osa, \emph{The representation of a graph by set intersections}, Canad. J. Math. 18 (1966), 106--112. \href{https://doi.org/10.4153/CJM-1966-014-3}{doi:10.4153/CJM-1966-014-3}.
+\bibitem{F} S. Fajtlowicz, \href{https://independencenumber.wordpress.com/wp-content/uploads/2012/08/wow-july2004.pdf\#page=91}{\emph{Written on the Wall}}, July 2004 compilation, item 434 and notes following item 446, pp.~91--93.
+\bibitem{Hoover} D. N. Hoover, \href{https://combinatorialpress.com/article/jcmcc/Volume\%2011/vol-11-paper\%2019.pdf}{\emph{Complexity of graph covering problems for graphs of low degree}}, J. Combin. Math. Combin. Comput. 11 (1992), 187--208.
+\end{thebibliography}
+
+\end{document}

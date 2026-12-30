@@ -1,0 +1,106 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={A Sharp Independence Bound for Orientable Burning}}
+\begin{document}
+\paperheading{A Sharp Independence Bound for Orientable Burning}
+\paperabstract{Answering a question posed by Courtiel, Dorbec, Gima, Lecoq and Otachi in 2023, we prove that the maximum burning number over the orientations of \(G\) is at most \(\alpha(G)+2\). For every positive integer \(a\) we construct a connected graph with independence number \(a\) and orientable burning number \(a+2\).}{graph burning, orientation, independence number, semi-kernel}
+
+\section{Introduction}
+For an orientation \(D\), the burning number is the least \(b\) allowing a cover by one directed out-ball of each radius \(0,\ldots,b-1\). Write \(B(G)\) for the maximum over orientations. Answering {Courtiel, Dorbec, Gima, Lecoq and Otachi, Question 6.4 of the preprint}~\cite{ref1}, we prove for every nonempty graph that
+
+\[ \alpha(G)\le B(G)\le\alpha(G)+2. \]
+We also show that the upper bound is attained by connected graphs for every possible value of \(\alpha(G)\).
+
+\section{Proof of the bounds}
+Orient every edge incident with a maximum independent set away from that set. Each of its vertices has indegree zero and needs its own center. This proves the known lower bound.
+
+For the upper bound we use the reversed form of the classical quasi-kernel theorem of Chvátal and Lovász, \emph{Every directed graph has a semi-kernel}, Lecture Notes in Mathematics 411 (1974), p. 175. For completeness we give the induction proving that every orientation has an independent set from which every vertex can be reached by a directed path of length at most two. Remove a vertex \(v\) and its out-neighbors. In what remains choose an independent set \(Q\) reaching every remaining vertex within two steps, using the empty set for the empty graph. If a member of \(Q\) sends an arc to \(v\), that member also reaches every removed out-neighbor in two steps. Otherwise \(Q\cup\{v\}\) is independent and reaches all vertices within two steps. In either case there are at most \(\alpha(G)\) centers. Give them distinct radii starting at two, filling the smaller radii arbitrarily.
+
+\section{Sharpness at every independence number}
+Take \(a\ge1\) disjoint five-cliques and add a universal vertex \(z\). The resulting connected graph has independence number \(a\). Make \(z\) a sink and in each clique orient from \(i\) to \(i+1,i+2\) modulo five. No other clique or the sink can reach a vertex of that clique. In \(a+1\) rounds there are only \(a-1\) balls of radius at least two. Some clique must rely on the two remaining balls, which cover at most \(3+1\) of its vertices. This also covers \(a=1\), when no ball has radius two. Thus \(a+2\) rounds are necessary, and the upper bound gives equality.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Courtiel, P. Dorbec, T. Gima, R. Lecoq and Y. Otachi, Orientable burning number of graphs, WALCOM 2024, 377–391. \href{https://arxiv.org/abs/2311.13132}{arXiv:2311.13132}.
+\end{thebibliography}
+
+\end{document}

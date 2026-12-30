@@ -1,0 +1,161 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Interchanging the Two Periods in the Treatment Number}}
+\begin{document}
+\paperheading{Interchanging the Two Periods in the Treatment Number}
+\paperabstract{We construct an eight-vertex graph \(G\) with \(\tau_{1,2}(G)=1\) and \(\tau_{2,1}(G)=2\). Thus the two periods cannot in general be interchanged, answering a question posed by Clarke, Collins, Messinger, Trenk and Vetta in 2024.}{treatment number, graph process, state space}
+
+\section{Introduction}
+Clarke, Collins, Messinger, Trenk and Vetta~\cite[Question~6.3]{ref1} ask about interchanging the two time parameters. Take the graph with vertices 0 through 7 and edges
+
+\[ 01,\ 02,\ 14,\ 25,\ 36,\ 37,\ 46,\ 47,\ 56,\ 57. \]
+We show that \(\tau_{1,2}=1\) and \(\tau_{2,1}=2\).
+
+Let \(r\) be the protection period and \(s\) the vulnerability period. At a given time, write \(R\) for the red vertices, \(Y_j\) for the yellow vertices with index \(j\) and \(G_j\) for the green vertices with index \(j\). The treatment number \(\tau_{r,s}\) is the least width of a successful treatment sequence under the following rules.
+
+Initially every vertex is red. A treatment set \(A\) produces the new red set \(R'=(R\cup Y_1)\setminus A\). Treated vertices enter \(G_r\). For untreated vertices in \(Y_j,G_j\) with \(j>1\), decrease the index by one. An untreated \(G_1\) vertex enters \(Y_s\) precisely if adjacent to the new red set and otherwise remains in \(G_1\). Success requires all vertices green. Width bounds the size of each treatment set.
+
+\section{Protection period one}
+With protection one and vulnerability two, apply single treatments in order
+
+\[ 1,0,2,1,4,2,5,4,6,4,7,6,3,7,6,5,7,4,5,2,4,1,0,2,5 . \]
+Substitution leaves all vertices in \(G_1\), and width zero cannot change the initial state.
+
+\section{Protection period two}
+For the reverse order write the four classes as \(R,Y,G,H\), with \(H=G_2\). For each empty or singleton action use
+
+\[ R'=(R\cup Y)\setminus A,\quad Y'=(G\cap N(R'))\setminus A,\quad  G'=(H\cup(G\setminus N(R')))\setminus A,\quad H'=A . \]
+Here \(N\) is the union of open neighborhoods. Initialize a queue and a set with the all-red partition. Remove the first queue element, apply the nine actions, and insert each previously unseen image into both structures. Stop on exhaustion. The search is finite since there are at most \(4^8\) partitions. It produces 1757 states, none with \(R\cup Y=\varnothing\). Every possible action from every recorded state was examined. Induction therefore excludes a successful protocol of any length. The code below checks both the enumeration and the two explicit protocols. Finally, width two suffices by treating the consecutive pairs \(01,23,45,67\) followed by an empty action. Treatment sets may be smaller than the width bound. If exactly two treatments per round are desired, the last empty set may be replaced by any pair, since the new red set is already empty.
+
+\section*{Verification of the two protocols and the reachable states}
+The following Python 3.10 code uses only built-in operations.
+\begingroup\footnotesize
+\begin{verbatim}
+n = 8
+edges = "01 02 14 25 36 37 46 47 56 57".split()
+adj = [set() for i in range(n)]
+for e in edges:
+    u, v = map(int, e)
+    adj[u].add(v)
+    adj[v].add(u)
+
+# Red = 0, green j = j, yellow j = -j.
+def step(x, A, r, s):
+    red = {i for i, a in enumerate(x) if a in (0, -1)} - A
+    def updated(i, a):
+        if i in A:
+            return r
+        if i in red:
+            return 0
+        if a == 1:
+            return -s if adj[i] & red else 1
+        return a-1 if a > 1 else a+1
+    return tuple(updated(i, a) for i, a in enumerate(x))
+
+start = (0,)*n
+def run(actions, r, s):
+    x = start
+    for A in actions:
+        x = step(x, A, r, s)
+    return min(x) > 0
+
+path = [1,0,2,1,4,2,5,4,6,4,7,6,3,7,6,5,7,4,5,2,4,1,0,2,5]
+assert run([{i} for i in path], 1, 2)
+assert run([{0,1}, {2,3}, {4,5}, {6,7}, set()], 2, 1)
+seen, queue = {start}, [start]
+for x in queue:
+    assert min(x) <= 0
+    for A in [set()] + [{i} for i in range(n)]:
+        y = step(x, A, 2, 1)
+        if y not in seen:
+            seen.add(y)
+            queue.append(y)
+assert len(seen) == 1757
+\end{verbatim}
+\endgroup
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} N. E. Clarke, K. L. Collins, M. E. Messinger, A. N. Trenk and A. Vetta, Discrete-time treatment number, Ars Combin. 169 (2026), 19–43. \href{https://arxiv.org/html/2408.05313v2\#S6}{arXiv:2408.05313v2}.
+\end{thebibliography}
+
+\end{document}

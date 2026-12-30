@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Upper Clique Transversal on Graphs of Linear Mim-Width at Most Two}}
+\begin{document}
+\paperheading{Upper Clique Transversal on Graphs of Linear Mim-Width at Most Two}
+\paperabstract{We prove that Upper Clique Transversal is \(\Sigma_2^P\)-complete even when a linear layout of mim-width at most two is supplied with the graph. This answers a question posed by Milanič and Uno in 2024.}{clique transversal, linear mim-width, polynomial hierarchy}
+
+\section{Introduction}
+A clique transversal meets every inclusion-maximal clique. Upper Clique Transversal asks whether some inclusion-minimal such set has at least \(k\) vertices. Milanič and Uno~\cite[Question~2]{ref1} ask about graphs of bounded mim-width. General hardness at the second level of the polynomial hierarchy was reported by {Hamada and Ono}~\cite{ref2}. Here we impose a bound on the width of a supplied ordering. Jaffke, de Lima and Nikabadi~\cite{ref3} solve the problem on interval graphs and ask separately about width one. Our reduction does not resolve that latter question.
+
+The width of a layout is the maximum induced matching size in the bipartite graph of crossing edges of a prefix cut, ignoring edges on each side.
+
+\begin{theorem} Upper Clique Transversal is \(\Sigma_2^P\)-complete even with a supplied linear layout of mim-width at most two. \end{theorem}
+Guess a set \(T\) of the required size and a maximal clique for each \(t\in T\) meeting \(T\) only at \(t\). Such cliques exist for every member of a minimal transversal, since deleting a member must leave some maximal clique uncovered. Conversely they certify minimality once \(T\) is a transversal. Each clique and its maximality can be checked in polynomial time. Universally require that every maximal clique meet \(T\). This gives membership, and a supplied layout can itself be checked by testing all crossing triples at each cut.
+
+\section{Preparing the clauses}
+Use the standard second-level problem of finding \(X\) such that a 3-CNF \(\Phi(X,Y)\) is unsatisfiable over \(Y\), by negating the matrix of an existential-universal 3-DNF instance. Equivalently apply a circuit-to-CNF encoding to the negated matrix and put auxiliary variables into \(Y\), preserving satisfiability for fixed \(X\). See {Stockmeyer}~\cite{ref4}.
+
+Replace the \(r\) occurrences of each variable \(z\) by fresh variables \(z_1,\ldots,z_r\) with their original signs, adding the implications around the cycle \(z,z_1,\ldots,z_r,z\) when \(r>0\). The copies belong to \(Y\). The cycle forces equality so the fixed-\(X\) question is unchanged. Pad \(Y\) by unused variables to have at least two variables in all. Within the replaced original clauses no signed literal occurs twice. The same holds within the implication clauses. Thus two clauses sharing a signed literal must be of different kinds. Among three clauses, two have the same kind, so no three distinct clauses can pairwise share signed literals.
+
+\section{The complement construction}
+Construct \(H\) and output \(G=\overline H\). Its maximal cliques are maximal independent sets of \(H\). For each variable make adjacent literal vertices \(u_z^+,u_z^-\). For \(z\in X\) also make adjacent markers \(a_z^+,a_z^-\), joining each marker to the opposite literal. The resulting variable blocks are four-cycles or single edges, with no edges between them. Call their union \(R\). Add a clique \(Q\) of clause vertices, each adjacent in \(R\) precisely to its signed literals.
+
+For every literal create an anchor group targeting just that literal. For each \(X\)-variable add a group targeting its pair of markers. Put \(b=|R\cup Q|\) and \(W=b+1\). Each group has \(W\) vertices. All anchors together form a clique \(A\), with each anchor adjacent to every vertex of \(R\cup Q\) except its targets. Set \(k=|A|\). This construction has polynomial size.
+
+Every maximal independent set containing an anchor \(c\) has the form \(\{c,w\}\) with \(w\) a target, since the targets are a nonempty clique. A minimal transversal of maximal independent sets takes every group in full or not at all. Otherwise replacing an included anchor by an omitted one of the same group in its private witness gives a missed maximal independent set. A transversal of size at least \(k\) that is minimal must therefore contain every anchor, since \(W>b\). Indeed, omitting a group leaves at most \(|A|-W+b<k\) vertices. Private witnesses now exclude all literals from this transversal and leave at least one marker unselected in every marker pair.
+
+For each \(z\in X\), choose an unselected marker and assign \(z\) the value of its sign, making the literal of that sign true. If it extends to satisfy \(\Phi\), take the corresponding true literal vertex for each variable and the chosen markers. This independent set dominates \(R\) block by block, \(Q\) by satisfaction, and every anchor since at least two literals were chosen and each anchor misses at most one. It is maximal and disjoint from the transversal, impossible.
+
+Conversely take an \(X\)-assignment with no satisfying extension. Start with \(T_0=A\cup Q\) and add the marker of the opposite sign at each \(X\)-variable. A maximal independent set missing \(T_0\) must be maximal inside \(R\). It takes one literal in each single-edge block and a matching-sign literal and marker in each four-cycle. Thus it realizes the fixed assignment. To dominate \(Q\) it would have to satisfy \(\Phi\), impossible. Hence \(T_0\) is a transversal. Every anchor already has a private witness using an unselected target. Minimize by deleting redundant vertices. No anchor can be deleted, giving the required size.
+
+\section{The width bound}
+Order variables consecutively. Inside a block use the order
+
+\[ A_{u^+},u^+,A_{u^-},u^-,B_z,a^+,a^-, \]
+where the \(A\)-groups target literals and the \(B\)-group targets markers. Omit the final three entries for \(Y\). Put \(Q\) last. All crossing edges considered below are in \(G\).
+
+Assume three crossing edges form an induced matching. A clause on the left cannot be an endpoint since everything to its right belongs to the independent set \(Q\). Anchors in \(G\) are adjacent only to their own targets. At most one anchor group can have crossing edges, always from left to right, and at most one such edge can be used since the anchors are twins.
+
+First suppose no anchor is used. All left endpoints belong to \(R\). If all right endpoints are clauses, each pair of clauses contains the signed literal at the third left endpoint, contradicting the clause preparation. If exactly one right endpoint belongs to \(R\), its two nonpartners on the left are its neighbors in \(H[R]\). They must be one literal and one marker of a four-cycle. The marker sees both right clauses in \(G\), impossible. If two or more right endpoints are in \(R\), each requires two left nonpartners in its own block. Only one block straddles the cut, and the two sets of nonpartners together contain all three left endpoints. Five vertices cannot fit in the block.
+
+Finally suppose an anchor is matched to \(r\in R\). The other left endpoints are the two neighbors of \(r\) in its four-cycle in \(H\), a literal and a marker. Two right clauses are impossible as before. For one right clause the marker must be its partner, and the other right endpoint in \(R\) must be the marker's other neighbor in \(H\). This vertex is also adjacent to the literal in \(H\), precluding its required matching edge in \(G\). If both remaining right endpoints are in \(R\), each is an \(H\)-neighbor of its left nonpartner from the four-cycle. This again requires five vertices in one block. All cases fail and the supplied width is at most two.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} M. Milanič and Y. Uno, \emph{The upper clique transversal problem: Hardness and algorithms}, Section~8, Question~2. \href{https://arxiv.org/html/2309.14103v4\#S8}{arXiv:2309.14103v4}.
+\bibitem{ref2} S. Hamada and H. Ono, report on the complexity of (Upper) Clique Transversal, IPSJ AL-208, no.~9 (2026), 1--2. \url{https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602222337731050}.
+\bibitem{ref3} L. Jaffke, P. de Lima and A. Nikabadi, \emph{Upper Clique Transversal on interval graphs and beyond}, MFCS 2026, article~99. \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.99}{doi:10.4230/LIPIcs.MFCS.2026.99}.
+\bibitem{ref4} L. Stockmeyer, \emph{The polynomial-time hierarchy}, Theoret. Comput. Sci. 3 (1976), 1--22. \href{https://doi.org/10.1016/0304-3975(76)90061-X}{doi:10.1016/0304-3975(76)90061-X}.
+\end{thebibliography}
+
+\end{document}
