@@ -1,0 +1,122 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Twofold Domination at Distance Two in Butterfly Networks}}
+\begin{document}
+\paperheading{Twofold Domination at Distance Two in Butterfly Networks}
+\paperabstract{Answering a question posed by Sankaran and Chidambaram in 2026, we determine the \(2\)-hop domination number of the butterfly network in every dimension \(n\ge3\). We also correct the count of vertices at distance two from a given vertex and obtain bounds on the hop domination number.}{butterfly network, hop domination, distance two}
+
+\section{Introduction}
+For \(n\ge3\), let \(BF(n)\) have levels \(0,\ldots,n\) of binary words of length \(n\), with bit indices starting at zero. From level \(i\) to level \(i+1\) one may keep the word or flip bit \(i\). Let \(H\) join vertices at distance exactly two in this undirected network. A 2-hop dominating set gives every vertex outside it at least two distinct neighbors in \(H\). A hop dominating set requires just one. Write \(m=2^n\).
+
+Sankaran and Chidambaram~\cite{ref1} asked about these parameters in Sections~4 and~5. We solve the question on \(\gamma_{2h}\) in every dimension asked about there. We include bounds for \(\gamma_h\), whose exact value remains open in general.
+
+\begin{theorem} The 2-hop domination number is
+\[ \gamma_{2h}(BF(n))=\frac{m}{2}  \left(\left\lceil(\lfloor n/2\rfloor+1)/3\right\rceil+  \left\lceil\lceil n/2\rceil/3\right\rceil\right). \]
+For \(n\ge5\) the ordinary hop domination number lies between \((n+1)m/10\) and \(\min\{\gamma_{2h}(BF(n)),(n+6)m/8\}\). \end{theorem}
+Within a level \(i\), distance two permits a flip of bit \(i-1\) or \(i\) when present. Towards level \(i+2\) one can flip any subset of bits \(i,i+1\), and towards \(i-2\) any subset of \(i-2,i-1\), whenever the destination exists. These steps are exhaustive and give genuine distance two by bipartiteness. This corrects Remark 2(vii) of Sankaran and Chidambaram~\cite{ref1}. The count six applies to levels 1 and \(n-1\). Levels \(2\le i\le n-2\) have ten neighbors in \(H\). Boundary levels have five.
+
+\section{Twofold domination}
+Let \(s_i\) be the number selected at level \(i\), zero outside the levels. Counting incidences into the omitted vertices of level \(i\) gives
+
+\[ 2(m-s_i)\le 2s_i+4s_{i-2}+4s_{i+2}. \]
+Thus on each parity chain of levels the sum in any clipped window of radius one is at least \(m/2\). For a chain of length \(L\), use disjoint windows centered at positions \(0,3,6,\ldots<L\). These windows are pairwise disjoint since consecutive centers are three positions apart. There are \(\lceil L/3\rceil\) centers. This gives \((m/2)\lceil L/3\rceil\), as required for each of the two terms.
+
+On each chain select a minimum dominating set of its path. Use positions \(1,4,7,\ldots\) and add the final vertex if uncovered. This takes \(\lceil L/3\rceil\) positions. Avoid physical levels 0 and \(n\) by shifting selected forbidden endpoints one step inwards. Each endpoint and its only neighbor are still covered. This preserves coverage and never moves to another forbidden endpoint, since a two-position chain has at most one such endpoint. At each selected level take all even-weight words. An omitted odd word at this level sees two even words by the two same-level flips. At any unselected level the four possible words in a neighboring selected level include two even ones. This realizes the bound.
+
+\section{Ordinary domination}
+Inside each interior level the same-level edges of \(H\) form disjoint squares on the two varying bits. For a dominating set \(D\), count incidences of closed neighborhoods of selected vertices into such a square. If it contains \(d\) selected vertices there are at least \(4+d\) incidences. For \(d=0\) use coverage, and for \(d\ge2\) use \(3d\ge4+d\). For \(d=1\) the opposite corner needs an external neighbor. Any external neighborhood meeting the square covers precisely two of its vertices since the varying bit pairs share one coordinate. Thus it contributes at least two beyond the three internal incidences.
+
+Writing \(I,B\) for the interior and boundary parts of \(D\) gives
+
+\[ (n+1)m+|I|\le 11|I|+6|B|, \]
+since a selected interior vertex has at most eleven vertices in its closed neighborhood in \(H\), while a boundary vertex has six. Subtracting \(|I|\) yields \((n+1)m\le10|D|\).
+
+For the upper bound use the three independent parities \(a=x_0\), \(b\) the sum of bits at odd positions, and \(c\) the sum at positive even positions, modulo two. At level \(i\) take all words with \(a=\lfloor i/4\rfloor\bmod 2\) and \(b=c=0\). Add the words satisfying the same conditions with \(c\) free at levels 0 and 2, and with \(a\) free at levels \(3,n-3,n-2\). The three parities have disjoint nonempty supports when \(n\ge5\), so the initial choice contains exactly \(m/8\) words per level. Each relaxation adds at most \(m/8\) words.
+
+Levels 0 and 2 cover one another by setting bits 0 and 1. Level 1 uses level 3, and levels \(n,n-1\) use \(n-2,n-3\), where the varying bits allow arbitrary \(b,c\). At any other level \(3\le i\le n-2\) exactly one of the two levels \(i\pm2\) requires the current \(a\). Set \(b=c=0\) using the two positive consecutive varying bits. The total size is at most \((n+1)m/8+5m/8=(n+6)m/8\). The other upper bound follows because every \(2\)-hop dominating set is a hop dominating set.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. Sankaran and N. Chidambaram, \emph{Hop and 2-hop domination on honeycomb and butterfly networks}, Symmetry 18 (2026), 662. \href{https://doi.org/10.3390/sym18040662}{doi:10.3390/sym18040662}.
+\end{thebibliography}
+
+\end{document}

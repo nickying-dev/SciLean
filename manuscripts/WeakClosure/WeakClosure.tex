@@ -1,0 +1,138 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Computing Weak Closure in Linear Time at Fixed Degeneracy}}
+\begin{document}
+\paperheading{Computing Weak Closure in Linear Time at Fixed Degeneracy}
+\paperabstract{In 2026, Drange, Greaves, Muzi and Reidl asked whether the weak closure number can be computed efficiently on degenerate graphs. We give a deterministic algorithm that computes this number and an elimination order of an \(n\)-vertex graph of degeneracy \(d\) in \(O(n(1+d)^4 2^d\log(d+2))\) time. The algorithm stores pairs having an earlier common neighbor explicitly and groups the remaining pairs by their common later neighbors.}{weak closure, degeneracy, elimination order}
+
+\section{Introduction}
+Two distinct nonadjacent vertices are a bad pair at threshold \(c\) if they have at least \(c\) common neighbors. A vertex in no bad pair is good. A graph is weakly \(c\)-closed if every nonempty induced subgraph has a good vertex. The least positive such threshold is its weak closure number. Drange, Greaves, Muzi and Reidl~\cite[Section~6]{ref1} ask in the journal version for an efficient algorithm for weak closure on degenerate graphs. We give a linear-time algorithm for each fixed degeneracy. For the parameter and its relation to degeneracy see {Koana, Komusiewicz and Sommer}~\cite{ref2}.
+
+\begin{theorem}
+On an \(n\)-vertex graph of degeneracy \(d\), one can compute the weak closure number and a corresponding elimination order in deterministic time
+\[ O(n(1+d)^4 2^d\log(d+2)) \]
+using \(O(n(1+d)^3 2^d)\) words. We use a word RAM with words large enough for addresses and counts.
+
+\end{theorem}
+\section{Deciding a given threshold}
+Deleting vertices cannot create bad pairs. Deleting any good vertex is therefore safe. If the process stops in a nonempty graph it certifies failure. Conversely in any induced subgraph the first vertex deleted from it by a successful order was good there. Since every induced subgraph has a vertex of degree at most \(d\), binary search over thresholds one through \(d+1\) suffices. An empty input has threshold one and the empty order by convention. For nonempty graphs the argument also works at \(d=0\). We describe one decision run.
+
+The number of nonadjacent pairs with a common neighbor may be quadratic even in a tree. To avoid storing all these pairs, we distinguish pairs with an earlier common neighbor from those whose common neighbors all follow the earlier endpoint. The latter pairs can be represented by sets of at most \(d\) vertices.
+\section{Representing the bad pairs}
+Fix a degeneracy order and let \(O(v)\) be the at most \(d\) later neighbors of \(v\), fixed throughout the deletions. For each \(w\), enumerate pairs of nonadjacent vertices in \(O(w)\), recording \(w\) as an early common neighbor. Group by the pair of endpoints. For each recorded pair \(u<v\), complete its common-neighbor list by testing members of \(O(u)\) for adjacency to \(v\). These are exactly the remaining possible common neighbors. The total list length is \(O(n(1+d)^3)\).
+
+For every distinct \(c\)-set \(S\) contained in some \(O(v)\), create a group with two roles
+
+\[ L_S=\{v:S\subseteq O(v)\},\qquad  R_S=\{u:S\subseteq N(u)\}. \]
+As long as all of \(S\) remain active, each nonadjacent distinct pair across the two roles with active endpoints is bad. A bad pair not recorded explicitly has no early common neighbor. For its earlier endpoint \(v\), any \(c\) active common neighbors lie in \(O(v)\). They give a group witnessing that pair. Thus the two representations cover all bad pairs at every step. Overlap is harmless.
+
+The left lists have total size at most \(n\binom dc\). With \(w=\min S\), every member of \(R_S\) earlier than \(w\) belongs to \(L_S\). Every later member belongs to \(O(w)\), and \(w\) itself cannot participate. Thus each right list extends its left list by at most \(d\) members. The total number \(M\) of role memberships is at most \((d+2)n\binom dc\), understood as zero for \(c>d\).
+
+\section{Dynamic maintenance}
+For every active vertex count its active explicit bad pairs plus its active group memberships having a bad partner in the opposite role. Count roles separately, even for a vertex in both lists of a group. Zero count means exactly that the vertex is good. Queue the vertices whose counts are zero. Counts cannot increase.
+
+For explicit pairs maintain the active common-neighbor count and reverse lists for endpoints and common neighbors. Deleting an endpoint deactivates the pair and removes its contribution to the other endpoint. Losing a common neighbor removes the contributions to both active endpoints exactly on crossing below \(c\). Each reverse-list record is used once.
+
+In an active group abbreviate the current lists to \(L,R\). For \(v\in L\) put
+
+\[ a(v)=|N(v)\cap R|+\mathbf1_{\{v\in R\}} . \]
+It has a bad partner precisely when \(a(v)<|R|\). Use the symmetric rule for the other role. Store only memberships having a bad partner, in buckets indexed by \(a(v)\) with doubly linked lists and node pointers. Once removed a membership cannot need reinsertion. Store actual edge incidences across roles, keeping both role directions when necessary. To construct them, temporarily mark all group members by role and scan the later neighbors of each member. This costs \(O((1+d)M)\) overall, including clearing only the marks touched.
+
+When deleting a member of \(R\), first remove its own memberships in both roles from the buckets. These memberships are distinct from the records tracking its presence in the two lists, which must be updated even if the memberships had already lost their partners. Decrease \(|R|\), then decrement the left counters of its surviving adjacent bucket members and move each to the preceding bucket. For other surviving left members the self term is unchanged. The only still stored members without partners are now precisely those in the bucket with index equal to the new \(|R|\). Empty it, decrementing their vertex counts. This also works when \(R\) becomes empty. Process the other role symmetrically if the deleted vertex belonged to both. A disappearing witness in \(S\) permanently deactivates its group, removing every remaining contribution. Reverse lists identify groups by witness and by membership.
+
+Each membership leaves the buckets at most once, each edge incidence causes at most constantly many updates, and each group can be scanned once on deactivation. Bucket array lengths sum to \(O(M)\). Including the witness lists, maintenance costs \(O((1+d)M)\) beyond the explicit pairs. Newly good vertices may be queued after finishing each deletion.
+
+\section{Deterministic construction cost}
+A minimum-degree bucket order takes \(O(n+m)\) time. Any adjacency query scans the earlier endpoint's list in \(O(1+d)\) time. There are at most \(n\binom d2\) early records. Two stable counting sorts by endpoint collect them by pair. Completing their lists takes \(O(n(1+d)^4)\) time.
+
+Sort each later-neighbor list and enumerate its \(c\)-subsets as sorted tuples. Stable counting sorts on the \(c\) coordinates collect equal keys and hence all left lists. For each key test at most \(d\) additional right candidates against all \(c\) vertices of the key. With \(c\le d\) this costs \(O(n(1+d)^3\binom dc)\) including grouping and the role structures. For \(c>d\) no groups are needed. Thus the decision time is
+
+\[ O\left(n\left((1+d)^4+(1+d)^3\binom dc\right)\right). \]
+The structures need no probabilistic dictionaries. Reuse their storage during binary search, running the decision procedure again at the final threshold to output an order if needed. This proves the theorem.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Drange, Greaves, Muzi and Reidl, \emph{Computing complexity measures of degenerate graphs}. \href{https://doi.org/10.7155/jgaa.v30i1.2980}{doi:10.7155/jgaa.v30i1.2980}.
+\bibitem{ref2} Koana, Komusiewicz and Sommer, ISAAC (2020), Article 20. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2020.20}{doi:10.4230/LIPIcs.ISAAC.2020.20}.
+\end{thebibliography}
+
+\end{document}

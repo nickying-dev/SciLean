@@ -1,0 +1,116 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Recognizing Full Clique Expansions of Bipartite Graphs}}
+\begin{document}
+\paperheading{Recognizing Full Clique Expansions of Bipartite Graphs}
+\paperabstract{Resolving a recognition problem raised by Dyer and Müller in 2025, we give a linear-time algorithm to recognize graphs obtained by replacing the vertices of a bipartite graph by nonempty cliques and its edges by complete joins. We prove that the minimal forbidden induced subgraphs are the odd holes and five graphs of order five.}{clique expansion, bipartite graph, true twins, forbidden induced subgraph}
+
+\section{Recognition by true twins}
+For a graph class \(\mathcal C\) let \(\operatorname{full}(\mathcal C)\) consist of graphs obtained by replacing each vertex of some \(H\in\mathcal C\) by a nonempty clique and each base edge by all possible cross edges. Dyer and Müller~\cite[Section~2.1]{ref1} noted that the recognition problem remained open for these expansions of graphs in the class \(\mathcal B\) of bipartite graphs.
+
+\begin{theorem}
+For any hereditary class \(\mathcal C\), membership in \(\operatorname{full}(\mathcal C)\) is equivalent to membership in \(\mathcal C\) of the quotient by equal closed neighborhoods.
+\end{theorem}
+
+\begin{proof}
+Two vertices are true twins if their closed neighborhoods coincide. Hence each true-twin class is a clique and links between classes are complete or empty, proving sufficiency. In any full representation each substituted clique lies in one class. Selecting a representative clique per class realizes the quotient as an induced subgraph of the base, proving necessity. The quotient itself has no true twins, since equal closed neighborhoods there would lift to equal ones before contraction.
+\end{proof}
+
+Refine a single initial block successively by the sets \(N[v]\). Using linked lists, pointers from vertices to blocks and a temporary destination per touched block, split off its intersection with \(N[v]\) in time proportional to the number of touched vertices. The final membership vectors identify true twins by symmetry. Scan one representative adjacency list per class and suppress repeated quotient neighbors with timestamps. The total work is \(O(n+m)\), including a bipartiteness test of the quotient. This yields a full representation whenever one exists.
+
+\section{Minimal obstructions}
+\begin{theorem}
+For \(\operatorname{full}(\mathcal B)\) the minimal forbidden induced graphs are the odd holes, that is, induced odd cycles of length at least five, and five graphs obtained from triangle \(012\) by adding vertices \(3,4\) and one of the following sets of edges.
+
+\[ \begin{array}{lll} 03,14 & 03,14,34 & 13,23,04,24\\ 13,23,04,24,34 & 03,04,14 & \end{array} \]
+\end{theorem}
+\begin{proof}
+A shortest odd cycle of the quotient is chordless. If its length is at least five, representatives yield an odd hole. Otherwise choose a triangle of representatives. An outside vertex separates two of them into different adjacency types, and a second one separates the remaining equal pair. Each outside vertex sees one or two triangle vertices, and the neighborhoods on the triangle are neither equal nor complementary. Two singletons give the first two graphs depending on the outside edge. Two doubletons give the third and fourth. In the mixed case the singleton lies in the doubleton, giving the fifth graph without the outside edge and a relabeling of the third with it.
+
+In the mixed case with the outside edge, the map taking \(0,1,2,3,4\) to \(2,0,4,3,1\), respectively, gives the required isomorphism to the third graph. Each displayed triangle retains distinct classes and therefore obstructs recognition. Fewer than five vertices cannot witness three distinct closed neighborhoods on a triangle or contain an odd hole. Odd holes are themselves true-twin free and their proper induced subgraphs are forests. Finally the full class is hereditary by restricting the substituted cliques and removing empty ones. This proves minimality and completeness.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} M. Dyer and H. Müller, \emph{Thick forests}, Discrete Appl. Math. 384 (2026), 177--200, Section~2.1. \href{https://doi.org/10.1016/j.dam.2025.12.042}{doi:10.1016/j.dam.2025.12.042}.
+\end{thebibliography}
+\end{document}

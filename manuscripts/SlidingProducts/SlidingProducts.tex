@@ -1,0 +1,203 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Token Sliding on Grids, Cylinders and Tori}}
+\begin{document}
+\paperheading{Token Sliding on Grids, Cylinders and Tori}
+\paperabstract{Let each of \(P,Q\) be a path of order at least three or a cycle of order at least four. Answering questions posed by Hoang in 2026, we prove that, for \(k\ge2\), \(P\square Q\) is the sliding graph of all independent \(k\)-sets of some graph if and only if \(k\ge4\). We also characterize the two-token realizations of connected triangle-free \(4\)-regular graphs in which the four-cycles at each vertex have the same incidence pattern as in the square grid.}{token sliding, Cartesian product, grid, recognition}
+
+\section{Introduction}
+Let \(S_k(G)\) have as vertices all independent \(k\)-sets of a finite simple graph. An edge slides one token along an edge of \(G\) to a vacant position. We address the questions of Hoang~\cite[Table~2]{ref1}.
+
+\begin{theorem}\label{products}
+Let each factor be either a path of order at least three or a cycle of order at least four. For \(k\ge2\) their Cartesian product is realizable as \(S_k(G)\) exactly when \(k\ge4\).
+\end{theorem}
+Hoang's construction gives the sufficiency. The complement of a triangle-free path or cycle has independence number two and its two-token graph is the line graph of the original. Take the complement of a path one vertex longer for each path factor and the complement of the cycle itself for each cycle factor. Their disjoint union with \(k-4\) isolates forces two tokens in each of the two factor graphs and one on each added isolate, since the sum of the independence numbers is \(k\). 
+Hoang~\cite[Theorem~4.12]{ref1} had already excluded some two-token products. Dugongue~\cite{ref2} treated products involving a clique, in particular those with a triangle factor. Our proof uses the fact that a four-cycle of states cannot permute the names of the tokens. In the two-token case we can also determine the underlying graph directly from the pattern of squares at each vertex.
+
+For a graph \(H\) and \(w\in V(H)\), let \(L_w\) be the graph on \(N_H(w)\) in which two vertices are adjacent if they have a common neighbor in \(H\) other than \(w\).
+\begin{theorem}\label{local}
+Let \(H\) be a connected triangle-free \(4\)-regular graph. Suppose that for each \(w\), \(L_w\) is a four-cycle and each edge of \(L_w\) corresponds to just one common neighbor other than \(w\). If \(H=S_2(G)\), then deleting the isolated vertices of \(\overline G\) leaves the rook graph \(K_3\square K_3\). Conversely, this rook graph is the complement of a graph whose two-token sliding graph has all these properties.
+\end{theorem}
+
+In particular, \(C_m\square C_n\) is not a two-token sliding graph when \(m,n\ge5\). Indeed, at each vertex a pair of perpendicular directions gives exactly one square and opposite directions give none, as observed in Lemma~4.11 of Hoang~\cite{ref1}. The theorem would give \(mn=|E(K_3\square K_3)|=18\), whereas \(mn\ge25\).
+
+\section{The motion of tokens around a square}
+
+We first prove Theorem~\ref{products}. Unroll each cycle into an integer line and retain each path. Each lifted site carries the independent set at its actual projection. Give the tokens names at one site and transport them by slides. A square cannot permute names. Each displaced token needs at least two moves because its starting and ending sites belong to the same independent set and hence are not adjacent. Only a swap by two length-two journeys could fit, and the first intermediate site would be adjacent to the still occupied destination. Backtracks and unit squares generate every closed walk in the lift, by filling a finite rectangle. This gives consistent names there, without assuming consistency around a cycle downstairs.
+
+Color an edge by the moving name. Each color occurring on a square occurs at least twice, since each token returns to its starting position. If two occur they alternate, since consecutive steps of a repeated color would return immediately and repeat a state. Opposite edges therefore agree. The two axes give words of interval colors independent of the other coordinate. A four-cycle factor gives a constant or alternating word since one full turn preserves names.
+
+\subsection{Two consecutive moves in one direction}
+Call every path factor (including \(P_3\) and \(P_4\)) and each cycle factor of order at least five a long axis. Two consecutive steps forward along it have endpoints with just one common neighbor in the product. Suppose their colors are \(c,d\), distinct, and a transverse interval has color \(c\). Dropping the common fixed set \(U\), write positions in token order \(c,d\). The six states, with each row read along the first axis, are
+
+\[ \begin{array}{ccc}  (a,y)&(b,y)&(b,z)\\  (a',y)&(b',y)&(b',z).  \end{array} \]
+The first coordinates form an induced cycle \(a,b,b',a'\), since a chord would give a diagonal slide. All four are nonadjacent to \(y\), so the neighbor \(z\) of \(y\) is distinct from them. If \(az\) were missing, \((a,z)\) would be an additional common neighbor of the first row endpoints. Hence \(az,a'z\) are both edges. The last two states therefore have extra neighbors by moving \(d\), respectively
+
+\[ U\cup\{b,a'\},\qquad U\cup\{b',a\}. \]
+Both must occur, since all independent sets are represented. They are outside the strip and nonadjacent to each other, differing in two sites. Local moves are read at the corresponding lifted vertex, so a possible global permutation after winding causes no ambiguity.
+
+The following three consequences will be used in both directions along either axis. Each of the two additional neighbors is reached by moving \(d\), since the position of \(c\) is unchanged. In particular, it cannot use the transverse edge of color \(c\) already displayed.
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+\item Two consecutive transverse intervals cannot both have color \(c\). The two strips would require two distinct extra neighbors for the middle row's last state, as the outer first-column positions differ. The back edge is used and only one forward slot remains.
+
+\item The transverse word contains \(d\). Otherwise both extra neighbors must be forward in the first axis, making them adjacent.
+
+\item If the interval immediately after the transition is absent or has color other than \(d\), every transverse \(c\) must be flanked on both sides by \(d\). Only the two outer transverse edges remain available.
+
+\end{enumerate}
+\subsection{Separating the two sets of colors}
+If the two words use disjoint sets of names, states have form \(X_i\cup Y_j\cup W\) with fixed \(W\) and separate moving groups of sizes \(r,s\ge1\). All combinations occur. Thus their ranges \(X,Y,W\) are disjoint and pairwise anticomplete. Equality after projection around a period implies equality of the corresponding group sets, while distinct actual coordinates give distinct sets. An independent set of size \(r+1\) in \(X\), together with \(s-1\) elements of \(Y_j\) and \(W\), would be an unrepresented state. Thus \(\alpha(G[X])=r\), and likewise for \(Y\). If \(r=1\), the first factor would be complete, since all positions in \(X\) are mutually adjacent. Hence \(r,s\ge2\).
+
+If only one name moves in the entire lift, its positions induce the noncomplete product. Two nonadjacent positions together with \(k-2\) fixed sites give an unrepresented state. We now exclude every remaining case of shared colors.
+
+\section{Products of paths and cycles}
+\subsection{Products without a four-cycle factor}
+A constant word sharing a color with a nonconstant one violates (1) at a transition out of that color. With two nonconstant words, (2) propagates a shared color along consecutive intervals in either word, so the two color sets agree. Assertion (1) now excludes all consecutive repetitions. At a transition \(c,d\), (3) in both reading directions forces every transverse \(c\) to be flanked by \(d\) and conversely. Propagation to an endpoint gives a contradiction on a finite transverse word. This settles the path cases by choosing the path as transverse axis.
+
+In the doubly infinite case both words must alternate \(c,d\). Choose origins so each forward interval from an even index moves \(c\). At coordinates \(2p,2q\) denote the respective positions by \(F_{p,q},Z_{p,q}\). At \(2p+\epsilon,2q+\eta\) for binary offsets they are
+
+\[ F_{p+\epsilon,q+\eta},\qquad Z_{p,q}, \]
+since a move of the other token preserves the position. Apply the strip in the first coordinate starting at \(2p,2q\) and increasing the second coordinate by one. The second row's extra neighbor at the end must increase the second coordinate again, the only unused \(d\)-edge. Its new \(d\)-position equals the top left \(c\)-position. Repeating from \((2p,2q+1)\) with the second coordinate decreasing gives respectively
+
+\[ Z_{p+1,q+1}=F_{p,q},\qquad Z_{p+1,q-1}=F_{p,q+1}. \]
+Thus \(F_{p,q-2}=F_{p,q+1}\), and analogously in the other coordinate. Both positions repeat after six original steps along either axis. Since distinct vertices of the product represent distinct independent sets, both cycle lengths divide six. Each length is at least five, so both are six. There are at most nine values of \(F\), also containing all values of \(Z\). The 36 actual states exhaust the 36 pairs on nine sites. All pairs would be independent, making sliding impossible.
+
+\subsection{Products with a four-cycle factor}
+Suppose just the transverse factor is a four-cycle. If the long word is nonconstant, (2) implies that all long-axis colors occur on that square if any is shared. Hence only two names are active and the square has two bits, one for each color. At a long-axis transition \(c,d\), apply the strip using the \(c\)-bit for each setting of the \(d\)-bit. The first coordinates agree between strips because changing the latter bit moves only \(d\). The same two extra states are thus outside both strips. The transverse \(d\)-edges lead to the other strip and cannot be used. Both extra neighbors would have to be forward, making them adjacent.
+
+It remains to consider a constant long word. If its color is \(c\), the \(c\)-position depends only on that axis and the \(c\)-bit. The other position depends only on the other bit. The first range induces the product of the long factor and an edge, by fixing the other bit. Two nonadjacent positions in that range and all \(k-2\) fixed tokens form an independent set, since the fixed tokens occur with every position. Such a set cannot be represented, as it omits the token belonging to the other bit.
+
+Finally the product of two four-cycles is the four-cube. Name transport along monotone paths from zero is consistent since adjacent coordinate swaps are squares. Each bit has one color, and a token depends only on its own bits. Different settings of these bits give distinct positions by fixing all others. All combinations across names occur. If one name owns two or more bits, its range induces a noncomplete cube. Two nonadjacent positions there together with one position for each of \(k-2\) other names give a missing state. Thus at least four tokens are required. This completes the proof of Theorem~\ref{products}.\qed
+\section{The two-token case}
+\subsection{Counting squares at a root edge}
+We next prove Theorem~\ref{local}. With two tokens, a square can be counted by considering the endpoints of an edge of the complement. Put \(F=\overline G\) and discard its isolated vertices. The vertices of \(H\) are the edges of \(F\). Two such edges are adjacent in \(H\) precisely when they meet and their other ends are nonadjacent in \(F\). Hence \(F\) is connected. Moreover, \(F\) is claw-free, since the three edges of an induced claw would give a triangle of \(H\).
+
+For an edge \(ab\) of \(F\), put
+\[
+ A=N_F(a)\setminus N_F[b],\qquad B=N_F(b)\setminus N_F[a],\qquad C=N_F(a)\cap N_F(b).
+\]
+Write \(x=|A|\), \(y=|B|\) and \(c=|C|\). The neighbors of \(ab\) in \(H\) are \(au\) for \(u\in A\) and \(bv\) for \(v\in B\). Thus \(x+y=4\), and both \(A\) and \(B\) are cliques, since \(H\) is triangle-free. In particular,
+\begin{equation}\label{degroot}
+ d_F(a)+d_F(b)-2-2c=4,\qquad d_F(a)-d_F(b)=x-y.
+\end{equation}
+For \(t\in C\) put \(p_A(t)=|A\setminus N_F(t)|\), and define \(p_B(t)\) similarly. Subtracting the first identity in~\eqref{degroot} for \(at\) and \(bt\), the difference between the common-neighbor counts is \((x-p_A(t))-(y-p_B(t))\). It follows that
+\begin{equation}\label{miss}
+ p_A(t)-p_B(t)=x-2.
+\end{equation}
+
+We use the square counts of Hoang~\cite{ref1}, Lemmas~4.9 and~4.10, keeping track of each pair. The vertices \(au,bv\) have a common neighbor other than \(ab\) if and only if \(uv\in E(F)\), in which case the common neighbor is \(uv\). Indeed, \(av\) and \(bu\) are absent. For \(au,au'\) on the same side the additional common neighbors are the edges \(at\) for \(t\in C\) missing both \(u,u'\). The edge \(uu'\) cannot work because \(a,u,u'\) form a triangle of \(F\), and no member of \(A\) misses both vertices. The argument for the other side is identical.
+
+\begin{lemma}
+For every edge \(ab\) of \(F\) we have \(x=y=2\).
+\end{lemma}
+\begin{proof}
+By symmetry it suffices to exclude \(x=3,4\). Suppose \(x=3\) and \(B=\{v\}\). By~\eqref{miss} the pairs \((p_A,p_B)\) are \((1,0)\) and \((2,1)\). The number of edges of \(L_{ab}\) is therefore \(e_F(A,B)+\sum_{t\in C}p_B(t)\). But the neighbors of \(bv\) in \(H\) include \(ab\), every \(uv\) with \(u\in A\cap N_F(v)\), and every \(bt\) with \(t\in C\setminus N_F(v)\). All are distinct, so the sum is at most three, a contradiction.
+
+Now let \(x=4\). Each \(t\in C\) misses exactly two vertices of \(A\), by~\eqref{miss}. These missed pairs give the four edges of \(L_{ab}\), each once. Hence \(c=4\) and each \(u\in A\) is adjacent to exactly two vertices of \(C\). We have \(d_F(a)=9\), and the common neighbors of \(a,u\) are the other three members of \(A\) and those two vertices in \(C\). Equation~\eqref{degroot} gives \(d_F(u)=7\). Since \(d_F(a)-d_F(u)=2\), the edge \(au\) has the previously excluded pair \((3,1)\).
+\end{proof}
+
+\subsection{Determining the root}
+By the lemma and connectivity, \(F\) is regular and every edge has the same number \(c\) of common neighbors. The degree is \(c+3\). Fix \(ab\) and write \(A=\{u_1,u_2\}\) and \(B=\{v_1,v_2\}\). For the edge \(au_i\), exactly two neighbors of \(a\) miss \(u_i\). One is \(b\) and the other belongs to \(C\), since \(A\) is a clique. The same holds for each \(v_i\) with \(a,b\) interchanged.
+
+Suppose that no member of \(C\) misses both \(u_1,u_2\). By~\eqref{miss} no member misses both \(v_1,v_2\) either. All four edges of \(L_{ab}\) must then be between the two sides, so all edges between \(A,B\) belong to \(F\). But \(u_1,u_2\) have at least \(1+2+(c-2)=c+1\) common neighbors, counting \(a\), both members of \(B\) and their common neighbors in \(C\). This is impossible.
+
+Consequently, some \(t\in C\) misses all of \(A\cup B\), and every other member of \(C\) sees all four vertices. The two same-side edges of \(L_{ab}\) leave one cross edge at each vertex. Relabel so that the cross edges of \(F\) are \(u_1v_1,u_2v_2\). Each \(u_i\) now has \(c+2\) known neighbors, namely \(a\), the other member of \(A\), \(v_i\) and \(C\setminus\{t\}\). Its last neighbor \(z_i\) lies outside \(N_F[a]\cup N_F[b]\). Both \(u_iv_i\) and \(u_iz_i\) are neighbors of \(au_i\) in \(H\). Triangle-freeness gives \(v_iz_i\in E(F)\). Also \(z_1\ne z_2\), since \(u_1,u_2\) already have \(c\) common neighbors.
+
+The neighbors of \(au_i\) in \(H\) are \(ab,at,u_iv_i,u_iz_i\). The pair \(ab,u_iz_i\) has no common neighbor other than \(au_i\), since \(az_i,bu_i,bz_i\) are absent. They are therefore opposite in \(L_{au_i}\), so \(at\) and \(u_iz_i\) are consecutive. Their additional common neighbor can only be \(tz_i\), as \(az_i,tu_i\) are absent. This proves \(tz_1,tz_2\in E(F)\).
+
+For the edge \(at\), the two exclusive neighbors of \(a\) are \(u_1,u_2\). Thus \(t\) sees every member of \(C\setminus\{t\}\). For \(tz_i\), the exclusive neighbors of \(t\) are \(a,b\). Hence \(z_1z_2\) is an edge and both \(z_i\) see \(C\setminus\{t\}\). Any \(s\) in this last set would have the four exclusive neighbors \(v_1,v_2,z_1,z_2\) on the edge \(as\), contrary to the lemma. Thus \(c=1\).
+
+All nine vertices now have degree four within the array
+\[
+ \begin{array}{ccc}a&b&t\\u_1&v_1&z_1\\u_2&v_2&z_2\end{array}
+\]
+and two vertices are adjacent precisely when they share a row or a column. Connectivity proves the necessity.
+
+Conversely, for this rook graph \(F\), the graph \(S_2(\overline F)\) is bipartite, with adjacency precisely between intersecting row and column edges. It is \(4\)-regular. Two row edges in the same row share a cell, and any two in distinct rows use a common column. Thus any two row edges have a common neighbor, proving connectivity. For a row edge in row \(i\) on columns \(j,j'\), its neighbors are indexed by \((u,v)\) with \(u\in\{j,j'\}\) and \(v\ne i\), representing the column edge in column \(u\) on rows \(i,v\). Two distinct neighbors have exactly one additional common neighbor when their first or their second coordinates agree, and none otherwise. This gives a four-cycle. Transposing the array proves the same for column edges.\qed
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} D. A. Hoang, \emph{Token-sliding realizability for complements, Cartesian products, and grid graph families}. \href{https://arxiv.org/html/2606.03765v1}{arXiv:2606.03765v1}.
+\bibitem{ref2} Dugongue, \emph{Two-token realizability of clique--path and clique--cycle products}, MathProofs, \url{https://github.com/Dugongue/MathProofs/blob/15a27c4/FrontierProofTransfers/Discrete.md}.
+\end{thebibliography}
+
+\end{document}

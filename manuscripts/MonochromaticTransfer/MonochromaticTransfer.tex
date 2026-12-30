@@ -1,0 +1,128 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Monochromatic Components at Diverging Average Degree}}
+\begin{document}
+\paperheading{Monochromatic Components at Diverging Average Degree}
+\paperabstract{For a fixed \(r\ge2\), we prove that the smallest possible fraction of edges in a largest monochromatic component of an \(r\)-edge-coloring has the same limit as for complete graphs whenever the relative cut discrepancy tends to zero. Answering a question posed by Fox and Luo in 2025, we prove that in \(G(n,p)\) this fraction converges in probability to the same limit if and only if \(np\to\infty\). We take the fraction to be zero for an edgeless graph.}{monochromatic component, random graph, cut discrepancy}
+
+\section{A transfer principle}
+Fix \(r\ge2\). Write \(f_r(H)\) for the minimum over all \(r\)-edge-colorings of the largest number of edges in a monochromatic component. Fox and Luo~\cite{ref1} asked, after Question~1.2, at what density the random graph behaves like the complete graph for this problem. We compare the optimum fractions of monochromatic edges in a single component. We do not need the exact value of the limiting fraction in the complete graph. Put \(N=\binom n2\).
+
+\begin{theorem}
+The limit \(\alpha_r=\lim f_r(K_n)/N\) exists. Suppose there are numbers \(0<p\le1\) and \(\epsilon=o(1)\), depending on \(n\), such that the edge counts of every induced subgraph and every cut between disjoint subsets of an \(n\)-vertex graph \(H\) differ from the corresponding counts in \(K_n\) multiplied by \(p\) by at most \(\epsilon pn^2\). Then \(f_r(H)/e(H)\to\alpha_r\).
+\end{theorem}
+
+\begin{proof}
+Blow up an optimal coloring of \(K_m\) into \(m\) balanced parts, coloring internal edges arbitrarily. A connected set of edges of one color projects into a single component of that color, since every edge between different parts projects to an edge of the same color and an internal edge projects to one vertex. On the complete graph its size in edges is at most
+
+\[ f_r(K_m)\lceil n/m\rceil^2+m\binom{\lceil n/m\rceil}2 . \]
+For fixed \(m\) the upper limit of the fraction is thus at most \(2f_r(K_m)/m^2+1/m\). Taking \(m\) along a subsequence attaining the lower limit proves existence. Restriction of the same coloring to \(H\) gives the same upper limit for fixed \(m\), since the displayed bound is multiplied by \(p\) with additive error at most \(m^2\epsilon pn^2\), and \(e(H)\sim pN\).
+
+\medskip\noindent\textit{The lower bound.}
+Let \(z=f_r(H)/e(H)\) and choose an optimal coloring. Fix \(0<\delta<1/2\). In each color, including isolated vertices as singleton components, retain components larger than \(\delta n\) as individual blocks. Group the others greedily, closing a block whenever its size reaches \(\delta n\). Grouped blocks have size at most \(2\delta n\), including the final remainder. Each color partitions the vertices into at most \(L=\lceil2/\delta\rceil+1\) blocks. An individual block contains at most \(ze(H)\) edges of its color, a grouped block at most \((2\delta^2+\epsilon)pn^2\).
+
+Partition further by the tuple of block labels, giving at most \(M=L^r\) types. Keep types of size at least \(\eta n\) for fixed \(0<\eta<1/M\), leaving \(s\ge(1-M\eta)n\) vertices. Between any two retained types, including within one type, there is a positive number of edges for large \(n\) by discrepancy. Let \(h_i\) count their edges of color \(i\) and \(D\) count all possible edges on this type pair. Allocate the \(D\) edges in the complete graph in proportions \(h_i/\sum h_i\), rounding by largest remainders. Writing \(h=\sum_i h_i\), the change before rounding is \(|Dh_i/h-h_i/p|=(h_i/h)|D-h/p|\le\epsilon n^2\). Rounding changes each count by at most one and leaves zero counts unchanged. Each color still joins only vertices of the same block. Hence
+
+\[ f_r(K_s)\le\max\{ze(H)/p,(2\delta^2+\epsilon)n^2\}+M^2(\epsilon n^2+1). \]
+Along a subsequence minimizing the limiting fraction we obtain \(\alpha_r(1-M\eta)^2\le\max\{\liminf z,4\delta^2\}\). Send \(\eta\) and then \(\delta\) to zero. This proves \(\liminf z\ge\alpha_r\), as required.
+\end{proof}
+
+\section{The density scale}
+\begin{theorem}
+Let \(r\ge2\) be fixed and let \(G=G(n,p)\). Then \(f_r(G)/e(G)\) converges in probability to \(\alpha_r\) if and only if \(np\to\infty\). We set the fraction to zero if \(G\) has no edges.
+\end{theorem}
+\begin{proof}
+In \(G(n,p)\) each count has deviation probability at most \(2\exp(-c_0\epsilon^2pn^2)\) for an absolute \(c_0>0\) and \(0<\epsilon\le1\), by Bernstein's inequality. A union bound over at most \(4^n+2^n\) counts works with \(\epsilon=(np)^{-1/4}\) if \(np\to\infty\). This proves sufficiency. In fact, for each fixed accuracy, the proof works with a sufficiently small fixed discrepancy and \(np\) above a sufficiently large constant. Indeed we may first choose \(m,\delta,\eta\) for this accuracy, then bound \(\epsilon\) so that all retained type pairs contain edges and the total error after division by \(n^2\) is sufficiently small. Luo's proof~\cite[p.~7]{ref2} gives \(\alpha_r\ge(r-1/2+1/(2r))^{-2}>(r^2-r+5/4)^{-1}\). This slack yields the latter bound with high probability for \(p\ge C_r/n\).
+
+For necessity, suppose first that \(n^2p\) is bounded on a subsequence. There \(p\to0\), and the probability \((1-p)^N\) that the graph is edgeless stays bounded away from zero. Since \(\alpha_r>0\), convergence in probability fails. Thus we may suppose \(n^2p\to\infty\).
+
+Now take \(np\to c\in(0,\infty)\). Restrict a fixed optimal complete-graph coloring. For each original component \(Q\) with \(M_Q\) edges let \(Z_Q\) count retained edges and \(Y_Q\) count those isolated in the entire random graph. The expectations are \(pM_Q\) and \(pM_Q(1-p)^{2(n-2)}\). Both variances are \(O(n)\). Indeed adjacent isolation events are incompatible, while disjoint ones have covariance \(O(p^3)\) because four forbidden edges are shared. For fixed \(\xi>0\) at most \(1/\xi\) components have \(M_Q\ge\xi N\). On these, both counts differ from their means by \(o_{\mathbb P}(n)\) simultaneously. Every surviving component of more than one edge has at most \(Z_Q-Y_Q\) edges. For each remaining component, \(Z_Q\) is stochastically dominated by \(\operatorname{Bin}(\lfloor\xi N\rfloor,p)\). Applying Bernstein’s inequality at deviation \(n^{2/3}\) and summing over at most \(rn\) components gives \(Z_Q\le\xi pN+o_{\mathbb P}(n)\) uniformly. Letting \(\xi\) decrease to zero gives an upper bound \((1-e^{-2c})\alpha_r+o_{\mathbb P}(1)\) for the fraction. 
+
+If \(np\to0\) but \(n^2p\to\infty\), nonisolated edges have expectation \(O(n^3p^2)=o(n^2p)\) by counting incident pairs. By Markov’s inequality the number of nonisolated edges is \(o_{\mathbb P}(n^2p)\), and an isolated edge alone contributes at most one edge to a component. Since \(e(G(n,p))\sim pN\) in probability, the fraction tends to zero. Finally, if \(np\) does not tend to infinity, it has a bounded subsequence and hence a further subsequence with finite limit. The bounds just proved on that subsequence are strictly below \(\alpha_r\). This proves necessity.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} H. Fox and S. Luo, \emph{Monochromatic components with many edges in random graphs}, version~2 (2026), Question~1.2. \href{https://arxiv.org/html/2509.01766v2}{arXiv:2509.01766v2}.
+\bibitem{ref2} S. Luo, \emph{On connected components with many edges} (2021), p.~7. \href{https://arxiv.org/pdf/2111.13342\#page=7}{arXiv:2111.13342}.
+\end{thebibliography}
+\end{document}

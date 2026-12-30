@@ -1,0 +1,156 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Reconfiguring Independent Sets on Graphs with Few Induced Four-Vertex Paths}}
+\begin{document}
+\paperheading{Reconfiguring Independent Sets on Graphs with Few Induced Four-Vertex Paths}
+\paperabstract{Answering a question posed by Busolini and Valencia-Pabon in 2026, we give a polynomial-time algorithm for independent set reconfiguration by token addition and removal on \(P_4\)-tidy graphs and on \((q,q-4)\)-graphs for every fixed \(q\ge4\). The algorithm also decides reachability under token jumping. At each node of the decomposition we need only the projections of the two input sets.}{independent set, token jumping, token addition and removal, quasi-spider}
+
+\section{Introduction}
+For a graph \(X\) and a nonnegative integer \(t\), let \(\mathcal R_t(X)\) be the graph whose vertices are the independent sets of \(X\) of size at least \(t\), with two sets adjacent if one is obtained from the other by adding one vertex. Thus reachability in \(\mathcal R_t(X)\) is reconfiguration by token addition and removal. Under token jumping, a move replaces a vertex by another vertex while preserving independence.
+
+Busolini and Valencia-Pabon~\cite{ref1} studied token sliding on graphs with few induced \(P_4\)'s. In Section 5 they asked whether the corresponding problems for token jumping and token addition and removal are tractable. For cographs this follows from the work of Bonsma, \emph{J. Graph Theory} 83 (2016), 164--195. Belmonte, Hanaka, Lampis, Ono and Otachi~\cite{ref2} treated graphs of bounded modular-width. We give a common algorithm that also handles the unbounded spiders and quasi-spiders in the decomposition of Busolini and Valencia-Pabon.
+
+\begin{theorem}
+For every fixed \(q\ge4\), independent set reconfiguration by token addition and removal and by token jumping can be decided in polynomial time on \(P_4\)-tidy graphs and on \((q,q-4)\)-graphs.
+\end{theorem}
+Recall that a graph is a \((q,q-4)\)-graph if every set of at most \(q\) vertices induces at most \(q-4\) copies of \(P_4\). A graph is \(P_4\)-tidy if for each induced \(P_4\) there is at most one vertex outside it whose addition produces more than one induced \(P_4\) on the five vertices.
+
+\section{The decomposition and the information at each node}
+By Theorems 2 and 3 and Proposition 1 in~\cite{ref1}, using the decomposition of Babel and Olariu, the graphs in question admit a polynomial-time decomposition by disjoint unions, complete joins and the following operation. Given vertex-disjoint graphs \(H,R\) and a partition \(V(H)=C\cup S\), let \(H\bowtie R\) be obtained from their union by adding all edges from \(C\) to \(V(R)\). Either \(H\) has bounded order, or \(H\) is a spider or a quasi-spider with body \(C\) and legs \(S\). A terminal spider is allowed by taking \(R\) empty. The order bound is fixed for the class under consideration.
+
+In a spider, \(C\) is a clique and \(S\) is independent. A quasi-spider allows one vertex to be replaced by two true or false twins. Hence every independent subset of \(C\) has size at most two, and \(H[S]\) is a disjoint union of singletons and at most one edge. These are the only two properties we need in the unbounded case. Thus the following computation also applies to any supplied decomposition in which the unbounded pieces have \(\alpha(H[C])\le2\) and \(H[S]\) consists of isolated vertices and at most one edge.
+
+Fix the two input sets \(A,B\). For each node \(X\) write \(A_X=A\cap V(X)\) and define \(B_X\) similarly. At each threshold \(0\le t\le n=|V(G)|\) and for each valid \(I\in\{A_X,B_X\}\), let \(\mu_X(I,t)\) be the largest cardinality of a set in the component of \(I\) in \(\mathcal R_t(X)\). We record these numbers and whether \(A_X,B_X\) are in the same component. If either projection has size less than \(t\), the answer for this threshold is negative. We compute \(\alpha(X)\) as well. At \(t=0\) every independent set is connected to the empty set, so \(\mu_X(I,0)=\alpha(X)\). At a leaf all entries are immediate.
+
+\section{Disjoint union and complete join}
+Let \(X\) be the disjoint union of \(Y,Z\), and fix a valid start \(I\) at threshold \(t\). Put \(I_Y=I\cap V(Y)\) and \(I_Z=I\cap V(Z)\). Starting with \(a=|I_Y|\), \(b=|I_Z|\), repeat the following two updates in order until neither changes the pair.
+\[
+ a\gets\mu_Y(I_Y,\max\{0,t-b\}),\qquad
+ b\gets\mu_Z(I_Z,\max\{0,t-a\}).
+\]
+\begin{lemma}
+For the final pair \((a,b)\), we have \(\mu_X(I,t)=a+b\). Two valid starts are connected if and only if their final pairs agree and the projections of the two starts in \(Y,Z\) are connected at thresholds \(\max\{0,t-b\}\), \(\max\{0,t-a\}\), respectively.
+\end{lemma}
+\begin{proof}
+At each update we may keep the other side fixed. The local threshold has only decreased since the previous update on the same side. Consequently the current projection can return to the original projection under this threshold and then reach a largest set in its component. The two coordinates never decrease and can strictly increase at most \(2n\) times in total. In particular their final values are simultaneously attainable.
+
+Suppose that some path from \(I\) first exceeds one of the two final bounds, say \(a\). Until and including this move the size on \(Z\) is at most \(b\). Projecting onto \(Y\) gives a path from \(I_Y\) at threshold \(\max\{0,t-b\}\) reaching a set of size greater than \(a\), contrary to the final update. Thus the final coordinates are the separate maxima in the component, and projection gives the necessity of the connectivity tests.
+
+Conversely, from each start reach sets attaining both maxima. Connect the two \(Y\)-projections while keeping \(b\) vertices in \(Z\), and then the two \(Z\)-projections while keeping \(a\) vertices in \(Y\). These paths exist by the two tests and the paths just constructed from the starts. Reversing the path from the second start completes the proof.
+\end{proof}
+At a complete join and \(t>0\), every valid configuration lies in one side. A path switching sides would have to pass through the empty set. Thus we use the entries on the appropriate side and give a negative answer for starts on different sides. The independence number is the larger of the two child values at a join and their sum at a union.
+
+\section{Composition}
+Suppose \(X=H\bowtie R\). Put \(D=H[S]\) and let \(Q\) be the disjoint union of \(D\) and \(R\). Every independent set in \(X\) lies in \(H\) or in \(Q\), and those lying in both are precisely the independent sets of \(D\). No single addition or removal can take a set meeting \(C\) to one meeting \(V(R)\). Thus \(\mathcal R_t(X)\) is the union of \(\mathcal R_t(H)\) and \(\mathcal R_t(Q)\) with their common vertices identified.
+
+\begin{lemma}
+Put \(s=\max\{0,t-\alpha(R)\}\). Two sets \(U,V\) in \(\mathcal R_t(D)\) are connected in \(\mathcal R_t(Q)\) exactly when they are connected in \(\mathcal R_s(D)\). Moreover, \(\mu_Q(U,t)=\alpha(R)+\mu_D(U,s)\).
+\end{lemma}
+\begin{proof}
+Projection onto \(D\) cannot leave fewer than \(s\) vertices, since at most \(\alpha(R)\) vertices lie in \(R\). Conversely, first add a maximum independent set of \(R\) to \(U\). With these vertices fixed, follow a path in \(\mathcal R_s(D)\) to \(V\), then remove the added vertices. Taking a largest reachable projection instead of \(V\) proves equality in the upper bound on the size.
+\end{proof}
+For a start \(I\) lying in \(Q\), compute the final pair \((a,b)\) of the union lemma on \(D,R\). It reaches a common vertex if and only if \(a\ge t\), since in this case we can attain both maxima and then remove all vertices of \(R\). If \(a<t\), the component stays entirely in \(Q\). Its maximum is \(a+b\), and we can compare two such starts by the union lemma. Exactly one start with this property gives a negative answer.
+
+When \(a\ge t\), the last threshold in \(R\) is zero, so \(b=\alpha(R)\). The reachable common vertices are precisely the sets of size at least \(t\) in the component of \(I_D\) in \(\mathcal R_s(D)\). Necessity follows by projection. For sufficiency, attain both maxima, keep the maximum set of \(R\) fixed while moving the \(D\)-projection to the required set, and remove the vertices of \(R\).
+
+If \(H\) has bounded order, enumerate \(\mathcal R_t(H)\). Join each pair of common vertices connected in \(\mathcal R_s(D)\), which we can also enumerate. A start in \(H\) is represented by itself. A start in \(Q\) reaching \(H\) is represented by any reachable common vertex. The new edges represent exactly the possible portions of a path lying in \(Q\) between visits to \(H\). In each component take the largest of the sizes of its sets and the values \(\alpha(R)+\mu_D(U,s)\) at its common vertices. By the lemma this is the desired maximum.
+
+\section{Spiders and quasi-spiders}
+For the remaining case, enumerate the independent sets \(B'\subseteq C\). There are \(O(n^2)\) choices. If the occupied part of \(C\) is \(B'\), the available vertices in \(S\) form \(S_{B'}=S\setminus N_H(B')\), where \(N_H(B')\) is the union of the neighborhoods of its vertices. Write \(m_{B'}\) for the number of components of \(H[S_{B'}]\) and \(s_{B'}=\max\{0,t-|B'|\}\). Each component contributes at most one vertex.
+
+If \(m_{B'}<s_{B'}\), no configuration is possible. If \(m_{B'}>s_{B'}\), all allowed choices in \(S_{B'}\) are connected with \(B'\) fixed. Fill every unoccupied component, switch the choice on the possible edge by a deletion followed by an insertion, and remove the extra vertices. Such a switch is allowed by the strict inequality. If \(m_{B'}=s_{B'}\), each component must contribute one vertex. No move in \(S\) is possible, and there are at most two choices since at most one component is an edge.
+
+Represent each of these connected components for fixed \(B'\) by one vertex of an auxiliary graph. The largest independent set represented by such a vertex has size \(|B'|+m_{B'}\). Two vertices for body sets differing by the addition of a single vertex are joined precisely when their families admit a common choice in \(S\). If one family consists of a single choice, test its membership in the other family. Otherwise count the components in the graph induced on the intersection of the two available sets. Their number must be at least the larger of the two required sizes, and this suffices by taking one vertex per component. Every such edge represents one move in \(C\). Paths within the represented families connect the successive choices, so the auxiliary graph preserves reachability and the component maxima in \(H\).
+
+The common vertices have \(B'=\varnothing\). If \(R\ne\varnothing\), they are all connected through \(Q\). Indeed, when \(t>0\) and a common vertex exists, the reduced threshold \(s\) is strictly below \(\alpha(D)\). The preceding argument for available components then gives connectivity. The case \(t=0\) is immediate. If \(R=\varnothing\), no edges need to be added. From every common vertex we can attain size \(\alpha(D)+\alpha(R)\) in \(Q\) by filling all unoccupied components of \(D\) and adding a maximum independent set of \(R\). This completes the computation for the composition, since the same component test in \(D\) supplies the values needed in the union lemma. Finally \(\alpha(X)=\max\{\alpha(H),\alpha(D)+\alpha(R)\}\), with \(\alpha(H)\) obtained by maximizing \(|B'|+m_{B'}\).
+
+\section{Complexity and token jumping}
+For each of the \(O(n)\) nodes and each of the \(n+1\) thresholds we query only the two original projections in each child. A union uses \(O(n)\) updates, each with constant-time table access. For spiders and quasi-spiders the auxiliary graph has \(O(n^2)\) vertices and we can test each pair in \(O(n^2)\) time using an adjacency matrix. The bounded graphs cost constant time for each threshold. Thus the total time after the decomposition is given is \(O(n^8)\).
+
+For sets of size \(k\ge1\), token jumping is equivalent to reachability in \(\mathcal R_{k-1}(G)\). Each jump expands into a removal followed by an insertion. Conversely, along a path keep a chosen \(k\)-subset whenever the configuration has size at least \(k\). If a chosen vertex is removed and at least \(k\) vertices remain, jump to any unchosen remaining vertex. A move down to \(k-1\) must be followed by an insertion, so these two moves give a jump or leave the set unchanged. All replacements preserve independence because the new chosen set lies in the new configuration. At the end the chosen set equals the target. The case \(k=0\) is immediate, proving the theorem.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} L. Busolini and M. Valencia-Pabon, \emph{Token sliding independent set reconfiguration on graphs with few \(P_4\)'s} (2026), Section~5. \href{https://arxiv.org/html/2606.31815v1}{arXiv:2606.31815v1}.
+\bibitem{ref2} Belmonte, Hanaka, Lampis, Ono and Otachi, preprint on independent set reconfiguration on graphs of bounded modular-width (2019). \href{https://arxiv.org/abs/1905.00340}{arXiv:1905.00340}.
+\end{thebibliography}
+\end{document}

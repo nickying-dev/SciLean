@@ -1,0 +1,123 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Tight b-Colorings with Bounded Independence Number}}
+\begin{document}
+\paperheading{Tight b-Colorings with Bounded Independence Number}
+\paperabstract{Answering a question posed by Ahn et al.\ in 2026, we prove that deciding whether a tight graph admits a \(b\)-coloring with \(m(G)\) colors is polynomial-time solvable for independence number at most three and NP-complete for every fixed upper bound at least four. In the first case a degree identity lets us use ordinary perfect matching.}{b-coloring, tight graph, independence number, perfect matching}
+
+\section{Introduction}
+Write \(m\) for the largest integer for which at least \(m\) vertices have degree at least \(m-1\). A graph is tight if there are exactly \(m\) such vertices, each of degree \(m-1\). A b-coloring is a proper coloring in which every color has a witness seeing all other colors.
+
+\begin{theorem}
+On tight graphs with independence number at most \(a\), deciding existence of a b-coloring in \(m\) colors is in P for fixed \(a\le3\) and NP-complete for fixed \(a\ge4\).
+\end{theorem}
+
+Ahn et al.~\cite[Open Problem~37]{ref1} asked in particular whether the problem is NP-complete on graphs of independence number at most \(a\) for some fixed \(a\). They proved tractability for \(a\le2\). The theorem determines the threshold for this question.
+
+\section{Matching at independence number three}
+Let \(T\) be the \(m\) high-degree vertices, \(S=V\setminus T\). Every witness has at least \(m-1\) neighbors. Thus the \(m\) colors must use all \(m\) vertices of \(T\) as their witnesses. We name each color after its witness. Put \(R_t=T\setminus N_{G[T]}[t]\), \(P_x=N_G(x)\cap T\) for \(x\in S\). We need a partition of \(S\) into independent, possibly empty sets \(Q_t\) satisfying
+
+\[ \bigsqcup_{x\in Q_t}P_x=R_t . \]
+Indeed, a witness has exactly \(m-1\) neighbors, so each of the other colors must occur exactly once in its neighborhood. A witness \(u\) needs a neighbor of color \(t\) in \(S\) precisely when \(u\in R_t\). The disjoint union enforces this requirement and also excludes adjacency of \(t\) to its own color class.
+
+Suppose \(\alpha(G)\le3\). Then \(|Q_t|\le2\). When \(Q_t=\{x,y\}\), every vertex of \(T\setminus R_t\) misses both \(x,y\). Two nonadjacent vertices there would give an independent four-set. Thus \(t\) is simplicial in \(G[T]\). Adjacent simplicial vertices have identical closed neighborhoods. Group the simplicial vertices by equal \(R_t\), giving classes \(C_i\) with common sets \(R_i\). Representatives of different classes are independent, so there are at most three classes.
+
+Guess \(k_i\) between zero and \(|C_i|\) for each class, the number of witnesses requiring two new vertices. Remove that many arbitrary representatives per class, leaving \(T'\), and put \(K=\sum k_i\). Set \(d=|T'|-|S|+2K\). Skip negative \(d\) or negative \(|S|-2K\). Form an ordinary matching instance on \(S,T'\) and \(d\) dummy vertices. Join \(x,y\in S\) if nonadjacent in \(G\) and \(P_x\sqcup P_y=R_i\) for some \(i\), marking this edge \(i\). This index is unique because the \(R_i\) are distinct. Join \(x\) to \(t\in T'\) for \(P_x=R_t\). Join each dummy to all \(t\in T'\) with empty \(R_t\).
+
+In a perfect matching exactly \(d\) vertices of \(T^{\prime}\) are matched to dummies. Thus \(|T^{\prime}|-d=|S|-2K\) vertices of \(S\) are matched to witnesses, leaving exactly \(K\) marked edges. Write \(k'_i\) for their multiplicities. Since every \(t\) has exactly \(|R_t|\) neighbors in \(S\), symmetry of nonadjacency gives the vector identity
+
+\[ \sum_{x\in S}1_{P_x}=\sum_{t\in T}1_{R_t}  =\sum_{t\in T'}1_{R_t}+\sum_i k_i1_{R_i}. \]
+Reading the matching yields the same expression with \(k'_i\). At a representative of \(C_j\), the coordinate of \(1_{R_i}\) equals one precisely for \(i\ne j\). Subtraction gives \(\sum_{i\ne j}(k_i-k^{\prime}_i)=0\), and equality of the two totals gives \(k^{\prime}_j=k_j\). Assign each marked pair to a removed representative of its class, singletons to their matched witnesses, and empty sets to dummy partners. Conversely any solution supplies the corresponding perfect matching after relabeling within classes. There are \(O(n^3)\) guesses, each using ordinary polynomial-time matching.
+
+\section{Hardness at independence number four}
+Start from partition into triangles in a tripartite graph \(H\) with three parts \(X_i\) of size \(k\), NP-complete by Ćustić, Klinz and Woeginger~\cite[Proposition~5.1]{ref2}. Let \(S=V(H)\) induce \(\overline H\). Take disjoint cliques \(A,D,J\) of sizes \(k,3,4k+4\), with \(D=\{d_1,d_2,d_3\}\). Join \(J\) to \(A\cup D\). Each \(X_i\) sees just \(d_i\) among \(T=A\cup D\cup J\). Add a triangle \(U\) joined to \(S\cup A\). These are all edges.
+
+The degrees in \(A,D,J\) are \((k-1)+(4k+4)+3\), \(2+(4k+4)+k\) and \((4k+3)+k+3\), respectively. Thus exactly \(T\) has degree \(m-1\) for \(m=|T|=5k+7\). The other degrees are at most \(4k+2\). An independent set meeting \(U\) has size at most three. Otherwise it uses at most three vertices of \(S\) and two of \(T\), and using two of \(T\) forces omission of one \(X_i\). Thus \(\alpha\le4\).
+
+In an optimal b-coloring \(d_i\) requires all \(A\)-colors exactly once on \(X_i\). Hence each such color on \(S\) forms a triangle of \(H\). Conversely give the triangles of a partition distinct \(A\)-colors and distribute the three \(D\)-colors on \(U\). With witnesses named as above this gives a proper coloring and every vertex of \(T\) sees all other colors. Verification is polynomial, as required.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Ahn et al., \emph{Optimal \(b\)-colourings and fall colourings in \(H\)-free graphs} (2026), Open Problem~37. \href{https://arxiv.org/html/2603.26214v2\#S6}{arXiv:2603.26214v2}.
+\bibitem{ref2} A. Ćustić, B. Klinz and G. J. Woeginger, \emph{Geometric versions of the three-dimensional assignment problem under general norms}, Discrete Optim. 18 (2015), 38--55.
+\end{thebibliography}
+\end{document}

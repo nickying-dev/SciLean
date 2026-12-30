@@ -1,0 +1,116 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Proper Total Domination in Joins with an Independent Set}}
+\begin{document}
+\paperheading{Proper Total Domination in Joins with an Independent Set}
+\paperabstract{We answer a question posed by Osborn and Zhang in 2026. For every tree or connected unicyclic graph \(G\), we give a polynomial-time recurrence that decides whether \(G\vee\overline K_t\) has a proper total dominating set and finds its minimum size when one exists. The answer is constant for \(t\ge5\) on trees and \(t\ge6\) on unicyclic graphs.}{proper total domination, graph join, unicyclic graph, dynamic programming}
+
+\section{Introduction}
+Osborn and Zhang~\cite[Problem~1]{ref1} ask for existence and the minimum cardinality on joins of starlike trees, caterpillars and unicyclic graphs with an independent set. We give an algorithmic characterization for every tree and every connected unicyclic graph.
+
+In \(G\vee\overline K_t\), let \(x_v\) indicate selected vertices of \(G\), let \(p=\sum x_v\), and select \(q\) of the \(t\ge1\) new vertices. Put \(m_v=\sum_{u\sim_G v}x_u\). Proper total domination means that selected-neighbor counts are positive and different at adjacent vertices. Since new vertices have count \(p\), the precise conditions are
+
+\[ p\ge1,\quad m_v+q>0,\quad m_v+q\ne p,\quad  m_u\ne m_v\quad(uv\in E(G)). \]
+The objective is \(p+q\).
+
+\section{Bounding the number of selected vertices in the independent set}
+Suppose every two distinct vertices of \(G\) have at most \(c\) common neighbors. It suffices to take \(0\le q\le\min(t,p+1,c+4)\). For \(p\le c+3\) a larger choice can be reduced to \(p+1\). For \(p\ge c+4\) the values \(p-1,p-2\) cannot both occur as local counts, since the corresponding selected neighborhoods would intersect in at least \(p-3>c\) vertices. Thus we can replace a larger \(q\) by one or two, choosing a value for which no \(m_v\) equals \(p-q\). The count at every old vertex stays positive and the comparisons on \(E(G)\) are unchanged. Trees have \(c\le1\) and unicyclic graphs \(c\le2\). This proves stabilization at five and six respectively, including the possibility of infinite optimum.
+
+\section{Exact recurrence}
+Fix \(p,q\) in the stated ranges and root the tree. Allow a prescribed extra contribution \(\delta_v\), initially zero. Let \(F_v(a,x,m)\) contain all attainable selected sizes in the subtree at \(v\), at most \(p\), with parent bit \(a\), local bit \(x\), and local count \(m\) including \(\delta_v\). Impose the two vertex tests above and require all edges within the subtree to pass. Use zero for the absent parent.
+
+Start with the pair \((0,x)\) giving the number of selected child roots and the current total. For each child \(u\) replace every current pair \((h,s)\) by all
+
+\[ (h+y,s+b),\qquad y\in\{0,1\},\qquad b\in\bigcup_{l\ne m}F_u(x,y,l) \]
+with \(s+b\le p\). Retain as \(F_v(a,x,m)\) the second coordinates having first coordinate \(m-a-\delta_v\). Invalid local states have empty tables. This includes leaves with no updates. Each assignment induces these child choices. Conversely the child subtrees are disjoint, their edge to \(v\) is checked by \(l\ne m\), and the final first coordinate gives the required count. Induction proves exactness.
+
+\section{Restoring a cycle edge}
+For a unicyclic graph remove a cycle edge \(uv\). Enumerate both endpoint bits and both original counts with \(m_u\ne m_v\). Pin these four values in the tree tables and set \(\delta_u=x_v,\delta_v=x_u\). This restores exactly the missing contributions and comparison. In either case accept when some root state contains \(p\). Minimize \(p+q\) over accepted pairs, returning infinity for an empty list. Predecessors recover an optimum.
+
+All counters range from zero to \(n=|V(G)|\). For fixed \(p,q\) at each vertex there are \(O(n)\) local states. Per child update there are \(O(n^2)\) coordinate pairs and \(O(n)\) possible additions per pair, with the unions computable in \(O(n^2)\) time. Summing child counts and allowing the outer guesses gives polynomial time even for binary \(t\). More explicitly, one fixed choice of \(p,q\) and prescribed endpoint data costs at most \(O(n^5)\) operations, since the total number of child updates before allowing the local states is \(n-1\). There are \(O(n)\) choices for \(p,q\) together and \(O(n^2)\) choices of the cycle data. Thus \(O(n^6)\) operations suffice for a tree and \(O(n^8)\) for a connected unicyclic graph, in addition to reading \(t\).
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. Osborn and P. Zhang, Proper total domination in generalized fans and wheels, Symmetry 18 (2026), 1092. \href{https://doi.org/10.3390/sym18071092}{doi:10.3390/sym18071092}.
+\end{thebibliography}
+
+\end{document}

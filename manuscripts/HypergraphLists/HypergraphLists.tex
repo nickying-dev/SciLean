@@ -1,0 +1,211 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Coincidence and Separation of List Coloring Parameters in Hypergraphs}}
+\begin{document}
+\paperheading{Coincidence and Separation of List Coloring Parameters in Hypergraphs}
+\paperabstract{We answer two questions on hypergraph coloring posed by Casselgren and Eriksson in 2026. For every \(r\ge3\) and \(d\ge1\) we construct a connected \(r\)-partite \(r\)-uniform hypergraph which is not \(d\)-degenerate but has separation choosability, adaptable choosability, single-conflict chromatic number, choosability and DP-chromatic number all equal to \(d+1\). For linear hypergraphs of fixed uniformity, adaptable choosability tends to infinity with the average degree. In contrast, for each \(r\ge5\) we construct linear \(r\)-uniform hypergraphs of unbounded average degree and bounded separation choosability.}{separation choosability, adaptable choosability, hypergraph container, degeneracy}
+
+\section{Introduction}
+All hypergraphs considered here have distinct edges. An \(r\)-uniform hypergraph is linear if two distinct edges have at most one common vertex. Its shadow \(J\) joins two vertices when they belong to a common edge. A proper coloring has no monochromatic edge. The choice number is the least \(k\) for which every assignment of lists of \(k\) colors admits a proper coloring from the lists. For separation choosability we restrict to lists satisfying \(|L(u)\cap L(v)|\le1\) for all \(uv\in E(J)\), as in Füredi, Kostochka and Kumbhat~\cite{ref3}. For adaptable choosability the lists are unrestricted, but each edge is given a label and we forbid it to be monochromatic in its own label.
+
+In single-conflict coloring each vertex has \(k\) choices and each edge forbids one tuple of choices on its vertices. In DP-coloring each edge forbids a matching of tuples, that is, any two forbidden tuples differ at every vertex of the edge. Again we take the least \(k\) for which a coloring always exists. Among these five parameters separation choosability is a lower bound on all others and the DP-chromatic number is an upper bound. Indeed, an edge in a separated assignment has at most one common color. On arbitrary lists the monochromatic tuples form a matching, and an edge with a prescribed label forbids at most one of these tuples.
+
+A hypergraph is \(d\)-degenerate if every nonempty subhypergraph has a vertex of degree at most \(d\). Its DP-chromatic number is at most \(d+1\), since on coloring in reverse deletion order each completed edge forbids at most one choice. Casselgren and Eriksson~\cite[Problem~2.9]{ref1} asked whether the five parameters can all equal \(d+1\) in the absence of \(d\)-degeneracy.
+
+\begin{theorem}\label{thm:equal}
+For each \(r\ge3\) and \(d\ge1\) there exists a connected \(r\)-partite \(r\)-uniform hypergraph which has all five parameters equal to \(m=d+1\) and contains a subhypergraph of minimum degree \(m\).
+\end{theorem}
+
+They also asked whether separation and adaptable choosability must grow with the average degree in linear hypergraphs~\cite[Problem~2.11]{ref1}. The two parameters behave differently.
+
+\begin{theorem}\label{thm:separate}
+For linear \(r\)-uniform hypergraphs of fixed uniformity \(r\ge2\), adaptable choosability tends to infinity with the average degree \(d\). For \(r=5\) there are linear examples of order \(n\) with \(d=\Theta(n^{1/10})\) and separation choosability at most four. For each fixed \(r\ge6\) there are linear examples of order \(n\) with \(d=\Theta(n^{49/50})\) and separation choosability at most three.
+\end{theorem}
+
+Theorem~\ref{thm:separate} disproves the proposed growth of separation choosability in general. We make no assertion about its growth for uniformity three or four. Hsu~\cite{ref4} considers the related Problem~2.10 on prescribing the gap between the two parameters without the linearity assumption. We use one family of lists in both of our proofs.
+
+\section{A family of lists}
+\begin{lemma}\label{lem:family}
+Fix integers \(k\ge2\), \(h\ge1\) and a real number \(0<\alpha<1\). There is a constant \(\beta>0\) such that, for all sufficiently large \(q\), there are \(h\) disjoint families \(\mathcal F_1,\ldots,\mathcal F_h\) of \(k\)-subsets of \([q]\) with the following properties.
+\begin{enumerate}[label=\rm(\roman*)]
+\item Any two different members of their union meet in at most one point.
+\item Every subset of \([q]\) of size at least \(\alpha q\) contains at least \(\beta q^2\) members of each family.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Independently for each \(k\)-set, select it with probability \(bq^{2-k}\) and, if selected, put it in a uniformly random family. Here \(0<b<1\) is a sufficiently small constant. For any set of size at least \(\alpha q\), the expected count in each family is at least \(c b q^2\) for a constant \(c>0\) depending only on \(k,h,\alpha\). A Chernoff bound and a union bound over at most \(h2^q\) tests show that with probability tending to one all counts are at least \(c bq^2/2\).
+
+There are \(O_k(q^{2k-2})\) pairs of distinct \(k\)-sets meeting in at least two points, as we may specify a common pair first. Thus the expected number of selected pairs of this kind is \(O_k(b^2q^2)\). Take \(b\) so small that with probability at least one half there are at most \(cbq^2/4\) such pairs. We may satisfy both requirements simultaneously. Deleting one member of every offending pair proves the lemma with \(\beta=cb/4\).
+\end{proof}
+
+\section{Five equal parameters}
+To prove Theorem~\ref{thm:equal} we first construct a \(d\)-degenerate \(r\)-partite \(r\)-uniform hypergraph with an uncolorable separated assignment of lists of size \(d\). This is the role of the example in Proposition~2.6 of~\cite{ref1}. We give a construction using Lemma~\ref{lem:family} in which the palettes used to extend the lists at different vertices are disjoint.
+
+For \(d=1\) a single edge with identical singleton lists suffices. Suppose \(d\ge2\) and let \(H\) be the hypergraph already constructed for \(d-1\), with its uncolorable lists. For each \(u\in V(H)\), form a separate \((r-1)\)-partite \((r-1)\)-uniform hypergraph \(B_u\) whose parts correspond to the parts of \(H\) other than the part containing \(u\). Give the vertices in each part the lists in a distinct family of Lemma~\ref{lem:family}, one vertex per list, with \(k=d\), \(h=r-1\) and \(\alpha=1/(r-1)\). Use a fresh palette for each \(B_u\). Take as edges all transversals whose lists have a common color.
+
+Every selection of colors on \(B_u\) produces a monochromatic edge. Otherwise each color is omitted in some part. Assign each color to one such part. Some part is assigned at least \(q/(r-1)\) colors and hence contains a vertex with a list consisting entirely of colors omitted in that part, a contradiction. Each edge \(e\) has a unique common color, say \(a(e)\), since \(r-1\ge2\).
+
+Keep the vertices of all \(B_u\), with their lists, but discard their edges. For each tuple \((e_u)_{u\in V(H)}\) with \(e_u\in E(B_u)\), take a new copy of \(H\). In this copy, give the vertex corresponding to \(u\) the additional color \(a(e_u)\) and add the edge consisting of this vertex and \(e_u\). This preserves the \(r\)-partition and pairwise separation. Indeed, inside each copy all additional colors are different, while on a new edge the only possible overlap between the extended list and a list on \(e_u\) is \(a(e_u)\). Deleting each copy in a degeneracy order costs at most one additional edge per vertex, after which no edges remain. Hence the construction is \(d\)-degenerate. Any coloring selects a monochromatic edge in each of the original \(B_u\). The copy indexed by that tuple cannot use any additional color, contradicting the choice of \(H\).
+
+Take a connected component on which these lists admit no proper coloring. To destroy \(d\)-degeneracy put \(m=d+1\) and form a second hypergraph as follows.
+
+On \(r\) parts of size \(m\), with vertices \((s,i)\), take all \(m^2\) edges
+
+\[ \{(1,i),(2,j),(3,i),\ldots,(r,i)\},\qquad 1\le i,j\le m . \]
+This gives a connected \(m\)-regular component, since every vertex belongs to exactly \(m\) pairs of indices and the first two parts induce a complete bipartite graph in the shadow. Given any \(m\)-fold DP-cover, choose labels for \((1,i),(3,i)\) avoiding the projection of the forbidden tuples of the edge indexed by \((i,i)\). There are at most \(m\) forbidden pairs out of \(m^2\). Choose labels arbitrarily in parts four and higher. Each \((2,j)\) now has its diagonal edge safe and each other incident edge forbids at most one label. A choice remains, independently for each \(j\).
+
+The choice at \((1,1)\) can be prescribed in advance, since a fixed label there rules out at most one label at \((3,1)\) in the diagonal edge. Identify \((1,1)\) with a vertex of the uncolorable component, renaming the parts first. Any \(m\)-fold DP-cover can be colored by first coloring this component in reverse deletion order and then extending the label at the identified vertex. The bad separated lists on the component extend to the remaining vertices by fresh disjoint lists. The resulting connected hypergraph therefore has all five parameters equal to \(m\), while the regular subhypergraph has minimum degree \(m\). This proves Theorem~\ref{thm:equal}.
+
+\section{An online container estimate}
+We now prove Theorem~\ref{thm:separate}. Let \(H\) be a linear \(r\)-uniform hypergraph of order \(n\) and average degree \(d\). Fix a list size \(k\ge2\). Order the vertices by decreasing degree \(d_i\) and give them probability mass \(d_i/(nd)\).  Write this measure as \(\mu\). Put \(\zeta=1/(16r!)\), \(c=1/(2r!)\), \(A=2r/\zeta\). By Saxton and Thomason~\cite[Theorem~1.1]{ref2}, for sufficiently small fixed \(\tau\) and then sufficiently large \(d\), every \(I\) spanning at most \(A\tau^re(H)\) edges lies in a container \(C(T)\) with
+
+\[ \mu(T)\le A\tau,\qquad \mu(C(T))\le1-c . \]
+Indeed all higher codegrees are at most one, so the codegree function is \(O_r(1/(d\tau^{r-1}))\). Crucially, the trace of the container on each prefix depends only on the trace of \(T\) there.
+
+Set \(\alpha=c/4\). By Lemma~\ref{lem:family} with \(h=1\), take a linear family \(\mathcal F\) of \(k\)-subsets of \([q]\) such that every set of at least \(\alpha q\) colors contains at least \(\beta q^2\) members. Linearity gives \(|\mathcal F|\le q^2\) and every color occurs in at most \(q\) members, since two members containing a given color cannot share another. Thus each large set contains at least a fraction \(\beta\) of the family.
+
+Independently choose each vertex list uniformly from \(\mathcal F\). Set \(\tau=q^{-1-1/(2r)}\). We claim that with probability tending to one as \(d\) grows, there is no tuple of \(q\) containers such that every vertex belongs to a container indexed by a color on its list. Up to \(q/4\) exceptional containers may equal the entire vertex set with empty fingerprint.
+
+For such a tuple let \(D(v)\) be the fraction of containers missing \(v\) and \(Y(v)\) the fraction of fingerprints containing it. Their weighted means are at least \(3c/4\) and at most \(A\tau\), respectively. The measure \(\mu\) is a mixture of uniform prefix measures with weights
+
+\[ w_s=s(d_s-d_{s+1})/(nd),\qquad d_{n+1}=0 . \]
+Prefixes where the mean of \(D\) is at least \(c/2\) have total weight at least \(c/4\). Those where the mean of \(Y\) exceeds \(M=16A\tau/c\) have weight at most \(c/16\). Prefixes shorter than \(cd/16\) also have weight at most \(c/16\), since \(d_1\le n\). Choose a remaining prefix of length \(s\). Since the mean of \(D\) there is at least \(c/2=2\alpha\) and \(D\le1\), at least \(\alpha s\) vertices miss at least \(\alpha q\) colors. At each such vertex a uniform list lies entirely in the missing colors with probability at least \(\beta\). By independence, for given container traces compatibility has probability at most \(\exp(-\beta\alpha s)\).
+
+By the online property these traces admit at most \(2^q\exp(qs h(M))\) descriptions, using the exceptional set and at most \(Mqs\) fingerprint incidences. Here \(h\) is binary entropy with natural logarithms. Choose \(q\) large so \(qh(M)<\beta\alpha/2\). Summing the resulting geometric bound for \(s\ge cd/16\) proves the claim.
+
+\section{Forcing an adaptable obstruction}
+Label each edge having distinct vertex lists with their common color if one exists. Linearity of \(\mathcal F\) ensures uniqueness. Label remaining edges arbitrarily. Any monochromatic edge under a successful choice must have a repeated list. For color \(i\) let \(Z_i\) count edges whose lists all contain \(i\) and have a repetition. A random list contains \(i\) with probability \(O(1/q)\). Two independent lists coincide and contain \(i\) with probability \(O(q^{-3})\). Thus \(\mathbb E Z_i=O(e(H)q^{-r-1})\). By Markov’s inequality, \(\Pr(Z_i>A\tau^re(H))=O(q^{-1/2})\), since \(\tau^r=q^{-r-1/2}\). The expected number of colors exceeding this threshold is therefore \(O(\sqrt q)\). With probability greater than one half at most \(q/4\) exceed it. All other color classes of a successful choice satisfy the container hypothesis. The preceding claim rules this out for some assignment. This proves divergence.
+
+\section{Separated lists and small sets}
+
+For a list assignment on \(H\), write \(A_i\) for the set of vertices whose lists contain color \(i\). We first give a sufficient condition for a separated assignment to admit a proper coloring.
+
+\begin{lemma}
+Suppose that, after deleting some colors from the lists, the vertices are partitioned into classes \(V_1,\ldots,V_j\) such that no retained color occurs in different classes. Within \(V_h\), let every list have size \(k_h\ge2\), and suppose each retained color has support of size at most \(S_h\). If every \(U\subseteq V_h\) with \(|U|\le S_h\) satisfies
+\[ e(H[U])\le\frac{k_h-1}{k_h}|U|, \]
+then the retained lists admit a proper coloring.
+\end{lemma}
+\begin{proof}
+An edge can become monochromatic only if its vertices have a common color. By separation this color is unique. Such an edge also lies in one class. In \(V_h\), write \(A'_i\) for the retained support of \(i\). For any \(U\subseteq V_h\), the number of edges in \(U\) with a common color is
+\[
+ \sum_i e(H[U\cap A'_i])\le\frac{k_h-1}{k_h}\sum_i |U\cap A'_i|=(k_h-1)|U|.
+\]
+Make \(k_h-1\) copies of each vertex and join each edge under consideration to all copies of its vertices. The displayed inequality applied to the union of any family of these edges is Hall's condition. Thus we can assign each edge to an endpoint, with at most \(k_h-1\) assignments per vertex. At each vertex remove the common colors of the assigned edges. Every list remains nonempty and any choice is proper.
+\end{proof}
+
+Assume that the independence number of the shadow \(J\) is at most \(b\). In a separated assignment of list size \(k\ge3\), two supports \(A_i,A_j\) of distinct colors intersect in at most \(b\) vertices. Indeed any two vertices of the intersection have two common colors and hence cannot be adjacent in \(J\). Call a color large if \(|A_i|>S\). There are at most \(kn/S\) large colors. At a vertex with at least \(k-1\) small colors retain \(k-1\) of them. At every other vertex retain two large colors. The retained support of a large color \(i\) is contained in
+\[ \bigcup_{\substack{j\ne i\\j\ {\rm large}}}(A_i\cap A_j) \]
+and hence has size at most \(knb/S\). The two classes of vertices use disjoint palettes. The lemma now applies if each set of order at most \(S\) spans at most \((k-2)/(k-1)\) edges per vertex and each set of order at most \(knb/S\) spans at most half as many edges as vertices.
+
+\section{A family of linear hypergraphs}
+
+We use one random construction for both ranges of \(r\). In the following choices powers of \(n\) are rounded to integers as needed.
+\[
+\begin{array}{c|cccccc}
+ & k & \delta & b & S & S' & T\\ \hline
+ r=5 & 4 & 0.9 & n^{0.901} & n^{0.955} & n^{0.947} & n^{1.1}\\
+ r\ge6 & 3 & 0.02 & n^{0.04} & n^{0.6} & n^{0.6} & n^{1.98}
+\end{array}
+\]
+In either case \(knb/S\le S'\) for sufficiently large \(n\), and \(T=n^{2-\delta}\). We select \(T\) edges successively, each uniformly among the \(r\)-sets containing no pair used earlier. At most \(O_r(Tn^{r-2})=o(n^r)\) sets are excluded at each choice. Thus at least half the \(r\)-sets remain available, and the resulting hypergraph is simple and linear.
+
+Put \(h=n^{1-\delta/2}\). At any choice the conditional probability of using a fixed vertex is at most \(2r/n\). The probability that it reaches degree \(h\) is therefore at most \(\binom Th(2r/n)^h\). Since \(T/(nh)=n^{-\delta/2}\), with probability tending to one every degree is less than \(h\).
+
+Fix a set of \(b\) vertices. As long as no pair of this set is covered and all degrees remain below \(h\), each of its pairs has \(\Omega_r(n^{r-2})\) legal extensions having all other vertices outside the set. Indeed, previously used pairs meeting its endpoints rule out \(O_r(hn^{r-3})\) extensions, and all other used pairs rule out \(O_r(Tn^{r-4})\). Both bounds are \(o(n^{r-2})\). Extensions belonging to distinct pairs are disjoint as families of \(r\)-sets, since each extension meets the given set in exactly two vertices. Thus at each choice the conditional probability of covering some pair is at least a constant times \(b^2/n^2\). The probability of avoiding the set of pairs through all \(T\) choices while keeping the degree bound is at most \(\exp(-\Omega_r(Tb^2/n^2))\). Here \(Tb^2/n^2\) has order \(n^{0.902}\) if \(r=5\) and \(n^{0.06}\) otherwise. Each dominates \(b\log n\), so a union bound gives \(\alpha(J)<b\) with probability tending to one.
+
+It remains to verify the two bounds on induced edge counts. For \(U\) of order \(u\ge r\), the conditional probability that a chosen edge lies in \(U\) is at most \(C_r(u/n)^r\). Thus for \(a>0\) and \(\ell=\lfloor au\rfloor+1\) the probability that some \(u\)-set spans more than \(au\) edges is at most
+\[
+ \binom nu\binom T\ell \bigl(C_r(u/n)^r\bigr)^\ell
+ \le \left[C'_r(n/u)\bigl(u^{r-1}n^{2-\delta-r}\bigr)^a\right]^u
+\]
+whenever \(u^{r-1}n^{2-\delta-r}=o(1)\), as follows by using \(\binom T\ell\le(eT/\ell)^\ell\). For \(u\le n^\sigma\), the bracket increases with \(u\) in all our cases, since \(a(r-1)>1\). At the upper endpoint its exponent of \(n\) is
+\[ 1-\sigma+a\bigl((r-1)\sigma+2-\delta-r\bigr). \]
+For \(r=5\) this is negative both for \((a,\sigma)=(2/3,0.955)\) and for \((1/2,0.947)\). For \(r\ge6\) and \((a,\sigma)=(1/2,0.6)\), it is at most \(-0.11\), with equality at \(r=6\). In particular the condition for the displayed estimate holds uniformly, and summing the bounds over \(u\) gives \(o(1)\). The required bounds therefore hold simultaneously with the bound on \(\alpha(J)\). Applying the lemma gives separation choosability at most four for \(r=5\) and at most three for \(r\ge6\). The average degree is \(rT/n\), which tends to infinity in each case. This proves Theorem~\ref{thm:separate}.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} C. J. Casselgren and K. Eriksson, \emph{Single conflict coloring and palette sparsification of uniform hypergraphs}, version~1 (2026), Problems~2.9--2.11. \href{https://arxiv.org/html/2601.06990v1\#S2}{arXiv:2601.06990v1}.
+\bibitem{ref2} Saxton and Thomason, \emph{Online containers for hypergraphs, with applications to linear equations}, J. Combin. Theory Ser. B 121 (2016), 248--283, Theorem~1.1. \href{https://arxiv.org/pdf/1611.01433\#page=3}{arXiv:1611.01433}.
+\bibitem{ref3} Z. Füredi, A. Kostochka and M. Kumbhat, \emph{Choosability with separation of complete multipartite graphs and hypergraphs}, J. Graph Theory. \href{https://doi.org/10.1002/jgt.21754}{doi:10.1002/jgt.21754}.
+\bibitem{ref4} C. C. Hsu, \emph{An unbounded gap between separation and adaptable choosability in uniform hypergraphs} (2026). \url{https://github.com/easyvibecoding/math/blob/d35307e732a7ced918dfcac9d913a93fef420519/research/uniform-hypergraph-gap/paper.tex}.
+\end{thebibliography}
+\end{document}

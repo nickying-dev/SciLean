@@ -1,0 +1,172 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Forest Cuts in the Random Graph Process}}
+\begin{document}
+\paperheading{Forest Cuts in the Random Graph Process}
+\paperabstract{In 2025, Clinch, Haslegrave, Huynh and Nixon asked for the threshold for \(G(n,p)\) to have no forest cut. We prove that, with high probability, the last forest cut in the random graph process disappears when every open neighborhood first contains a cycle. We determine the second-order term in the threshold and the limiting distribution of the hitting time.}{forest cut, random graph process, hitting time, Poisson convergence}
+
+\section{Introduction}
+A forest cut is a set inducing a forest whose removal leaves at least two nonempty components. In the uniform random edge-addition process on \(n\) labeled vertices let \(T_F\) be the first time there is no forest cut and \(T_N\) the first time every open neighborhood contains a cycle. We answer the threshold question of Clinch, Haslegrave, Huynh and Nixon~\cite{ref1}, Section~5, also raised in Section~6 of~\cite{ref2}.
+
+\begin{theorem}
+With probability tending to one, \(T_F=T_N\). Put
+\[ C=(\frac{11}{16})^{1/3},\qquad A=e^{3/4}(2C)^{-5/2}, \]
+\[ b_n(x)=\frac{11}{16}\log n-\frac{5}{8}\log\log n+\frac{3}{4}x,\qquad  p_x=n^{-1/2}+n^{-2/3}b_n(x)^{1/3}. \]
+For each fixed real \(x\), the number of acyclic open neighborhoods in \(G(n,p_x)\) tends in law to a Poisson variable of mean \(Ae^{-x}\). For either hitting time \(T\),
+
+\[ \Pr\left(T\le\binom n2p_x\right)\longrightarrow \exp(-Ae^{-x}). \]
+
+\end{theorem}
+Thus the leading threshold is \(n^{-1/2}\) and the first correction has coefficient \(C\).
+
+An acyclic open neighborhood separates its vertex from every nonneighbor. We show that, throughout the transition interval, every forest cut leaves a singleton component. Thus the last obstruction is a vertex with an acyclic neighborhood. To count such vertices we need a uniform estimate for the probability that a slightly supercritical random graph is a forest.
+\section{The forest probability}
+Write \(f(N,p)=\Pr(G(N,p)\text{ is a forest})\), \(w=p/(1-p)\), \(M=1/w\), \(\lambda=Np\), and
+
+\[ a_j=j^{j-2}e^{-j}/j!,\qquad g(\lambda)=\log\lambda+1/(2\lambda)-\lambda/2. \]
+Cayley's formula and the exponential formula for labeled forests give
+
+\[ f(N,p)=(1-p)^{\binom N2}N!(ew)^N e^{M/2}\Pr(S=N),  \qquad S=\sum_{j\ge1}jY_j , \]
+where \(Y_j\) are independent Poisson variables of means \(Ma_j\). Indeed the rooted tree series \(R(z)=ze^{R(z)}\) has value one at \(1/e\), and the unrooted series is \(R-R^2/2\) by differentiation and its zero constant term. Thus \(\sum a_j=1/2\), \(\sum ja_j=1\). Expanding the Poisson probabilities at fixed total size gives weight \(w^{N-\sum Y_j}\) for the forest edges, proving the identity. Stirling gives \(a_j\sim(2\pi)^{-1/2}j^{-5/2}\).
+
+When \(\lambda\) tends to a fixed value greater than one, the log prefactor is \(Ng(\lambda)+O(\log N)\). Since \(g(1)=0\) and \(g'(u)=-(u-1)^2/(2u^2)\), this gives an exponentially small upper bound.
+
+\begin{lemma}
+Suppose \(M\to\infty\) and
+
+\[ D=N-M=\Theta(M^{2/3}(\log M)^{1/3}). \]
+Then, uniformly between fixed positive multiples of this scale,
+
+\[ \Pr(S=N)\sim M(2\pi)^{-1/2}D^{-5/2}. \]
+
+\end{lemma}
+\begin{proof}
+Set \(\theta=MD^{-3/2}\), \(b=(\log\log M)^2\), \(h=\lfloor D/b\rfloor\). Let \(S_0\) be the contribution of sizes below \(h\), and \(J\) the number of components of size at least \(h\). Its mean \(L=M\sum_{j\ge h}a_j=O(\theta b^{3/2})\) tends to zero.
+
+For exactly one large component, condition on \(S_0\). The required probability is \(Ma_{N-S_0}e^{-L}\) if \(N-S_0\ge h\), zero otherwise. The missing mean satisfies \(M-\mathbb ES_0=O(Mh^{-1/2})\) and the variance is \(O(Mh^{1/2})\). With \(\epsilon=b^{-1/4}\), Chebyshev gives \(\Pr(|S_0-M|>\epsilon D)=O(\theta)\). On the event \(|S_0-M|\le\epsilon D\) the required size is asymptotic to \(D\). On the exceptional event its weight relative to \(a_{\lfloor D\rfloor}\) is at most \(O(b^{5/2})\). Since \(\theta b^{5/2}=o(1)\), this proves the claimed main term.
+
+Conditional on \(J\ge2\) and its count, the independent large sizes have probabilities proportional to \(a_j\) on \(j\ge h\), hence largest atom \(O(1/h)\). Convolution cannot increase this maximum. Since \(\Pr(J\ge2)\le L^2/2\), the contribution is \(O(L^2/h)=O(M^2h^{-4})\), negligible since \(\theta b^4=o(1)\).
+
+For \(J=0\), tilt \(S_0\) by \(e^{t S_0}\) with \(t=\log(1/\theta)/(2h)\). The tilted means are \(Ma_j e^{tj}\). Its largest atom is \(O(M^{-2/3})\) by Fourier inversion. Indeed the interval \(|u|\le2/h\) has negligible length. For \(2/h\le|u|\le1/4\), restricting the log modulus
+
+\[ -M\sum_{j<h}a_je^{tj}(1-\cos(ju)) \]
+to \(1/|u|\le j\le3/(2|u|)\) bounds it above by \(-cM|u|^{3/2}\). The remaining frequencies up to \(\pi\) use \(j=1\). Integrating gives the bound. Undoing the tilt yields
+
+\[ \Pr(S_0=N)\le O(M^{-2/3})\exp\{-tD+O(Mt^2e^{th}h^{1/2})\}. \]
+Here the remainder is \(O(\theta^{1/2}b^{3/2}\log^2(1/\theta))=o(1)\), using \(e^s-1-s\le s^2e^s/2\) for \(s\ge0\). Since \(tD\) grows faster than \(\log\log M\), this term is \(o(MD^{-5/2})\), since \(MD^{-5/2}=\Theta(M^{-2/3}(\log M)^{-5/6})\).
+
+Still under the stated positive-deviation hypothesis, expand \(N\log w=N\log p+\lambda+o(1)\) and
+
+\[ \binom N2\log(1-p)=-N\lambda/2+\lambda/2-\lambda^2/4+o(1),  \qquad M/2=N/(2\lambda)-1/2. \]
+Combining with Stirling and the local estimate gives
+
+\[ f(N,p)\sim e^{3/4}N^{-1/6}(D/N^{2/3})^{-5/2}e^{Ng(\lambda)}. \]
+
+\end{proof}
+\section{Neighborhoods in the window}
+Set \(p=p_x\). For each fixed \(r\), a size \(N\sim\operatorname{Bin}(n-r,p)\) lies within \(O_K(n^{1/4}\sqrt{\log n})\) of \(np\) outside probability \(O(n^{-K})\), for arbitrary fixed \(K\). Take \(K>r\) so that exceptional sizes contribute \(o(n^{-r})\) even before multiplying by any conditional probability. Uniformly there, with \(y=n^{-1/6}b_n(x)^{1/3}\),
+
+\[ Np-1=2y+O(y^2+n^{-1/4}\sqrt{\log n}),\qquad  D/N^{2/3}\sim2C(\log n)^{1/3}. \]
+The positive-deviation hypothesis holds. Since \(g(1+u)=-u^3/6+O(u^4)\), the error terms in \(Ng(Np)\) are \(O(\sqrt n(y^4+y^2 n^{-1/4}\sqrt{\log n}))=o(1)\). Thus \(Ng(Np)=-4b_n(x)/3+o(1)\) and
+
+\[ f(N,p)\sim A n^{-1/12}(\log n)^{-5/6}e^{-4b_n(x)/3}=Ae^{-x}/n. \]
+Expose incidences from a fixed set of \(r\) test vertices to its exterior. The external neighborhoods are independently sampled random subsets of the exterior, with independent sizes as above. Each pair intersection has law \(\operatorname{Bin}(n-r,p^2)\) and exceeds \(\log n\) with superpolynomially small probability. Hence only \(O_r(\log^2 n)\) exterior pairs occur in multiple neighborhoods, except on this negligible event. Conditional on the exposed sets, suppress all such shared edges. The remaining private graphs are independent. For each, the forest probability lies between \(f(N,p)\) and \(f(N,p)(1-p)^{-O_r(\log^2 n)}\), by monotonicity and conditioning.
+
+Ignoring internal test vertices and suppressing the shared edges gives an upper bound for simultaneous foresthood. Requiring all internal test edges and shared edges absent gives a lower bound, costing a factor \(1-o(1)\). Averaging gives joint probability asymptotic to \((Ae^{-x}/n)^r\). All factorial moments therefore converge to those of the claimed Poisson law.
+
+\section{Excluding larger separations}
+Fix \(1/\sqrt2<c<1\) and \(p=c/\sqrt n\). With high probability no partition into \(A',S,B'\) has both sides of size at least two, no edge between them and \(G[S]\) a forest. First, with \(m=\lceil10\log n/p\rceil\), an induced forest of size \(m\) would have edge count at most \(m\) against mean \(\mu=(5+o(1))m\log n\). Exponential Markov with the negative edge count bounds its probability by \(\exp(m-(1-e^{-1})\mu)\), summable over at most \(n^m\) choices. Larger forests contain one of size \(m\).
+
+Write \(A'\) for the smaller side. For \(|A'|=k\ge K=\lceil(\log n)^3\rceil\), the opposite side has at least \(n/3\) vertices. Summing \(n^{k+m+1}e^{-pkn/3}\) over \(K\le k\le n/2\) gives \(o(1)\), as \((k+m+1)\log n\le pkn/6\) eventually. For \(2\le k<K\) the external neighborhood of a fixed side has binomial mean \((n-k)(1-(1-p)^k)\sim kc\sqrt n\) uniformly. Choose \(1<\lambda_0<2c^2\). Except with probability \(\exp(-\Omega(\sqrt n))\) there are at least \(\lceil\lambda_0/p\rceil\) neighbors. Their internal edges are unexposed. The supercritical bound above gives exponentially small probability of a forest on the first such vertices. This dominates the \(Kn^K\) choices. Every neighbor of a vertex of \(A'\) outside \(A'\) would have to be in \(S\), since no edge joins the two sides. The induced subgraph on those neighbors would be a forest, which proves the assertion.
+
+\section{The two hitting times}
+Give all edges independent uniform clocks. The exclusion just proved persists under edge additions, since a partition violating it after an addition would have violated it before that addition. Up to \(2/\sqrt n\) no vertex is universal with high probability by a union bound. Throughout this interval starting at \(c/\sqrt n\), any forest cut must leave a singleton component, whose neighborhood is acyclic. Conversely any acyclic neighborhood separates its vertex from a non-neighbor. Thus the two increasing properties agree throughout the interval. Both are increasing since adding an edge neither creates an induced forest nor disconnects the graph left by a fixed deletion.
+
+For each fixed large \(L\), the window at \(-L,L\) lies inside this interval. The Poisson limits bound the probability that the transition falls outside those two points by \(\exp(-Ae^L)+1-\exp(-Ae^{-L})+o(1)\). Letting \(L\) increase proves hitting-time coincidence with high probability. Finally the number of edges at \(p_x\) has standard deviation of order \(n^{3/4}\), whereas a fixed positive increment of \(x\) shifts its mean by order \(n^{4/3}(\log n)^{-2/3}\). Squeezing between \(x-\eta\) and \(x+\eta\), then sending \(\eta\) to zero, proves the stated process limit.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Clinch, Haslegrave, Huynh and Nixon, \emph{Sharp thresholds for NAC-colourings and stable cuts in random graphs}, Section~5. \href{https://arxiv.org/html/2510.05838v1}{arXiv:2510.05838v1}.
+\bibitem{ref2} K. Clinch, D. Garamv\"olgyi, J. Haslegrave, T. Huynh, J. Legersk\'y and A. Nixon, \emph{Stable cuts, NAC-colourings and flexible realisations of graphs}, J. Graph Theory (2026), Section~6. \href{https://doi.org/10.1002/jgt.70064}{doi:10.1002/jgt.70064}.
+\end{thebibliography}
+
+\end{document}

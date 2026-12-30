@@ -1,0 +1,151 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Sliding and Jumping Connected Components of Prescribed Orders}}
+\begin{document}
+\paperheading{Sliding and Jumping Connected Components of Prescribed Orders}
+\paperabstract{We give a polynomial-time algorithm for component sliding on interval graphs, settling the case of caterpillars raised by Kitamura et al.\ in 2026. Whenever a reconfiguration is possible the algorithm constructs a sequence of polynomial length. In 2025, Nakahata asked whether component jumping is polynomial-time solvable on cographs. We prove that it is NP-hard even on connected cographs. The orders of the components in both problems are prescribed as a multiset.}{component sliding, component jumping, reconfiguration, interval graph, cograph}
+
+\section{Introduction}
+Let \(G\) be a graph and let \(\mathcal M\) be a multiset of positive integers. A configuration is a set \(A\subseteq V(G)\) for which the orders of the components of \(G[A]\) form \(\mathcal M\). In a component jump we replace one component by a connected set of the same order. The new set must be disjoint from and nonadjacent to each stationary component. A component slide is a jump in which the union of the old and new sets also induces a connected graph. We ask whether two prescribed configurations are joined by a sequence of moves.
+
+Nakahata~\cite{ref3} gave a linear-time algorithm for sliding on cographs and asked whether jumping on cographs is polynomial-time solvable. Kitamura et al.~\cite{ref1} proved that jumping is NP-hard on caterpillars and asked about sliding on the same class. For sliding we extend the extreme-position argument of Briański et al.~\cite{ref2} to intervals whose admissible positions depend on their orders. We obtain the following results.
+
+\begin{theorem}
+Component sliding is polynomial-time solvable on interval graphs, and a sequence of polynomial length can be found for every positive instance. Component jumping is NP-hard even on connected cographs.
+\end{theorem}
+
+\section{Replacing a connected set}
+Two nonempty connected sets \(U,V\) have connected union if and only if \(U\cap N[V]\ne\varnothing\), where \(N[V]\) is the union of the closed neighborhoods of vertices in \(V\). We use this observation to represent many possible sets by one choice.
+
+\begin{lemma}\label{lem:replace}
+For each order in \(\mathcal M\), partition the connected sets of this order into classes so that members of any class have the same closed neighborhood. Fix a representative of each class. For either move rule, reachability is preserved when all components in the two configurations are replaced by their representatives and every move is restricted to representatives.
+\end{lemma}
+\begin{proof}
+Whether \(U\cup V\) induces a connected graph is unchanged on replacing \(V\) by its representative. By symmetry we can also replace \(U\). Thus the test for coexistence and the additional test for a slide are both preserved. A sequence of moves projects to one on the representatives after deleting repeated configurations. Conversely, a component and its representative have connected union since their closed neighborhoods agree. We can therefore replace all components one at a time, follow a sequence on representatives and restore the target components, using at most \(2|\mathcal M|\) extra moves.
+\end{proof}
+
+\section{Sliding on interval graphs}
+Fix an interval representation of \(G\), obtainable in polynomial time. In this representation a connected vertex set has union a closed interval. Two such unions are disjoint exactly for compatible components. Intersection is equivalent to connectedness of the combined vertex set. For size \(q\) each candidate union \(J=[a,b]\) uses two input endpoints. Form the graph on intervals contained in \(J\). Try all pairs of vertices \(x,y\) realizing the left and right endpoints respectively, possibly equal. We need them in one component \(K\) with \(\operatorname{dist}(x,y)+1\le q\le |K|\). This condition is necessary and sufficient. Start with a shortest path and add adjacent vertices until the prescribed size is reached. Every such realization has union \(J\). Two connected sets with the same union have the same closed neighborhood, because a vertex belongs to this neighborhood precisely when its interval meets the union. Lemma~\ref{lem:replace} therefore allows us to store just one realization of each union at each given size. The number of domains is at most \(n\) and each contains at most \(O(n^2)\) intervals, since the endpoints of a union are endpoints of input intervals. 
+
+For a caterpillar the intervals can be written down directly. Index the spine vertices in path order. Give spine vertex \(i\) weight \(w_i\) equal to one plus its leaf count. A component of size \(q\ge2\) occupies spine segment \([a,b]\) precisely when
+
+\[ b-a+1\le q\le\sum_{i=a}^b w_i. \]
+Indeed the whole segment is required for connectivity, and the other vertices can be chosen arbitrarily among its leaves. Represent it by \([a-1/2,b+1/2]\), using the same rule for singleton spine vertices. Represent individual leaves at \(i\) by distinct points in \((i-1/4,i+1/4)\). Two components can coexist precisely when their intervals are disjoint. A replacement of equal size has connected union precisely when the intervals intersect. Indeed spine segments must overlap or be consecutive for connection, and a leaf touches only its parent. Leaf choices within a fixed nonempty spine segment can be changed in one move independently of other components. Hence any interval path lifts to an actual path, with at most one final adjustment per component.
+
+Intervals cannot cross a stationary interval during a move, since the old and new states must intersect. Reject different left-to-right sequences of component sizes. Otherwise each position \(i\) has a fixed domain \(D_i\) of at most \(O(n^2)\) intervals of the appropriate size.
+
+\subsection{Extreme positions in the reachable component}
+Write \(L,R\) for interval endpoints. Write \(k=|\mathcal M|\), assuming \(k\ge1\) since an empty multiset allows only one configuration. In any connected family of configurations, let \(l_i\) minimize \(R\) at position \(i\), and \(r_i\) maximize \(L\), using fixed total orders to break ties. The family need not contain all configurations reachable in the original domains. We claim that for each \(0\le p\le k\) the configuration
+
+\[ (l_1,\ldots,l_p,r_{p+1},\ldots,r_k) \]
+is reachable using only coordinate states seen in the family. Indeed restrict each domain to its observed states and work in the component containing the family. Attain each prefix minimum from left to right by following a path to a witness while holding the previously attained prefix fixed. Its right boundary never moves farther right than on the original path, so the remaining moves stay legal. Attain suffix maxima from right to left in the same way, now fixing both boundaries. This projection also gives a one-coordinate path between \(l_i,r_i\) with the extreme outer coordinates fixed.
+
+Initialize both arrays to the input configuration. Sweep through coordinates repeatedly. For \(i\), fix the preceding minima and succeeding maxima. An interval \(J\in D_i\) is available if \(R(l_{i-1})<L(J)\) and \(R(J)<L(r_{i+1})\), ignoring the missing boundary at either end. Search the intersection graph on the available intervals from \(l_i\) and update both extremes using the reachable intervals.
+
+Inductively the arrays are the extremes of some connected family containing the input. Enlarge that family by the paths to the mixed configurations above and the search paths. Both old extremes are searched, and only coordinate \(i\) can acquire a new extreme. Thus at most \(2\sum_i|D_i|\) strict updates occur. Stop after a sweep without change.
+
+The final extremes belong to the full reachable component and exhaust its extremes. Otherwise follow a path to the first violation of a bound, say at coordinate \(j\). Project this path to \(j\), fixing the outer extremes. All stationary coordinates previously lay within the bounds, so the projected moves are legal. The initial interval is connected to \(l_j\) under the same boundaries by projecting the witness family. The last search would therefore have improved the bound, a contradiction.
+
+Thus if two inputs communicate, the fixed tie-breaking orders give the same all-minimum configuration. Conversely, if these configurations agree, joining each input to this common configuration and reversing the second sequence gives a path between them. To construct a path maintain a mixed configuration as above, moving its cut one place at a time by a shortest single-coordinate search. Before updating \(i\) move the cut to \(i\), then walk to the new \(l_i\). Finish with the all-minimum configuration. Each update requires at most \(k+1\) searches of polynomial size. The final sweep and the lift to actual components preserve polynomial length.
+
+\section{Jumping on connected cographs}
+We reduce from Exact Cover by 3-Sets, with universe \([N]\), triples \(S_1,\ldots,S_m\) and positive occurrence counts \(d_i\). Missing elements can be rejected immediately. Add forced disjoint triples to ensure \(m\ge3\). Adding these triples preserves the answer because all their new elements must be covered. Use \(\sqcup\) for disjoint union and \(\vee\) for complete join. Set \(a_i=10N+3i\) and construct
+
+\[ P_j=\bigsqcup_{i\in S_j}(K_{a_i}\sqcup K_{a_i}),\qquad  Q_j=\bigsqcup_{i\in S_j}(K_{a_i-1}\sqcup K_{a_i+1}),\qquad  R=\bigsqcup_j(P_j\vee Q_j). \]
+For each element prescribe two small components of order \(a_i\) and \(d_i-1\) each of orders \(a_i-1,a_i+1\). Since \(\sum_i d_i=3m\), there are \(2\sum_i d_i=6m\) components of total order \(Z=2\sum_i d_i a_i\).
+
+For a given order, all subsets of one of the displayed cliques have the same closed neighborhood. The same is true of connected sets meeting both sides of one join, since they see that entire join. By Lemma~\ref{lem:replace} it suffices to record the occupied clique or the use of both sides, together with the order.
+
+We claim that the prescribed small components fit simultaneously in \(R\) exactly when an exact cover exists. Indeed in each join at most six components fit. If there is more than one, all lie on one side since a component meeting both sides touches every remaining vertex. Thus every join must place one component in each of six cliques of a chosen side. For each \(j\), both \(P_j\) and \(Q_j\) have order \(2\sum_{i\in S_j}a_i\). Hence the chosen capacities sum to \(Z\), forcing every clique full. The triples of sizes for different elements are disjoint, so exactly one chosen \(P_j\) must contain each element. Conversely an exact cover prescribes precisely these choices.
+
+\subsection{Enforcing simultaneous placement}
+Take two disjoint copies \(A,B\) of the join of one vertex with the disjoint cliques of the prescribed small orders. Each has order \(Z+1\). Form \(G=K_1\vee(R\sqcup A\sqcup B)\), a connected cograph, since cographs are closed under disjoint union and complete join. Introduce one additional component of order \(Z+1\). Initially it fills \(A\) and the small components fill the cliques of \(B\). The target exchanges these roles.
+
+No configuration can occupy the global universal vertex since more than one component is required. Each join in \(R\) has order at most \(156N<Z+1\), as \(Z\ge60mN\). The large component therefore occupies exactly \(A\) or \(B\). At its first jump to \(B\) every small component must be in \(R\), proving necessity of a cover. Conversely a cover lets all small components jump individually to \(R\), then the large component jumps to \(B\), then the small ones enter \(A\). This takes \(12m+1\) jumps. Each of the \(6m\) smaller components must enter \(R\) before the first jump of the large component and leave it afterwards. Hence no shorter sequence exists. The graph has \(O(mN)\) vertices.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Kitamura et al., \emph{Connected components reconfiguration on trees: Hardness and algorithms}, version~2 (2026), Section~6. \href{https://arxiv.org/html/2607.15737v2\#S6}{arXiv:2607.15737v2}.
+\bibitem{ref2} Briański, Felsner, Hodor and Micek, \emph{Reconfiguring independent sets on interval graphs}, MFCS (2021). \href{https://arxiv.org/abs/2105.03402}{arXiv:2105.03402}.
+\bibitem{ref3} Y. Nakahata, \emph{Reconfiguring multiple connected components with size multiset constraints}, COCOON (2025), Section~7. \href{https://arxiv.org/html/2505.07268v1\#S7}{arXiv:2505.07268v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Equal Triameters of Complementary Graphs}}
+\begin{document}
+\paperheading{Equal Triameters of Complementary Graphs}
+\paperabstract{Answering a question posed by Das and Abdioğlu in 2025, we characterize the complementary pairs of connected graphs with common triameter six, seven or eight. The characterization uses only dominating edges and the triangles containing them and gives a cubic time recognition algorithm.}{triameter, complement, dominating edge}
+
+\section{Introduction}
+For a connected graph \(X\), the triameter is the maximum sum of the three pairwise distances in a triple. Das and Abdioğlu~\cite[Section 6]{ref1} ask for a classification of complementary pairs with equal triameters in \(\{6,7,8\}\). See also {Kozerenko}~\cite{ref2}.
+
+Call an edge dominating if the closed neighborhoods of its ends cover the graph. We mark every dominating edge. For a graph \(X\) consider the following three conditions.
+
+\entry{\(P_6\). If there are no marks there is a triangle. Otherwise the marks form a matching and none lies in a triangle.}
+\entry{\(P_7\). There is a mark, every triangle has at most one mark, and either two marks meet or some triangle has one mark.}
+\entry{\(P_8\). The maximum number of marks in a triangle is two, attained at least once.}
+\begin{theorem} For complementary connected graphs \(X,Y\) on at least four vertices, both triameters equal \(j\in\{6,7,8\}\) precisely when both graphs satisfy \(P_j\). The test takes \(O(n^3)\) time by direct adjacency checks. \end{theorem}
+\section{Proof of the theorem}
+A marked edge of \(X\) is exactly a pair at distance at least three in \(Y\), since it is a nonedge with no common neighbor there. Also a graph with a marked edge has diameter at most three via its endpoints. The triameter is at least twice the diameter by adding any third vertex to a diametral pair.
+
+If \(X\) has no marks then \(Y\) has diameter at most two. Its triameter is six precisely when it has an independent triple, or equivalently \(X\) contains a triangle. Suppose now that \(X\) has marks and \(Y\) has triameter six. Two meeting marks give a distance sum of at least seven, as does a triangle containing a mark. Conversely under \(P_6(X)\) with a mark \(uv\), each third vertex is adjacent to exactly one of \(u,v\) in \(X\), and hence in \(Y\). Their two open neighborhoods in \(Y\) partition the remaining vertices. Connectivity forces an edge between the neighborhoods, giving distance three. All unmarked pairs are at distance at most two in \(Y\). A triple containing a mark therefore gives distances \(3,1,2\) by the matching property, and every other sum is at most six.
+
+For a common value above six, both diameters are at least three, so both graphs have marks. This also follows from either pair of predicates for seven or eight. Both diameters then equal three. Each nonedge of \(X\) has distance one in \(Y\), each unmarked edge has distance two and each marked edge has distance three. Hence a triple with \(e\) edges and \(d\) marks in \(X\) gives sum \(3+e+d\) in \(Y\). On triangles this is \(6+d\). Otherwise it is at most seven with equality only on an induced two-edge path with both edges marked. In the absence of a triangle with two or more marks, any two meeting marks form such a path. These are exactly the conditions stated. Interchanging the two graphs completes the proof.
+
+The three cases occur on \(P_4\), on the graph with edges \(01,02,04,12,13\) on \(\{0,1,2,3,4\}\), and on the graph with edges \(xy,xz,yz,xu,xv,yc,zc\), respectively.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. Das and C. Abdioğlu, \emph{On triameter of a graph}, Necmettin Erbakan University Journal of Science and Engineering 7 (2025), 535--543. \url{https://dergipark.org.tr/tr/download/article-file/4516837}.
+\bibitem{ref2} Kozerenko, \emph{Graphs with small triameters}, Discrete Math. Lett. 18 (2026), 55--62. \href{https://doi.org/10.47443/dml.2026.127}{doi:10.47443/dml.2026.127}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,131 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Reconfiguring Bicliques with Variable Part Sizes}}
+\begin{document}
+\paperheading{Reconfiguring Bicliques with Variable Part Sizes}
+\paperabstract{In 2026, Otachi and Toyoda proposed a variant of biclique reconfiguration in which the two part sizes may vary and a part may be empty. We determine its complexity on bipartite graphs. The problem is NP-complete under token jumping and PSPACE-complete under token sliding. Both problems are NP-complete for endpoints containing an edge when the number of tokens exceeds the size of each shore.}{biclique, reconfiguration, token jumping, token sliding}
+
+\section{Introduction}
+Let \(G\) be a bipartite graph with parts \(A\) and \(B\). We consider the variant of biclique reconfiguration proposed by Otachi and Toyoda~\cite{ref1} in Section~5. A state is a set of \(k\) vertices inducing \(K_{p,q}\) for some \(p+q=k\). Either part may be empty and the two part sizes may vary during reconfiguration. We are given two states of the same size and ask whether one can be transformed into the other by a sequence of allowed moves.
+
+A \emph{jump} replaces one selected vertex by an unselected vertex. A \emph{slide} is a jump along an edge of \(G\). Call a state nondegenerate if it contains an edge. Otachi and Toyoda~\cite{ref1} noted that the jumping problem is NP-hard. We determine the complexity of both problems.
+\begin{theorem}
+On bipartite graphs, biclique reconfiguration with variable part sizes is NP-complete under jumping and PSPACE-complete under sliding. The latter statement holds even for connected graphs. If \(k>\max\{|A|,|B|\}\) and both endpoints are nondegenerate, both problems are NP-complete.
+\end{theorem}
+\section{Independent sets in two graphs}
+
+Let \(H\) be the bipartite complement of \(G\) with respect to \(A,B\). A state is either an independent set of \(G\) or an independent set of \(H\), always of size \(k\). Indeed, a biclique with an edge has a unique bipartition up to reversal, so all cross pairs of its vertices must be edges of \(G\). The two descriptions hold simultaneously exactly for sets contained in a single part.
+
+Write \(I_b(J)\) for the graph on the independent sets of \(J\) of size at least \(b\), where adjacency means adding or deleting one vertex. We use the following observation for both moves.
+\begin{lemma}\label{floors}
+Let \(X,Y\) be independent \(k\)-sets of \(J\), where \(k\ge1\). For \(e=0,1\), they are in the same component of \(I_{k-e}(J)\) if and only if there is a sequence of independent \(k\)-sets from \(X\) to \(Y\) in which consecutive sets exchange one vertex and their union is independent when \(e=0\).
+\end{lemma}
+\begin{proof}
+For \(e=0\), insert the new vertex first and then delete the old one. For \(e=1\), delete first. Conversely, follow a path in \(I_{k-e}(J)\), retaining a subset of size \(k\) in the current set whenever possible. If a retained vertex is deleted and at least \(k\) vertices remain, replace it by a vertex of the remaining set. The union before and after the exchange is a subset of the set just before the deletion. If only \(k-1\) vertices remain, then \(e=1\) and the next move must add a vertex. Retain the resulting set. Omitting repetitions gives the required sequence.
+\end{proof}
+
+Suppose that \(k>\max\{|A|,|B|\}\). A slide between two states has a common set of size \(k-1\) which meets both shores, since otherwise one of the two states lies in a single shore. Thus a slide cannot change type. Starting from a nondegenerate state, all states are independent sets of \(H\), and consecutive states have independent union in \(H\) since the exchanged pair is adjacent in \(G\). Conversely, every exchange with independent union in \(H\) is a slide if the exchanged vertices lie on opposite shores. For a same-shore exchange \(u\to v\), take a retained vertex \(w\) on the other shore. The slides \(w\to v\) and \(u\to w\) work since all intermediate sets are contained in the union. Hence reachability is equivalent to reachability in \(I_k(H)\).
+
+For jumps, if \(k-1>\max\{|A|,|B|\}\), the common set still meets both shores and a change of type is again impossible. Lemma~\ref{floors} now gives \(I_{k-1}(H)\). We deal with unrestricted jumping next.
+
+\section{A certificate for jumping}
+For \(k\le2\) every set is legal. Otherwise let \(P_A\) contain all legal sets having at least \(k-1\) vertices in \(A\), and similarly for \(P_B\). A jump between states exclusive to different types must have all common vertices on one shore, as any cross pair would have to be both adjacent and nonadjacent. Thus it stays within one of these two disjoint regions.
+
+Each region is connected when nonempty. If \(|A|=k-1\) only one vertex can vary. If \(|A|\ge k\) the possible outside vertex can jump back, and all size \(k\) subsets of \(A\) communicate. Contract the two regions separately. A simple path in the quotient visits each at most once. Guess entries, exits and incident jumps, checking the actual states. The at most three intervening pieces each use just one type and admit bipartite independent-set jumping certificates by the theorem of Lokshtanov and Mouawad~\cite{ref2}. Conversely these certificates concatenate via paths inside the regions. This proves membership in NP.
+
+The independent-set certificates need only certify reachability in the chosen graph, \(G\) or \(H\). Even if a certified path meets a contracted region again, all its states remain legal. Hence verification does not require testing whether the path avoids either region.
+
+\section{The two hardness reductions}
+Independent-set reachability in \(I_b(J)\) is NP-complete for bipartite \(J\)~\cite{ref2}. One may restrict both endpoints to have size \(b\), since arbitrary excess vertices can be deleted at each end. For sliding use this problem with \(k_0=b\). For jumping use the NP-complete independent-set jumping problem on bipartite graphs~\cite{ref2} with endpoint size \(k_0\), equivalently reachability in \(I_{k_0-1}(J)\) by Lemma~\ref{floors}. We may assume \(k_0\ge1\).
+
+In either case add \(r=|V(J)|+2\) isolated vertices to each part of \(J\), forming \(H\). Take its bipartite complement \(G\) and include all \(2r\) new vertices in both endpoints. The resulting states are nondegenerate and \(k=k_0+2r\) satisfies \(k-1>\max\{|A|,|B|\}\). For either value of \(e\) an addition and deletion sequence in \(I_{k_0-e}(J)\) lifts to \(I_{k-e}(H)\) by retaining the new vertices. Conversely, projection to \(J\) loses at most \(2r\) vertices and gives a path after repeated states are suppressed. This proves hardness for both promised problems. Membership in NP follows from the preceding section for jumping and from \(I_k(H)\) for sliding.
+
+For unrestricted sliding, we reduce from independent-set sliding on bipartite graphs, which is PSPACE-complete by Lokshtanov and Mouawad~\cite{ref2}.
+Add adjacent hubs on opposite shores of a bipartite independent-set sliding instance, each joined to every old vertex on the opposite shore and given two private leaves. Occupy all four leaves at both endpoints. At the first attempted leaf move the other three leaves still include a nonadjacent cross pair. The new state must therefore be edgeless, but the hub reached is adjacent to the other leaf of its pair. Thus the leaves never move. They exclude both hubs and force the old tokens to execute exactly independent-set sliding. This proves hardness on connected graphs. A state and a counter up to \(2^{|V(G)|}\) require polynomial space, giving the upper bound by nondeterministic polynomial space equivalence.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Otachi and Toyoda, \emph{Biclique reconfiguration in bipartite graphs}, Section~5. \href{https://arxiv.org/abs/2603.17706}{arXiv:2603.17706}.
+\bibitem{ref2} Lokshtanov and Mouawad, \emph{The complexity of independent set reconfiguration on bipartite graphs}. \href{https://arxiv.org/abs/1707.02638}{arXiv:1707.02638}.
+\end{thebibliography}
+
+\end{document}

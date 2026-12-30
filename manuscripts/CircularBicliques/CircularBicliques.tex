@@ -1,0 +1,117 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Maximum Edge Bicliques in Circular Convex Bipartite Graphs}}
+\begin{document}
+\paperheading{Maximum Edge Bicliques in Circular Convex Bipartite Graphs}
+\paperabstract{Resolving a complexity question raised by Afreshteh and Zarrabi-Zadeh in 2025, we give a polynomial-time algorithm for finding a biclique with the most edges in a circular convex bipartite graph. Given a circular ordering of one part, the algorithm takes \(O(ab+a^3\log^2(a+2))\) time and \(O(a^2+b)\) auxiliary space, where \(a\) is the size of the ordered part and \(b\) is the size of the other part.}{biclique, circular convex graph, dynamic programming}
+
+\section{Introduction}
+A bipartite graph with parts \(A,B\) is circular convex on \(A\) if there is a cyclic ordering of \(A\) in which \(N(y)\) is an interval for every \(y\in B\). A biclique with parts \(X,Y\) has \(|X||Y|\) edges. Afreshteh and Zarrabi-Zadeh~\cite{ref1} pointed out in Section~5 that neither a polynomial-time algorithm nor a hardness result was known for the maximum edge biclique problem on this class. We give a polynomial-time algorithm.
+\begin{theorem}
+Let \(a=|A|\) and \(b=|B|\), where \(a,b\ge1\). Given a circular ordering as above, a maximum edge biclique can be found in \(O(ab+a^3\log^2(a+2))\) time and \(O(a^2+b)\) auxiliary space.
+\end{theorem}
+If the order is not supplied, it can be recovered by complementing every neighborhood containing a fixed point and testing the consecutive-ones property on the remaining columns by a PQ-tree. Cutting or restoring the circle at that point proves equivalence. One can try each shore per component, since any biclique containing an edge lies in a single component. If there is no edge, the optimum edge count is zero.
+
+\section{Counting common neighbors}
+Assume both shores nonempty. For \(y\in B\) write \(I_y=A\setminus N(y)\). Count empty intervals as \(c\) and ignore full intervals. For nonempty \(X\subseteq A\) the best opposite set consists of all vertices whose intervals avoid \(X\). An open gap of \(X\) consists of the vertices strictly between two consecutive members of \(X\) in the cyclic order. If \(|X|=1\), its sole gap consists of all the other vertices. Each nonempty proper interval avoiding \(X\) lies in exactly one gap, since otherwise it would contain a selected vertex. Thus the opposite size is \(c\) plus the sum of the gap weights \(W(i,j)\), the numbers of intervals inside the indicated gaps.
+
+Double the cyclic order, with indices from zero to \(2a-1\). For each interval starting in the first copy store its inclusive endpoints \([l,r]\) and their translate by \(a\) when in range. For \(0<j-i\le a\), count the records with \(l>i,r<j\). No interval contributes twice. A suffix sum in the first coordinate and prefix sum in the second provide constant-time queries after \(O(ab+a^2+b)\) preprocessing.
+
+\section{Optimizing over the gaps}
+For each selected root \(s<a\), identify a set of size \(k\) with an increasing path of \(k\) steps from \(s\) to \(s+a\). Initialize \(d_0(s)=0\) and all other initial entries to minus infinity. Use
+
+\[ d_k(j)=\max_{s\le i<j}\{d_{k-1}(i)+W(i,j)\}. \]
+The endpoints \(s\) and \(s+a\) represent the same selected vertex. Thus exactly \(k\) distinct vertices occur on the circle, and the successive differences specify the gaps. Maximize \(k(c+d_k(s+a))\) over roots and lengths from 1 to \(a\). Every set is represented and the path scores precisely its common neighbors. Store predecessors for the current root. Once the best root and length are known, repeat the computation for that root to recover \(X\) and scan \(B\) once to recover its common neighbors.
+
+For \(i<i'<j<j'\) the difference
+
+\[ W(i,j)+W(i',j')-W(i,j')-W(i',j) \]
+is minus the number of records with \(i<l\le i'\) and \(j\le r<j'\). Adding row constants preserves this sign. In any rectangle whose candidate indices precede every destination, the smallest maximizing index is therefore nonincreasing with the destination. Indeed, if \(i<i\prime\) and the first column prefers \(i\), the displayed inequality makes the second column prefer \(i\) as well, with ties resolved in favor of \(i\). Omit unreachable candidates and assign value \(-\infty\) when no candidate remains. Scan all candidates at the middle destination and recurse to its left using indices at least the chosen index, and to its right using indices at most that index. Each level scans at most the number of candidates plus the number of destinations, up to a constant, since consecutive ranges overlap only at their boundary.
+
+To handle the triangular domain, bisect the full index interval, process the rectangle from left half to right half and recurse within both halves, taking maxima across calls. Every ordered pair occurs at its first separating split. There are logarithmically many split levels and total interval length \(O(a)\) per level. Hence each path layer costs \(O(a\log^2(a+2))\), giving the claimed bounds.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Afreshteh and Zarrabi-Zadeh, \emph{Finding maximum edge bicliques in tree convex graphs}, J. Graph Algorithms Appl. (2025). \href{https://doi.org/10.7155/jgaa.v29i1.3051}{doi:10.7155/jgaa.v29i1.3051}.
+\end{thebibliography}
+
+\end{document}

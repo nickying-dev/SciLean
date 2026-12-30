@@ -1,0 +1,160 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={The Complexity of Irregularizing Walks}}
+\begin{document}
+\paperheading{The Complexity of Irregularizing Walks}
+\paperabstract{We answer three questions on irregularizing walks posed by Bensmail et al.\ in 2025. We prove that deciding whether a graph has an irregularizing walk of length at most \(K\) is NP-complete even for planar bipartite graphs of maximum degree three. For both arbitrary and closed walks the problem is \(\mathrm W[1]\)-complete parameterized by \(K\) and \(\mathrm W[1]\)-hard parameterized by treedepth. The latter result holds for bipartite graphs of diameter at most eight.}{irregularizing walk, maximum degree, treewidth, treedepth, parameterized complexity}
+
+\section{Introduction}
+Let \(G\) be a connected simple graph. For a walk \(W\) in \(G\), add one copy of an edge each time \(W\) traverses it. We call \(W\) irregularizing if adjacent vertices have distinct degrees in the resulting multigraph. Equivalently, if \(s_W(v)\) counts the incidences at \(v\) of the steps of \(W\), then \(d_G(u)+s_W(u)\ne d_G(v)+s_W(v)\) for every \(uv\in E(G)\). Given \(G\) and a nonnegative integer \(K\), the problem is to decide whether such a walk has length at most \(K\). In the closed variant the first and last vertices must coincide.
+
+Bensmail, Bourneuf, Colinot, Humeau and Martinod~\cite{ref1} gave polynomial-time algorithms for paths and cycles and proved NP-completeness for graphs of maximum degree at most seven. In Section~7 they asked how far the degree bound could be reduced and whether the length bound or the treewidth alone would give fixed-parameter tractability. We prove the following results.
+
+\begin{theorem}\label{thm:walk}
+For connected simple graphs the following hold.
+\begin{enumerate}[label=\rm(\roman*)]
+\item The problem is NP-complete on planar bipartite graphs of maximum degree three.
+\item With parameter \(K\), both the problem and its closed variant are \(\mathrm W[1]\)-complete.
+\item With parameter treedepth, both variants are \(\mathrm W[1]\)-hard even for bipartite graphs of diameter at most eight.
+\end{enumerate}
+\end{theorem}
+Since treewidth is smaller than treedepth, (iii) also gives hardness for treewidth. Thus neither parameter in the two questions gives fixed-parameter tractability unless \(\mathrm{FPT}=\mathrm W[1]\).
+
+\begin{lemma}\label{lem:inc}
+Let \(W\) be an irregularizing walk of length at most \(K\), and let \(X=\{v:s_W(v)>0\}\).
+\begin{enumerate}[label=\rm(\roman*)]
+\item Every edge whose endpoints have equal degree meets \(X\). If \(X\ne\varnothing\), then \(G[X]\) is connected.
+\item If \(v\in X\) and \(s_W(v)=j\), all the neighbors of \(v\) of original degree \(d_G(v)+j\) lie in \(X\). In particular, if \(v\) has more than \(K\) such neighbors, then \(s_W(v)\ne j\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The walk leaves the degree of every vertex outside \(X\) unchanged. This gives both degree assertions, while connectivity follows from the order of the steps. Since \(|X|\le K+1\), at most \(K\) neighbors of any visited vertex can lie in \(X\).
+\end{proof}
+
+We shall use (ii) to prescribe the allowed positive increments at a vertex \(v\) of prescribed degree \(D\). For a set \(L\subseteq\{1,\ldots,K\}\), give \(v\) exactly \(K+1\) new private neighbors of degree \(D+j\) for each \(j\in\{1,\ldots,K\}\setminus L\). Attach leaves to each of these neighbors to attain its prescribed degree and, after all other adjacencies have been specified, fill \(v\) to degree \(D\) by leaves. We use this construction only for \(D\ge2\) large enough to accommodate the required neighbors. Since a step contributes at most one to \(s_W(v)\), the increment belongs to \(L\cup\{0\}\). Conversely, if the walk avoids the added vertices, any such increment is compatible with every new edge.
+
+\section{A planar reduction}
+We use Plesník's planar directed Hamiltonian cycle instances~\cite{ref3} of total degree at most three and in- and outdegrees at most two. Assume strong connectivity, otherwise return a four-cycle with budget one. Indeed a single step in the four-cycle gives its ends the same new degree, and the empty walk also fails. Split one vertex into outgoing and incoming copies, adding a new source \(s\) pointing to the former and a new sink \(t\) reached from the latter. A directed Hamiltonian path from \(s\) to \(t\) now encodes the cycle. The incoming and outgoing arcs are consecutive in the rotation because the total degree is at most three.
+
+For each of the \(n\) vertices \(i\) of this digraph take a center \(c_i\) adjacent to an input port \(a_i\) unless \(i=s\), and an output port \(b_i\) unless \(i=t\). Attach the path \(c_ip_iq_i\ell_i\). Replace arc \(ij\) by \(b_ix_{ij}a_j\), filling each port to degree three by leaves. This is a planar local replacement, with centers, intermediates \(x_{ij}\), vertices \(q_i\) and port leaves on one shore. Set \(K=6(n-1)\).
+
+
+\subsection{The order of the visits}
+By Lemma~\ref{lem:inc}(i), \(X\) meets every edge \(p_iq_i\) since both endpoints have degree two. To connect this branch to the others the walk must use \(c_ip_i\). At least \(2n-2\) steps cross these bridges, since only endpoint branches can save a return. After erasing branch excursions the walk visits every center, with successive distinct centers at distance at least four. This requires at least \(4(n-1)+(2n-2)=K\) steps, so both estimates are equalities. Thus the walk starts and ends at distinct branch vertices \(p_i\), uses one return trip to \(p_i\) at every internal center, and visits each center in order using four-edge transitions.
+
+Each endpoint center gains two, one from its pendant branch and one from the transition to the next center. Its port is used exactly once and finishes at five. Consequently the endpoints must correspond to \(s,t\), since ordinary centers start at three. Each internal center finishes at seven. Using one port twice would give it seven as well. The two different ports force every transition forward when starting at \(s\), giving a directed Hamiltonian path. Conversely traverse such a path with the prescribed excursions. Endpoint and interior centers finish at four and seven, ports at five, intermediates at four or two, branch vertices \(p_i\) at three or four, and \(q_i,\ell_i\) at two and one. Every edge passes the test.
+
+For binary budgets a certificate gives edge multiplicities summing to at most \(K\). Check final degrees and the Euler trail conditions on positive multiplicities, with empty support handled separately. This proves membership in NP and completes the proof of Theorem~\ref{thm:walk}(i). The algorithms for paths and cycles~\cite{ref1} handle every connected graph of maximum degree at most two, apart from the trivial single vertex.
+
+\section{The length parameter}
+For both remaining reductions we use the \(\mathrm W[1]\)-hard problem Multicolored Independent Set on \(k\ge2\) nonempty groups \(C_i\), with \(N\) vertices and only cross-group edges. The question is whether there are pairwise nonadjacent vertices \(c_i\in C_i\), one for each \(i\). Let \(\delta_i=2i+4\), \(K=\sum_i\delta_i\), \(F=N+K^2+\delta_k+20\), \(D_i=F-\delta_i\). Join all candidates to a hub \(h\). Add an edge \(t_ir_i\) per group and join \(t_i\) to its candidates. For each \(c\in C_i\) use the construction after Lemma~\ref{lem:inc} with \(D=D_i\) and \(L=\{\delta_i\}\). Using private leaves, give \(t_i,r_i\) degree \(F+3K+N\), and give \(h\) degree \(F+6K+N\). These targets suffice since each candidate has at most \(N+1+(K-1)(K+1)\) required neighbors.
+
+By Lemma~\ref{lem:inc}(i), each \(t_ir_i\) must meet the connected set \(X\). Since \(k\ge2\), the walk must leave each such branch through a candidate in \(C_i\). By construction any visited candidate of \(C_i\) has increment \(\delta_i\). Thus all visited candidates finish with degree \(F\), forcing independence. Choosing any one visited candidate in each group therefore solves the instance. Conversely for selected \(c_i\), concatenate the walks \(h,c_i,t_i,c_i,h\) followed in each group by \((\delta_i-4)/2\) trips from \(h\) to \(c_i\) and back. This uses exactly \(K\) steps. The chosen degrees become \(F\), unchosen candidates in different groups have distinct degrees below \(F\), private neighbors avoid both allowed degrees, and each \(t_i\) gains two. Hub and branch degree ranges are disjoint from candidate degrees.
+
+
+\subsection{Membership in W[1]}
+For membership in \(\mathrm{W}[1]\), enumerate lengths and equality patterns of successive positions, including the endpoint restriction when required. We can test a zero-length walk directly. For each positive length a pattern specifies distinct variables \(x_1,\dots,x_m\) with increments \(s_i\), where \(m\le K+1\). Require each step to be an edge. Test the remaining conditions by existential first-order model checking on a precomputed structure.
+
+\entry{On initially equal-degree edges branch on either endpoint of an uncovered edge to depth \(m\). Require the set \(\{x_1,\ldots,x_m\}\) to contain one of the resulting vertex covers, using singleton predicates. Any cover of size at most \(m\) contains one of the at most \(2^m\) recorded covers.}
+\entry{For every pair of variables forbid adjacency with equal adjusted degrees using binary relations indexed by the two increments.}
+\entry{For \(v,s\) list neighbors of original degree \(d(v)+s\). For \(x_i,s_i\) forbid length greater than \(m\) by a unary predicate. For each rank through \(m\), require that it is absent or that its entry equals some variable, using unary absence and binary rank predicates.}
+These tests address edges with zero, two and one visited ends, respectively. The first and third tests implement the conditions of Lemma~\ref{lem:inc}, which are sufficient once we check the edges with two visited ends. The finite disjunction over patterns has length bounded in \(K\) alone. Precomputation costs \(f(K)n^{O(1)}\), so existential model checking~\cite{ref2} gives membership.
+
+\section{Treedepth and treewidth}
+We use Multicolored Independent Set again, with the notation of the preceding section. Now the length bound can depend on the whole input, but we must bound the treedepth in terms of \(k\) alone.
+
+Number the \(M\) candidates from one to \(M\). Form a list-coloring instance \(J\) with vertices \(u_i\) having lists \(C_i\). For each conflicting pair \(c,d\) in different groups add a test vertex \(z\) adjacent to those two group vertices and with list \(\{c,d\}\). It can be colored exactly when the forbidden pair is avoided. Write \(N=|V(J)|\), \(K=4NM\), \(D=N+K(K+1)+12\).
+
+Join a hub to every group vertex and by a private two-edge path through \(x_z\) to each test vertex. Join each \(v\in V(J)\) to one private partner of degree \(D\). For \(v\) use the construction after Lemma~\ref{lem:inc} with degree \(D\) and allowed positive increments \(2L(v)=\{2c:c\in L(v)\}\). Give the hub degree \(D+2K+N+10\). All targets are attained with private leaves. All target degrees are feasible, since at most \(N+1+K(K+1)\) neighbors have been prescribed at any vertex of \(J\). The hub and tests share one shore, and every vertex lies within four steps of the hub.
+
+\subsection{Correctness and treedepth}
+A list-coloring gives a successful closed walk by making \(c(v)\) round trips along each prescribed hub path. The length is at most \(4NM=K\), as each round trip uses at most four edges. The increment at \(v\) is \(2c(v)\). Intermediate vertices have final degree at most \(2+4M<D\). The partners keep degree \(D\), the hub starts above \(D+K\), and the remaining edges are valid by the prescribed increments and the proper list coloring. Conversely, by Lemma~\ref{lem:inc}(i) each partner edge meets \(X\). Connectivity forces \(v\in X\) for each \(v\in V(J)\), since \(N\ge2\) and the private partner and its leaves can reach the other such edges only through \(v\). Thus the increment is \(2c(v)\) for some \(c(v)\in L(v)\). Since adjacent vertices of \(J\) had equal original degree, they choose different colors.
+
+For treedepth, take a chain consisting of the hub and all \(u_i\), place every test beneath the chain and each \(x_z\) under its test, and hang private trees from their owners. Every edge joins comparable vertices and the height is at most \(k+4\). The construction has polynomial size and the height bound depends only on \(k\). Since treewidth is smaller than treedepth, the same reduction proves the assertion for treewidth.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Bensmail, R. Bourneuf, P. Colinot, S. Humeau and T. Martinod, \emph{Making graphs irregular through irregularising walks} (2025), Section~7. \href{https://arxiv.org/html/2506.21254v1}{arXiv:2506.21254v1}.
+\bibitem{ref2} Flum and Grohe, \emph{Model-checking problems as a basis for parameterized intractability}. \url{https://lmcs.episciences.org/2272}.
+\bibitem{ref3} J. Plesník, \emph{The NP-completeness of the Hamiltonian cycle problem in planar digraphs with degree bound two}, Inform. Process. Lett. 8 (1979), 199--201. \href{https://doi.org/10.1016/0020-0190(79)90023-1}{doi:10.1016/0020-0190(79)90023-1}.
+\end{thebibliography}
+\end{document}

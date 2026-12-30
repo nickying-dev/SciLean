@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Maximizing the Number of Fixed Edges in a Proper Edge Labeling}}
+\begin{document}
+\paperheading{Maximizing the Number of Fixed Edges in a Proper Edge Labeling}
+\paperabstract{Bensmail asked about the complexity of maximizing the number of edges labeled one in a proper sum-distinguishing edge labeling. We prove that deciding whether all but at most \(k\) edges can be fixed at weight one in such a labeling is NP-complete on connected planar bipartite graphs of maximum degree four. The result holds without a bound on the labels and for each fixed upper bound of at least three. With unrestricted labels a tree admits a linear-time algorithm.}{edge labeling, neighbor sums, planar bipartite graph, NP-completeness}
+
+\section{Introduction}
+In a restricted edge labeling of a graph \(G\), the edges in \(L\subseteq E(G)\) receive positive integral labels and the remaining edges are fixed at one. The labeling is proper if adjacent vertices have different incident sums. Bensmail~\cite[Section~6]{maxOne} asked about the complexity of maximizing the number \(\operatorname{maxOne}(G)\) of edges labeled one, including the case of trees. This is equivalent to minimizing the number of free edges in a feasible restricted labeling~\cite{ref1}. Indeed, every edge actually labeled one may be declared fixed without changing the sums. Conversely every fixed edge contributes one to the count. Thus the minimum possible \(|L|\) equals \(|E(G)|-\operatorname{maxOne}(G)\). He~\cite{he} studies the separate extremal question of a universal lower bound for \(\operatorname{maxOne}(G)\). Here the decision threshold is part of the input.
+
+Without a label bound, a chosen \(L\) works exactly when every equal-degree edge has a distinct incident edge in \(L\), the faulty-edge criterion of~\cite{ref1}. Indeed write each free label as \(1+x_f\). The difference of the endpoint sums on \(uv\) has constant term \(d(u)-d(v)\), and its other terms come precisely from the other free edges at either end. If no difference vanishes identically, their product is nonzero, of degree at most the edge count \(m\). By univariate interpolation in successive variables it is nonzero somewhere on \(\{0,\ldots,m\}^{|L|}\). This gives membership in NP.
+
+\section{The unrestricted problem on trees}
+Root the tree. For each vertex \(v\) and two bits \(e,r\), let \(F_v(e,r)\) be the minimum number of free edges entirely below \(v\), counting child edges, under the following conditions. The parent edge is free exactly when \(e=1\), and at least one child edge is free exactly when \(r=1\). Require the criterion at every edge of the subtree, leaving the parent edge to the next step. The value is infinity for infeasible conditions.
+
+For a fixed \(e\), guess the total \(t\in\{0,1,2\}\) of free edges incident with \(v\), truncated at two. Process the children successively, accumulating a truncated count initially equal to \(e\). For each child \(u\) choose bits \(a,b\) with finite \(F_u(a,b)\), where \(a\) indicates the edge \(vu\). If \(d_v=d_u\), require
+\[
+ b=1\quad\text{or}\quad t>a.
+\]
+This is exactly the test for a free edge other than \(vu\) incident with \(u\) or \(v\), since \(a\le1\). Add \(a\) to the count and \(a+F_u(a,b)\) to the cost. For each possible count retain only the least cost. Finally enforce equality of the truncated count to \(t\), and assign the result to the entry with \(r=\mathbf1_{\{t>e\}}\), minimizing over guesses. This handles leaves without a separate transition.
+
+Each child subtree now satisfies its own requirements and the displayed test enforces the only edge to the rest. Conversely any feasible choice supplies a consistent guess and a transition at each child. Induction gives the minimum free-edge count as \(\min_r F_{\rm root}(0,r)\). The state and transition sets per child have constant size, hence the running time is linear. Infinite cost detects the isolated-edge obstruction.
+
+\section{A reduction from path partition}
+Reduce from partition into three-vertex paths on planar bipartite subcubic graphs, {Monnot and Toulouse, Theorem 3.3}~\cite{ref2}. For a graph \(F\) on \(3h\) vertices attach to each vertex \(v\) a neighbor \(w_v\) with three private leaves and give \(v\) another \(3-d_F(v)\) leaves. Both \(v,w_v\) now have degree four. Connect components in a chain by joining two unused auxiliary leaves in consecutive components to a new common neighbor with its own new leaf. Use leaves of the same outer-face auxiliary star for the two links at an internal component. Components can be flipped to respect bipartition and embedded separately. The links introduce degrees two, three and one with no new equal-degree edge. The result is connected, planar and bipartite of maximum degree four. We ask whether \(|L|\le2h\) is possible.
+
+Given a path partition, free its edges. Label both edges two when the path center is in the first shore and three otherwise. Original sums on the first shore are six, on the second five or eight. Auxiliary sums are four and all remaining sums equal the degrees. This is proper.
+
+\section{Recovering the partition}
+Conversely, suppose that a proper labeling uses a set \(L\) with \(|L|\le2h\). For each \(v\in V(F)\), choose \(v\) as representative if incident to a free edge, otherwise \(w_v\). The latter is incident to a free edge by the criterion on \(vw_v\). In a component of the graph with edge set \(L\) with \(e=1\) edge there is at most one representative, since an isolated free original edge fails the criterion and \(v,w_v\) cannot both represent. For \(e\ge2\) there are at most \(e+1\le3e/2\) representatives. Summing yields \(3h\le3|L|/2\le3h\). Equality forces every component to be a two-edge path on representatives. No \(w_v\) chosen in place of \(v\) has any representative neighbor. Hence every representative is an original vertex, and these paths partition \(F\). This proves NP-completeness, also for each fixed cap at least three by the explicit positive labeling.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Bensmail, Proper labellings of graphs with unlabellable edges, Discrete Appl. Math. 394 (2026), 272–284. \href{https://doi.org/10.1016/j.dam.2026.08.007}{doi:10.1016/j.dam.2026.08.007}.
+\bibitem{ref2} J. Monnot and S. Toulouse, The path partition problem and related problems in bipartite graphs, Oper. Res. Lett. 35 (2007), 677–684. \href{https://doi.org/10.1016/j.orl.2006.12.004}{doi:10.1016/j.orl.2006.12.004}.
+\bibitem{maxOne} J. Bensmail, Maximising 1's through proper labellings, Discuss. Math. Graph Theory \textbf{45} (2025), 351--376. \href{https://doi.org/10.7151/dmgt.2536}{doi:10.7151/dmgt.2536}.
+\bibitem{he} Z. He, A half-budget support construction for proper incident-sum labellings, 1 December 2026. \href{https://worldresearchstate.com/research/papers/WRS-P001021/}{WRS-P001021}.
+\end{thebibliography}
+
+\end{document}

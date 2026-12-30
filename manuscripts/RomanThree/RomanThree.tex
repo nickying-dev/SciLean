@@ -1,0 +1,164 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Roman Three-Domination on Interval Graphs and under Structural Parameters}}
+\begin{document}
+\paperheading{Roman Three-Domination on Interval Graphs and under Structural Parameters}
+\paperabstract{In 2025, Reddy asked about the complexity of Roman \(\{3\}\)-domination on interval graphs and about single-exponential algorithms for four structural parameters. We record the remaining demands and cap the supplies at three. This yields an \(O(n^7)\) algorithm on interval graphs and single-exponential algorithms for distance to a cluster graph, vertex cover number, distance to a clique and neighborhood diversity. For the solution weight we establish W[2]-completeness on bipartite graphs and on split graphs, and a subexponential algorithm on planar graphs.}{Roman domination, interval graph, parameterized complexity, neighborhood diversity, treewidth}
+
+\section{Local supplies}
+
+A Roman \(\{3\}\)-dominating function assigns \(f(v)\in\{0,1,2,3\}\) to each vertex. A zero needs neighbor sum at least three, a one needs at least two, and higher labels have no requirement. We minimize the sum of labels. This is equivalent to requiring
+
+\[ f(v)\ge2\quad\text{or}\quad \sum_{u\in N[v]} f(u)\ge3. \]
+Consequently all supplies used in feasibility tests can be capped at three, while optimization retains the true cost.
+
+Reddy~\cite[Section~6]{ref1} asked for single-exponential algorithms in four structural parameters and for the complexity on interval graphs. We answer all four parameter questions and give a polynomial algorithm on interval graphs. We also treat three of the graph classes asked about for the solution weight. We make no assertion here about the weight parameter on circle graphs or about the other graph classes in the interval-graph question.
+
+\begin{lemma}\label{lem:supply}
+For a partial labeling on \(P\subseteq V(G)\), a labeled vertex of value \(z\) imposes on the unprocessed part of its neighborhood the demand
+\[
+ d(v)=\begin{cases}
+  \max\{0,3-\sum_{u\in N[v]\cap P}f(u)\},&z<2,\\
+  0,&z\ge2.
+ \end{cases}
+\]
+Among labeled vertices with identical unprocessed neighborhoods only the largest demand matters. For each unlabeled vertex, the sum received from \(P\), capped at three, contains all information needed about its processed neighbors.
+\end{lemma}
+\begin{proof}
+The yet unassigned neighbors must contribute at least \(d(v)\). If several constraints have the same remaining neighbors they compare the same sum against their respective demands. For an unlabeled vertex no test can require more than three units. Thus capping at three preserves every subsequent feasibility test, while the cost is recorded separately.
+\end{proof}
+
+For clique remainders the common internal supply acts on all vertices of the clique at once. In an interval sweep the future neighborhoods are nested, and the same observation lets us discard all but the earliest deadline at each demand level.
+
+\section{Structural parameters}
+\begin{theorem} The minimum is computable in \(64^k n^{O(1)}\) time for distance to a cluster graph, \(16^k n^{O(1)}\) for vertex cover or distance to a clique, and \(4^k n^{O(1)}\) for neighborhood diversity. \end{theorem}
+\subsection{Deleting vertices to obtain disjoint cliques}
+A cluster graph is a disjoint union of cliques. Suppose deleting \(X\) of size \(k\) leaves disjoint cliques. Try all \(4^k\) labelings \(\psi\) of \(X\). For \(x\in X\) with label below two let \(r_x\) be three minus its closed-neighborhood supply inside \(X\), floored at zero. For other \(x\) put \(r_x=0\).
+
+Within each remaining clique \(C\), guess its capped total \(T\). Let \(E_v\) be the supply from \(X\) at \(v\in C\). Allow all labels if \(E_v+T\ge3\), and only two or three otherwise. Process the vertices in order, storing the cheapest assignment for each pair \((q,a)\). Here \(q\) is the capped sum processed in \(C\), and \(a_x\) is the contribution to \(x\) capped at \(r_x\). Initially both are zero. A label \(z\) increments \(q\) and every adjacent coordinate by \(z\) with the indicated caps and costs \(z\). Keep final states with \(q=T\), minimizing over the guesses for each \(a\).
+
+Combine consecutive clique tables by adding costs and adding vectors coordinatewise with the same caps, minimizing at each vector. An induction on the number of cliques shows that the entry for each vector is the minimum total cost attaining this vector, since the restriction to the last clique gives exactly one of the pairs examined in the update. Finish at \(a=r\) and add the cost on \(X\). The guess tests every local constraint exactly because the whole clique is in every member's closed neighborhood. Distinct cliques have no other interaction. Each table has at most \(4^k\) vectors and each merge examines at most \(16^k\) pairs. Including the initial guesses gives the first bound.
+
+For a single clique no merge is needed. For an independent remainder process vertices directly, allowing \(z\) precisely if \(z\ge2\) or \(E_v+z\ge3\), storing just the vector. Both give the stated \(16^k\) bound. The required deletion sets can be found by branching on the vertices of an induced three-vertex path for a cluster graph, an edge for vertex cover, or a nonedge for a clique. Each obstruction must lose a vertex and their absence characterizes the target classes. Trying increasing budgets up to optimum preserves the bounds.
+
+\subsection{Neighborhood diversity}
+Group vertices with identical neighborhoods outside the pair. Each class is a clique or an independent set, with complete or empty adjacency between classes. The number \(k\) of classes is the neighborhood diversity. This partition is computable by pairwise comparisons. Guess each capped class total \(t_i\), and let \(E_i\) be the sum of neighboring class totals. Capping individual totals preserves comparisons with three.
+
+For an independent class the lower label limit \(\ell_i\) is zero for \(E_i\ge3\), one for \(E_i=2\), and two otherwise. For a clique use zero if \(E_i+t_i\ge3\), and two otherwise. With class size \(n_i\), all integer weights from \(n_i\ell_i\) to \(3n_i\) are realizable by filling labels in order. For \(t_i<3\) test the exact weight and for \(t_i=3\) take \(\max(3,n_i\ell_i)\). Sum minimum costs and minimize over the \(4^k\) guesses. The classes are independent once capped totals have been specified, proving the bound.
+
+\section{Interval graphs}
+\begin{theorem} Given an interval graph on \(n\) vertices, a minimum Roman \(\{3\}\)-dominating function can be found in \(O(n^7)\) time. \end{theorem}
+\begin{proof}
+Take a closed interval representation of the graph, which can be obtained in linear time in the size of the graph. Process the endpoints from left to right. At a common coordinate process all left endpoints before any right endpoint, breaking further ties by vertex index. Thus every pair of intersecting intervals is simultaneously active at some point. An interval is active from its left endpoint until its right endpoint is processed. At its left endpoint we choose its label and charge that value to the total cost.
+
+For an active interval \(v\) with label at most one, the residual demand is three minus the total label of the intervals of \(N[v]\) already started, or zero if this difference is negative. This is the residual demand of Lemma~\ref{lem:supply}. An interval meeting \(v\) before it ends contributes to this total even after that interval ceases to be active. We describe the information needed to continue an assignment.
+
+First, each active positive label contributes as many units as its value, all with its end event. Record the latest three end events of these units with multiplicity, or all of them if fewer. Whenever a discarded unit is active, three retained or replacing units remain active at least as long. Thus counting recorded units always gives the capped active supply. Remove all recorded copies of an ending event.
+
+Second, for each residual demand \(d=1,2,3\) of active vertices labeled zero or one, keep the earliest end event in that class, or infinity for the empty class. Future starts supply the same amount to every still active vertex. Equal residual demands change together up to the earliest deadline. At that event either they have all been satisfied or the state fails. This proves that later deadlines of the same class can be discarded.
+
+\Needspace{8\baselineskip}
+Initially the records are empty and the cost is zero. At a start let \(A\) be the number of old recorded units and try label \(z\). Reduce every old demand by \(z\), dropping satisfied classes and retaining earliest deadlines in any merger. If \(z\le1\) and \(A+z<3\), insert the new end event with demand \(3-A-z\). Insert its \(z\) units into the supply record. At an end reject any state having that outstanding deadline, then remove the ending units. The two invariants imply identical future feasibility for identical states, so keep the minimum cost only. At termination every accepted labeling has met every deadline. Conversely every feasible labeling survives along its own choices.
+
+Each of the six entries is an end event or an empty symbol. Thus there are \(O(n^6)\) states per event, and at each of the \(2n\) events every state has at most four possible transitions. Updating six entries takes constant time. Taking the minimum final cost therefore gives the claimed running time. Keeping a predecessor for each minimum entry allows us to recover a labeling.
+\end{proof}
+\section{Parameterization by the weight}
+
+\begin{theorem} With budget \(K\), the decision problem is W[2]-complete even separately on bipartite and split graphs, and takes \(2^{O(\sqrt K)}n^{O(1)}\) time on planar graphs. \end{theorem}
+For membership, create three Boolean units per vertex and use the number set true as its label. Let \(W_v\) contain all units of the closed neighborhood and \(A_v\) the three of \(v\). For every \(T\subseteq W_v\) with \(|T|\le2\) and \(|T\cap A_v|\le1\), impose the positive clause consisting of \(W_v\setminus T\). A clause fails precisely when all true local units lie in such a \(T\), equivalent to violating the local condition. This gives polynomially many clauses of weighted monotone CNF. We may replace \(K\) by \(\min\{K,3n\}\). Unconstrained dummy units allow padding to the exact budget.
+
+Reduce from Set Cover with nonempty universe \(U\), nonempty occurrences for every element, sets \(S_j\) and budget \(k\ge1\). Trivial cases can be decided directly. Put \(L=k+1\) and use set vertices \(a_j\) and \(L\) groups with baseline vertex \(b_i\) and element copies \(y_{i,u}\). Each copy sees precisely \(b_i\) and the set vertices containing \(u\).
+
+For the bipartite case put \(K=2L+k+3\). Add a vertex \(h\) adjacent to all set vertices and \(K+1\) private leaves. Label \(h\) three, baselines two and a cover's set vertices one, leaving all others zero. This is feasible for a cover of size at most \(k\). Conversely the leaves force \(h\) to have label three within budget. Each group costs at least two, since a baseline below two needs closed supply three within that group. After paying for \(h\) there are at most \(k\) units above the sum of these lower bounds. Some group costs exactly two as \(L>k\). Its baseline is two and its copies are zero. Hence positive set vertices cover \(U\) and have weight at most \(k\).
+
+For split graphs put \(K=5L+k\). Make the set vertices and all baseline triples \(b_i,c_i,d_i\) a clique. In the independent set place the copies and, for each pair within each baseline triple, \(K+1\) vertices adjacent exactly to that pair. A cover gives the labeling \((2,2,1)\) on each triple, one at the chosen set vertices and zero elsewhere. Conversely every baseline pair has sum at least three, forced by its witnesses. Each triple therefore costs at least five. Some group including its copies costs exactly five. No baseline there can have label three since the other two would cost at least three. All its copies are zero, forcing a cover among the positive set vertices, again of weight at most \(k\).
+
+Finally positive support is a dominating set. By the {planar domination and treewidth bound}~\cite{ref2}, a planar yes-instance has treewidth \(O(\sqrt K)\). The {single-exponential treewidth approximation}~\cite{ref3} either rejects at that bound or returns a decomposition of the same order of width. In a nice decomposition record for each bag vertex its label and its capped supply from forgotten neighbors, charging only forgotten labels. At introduction the supply is zero, since the connectedness of the bags containing a vertex excludes an edge from a newly introduced vertex to an already forgotten one. At forgetting test the condition using the accumulated supply and the closed neighborhood in the bag, then charge the label and add it to the remaining neighbor supplies. At a join match labels and add capped supplies and costs from the disjoint forgotten sets. An empty root gives the optimum. There are at most sixteen states per bag vertex, and quadratic table merges preserve the asserted time.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. B. Reddy, \emph{Hardness and algorithmic results for Roman \(\{3\}\)-domination}, preprint (2025), Section~6. \href{https://arxiv.org/html/2509.23615v1\#S6}{arXiv:2509.23615v1}.
+\bibitem{ref2} Demaine, Fomin, Hajiaghayi and Thilikos, \emph{Subexponential parameterized algorithms on bounded-genus graphs and \(H\)-minor-free graphs}, J. ACM 52 (2005), 866--893. \url{https://erikdemaine.org/papers/HMinorFree_JACM/}.
+\bibitem{ref3} Bodlaender, Drange, Dregi, Fomin, Lokshtanov and Pilipczuk, SIAM J. Comput. 45 (2016), no.~2. \href{https://doi.org/10.1137/130947374}{doi:10.1137/130947374}.
+\end{thebibliography}
+
+\end{document}

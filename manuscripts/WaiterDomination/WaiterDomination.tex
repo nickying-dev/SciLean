@@ -1,0 +1,112 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Waiter--Client Domination Games on Split Graphs}}
+\begin{document}
+\paperheading{Waiter--Client Domination Games on Split Graphs}
+\paperabstract{In 2025, Bagdas, Clemens, Hamann and Mogge asked whether deciding the winner of the unbiased Waiter--Client domination game is PSPACE-complete. We prove that it is, even on connected split graphs in which all vertices in the independent part have degree six. The same reduction gives the result for total domination.}{Waiter--Client game, domination, split graph, PSPACE-completeness}
+
+\section{Introduction}
+In each round Waiter offers two free vertices and Client takes one, leaving the other to Waiter. A final singleton belongs to Client. In the domination version Waiter wins if every vertex outside Waiter's final set has a neighbor in that set. In the total version the requirement also applies inside the set.
+
+The ordinary version was asked by Bagdas, Clemens, Hamann and Mogge~\cite[Section 5]{ref1}. We reduce from the Client--Waiter hypergraph game in which Client aims to occupy a whole hyperedge. Under the same offering and singleton conventions this problem is PSPACE-complete on explicitly given 6-uniform hypergraphs by {Gledel, Oijid, Tavenas and Thomassé, Theorem 2}~\cite{ref2}. Using Client's objective directly lets us construct one group per input hyperedge without listing all hypergraph covers.
+
+\begin{theorem} Deciding the winner is PSPACE-complete in both versions, even for connected split graphs given with a split partition in which every independent-side vertex has degree six. \end{theorem}
+\section{Proof of the theorem}
+Let the hypergraph have vertex set \(X\) of size \(n\) and \(m\ge1\) edges. Trivial edgeless inputs can be replaced by a fixed hypergraph with one edge, on which Waiter can prevent Client from completing it. Make \(X\) a clique. For each edge \(A\) create \(n+m\) vertices forming a set \(Y_A\), each with neighborhood exactly \(A\). All the groups together form an independent set. This is a polynomial connected split construction.
+
+Suppose Waiter wins on the hypergraph. Use the same offers on \(X\) for the first \(\lfloor n/2\rfloor\) rounds. If a singleton in \(X\) remains, offer it with any free independent-side vertex. Waiter owns at least the clique vertices obtained in the simulated game. These intersect every edge and contain at least three vertices since \(n\ge6\). They totally dominate the whole graph.
+
+Conversely, suppose Client wins on the hypergraph. Client plays in the graph while maintaining a simulated hypergraph play. For a pair inside \(X\), use it as the next simulated offer and take the simulated choice in both games. For a mixed pair take the clique vertex, leaving it unassigned in the simulation. For a pair on the independent side take a vertex in a group where Client has no vertex yet whenever possible.
+
+At the end every clique vertex still unassigned in the simulation belongs to Client in the graph game, since it was either chosen from a mixed pair or awarded as the last singleton. Complete the simulation with arbitrary legal offers among these vertices, continuing the winning Client strategy and respecting the last singleton. The simulated Client's set lies in the real Client's set. Thus Client owns every vertex of some edge \(A\).
+
+Moreover Client must have a vertex of each \(Y_A\). Otherwise all its vertices went to Waiter. At most \(n\) could have been paired with clique vertices. No two could have been paired together, and every loss against another group gave Client a first vertex of that group by the prescribed choice rule. There are at most \(m-1\) such losses. A final singleton goes to Client. This accounts for at most \(n+m-1\) vertices, whereas \(|Y_A|=n+m\). A Client vertex of the group for the completed edge therefore has no Waiter neighbor, defeating both objectives.
+
+The game tree has linear depth and polynomial-space depth-first evaluation, so both objectives are in PSPACE. Closure under complement gives hardness for either winner convention.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. D. Bagdas, D. Clemens, F. Hamann and Y. Mogge, \emph{Constructions for positional games and applications to domination games}, Electron. J. Combin. 33 (2026), P3.47. \href{https://arxiv.org/abs/2509.05089}{arXiv:2509.05089}.
+\bibitem{ref2} Gledel, Oijid, Tavenas and Thomassé, \emph{On the complexity of Client--Waiter and Waiter--Client games}, ICALP 2025, article~89. \href{https://arxiv.org/pdf/2407.06777\#page=4}{arXiv:2407.06777}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,127 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Recognizing Domination Reconfiguration Graphs with Addition, Removal and Sliding}}
+\begin{document}
+\paperheading{Recognizing Domination Reconfiguration Graphs with Addition, Removal and Sliding}
+\paperabstract{Answering a question posed by Messinger and Pipes in 2025, we characterize the graphs whose vertices are the dominating sets of a graph and whose edges represent single additions, removals or slides. For an input of order \(N\), we recover all isolate-free realizations up to isomorphism in \(O(N^3)\) word operations and \(O(N^2)\) space.}{dominating set, reconfiguration, recognition}
+
+\section{Introduction}
+For a graph \(G\), let \(R(G)\) have all dominating sets as vertices. A move adds or removes one vertex, or exchanges a selected vertex with an adjacent unselected vertex. We answer the realizability question of Messinger and Pipes~\cite[Section~1.1]{ref1}. Isolated vertices belong to every dominating set and cannot slide, so they may be deleted from the seed.
+
+Our starting point is that a realization with no isolated vertices is determined by the neighbors of the full dominating set. The full set need not be specified in the input. We try each vertex in this role and use distances to identify the omitted vertices of every dominating set.
+\section{Recognizing the full dominating set}
+Reject an empty or disconnected input \(X\). For each root \(r\), set \(W=N_X(r)\), \(F=X[W]\), and \(d(x)=d_X(r,x)\). Put \(L(r)=\varnothing\) and
+
+\[ L(x)=\{w\in W:d_X(w,x)=d(x)-1\}\quad(x\ne r). \]
+Accept the root exactly under the following four conditions.
+
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item The graph \(F\) has no isolates, the labels are distinct and \(|L(x)|=d(x)\).
+
+\item Every \(W\setminus L(x)\) dominates \(F\).
+
+\item If adding \(w\notin L(x)\) to the label leaves a dominating complement, that enlarged label appears.
+
+\item Two labels are adjacent exactly when their symmetric difference has size one, or each has one element outside the other and the two exceptional elements are adjacent in \(F\).
+
+\end{enumerate}
+\begin{theorem}
+The input is realizable precisely when a root passes. The accepted \(F\)'s represent all isolate-free seeds.
+\end{theorem}
+\begin{proof}
+Take the full set as root in a realization. Its neighbors delete a single vertex and every such deletion works. Two of these neighbors are adjacent precisely when their omitted vertices are adjacent in \(G\), since the corresponding sets have equal size and differ by one exchange. Thus \(F\) recovers the seed. The distance to a dominating set \(D\) is its number of omissions, since deleting them in any order works and no move removes more than one vertex. Every shortest path consists only of deletions and every omitted vertex can be first. Consequently the labels are exactly the omissions, giving all four conditions. This also proves connectedness.
+
+Conversely the complement labels inject into the dominating sets. Starting at the full set one can delete the complement of any dominating set in any order. Condition (iii) ensures every step is represented. This gives surjectivity and condition (iv) proves isomorphism. The empty seed realizes the one-vertex input.
+
+\end{proof}
+
+\section{Complexity}
+Write \(N=|V(X)|\), \(n=|W|\). In an isolate-free graph a maximal independent set dominates by maximality, while each of its vertices has a neighbor in its complement. Thus both sets dominate. One has size at most \(n/2\), so its supersets give \(N\ge2^{n/2}\). Discard any root violating this bound, as it cannot correspond to the full dominating set. Breadth-first search computes the layers. Start with singleton labels at depth one and then take unions over neighbors in the preceding layer. Every shortest path to a vertex enters from the preceding layer, and a shortest path to any such neighbor extends to a shortest path to that vertex. Thus the union computes precisely the possible first vertices of shortest paths from the root.
+
+Use at most \(2^n\le N^2\) direct-address entries and masks of \(O(\log N)\) bits. Domination is intersection with each closed neighborhood. All one-element extensions can be checked in \(O(Nn^2)\) mask operations and pair comparisons take \(O(N^2)\), with singleton differences decoded by a precomputed table. The label unions take \(O(N^2)\) operations per root, as each edge is inspected at most twice. Testing all roots takes \(O(N^3)\) word operations and \(O(N^2)\) working space.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Messinger and Pipes, \emph{On pancyclicity in a mixed model for domination reconfiguration}, Section~1.1. \href{https://arxiv.org/abs/2502.17227}{arXiv:2502.17227}.
+\end{thebibliography}
+
+\end{document}

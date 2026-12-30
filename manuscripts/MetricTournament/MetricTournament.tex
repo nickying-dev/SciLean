@@ -1,0 +1,123 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Optimal Metric Tournaments Can Require Cycles of Length Five}}
+\begin{document}
+\paperheading{Optimal Metric Tournaments Can Require Cycles of Length Five}
+\paperabstract{We give a six-point metric for which every tournament of minimum dilation has a pair of vertices whose shortest directed cycle has five edges. The distance bounds force all but one of the arcs up to a simultaneous reversal. This gives a negative answer to a question posed by Bhore et al.\ in 2026.}{metric space, tournament, dilation, oriented spanner}
+
+\section{Introduction}
+Bhore et al.~\cite[Section~6]{ref1} ask whether one can choose a minimum-dilation tournament so that each pair lies on a shortest directed cycle through that pair with three or four edges. The same question appears in the extended version~\cite{ref2}. We give a negative answer for general metrics. This asks for the optimum on the given point set. A tournament attaining the universal bound \(3/2\) with short witness cycles~\cite{ref2,ref3} can have dilation above the optimum on that set.
+
+Index the points from 0 to 5 and take the following symmetric distances.
+
+\[ \begin{pmatrix} 0&5&15&3&13&13\\ 5&0&12&2&18&14\\ 15&12&0&12&17&12\\ 3&2&12&0&16&16\\ 13&18&17&16&0&22\\ 13&14&12&16&22&0 \end{pmatrix} \]
+Each of the twenty triples satisfies the triangle inequalities. For a pair \(uv\) let \(D_{uv}\) be the minimum triangle perimeter through it. Dilation is the maximum, over pairs, of the sum of the two directed shortest-path distances divided by \(D_{uv}\).
+
+\begin{theorem} The minimum dilation of a tournament on this metric is \(16/15\). In every optimal tournament, the shortest directed cycle through \(2\) and \(4\) has weight \(47\) and uses five arcs. Every directed cycle through this pair with at most four arcs has weight at least \(51\). \end{theorem}
+\section{The forced orientations}
+Write \(ij\) for the arc from \(i\) to \(j\), and \(d_{ij}\) for the distance in the metric. If \(ij\) is present, the direct arc is a shortest directed path from \(i\) to \(j\) by the triangle inequality. Thus the sum of the two directed distances equals the length of a shortest directed cycle through the pair, obtained by adding \(ij\) to a shortest return path.
+
+Consider a tournament of dilation at most \(16/15\). Put \(B_{ij}=\lfloor16D_{ij}/15\rfloor\). Since the lengths are integral, a shortest cycle through the pair has length at most \(B_{ij}\). Every internal vertex \(k\) of the return path satisfies \(d_{ij}+d_{jk}+d_{ki}\le B_{ij}\) by the triangle inequality. The distance matrix gives the following sets of possible internal vertices.
+
+\[ \begin{array}{c|rrrrrrrrrr} \{i,j\}&01&04&12&02&14&05&15&35&25&45\\ \hline D_{ij}&10&32&26&30&36&32&32&32&38&48\\ B_{ij}&10&34&27&32&38&34&34&34&40&51\\ k&3&3&3&1,3&0,3&1,3&0,3&0,1&0,1,3&0,2\end{array} \]
+Reversing all arcs preserves the dilation, so assume \(10\). The first three columns force directed triangles on \(0,1,3\), on \(0,4,3\) and on \(1,2,3\), respectively. Thus \(03,31,34,40,12,23\) are present.
+
+If \(02\) is present, the only possible return path is \(2,3,1,0\). The cycle then has weight \(34>32\). Hence \(20\) is present and its shortest return path is \(0,3,1,2\), giving weight \(32\). This already forces dilation at least \(32/30=16/15\). If \(41\) is present, the only possible return path \(1,0,3,4\) gives weight \(42>38\), so \(14\) is present.
+
+If \(05\) is present, a return path from \(5\) to \(0\) must end with \(10\). Going first through \(3\) gives weight \(13+16+2+5=36>34\), so \(51\) is necessary. Yet \(05\) and \(51\) together exclude both possible directed triangles through \(3,5\), since \(03\) and \(31\) are present. A cycle through \(3,5\) using both \(0,1\) and the arc joining \(3,5\) costs at least \(16+13+5+2=36>34\). This proves \(50\). Now if \(51\) is present, a return path from \(1\) to \(5\) must start with \(10\), and using \(03,35\) next gives weight \(14+5+3+16=38>34\). Thus \(15\) is present.
+
+If \(25\) is present, a return path through the permitted vertices must end in \(12\). The shortest possible route from \(5\) to \(1\) through \(0,3\) has length at least \(18\), since \(15\) and \(10\) are present. Hence the cycle has weight at least \(12+18+12=42>40\). Thus \(52\) is present. For \(45\), the internal vertex \(0\) is impossible because \(40,50,20\) all enter \(0\). Consequently \(4,5,2\) form a directed triangle, forcing \(45,24\).
+
+\section{The shortest cycle through the pair}
+Only the orientation of the pair \(3,5\) remains. Choose \(35\). For each pair the table gives a directed cycle through it, written without its repeated final vertex. Comparing its weight with \(D_{ij}\) proves that the dilation is at most \(16/15\), so the required orientation exists.
+
+\[ \begin{array}{c|crr} \{i,j\}&\text{cycle}&\text{weight}&D_{ij}\\ \hline 01,03,13&031&10&10\\02&0312&32&30\\04,34&034&32&32\\05,15&0315&32&32\\12,23&123&26&26\\14&1403&36&36\\24&24031&47&45\\25&2315&40&38\\35&350&32&32\\45&452&51&48\end{array} \]
+For the pair \(2,4\), the cycle \(2,4,0,3,1,2\) has weight \(47\) in either orientation of \(3,5\). A return path from \(4\) to \(2\) starting with \(45\) has weight at least \(22+12=34\) by the triangle inequality. If it starts with \(40\), it must continue with \(03\), since this is the only arc leaving \(0\). The arc \(23\) excludes a direct continuation to \(2\). The path through \(1\) has weight \(13+3+2+12=30\), while one through \(5\) costs at least \(13+3+16+12\). This proves both assertions about the shortest cycles. A closed directed walk with at most four arcs cannot repeat a vertex other than its ends, as it would split into two closed walks of at least three arcs each.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. Bhore et al., \emph{Sparse oriented spanners in metric spaces}, ESA 2026, LIPIcs 388, article~117. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.117}{doi:10.4230/LIPIcs.ESA.2026.117}.
+\bibitem{ref2} S. Bhore et al., \emph{Sparse oriented spanners in metric spaces}, extended version (2026). \href{https://arxiv.org/abs/2612.09975}{arXiv:2612.09975}.
+\bibitem{ref3} A. Filtser and A. Spector, \emph{Optimal Tournament Dilation and Sparse Oriented Spanners} (2026). \href{https://arxiv.org/abs/2612.15227}{arXiv:2612.15227}.
+\end{thebibliography}
+
+\end{document}

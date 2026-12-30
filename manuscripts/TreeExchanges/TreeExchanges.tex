@@ -1,0 +1,172 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Edge Exchanges in Shortest-Path and Search-Tree Graphs}}
+\begin{document}
+\paperheading{Edge Exchanges in Shortest-Path and Search-Tree Graphs}
+\paperabstract{We answer several questions on tree graphs posed by Bose, Madani, Maheshwari and Miraftab in 2026. For a fixed root we compute the diameter and connectivity of the shortest-path tree graph. In breadth-first search, a local necessary condition for connectivity can hold even when every two distinct trees differ in an arbitrarily large number of edges, in graphs of maximum degree three. We disprove connectivity for both breadth-first and depth-first tree graphs on arbitrarily highly connected hosts even when all roots are allowed. The rooted depth-first property admits no forbidden-minor characterization.}{spanning tree, edge exchange, breadth-first search, depth-first search, shortest-path tree}
+
+\section{Exchange distance and parent choices}
+Consider a finite connected simple unweighted graph \(G\). Given a family of spanning trees, its tree graph joins two trees if one edge can be deleted and one inserted to pass from one to the other. For batch size \(k\), adjacency means
+\[
+ 1\le D(T,T'):=|E(T)\setminus E(T')|\le k.
+\]
+This quantity is symmetric. Unless otherwise stated we take \(k=1\). We study shortest-path trees, ordinary queue-based breadth-first search (BFS) and recursive depth-first search (DFS), with arbitrary neighbor orders. For a fixed root \(r\) the vertices are the resulting distinct tree edge sets. For all roots we take their union without multiplicity.
+
+The questions here are those of Bose, Madani, Maheshwari and Miraftab~\cite[Section~5]{ref1}. We give an exact diameter for the shortest-path part of Problem~1, sharp lower bounds on connectivity for Problem~2, and counterexamples for the connectivity questions in Problems~3--6. For the batch question in Problem~3 we determine the threshold on a family where the asserted maximum-degree bound fails.
+
+\begin{lemma}\label{parents}
+For any two shortest-path trees from \(r\), including any two BFS trees, \(D\) is the number of vertices whose parents differ. In the full shortest-path tree graph the length of a shortest exchange sequence is exactly \(D\).
+\end{lemma}
+\begin{proof}
+Edges of either tree join consecutive distance levels. The deeper endpoint alone determines which parent choice the edge represents. Conversely, choosing one neighbor in the preceding level for each nonroot vertex always gives a shortest-path tree. Following the chosen edges reaches \(r\) in exactly the prescribed distance. Thus we may change the differing choices one at a time. Each exchange changes only one parent, proving optimality.
+\end{proof}
+
+\section{Shortest-path trees}
+Write \(p(v)\) for the number of neighbors of \(v\ne r\) in the preceding level. By Lemma~\ref{parents} we have a Cartesian product of cliques with
+\[
+ \mathrm{SPT}(G,r)\cong\mathop{\square}_{v\ne r}K_{p(v)},\qquad
+ \operatorname{diam}(\mathrm{SPT}(G,r))
+   =|\{v\ne r:p(v)\ge 2\}|.
+\]
+Indeed two trees can differ simultaneously at every nonconstant coordinate. Its vertex connectivity is
+\[ \sum_{v\ne r}(p(v)-1). \]
+A singleton is taken to have connectivity zero. For the formula omit singleton factors and use {Špacapan's product connectivity theorem}~\cite{ref2}. The minimum of \(\kappa(X)|Y|,\kappa(Y)|X|,\delta(X)+\delta(Y)\) equals the last term when both factors have connectivity equal to their positive minimum degrees. Indeed \(\delta(X)(|Y|-1)\ge\delta(Y)\), and conversely. This proves the formula inductively.
+
+For all \(\delta\ge k\ge1\), even with host minimum degree \(\delta\) and connectivity \(k\), the sharp lower bound for a nonsingleton shortest-path tree graph is one. For \(k\ge2\), use cliques on \(r,a_1,\ldots,a_\delta\) and \(b_1,\ldots,b_\delta\). Add the matching \(a_ib_i\) for \(i\le k\), edges \(a_1b_j\) for \(j>k\), and \(a_2b_1\). The matching preserves connectivity after fewer than \(k\) deletions while deleting the first \(k\) vertices \(a_i\) separates the cliques. The root has minimum degree \(\delta\). Only \(b_1\) has two preceding neighbors, so the tree graph is \(K_2\). For \(k=1,\delta\ge2\), use the \(k=2\) graph and attach a clique of order \(\delta+1\) by identifying a vertex with \(r\). All new parents are forced and the minimum degree is unchanged. For \(k=\delta=1\) attach one leaf to the root of the \(k=\delta=2\) example.
+
+\section{A local condition for breadth-first search}
+Unlike shortest-path trees, BFS trees can require the same relative order to persist across many levels. Write \(N_{\rm out}(v)\) for the neighbors of \(v\) one level farther from the root and \(N_{\rm in}(S)\) for the union of preceding-level neighbors of a set \(S\) in one level. Bose, Madani, Maheshwari and Miraftab~\cite{ref1} proved in Theorem~5 that connectivity for single exchanges requires the following condition. We require that whenever \(S\subseteq N_{\rm out}(v)\) and \(|N_{\rm in}(S)|\ge2\), some vertex other than \(v\) in \(N_{\rm in}(S)\) has exactly one neighbor in \(S\).
+
+In Conjecture~1 they asked whether this condition suffices. We show that it does not suffice even if we allow an arbitrary fixed number of exchanges.
+\begin{theorem}
+For each \(L\ge2\) and \(h\in\{2,3\}\) a two-connected bipartite graph of maximum degree three satisfies this condition yet has precisely \(h\) breadth-first trees from its specified root. Every pair requires exactly \(L\) exchanges. The two-tree examples are planar.
+\end{theorem}
+\begin{proof}
+Besides \(r\), take vertices \(v_{i,j}\) for \(1\le i\le h\) and \(1\le j\le L\), and vertices \(z_1,\ldots,z_L\). Include the paths
+
+\[ r,v_{i,1},\ldots,v_{i,L}\quad(1\le i\le h) \]
+and all edges \(v_{i,j}z_j\), with no other edges. The distances of \(v_{i,j}\) and \(z_j\) from \(r\) are \(j\) and \(j+1\). Indeed all edges change the prescribed level by one and the displayed paths attain these levels. Thus the graph is bipartite. With two paths it is a planar ladder with subdivided rungs and a common initial vertex. Removing \(r\) leaves all paths connected by the rungs. Removing a rung vertex leaves all paths connected at the root. Removing a path vertex leaves every surviving piece connected via rungs to another intact path. This proves two-connectivity, and the degree bound is attained at \(v_{1,1}\).
+
+Every \(v_{i,j}\) has at most two outward neighbors, its private successor if present and \(z_j\). Without \(z_j\) the hypothesis of the condition fails. With \(z_j\), any other \(v_{i',j}\) sees just that vertex of \(S\). The root is the only possible preceding neighbor of its successors, and the \(z_j\) have no successors. This verifies the entire condition.
+
+The root first places the path vertices of level one in some order \(\sigma\). Each \(v_{i,j+1}\) has the unique possible parent \(v_{i,j}\). Consequently the path vertices of every level are enqueued in the same relative order \(\sigma\). Intervening \(z\)-vertices have no outward neighbors and cannot change that order. Hence every \(z_j\) has parent \(v_{\sigma(1),j}\). Each choice of the first path is attainable and no other tree edge is variable. By Lemma~\ref{parents}, distinct choices change precisely the \(L\) rung edges.
+\end{proof}
+
+\subsection{The exchange threshold}
+For \(k<L\) the batch graph consists of \(h\) isolated vertices, and for \(k\ge L\) it is \(K_h\). In particular the unit-exchange conjecture fails. With three paths the exact Hamiltonian threshold is \(L\), so \(L=4\) already contradicts the maximum-degree batch assertion accompanying Problem 3 in Section 5 of Bose et al.~\cite{ref1}. This example has three trees and avoids any convention about a cycle on two vertices. No degree-only bound suffices in this model.
+
+\section{Breadth-first trees at high connectivity}
+In \(K_{m,m}\) with shores \(A,B\) and \(m\ge3\), take root \(a\in A\). All of \(B\) is discovered first, and the first processed vertex \(b\in B\) discovers all of \(A\setminus\{a\}\). Thus the trees are exactly
+
+\[ T_{a,b}=\{ay:y\in B\}\cup\{xb:x\in A\}. \]
+Every choice of \(b\) occurs. Two distinct choices require \(m-1\) exchanges. Allowing every root gives \(m^2\) distinct trees, since the two degree-\(m\) centers identify the pair. Changing just one center requires \(m-1\) exchanges, while changing both leaves only two common edges and requires \(2m-3\). Thus the fixed-root and all-roots tree graphs consist of isolated vertices.
+
+Both vertex and edge connectivity are \(m\), as deletion of fewer than \(m\) vertices leaves both shores nonempty and the minimum degree is \(m\). Neither kind of high connectivity suffices, even allowing all roots.
+
+\section{Depth-first trees and their last vertex on one shore}
+An exchange changes the number of tree edges from any one vertex into a specified set by at most one. We use a gap in the possible values of this number to handle even the union over all roots.
+
+\begin{theorem}\label{dfs}
+For \(m\ge3\), both the DFS tree graph for any fixed root and the all-roots DFS tree graph of \(K_{m,m+3}\) are disconnected. For each pair \(\delta\ge k\ge1\) there is a graph of vertex connectivity \(k\) and minimum degree \(\delta\) with disconnected rooted DFS tree graph.
+\end{theorem}
+\begin{proof}
+Let \(A,B\) be the shores of sizes \(m,m+3\). Every visit to a new vertex of \(B\) while some vertex of \(A\) remains unvisited goes immediately to a fresh vertex of \(A\). The recursive call cannot return to that vertex of \(B\) while any \(A\) is unvisited. Indeed each fresh vertex of \(A\) can go to a fresh vertex of \(B\), and this continues until \(A\) is exhausted. Thus at most \(m\) vertices of \(B\) have been visited by the time the last vertex \(a\) of \(A\) is reached. This includes the possibility that the root was in \(B\).
+
+Every remaining vertex of \(B\) becomes a child of \(a\), and \(a\) also has a parent in \(B\). Consequently in the tree precisely one vertex of \(A\) has at least four incident edges to \(B\). All others have at most two. One exchange cannot transfer this distinction. For every fixed root we can realize at least two choices of \(a\) by ordering the alternating path. The distinction is read from the edge set alone, so changing the root does not help. This host has vertex and edge connectivity \(m\).
+
+For prescribed \((k,\delta)\), set \(m=\max(3,\delta)\) and glue a clique of order \(\delta+1\) onto \(k\) vertices of \(A\), introducing \(\delta+1-k\) new vertices. Fewer than \(k\) deletions preserve the connected pieces and a shared vertex. Deleting the \(k\) shared vertices separates the pieces. If these vertices exhaust \(A\), the surviving vertices of \(B\) are isolated. The new vertices have degree \(\delta\), which is minimum.
+
+Fix a root in \(A\). Prior to exhausting \(A\), excursions through the clique may introduce new vertices of \(A\) without using a vertex of \(B\). Each visited vertex of \(B\) still goes to a new vertex of \(A\) immediately, and no previously visited vertex of \(A\) can finish while another remains unvisited. Otherwise it would have finished scanning all of \(B\), although fewer than \(m\) vertices of \(B\) have so far been visited. Thus upon reaching the last \(a\), at most \(m-1\) vertices of \(B\) have been visited. The remaining at least four must all be its children, since \(B\) has no neighbors outside \(A\). All other vertices of \(A\) have at most two incident tree edges to \(B\). Prioritizing \(B\) over the clique realizes different choices of \(a\), proving disconnection again.
+\end{proof}
+
+Together with the complete bipartite BFS examples this also excludes Hamiltonicity in the two all-roots questions.
+
+\subsection{Forbidden minors}
+In \(K_n\) the DFS trees rooted at \(r\) are precisely Hamilton paths starting at \(r\). Reversing a nontrivial suffix after the root exchanges just its attachment edge. To sort the path, move the next desired vertex to the end by a suffix reversal, then bring it to its desired place by a second reversal. Skip vacuous reversals. Hence the tree graph is connected. Yet \(K_{3,6}\) is obtained from \(K_9\) by edge deletions, with the same chosen root, and fails this property by Theorem~\ref{dfs}. Thus connectivity is not preserved by edge deletions, excluding any characterization by ordinary root-preserving forbidden minors.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} P. Bose, A. Madani, A. Maheshwari and B. Miraftab, \emph{On shortest path, BFS- and DFS-tree graphs}, J. Graph Algorithms Appl. (2026). \href{https://doi.org/10.7155/jgaa.v30i1.3052}{doi:10.7155/jgaa.v30i1.3052}.
+\bibitem{ref2} Š. Špacapan, \emph{Connectivity of Cartesian products of graphs}. \href{https://doi.org/10.1016/j.aml.2007.06.010}{doi:10.1016/j.aml.2007.06.010}.
+\end{thebibliography}
+
+\end{document}

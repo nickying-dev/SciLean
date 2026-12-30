@@ -1,0 +1,116 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Bijective Product Cordial Labelings of All Bistars}}
+\begin{document}
+\paperheading{Bijective Product Cordial Labelings of All Bistars}
+\paperabstract{Settling the bistar case of a problem posed by Bashammakh et al.\ in 2025, we prove that every bistar admits a bijective product \(k\)-cordial labeling for every integer \(k\ge2\). When all edge products must be distinct modulo \(k\), we choose the labels on one side using the orbits of a unit modulo \(k\).}{bistar, product cordial labeling, residue class}
+
+\section{A residue construction}
+A bistar has adjacent centers with \(m,n\ge1\) leaves, respectively. The open problem in Section 6 of Bashammakh et al.~\cite{ref1} includes the bistar case. We resolve that case.
+
+\begin{theorem}
+For every \(k\ge2\), the vertices can be labeled bijectively by \([N]\), where \(N=m+n+2\), so that the multiplicities of the \(k\) residues of endpoint products on edges differ by at most one.
+\end{theorem}
+
+Assume \(m\ge n\). If \(N\ge k+1\), put 1 and \(k+1\) on the centers. Leaf edges reproduce the leaf residues and the central edge contributes 1. The central product replaces the removed occurrence of the residue of \(k+1\). Thus the resulting multiset is that of the consecutive integers \(2,\ldots,N\).
+
+Now \(N\le k\), so we need distinct residues. For \(k\ge2N-2\) label the centers 1 and 2. Place 2 at the center with \(n\) leaves. Give the smaller side the labels \(N-n,\ldots,N-1\). Their doubles are distinct, greater than \(N\) since \(N-2n=m-n+2>0\), and at most \(k\). They avoid the central product 2 and all remaining leaf labels.
+
+\section{Intermediate moduli}
+Suppose \(N\le k\le2N-3\). Choose distinct centers \(a,b\) with \(a\) a unit, \(b=ra\bmod k\), \(r^2=1\bmod k\). Partition the remaining labels \(D\) into pairs interchanged by multiplication by \(r\), and singletons fixed or mapped outside \(D\). If there is a singleton, unions of blocks realize every size from zero to \(|D|\), since for \(s\ge1\) singletons the integer intervals \([2j,2j+s]\) leave no gap. Label the center of the smaller side by \(b\) and give a union \(B\) of size \(n\) to its leaves. Since \(r^2\equiv1\pmod k\), every element of \(rB\) belonging to \(D\) also belongs to \(B\). Dividing edge products by \(a\) gives the disjoint sets \(D\setminus B,rB,\{b\}\), since \(a\) is the only preimage of \(b\).
+
+Take \(r=-1\). For odd \(k\) choose \((a,b)=((k-1)/2,(k+1)/2)\). For \(k=2h\) choose \(h\pm1\) when \(h\) is even and \(h\pm2\) otherwise. In each case both labels lie in \([N]\) and are coprime to \(k\). For even \(k\), \(h\) is a singleton. For odd \(k=N\) use \(k\), and for odd \(k\ge N+2\) use 1, whose image exceeds \(N\).
+
+\section{The missing residue zero}
+It remains that \(k\) is odd and \(N=k-1\). If \(k=uv\) with coprime \(u,v>1\), take \(r\equiv-1\bmod u\) and \(r\equiv1\bmod v\). Use centers 1 and \(r\). The nonunit \(u\) is fixed, since \(ru\equiv u\) modulo both \(u\) and \(v\). Thus \(u\) is a singleton distinct from the two centers.
+
+Finally let \(k=p^e\) for an odd prime \(p\). The classical primitive root theorem gives a generator \(b\) of order \(L=k-k/p\) modulo \(k\). Use centers \(1,b\). Since \(L\ge2k/3\) and \(n\le(k-3)/2\), we have \(L-n\ge2\). Assign to the smaller side
+
+\[ B=\{b^{L-n},\ldots,b^{L-1}\}\pmod k. \]
+These representatives avoid the centers, and \(bB\) replaces the first element by 1. Thus the smaller products avoid the remaining leaf labels and the central product \(b\), as required.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. A. Bashammakh et al., \emph{Further results on bijective product \(k\)-cordial labeling}, Mathematics 13 (2025), 2451, Section~6. \href{https://doi.org/10.3390/math13152451}{doi:10.3390/math13152451}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,114 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Precoloring Extension with Exact Demands on Graphs of Maximum Degree Two}}
+\begin{document}
+\paperheading{Precoloring Extension with Exact Demands on Graphs of Maximum Degree Two}
+\paperabstract{In 2025, Das, Opler and Valla asked about the complexity of precoloring extension with exact color demands on paths. We give a polynomial-time algorithm for all graphs of maximum degree at most two. Both the number of colors and the positions of the precolored vertices are arbitrary. The algorithm uses a single integral flow and a characterization of the feasible multiplicities on each uncolored path.}{precoloring extension, color demand, integral flow, path}
+
+\section{Introduction}
+Das, Opler and Valla~\cite[Section 1]{ref1} ask about ordinary proper coloring of paths with prescribed colors at arbitrary positions and exact demands on the remaining positions.
+
+\begin{theorem} With any input palette of \(k\) colors, a feasible extension on an \(n\)-vertex graph of maximum degree two can be found or excluded in \(O(n(kn+k+n))\) elementary operations after reading the input. \end{theorem}
+\section{Color multiplicities on a path}
+We begin with a path of \(L\ge1\) consecutive uncolored vertices. Let \(a,b\) be the prescribed colors immediately before and after the path, using distinct new symbols for missing ends. For a color \(i\), set \(e_i=\mathbf 1_{\{a=i\}}+\mathbf 1_{\{b=i\}}\).
+
+\begin{lemma} Let \(x_i\) be nonnegative integers summing to \(L\). A proper coloring of the path with these multiplicities respecting the prescribed boundaries exists if and only if
+\[ 2x_i+e_i\le L+1 \]
+for each color \(i\). If the component is an entirely uncolored cycle of length \(L\), the corresponding condition is \(x_i\le\lfloor L/2\rfloor\). \end{lemma}
+
+\begin{proof} In a path the \(x_i\) occurrences require \(x_i-1\) intervening positions as well as one extra position at each boundary of color \(i\) when \(x_i>0\). Thus \(L-x_i\ge x_i-1+e_i\). The bound is immediate for \(x_i=0\). In a cycle each occurrence must be followed by a different color, proving necessity in that case too. For sufficiency let \(m=x_c=\max_i x_i\). If \(m>L/2\), then \(L=2m-1\) and \(e_c=0\). Put \(c\) in odd positions and distribute all others arbitrarily in even positions. Otherwise place the \(m\) copies of \(c\) on a circle and deal the remaining colors successively, one color at a time, cyclically to the \(m\) gaps without restarting. Each gap receives a symbol and no gap repeats a symbol. Ordering within gaps is arbitrary. This yields a proper cyclic word, including the two-letter case.
+The cyclic word settles the case of a free cycle. To obtain a path, cut the word and read it from one side of the cut. If \(a\ne b\), any cut between consecutive symbols permits one direction of reading. In fact both directions fail for distinct end symbols \(u,v\) only if \((u=a\text{ or }v=b)\) and \((v=a\text{ or }u=b)\), forcing \(a=b\). If \(a=b\), the bound gives \(x_a<L/2\), so some cut avoids \(a\) on both ends. \end{proof}
+
+\section{Integral flow}
+First remove the precolored vertices from the counts if the input gives total demands. Reject a pair of adjacent vertices with the same prescribed color, a negative residual demand, or a residual sum different from the number of uncolored vertices. Separate all maximal runs, treating a cycle with a single fixed position as having identical boundaries. Take an arc from the source to each color with its residual demand as capacity, an arc from each color to each run of capacity \(\lfloor(L+1-e_i)/2\rfloor\), and a run-to-sink arc of capacity \(L\). Include entirely free cycles as runs with the cyclic capacities.
+
+An extension yields a flow saturating all source and sink arcs. Conversely an integral flow of this value specifies feasible counts independently on each run. Joining the resulting words preserves all constraints. There are \(O(kn+k+n)\) arcs and at most \(n\) integral augmentations. The gap construction takes \(O(L+k)\) time per run, proving the theorem.
+
+\section{An alternative local certificate}
+Include both boundaries in the word. Its transitions give a loopless multigraph of degrees \(2x_i+e_i\), each dummy having degree one. Conversely, when the remaining degree sum is \(2h\) and the largest degree is at most \(h\), pair the two largest positive degrees and decrement both. All degrees attaining \(h\) are chosen, so the invariant persists. Remove unused colors. The resulting \(L+1\) edges meet at most \(L+2\) vertices. If there are at least two components, a forest on at most \(L+2\) vertices would have at most \(L\) edges. Thus one component has a nonbridge \(xy\). Replace it and an edge \(uv\) of a different component by \(xu,yv\). This preserves degrees and merges the components. Iterate and read an Euler trail from \(a\) to \(b\), closed when equal. Deleting the boundary symbols gives exactly the requested counts.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} A. K. Das, M. Opler and T. Valla, \emph{Precoloring extension with demands on paths}, ISAAC 2025, LIPIcs 359, article~23. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2025.23}{doi:10.4230/LIPIcs.ISAAC.2025.23}.
+\end{thebibliography}
+
+\end{document}

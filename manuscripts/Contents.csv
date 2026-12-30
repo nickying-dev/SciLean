@@ -1,0 +1,88 @@
+ID,Paper,Title,First page,Last page,Pages,PDF,LaTeX,Verification files
+M001,Tait,The Minimum Number of Moves in the Inverse Problem of Tait,5,8,4,Tait/Tait.pdf,Tait/Tait.tex,verify_tait.py
+M002,Grasshopper,Dudeney's Grasshopper Puzzle and the Diameter of the Puzzle Graph,9,13,5,Grasshopper/Grasshopper.pdf,Grasshopper/Grasshopper.tex,verify_grasshopper.py
+M003,Domino,The Maximum Score in Dudeney's Domino Solitaire,14,16,3,Domino/Domino.pdf,Domino/Domino.tex,verify_domino.cpp check_plays.py
+M004,Bishop,Dudeney's Bishop Problem on Rectangular Boards,17,20,4,Bishop/Bishop.pdf,Bishop/Bishop.tex,verify_bishop.py
+M005,Counters,Prescribed Positions in a Counter-Stacking Problem,21,24,4,Counters/Counters.pdf,Counters/Counters.tex,CheckCounters.py
+M006,VertexAndLineGroups,Counting Graphs with Prescribed Actions on the Vertices and Edges,25,29,5,VertexAndLineGroups/VertexAndLineGroups.pdf,VertexAndLineGroups/VertexAndLineGroups.tex,verify_vertex_line_groups.py
+M007,ColorableGraphs,Counting Graphs by Their Chromatic Number,30,33,4,ColorableGraphs/ColorableGraphs.pdf,ColorableGraphs/ColorableGraphs.tex,verify_colorable.py
+M008,GraphEnumeration,"Enumerating Graphs by Distances, Cycle Lengths and Connectivity",34,39,6,GraphEnumeration/GraphEnumeration.pdf,GraphEnumeration/GraphEnumeration.tex,verify_graph_enumeration.py
+M009,IndecomposableNetworks,Indecomposable Two-Terminal Series-Parallel Networks,40,45,6,IndecomposableNetworks/IndecomposableNetworks.pdf,IndecomposableNetworks/IndecomposableNetworks.tex,verify_networks.py
+M010,LineAndTotalGraphs,Counting Line Graphs and Total Graphs by Order and Size,46,49,4,LineAndTotalGraphs/LineAndTotalGraphs.pdf,LineAndTotalGraphs/LineAndTotalGraphs.tex,verify_line_total_graphs.py
+M011,SlaterDistribution,The Distribution of the Slater Index of a Tournament,50,55,6,SlaterDistribution/SlaterDistribution.pdf,SlaterDistribution/SlaterDistribution.tex,verify_slater_distribution.py
+M012,KotzigGraphs,One-Factorizations and Edge Reductions of Strongly Hamiltonian Cubic Graphs,56,64,9,KotzigGraphs/KotzigGraphs.pdf,KotzigGraphs/KotzigGraphs.tex,CheckReductions.py verify_kotzig.py verify_tait.py
+M013,UnitDistances,Unit-Distance Representations of Graphs of Large Girth,65,73,9,UnitDistances/UnitDistances.pdf,UnitDistances/UnitDistances.tex,
+M014,PrimeMagic,Prime-Magic Labelings of Graphs,74,77,4,PrimeMagic/PrimeMagic.pdf,PrimeMagic/PrimeMagic.tex,
+M015,EconomicalCoverings,Two Extremal Problems of Vizing on Coverings and Spanning Forests,78,81,4,EconomicalCoverings/EconomicalCoverings.pdf,EconomicalCoverings/EconomicalCoverings.tex,verify_economical.cpp verify_frames.cpp
+M016,IndependentEdges,Independent Edges and the Edge Clique Cover Number,82,85,4,IndependentEdges/IndependentEdges.pdf,IndependentEdges/IndependentEdges.tex,verify_independent_edges.cpp
+M017,InducedStars,Induced Stars in Regular Graphs with Bounded Smallest Eigenvalue,86,89,4,InducedStars/InducedStars.pdf,InducedStars/InducedStars.tex,verify_stars.py
+M018,RosaDeletion,On a Question of Rosa on Edge Deletion in Planar Laman Graphs,90,93,4,RosaDeletion/RosaDeletion.pdf,RosaDeletion/RosaDeletion.tex,verify_rosa.py
+M019,SimultaneousMapColorings,Two Coloring Problems on Normal Maps,94,95,2,SimultaneousMapColorings/SimultaneousMapColorings.pdf,SimultaneousMapColorings/SimultaneousMapColorings.tex,verify_simultaneous_maps.py
+M020,InfiniteConnectivity,Connectivity and Girth in Infinite Graphs,96,98,3,InfiniteConnectivity/InfiniteConnectivity.pdf,InfiniteConnectivity/InfiniteConnectivity.tex,
+M021,Windows,Uniform Colorings of the Square Lattice,99,102,4,Windows/Windows.pdf,Windows/Windows.tex,verify_windows.py
+M022,Angles,Angles and Straight Lines in Knight's Tours,103,105,3,Angles/Angles.pdf,Angles/Angles.tex,angles.cpp three_lines.py verify_angles.py
+M023,Contrasts,A Characterization of Orthogonal Contrasts by Their Products,106,108,3,Contrasts/Contrasts.pdf,Contrasts/Contrasts.tex,verify_contrasts.py
+M024,Kageyama,Two Problems of Kageyama on Variance-Balanced Block Designs,109,111,3,Kageyama/Kageyama.pdf,Kageyama/Kageyama.tex,
+M025,NonforcingPairs,Nonforcing Pairs and Unipathic Digraphs of Partially Ordered Sets,112,117,6,NonforcingPairs/NonforcingPairs.pdf,NonforcingPairs/NonforcingPairs.tex,verify_nonforcing_pairs.py verify_unipathic.py
+M026,Bandwidth,Forbidden Subgraphs and the Bandwidth of a Graph,118,124,7,Bandwidth/Bandwidth.pdf,Bandwidth/Bandwidth.tex,verify_bandwidth.py
+M027,KnightGame,The Knight Game on a Torus,125,128,4,KnightGame/KnightGame.pdf,KnightGame/KnightGame.tex,CheckKnight.py
+M028,Wazir,Wazir Tours with the Square Numbers in One Row,129,132,4,Wazir/Wazir.pdf,Wazir/Wazir.tex,verify_wazir.py
+M029,Shee,A Felicitous Labeling of the Disjoint Union of a Cycle and a Path,133,135,3,Shee/Shee.pdf,Shee/Shee.tex,CheckShee.py
+M030,ThresholdOrders,"Ferrers Completions, Threshold Covers and Partitions",136,143,8,ThresholdOrders/ThresholdOrders.pdf,ThresholdOrders/ThresholdOrders.tex,
+M031,CliqueDimension,Clique Dimension and the Double Competition Number,144,155,12,CliqueDimension/CliqueDimension.pdf,CliqueDimension/CliqueDimension.tex,
+M032,OrderedPartitions,Ordered Partitions and Real Zeros under Graph Substitution,156,159,4,OrderedPartitions/OrderedPartitions.pdf,OrderedPartitions/OrderedPartitions.tex,verify_ordered_partitions.py
+M033,CommonDivisorGraphs,Induced Subgraphs of Common Factor Graphs,160,164,5,CommonDivisorGraphs/CommonDivisorGraphs.pdf,CommonDivisorGraphs/CommonDivisorGraphs.tex,verify_common_factor.py
+M034,BiTolerance,The Dimension of Posets of Given Height and Interval Dimension,165,167,3,BiTolerance/BiTolerance.pdf,BiTolerance/BiTolerance.tex,verify_bi_tolerance.py
+M035,ComplementaryTrees,Complementary Graphs with the Same Number of Spanning Trees,168,172,5,ComplementaryTrees/ComplementaryTrees.pdf,ComplementaryTrees/ComplementaryTrees.tex,verify_complementary_trees.py
+M036,EllipseOrders,Containment Orders of Plane Ellipses,173,178,6,EllipseOrders/EllipseOrders.pdf,EllipseOrders/EllipseOrders.tex,
+M037,Nested,Automorphism Groups of Nested Balanced Incomplete Block Designs,179,181,3,Nested/Nested.pdf,Nested/Nested.tex,
+M038,Squares,Digit Arrays Whose Rows and Columns Are Squares,182,184,3,Squares/Squares.pdf,Squares/Squares.tex,enumerate_squares.cpp check_square_arrays.py verify_squares.cpp
+M039,ResolvingEdges,"Resolving Edge Colorings of Complete Graphs, Complete Bipartite Graphs and Sunlets",185,187,3,ResolvingEdges/ResolvingEdges.pdf,ResolvingEdges/ResolvingEdges.tex,
+M040,PackingPathwidth,Packing Coloring Remains NP-Complete on Trees of Pathwidth Five or Less,188,189,2,PackingPathwidth/PackingPathwidth.pdf,PackingPathwidth/PackingPathwidth.tex,
+M041,OddTransversals,Bounding the Cost of Independence for Odd Cycle Transversals,190,193,4,OddTransversals/OddTransversals.pdf,OddTransversals/OddTransversals.tex,
+M042,RootRoman,Total Roman Domination in Rooted Products,194,195,2,RootRoman/RootRoman.pdf,RootRoman/RootRoman.tex,
+M043,Differential,Sharp Complementary Bounds for the Quasi-Total Strong Differential,196,196,1,Differential/Differential.pdf,Differential/Differential.tex,
+M044,TreeBalanced,Balanced Domination in Trees and Bipartite Graphs,197,199,3,TreeBalanced/TreeBalanced.pdf,TreeBalanced/TreeBalanced.tex,
+M045,ChordalStars,Restricted Star Coloring is NP-Complete on Chordal Graphs,200,201,2,ChordalStars/ChordalStars.pdf,ChordalStars/ChordalStars.tex,
+M046,LeechComplete,An Arithmetic Obstruction to Leech Labelings of Complete Graphs,202,202,1,LeechComplete/LeechComplete.pdf,LeechComplete/LeechComplete.tex,
+M047,ConflictFreeOpen,Conflict-Free Open-Neighborhood Colorings on Intervals and Subtrees,203,206,4,ConflictFreeOpen/ConflictFreeOpen.pdf,ConflictFreeOpen/ConflictFreeOpen.tex,
+M048,StrongRainbow,Connectivity and Strong Rainbow Numbers in Planar and Outerplanar Graphs,207,208,2,StrongRainbow/StrongRainbow.pdf,StrongRainbow/StrongRainbow.tex,
+M049,GraphSimilarity,Graph Similarity under Spectral and Distance Constraints,209,212,4,GraphSimilarity/GraphSimilarity.pdf,GraphSimilarity/GraphSimilarity.tex,
+M050,OrientableBurning,A Sharp Independence Bound for Orientable Burning,213,213,1,OrientableBurning/OrientableBurning.pdf,OrientableBurning/OrientableBurning.tex,
+M051,CaterpillarAgreement,Minimum Relaxed Agreement Forests on Two Caterpillars,214,215,2,CaterpillarAgreement/CaterpillarAgreement.pdf,CaterpillarAgreement/CaterpillarAgreement.tex,
+M052,CliqueTransversal,Upper Clique Transversal on Graphs of Linear Mim-Width at Most Two,216,217,2,CliqueTransversal/CliqueTransversal.pdf,CliqueTransversal/CliqueTransversal.tex,
+M053,TreatmentPeriods,Interchanging the Two Periods in the Treatment Number,218,219,2,TreatmentPeriods/TreatmentPeriods.pdf,TreatmentPeriods/TreatmentPeriods.tex,closed_states.txt check.py
+M054,BipartiteClubs,Disjoint Clubs in Bipartite Graphs,220,224,5,BipartiteClubs/BipartiteClubs.pdf,BipartiteClubs/BipartiteClubs.tex,
+M055,LocalDependence,Triangles and Connectivity in Locally Dependent Random Graphs,225,227,3,LocalDependence/LocalDependence.pdf,LocalDependence/LocalDependence.tex,
+M056,MaxOneEdges,Maximizing the Number of Fixed Edges in a Proper Edge Labeling,228,229,2,MaxOneEdges/MaxOneEdges.pdf,MaxOneEdges/MaxOneEdges.tex,
+M057,WaiterDomination,Waiter–Client Domination Games on Split Graphs,230,230,1,WaiterDomination/WaiterDomination.pdf,WaiterDomination/WaiterDomination.tex,
+M058,RomanThree,Roman Three-Domination on Interval Graphs and under Structural Parameters,231,233,3,RomanThree/RomanThree.pdf,RomanThree/RomanThree.tex,
+M059,Triameter,Equal Triameters of Complementary Graphs,234,234,1,Triameter/Triameter.pdf,Triameter/Triameter.tex,
+M060,PrecoloringDemands,Precoloring Extension with Exact Demands on Graphs of Maximum Degree Two,235,236,2,PrecoloringDemands/PrecoloringDemands.pdf,PrecoloringDemands/PrecoloringDemands.tex,
+M061,BistarProducts,Bijective Product Cordial Labelings of All Bistars,237,237,1,BistarProducts/BistarProducts.pdf,BistarProducts/BistarProducts.tex,
+M062,CliqueExpansions,Recognizing Full Clique Expansions of Bipartite Graphs,238,238,1,CliqueExpansions/CliqueExpansions.pdf,CliqueExpansions/CliqueExpansions.tex,
+M063,MonochromaticTransfer,Monochromatic Components at Diverging Average Degree,239,240,2,MonochromaticTransfer/MonochromaticTransfer.pdf,MonochromaticTransfer/MonochromaticTransfer.tex,
+M064,IrregularWalks,The Complexity of Irregularizing Walks,241,243,3,IrregularWalks/IrregularWalks.pdf,IrregularWalks/IrregularWalks.tex,
+M065,ComponentMoves,Sliding and Jumping Connected Components of Prescribed Orders,244,246,3,ComponentMoves/ComponentMoves.pdf,ComponentMoves/ComponentMoves.tex,
+M066,TotalPushes,Minimizing Total Vertex Pushes on Trees and Sparse Graphs,247,249,3,TotalPushes/TotalPushes.pdf,TotalPushes/TotalPushes.tex,
+M067,CircularBicliques,Maximum Edge Bicliques in Circular Convex Bipartite Graphs,250,251,2,CircularBicliques/CircularBicliques.pdf,CircularBicliques/CircularBicliques.tex,
+M068,DominatingSets,"Recognizing Domination Reconfiguration Graphs with Addition, Removal and Sliding",252,253,2,DominatingSets/DominatingSets.pdf,DominatingSets/DominatingSets.tex,
+M069,ForestCuts,Forest Cuts in the Random Graph Process,254,256,3,ForestCuts/ForestCuts.pdf,ForestCuts/ForestCuts.tex,
+M070,ButterflyTwoHop,Twofold Domination at Distance Two in Butterfly Networks,257,258,2,ButterflyTwoHop/ButterflyTwoHop.pdf,ButterflyTwoHop/ButterflyTwoHop.tex,
+M071,FairSupergrids,Two-Fair Domination in Rectangular Supergrids,259,260,2,FairSupergrids/FairSupergrids.pdf,FairSupergrids/FairSupergrids.tex,
+M072,MetricTournament,Optimal Metric Tournaments Can Require Cycles of Length Five,261,262,2,MetricTournament/MetricTournament.pdf,MetricTournament/MetricTournament.tex,
+M073,TightColourings,Tight b-Colorings with Bounded Independence Number,263,264,2,TightColourings/TightColourings.pdf,TightColourings/TightColourings.tex,
+M074,ItalianIntervals,Perfect Italian Domination by Two-Sided Interval Summaries,265,266,2,ItalianIntervals/ItalianIntervals.pdf,ItalianIntervals/ItalianIntervals.tex,
+M075,HypergraphLists,Coincidence and Separation of List Coloring Parameters in Hypergraphs,267,270,4,HypergraphLists/HypergraphLists.pdf,HypergraphLists/HypergraphLists.tex,
+M076,RandomConflicts,The Sharp Palette Threshold for Random Single Conflicts,271,272,2,RandomConflicts/RandomConflicts.pdf,RandomConflicts/RandomConflicts.tex,
+M077,FewPathsReconfiguration,Reconfiguring Independent Sets on Graphs with Few Induced Four-Vertex Paths,273,275,3,FewPathsReconfiguration/FewPathsReconfiguration.pdf,FewPathsReconfiguration/FewPathsReconfiguration.tex,
+M078,SlidingProducts,"Token Sliding on Grids, Cylinders and Tori",276,279,4,SlidingProducts/SlidingProducts.pdf,SlidingProducts/SlidingProducts.tex,
+M079,FrugalEquality,Equality in Two Lower Bounds for Frugal Coloring,280,282,3,FrugalEquality/FrugalEquality.pdf,FrugalEquality/FrugalEquality.tex,
+M080,GlobalRoman,Algorithms and Parameterized Complexity for Global Roman Domination,283,285,3,GlobalRoman/GlobalRoman.pdf,GlobalRoman/GlobalRoman.tex,
+M081,DominionTrees,Minimum Dominating Sets in Caterpillars and Edited Binary Trees,286,290,5,DominionTrees/DominionTrees.pdf,DominionTrees/DominionTrees.tex,
+M082,ProperTotalJoins,Proper Total Domination in Joins with an Independent Set,291,292,2,ProperTotalJoins/ProperTotalJoins.pdf,ProperTotalJoins/ProperTotalJoins.tex,
+M083,StationBounds,Sharpness of Station Bounds and a Polynomial-Time Approximation Scheme for Discrete Emergency Vertex Cover,293,295,3,StationBounds/StationBounds.pdf,StationBounds/StationBounds.tex,
+M084,TreeExchanges,Edge Exchanges in Shortest-Path and Search-Tree Graphs,296,298,3,TreeExchanges/TreeExchanges.pdf,TreeExchanges/TreeExchanges.tex,
+M085,WeakClosure,Computing Weak Closure in Linear Time at Fixed Degeneracy,299,300,2,WeakClosure/WeakClosure.pdf,WeakClosure/WeakClosure.tex,
+M086,BicliqueMoves,Reconfiguring Bicliques with Variable Part Sizes,301,302,2,BicliqueMoves/BicliqueMoves.pdf,BicliqueMoves/BicliqueMoves.tex,
+M087,ListPacking,Computing the Integral List Packing Number at Bounded Treewidth,303,304,2,ListPacking/ListPacking.pdf,ListPacking/ListPacking.tex,

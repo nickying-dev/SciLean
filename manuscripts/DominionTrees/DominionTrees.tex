@@ -1,0 +1,215 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Minimum Dominating Sets in Caterpillars and Edited Binary Trees}}
+\begin{document}
+\paperheading{Minimum Dominating Sets in Caterpillars and Edited Binary Trees}
+\paperabstract{In 2026, Allagan et al.\ asked how periodic leaf attachments to a path and local changes to a perfect binary tree affect the number of minimum dominating sets. For every periodic attachment pattern on a caterpillar we compute the exponential growth rate of its number of minimum dominating sets. The largest possible base per unit of domination number is \(\sqrt{2+\sqrt5}\), and we characterize sequences attaining this rate. On perfect binary trees we give a formula for arbitrary last-level deletions and an exact classification after one edge deletion or contraction. The latter two operations give sharp bounds of \(24\) and \(8\) on the number of minimum dominating sets.}{dominion, domination number, caterpillar, transfer matrix, perfect binary tree}
+
+\section{Counting optimal extensions}
+A dominating set meets every closed neighborhood. We write \(\gamma\) for its minimum size and \(\zeta\), the dominion, for the number of sets of that size. Allagan, Pereyra, Gray, Sawyer and Morgan~\cite[Section~5]{ref1} asked how periodic attachments govern the growth of \(\zeta\), how the period-three law in complete binary trees behaves under loss of leaves, and what happens under edge operations. We compute both parameters in each setting. The common step is to keep the multiplicity of every cheapest extension across the boundary of a branch. Discarding tied extensions would preserve \(\gamma\) but could change even the exponential rate of \(\zeta\).
+
+\begin{lemma}\label{pairs}
+For each boundary condition we store a pair \((a,b)\), where \(a\) is the minimum cost and \(b\) the number of ways of attaining it. For independent choices multiplication adds costs and multiplies counts. Addition takes the smaller cost and sums counts on ties. Use \((\infty,0)\) for impossibility. A rooted subtree with every vertex other than its root dominated carries states \(A,B,C\) for selected, unselected but dominated, and unselected and undominated, respectively, at the root. For children with state triples \(S_i\), define \(R(S_1,\ldots,S_d)\) by
+
+\[ A=(1,1)\prod_i(A_i+B_i+C_i),\qquad C=\prod_i B_i. \]
+For \(B\) sum products choosing \(A_i\) or \(B_i\) with at least one \(A_i\).
+The resulting triple gives the costs and multiplicities at the parent. A complete component returns \(A+B\).
+\end{lemma}
+\begin{proof}
+A selected parent permits every child state. An unselected parent cannot satisfy a child requesting its parent, and it receives domination precisely when at least one child is selected. These cases partition all extensions. For fixed boundary data, disjoint branches contribute independent choices and a nonminimum branch can be improved on its own. This proves the product and sum rules, including the empty product \((0,1)\). This is the rooted-tree recurrence of~\cite[Theorem~7]{ref1}.
+\end{proof}
+
+\section{Periodic attachments on a path}
+Let \(T\) be a path with \(a_i\ge0\) additional leaves at position \(i\). Write \(\gamma\) for its domination number and \(\zeta\) for the number of minimum dominating sets. We compress Lemma~\ref{pairs} to two states at positions having pendant leaves, where the third state is impossible.
+
+An index with \(a_i>0\) is called a support, and all other positions on the path are called bare. A gap consists of the bare positions between consecutive supports. In particular, its length can be zero. We first show how the choice at each support determines the number and positions of the selected vertices needed in the adjoining gaps.
+
+\subsection{Counting across a gap}
+In a minimum dominating set, each support together with its additional leaves contributes exactly one vertex. With at least two leaves the support is forced, since otherwise all those leaves could be replaced by the support. With a single leaf one chooses the leaf (state 0) or the support (state 1). A run of \(l\) bare vertices between states \(b,c\) needs
+
+\[ t(l,b,c)=\left\lceil\max(0,l-b-c)/3\right\rceil \]
+internal selections. Indeed, after the end coverage, each choice covers at most three uncovered positions, and consecutive groups of at most three can be covered at their centers. Use state 0 for a missing end. Choosing all supports minimizes every run simultaneously. Thus \(\gamma\) is the number of supports plus the sum of these baseline minima.
+
+Use weight zero for a state pair increasing the minimum. Otherwise the weight is one for \(t=0\), and for \(t>0\) it equals
+
+\[ [x^{l-t}](1+\cdots+x^{1+b})(1+\cdots+x^{1+c})(1+x+x^2)^{t-1}. \]
+The factors count the unselected intervals before, after and between successive selections. For an internal gap of length \(l=3j+r\), \(0\le r\le2\), the baseline minimum is \(j\). For a pair attaining this minimum, the difference between the degree of the product and the required exponent is \(b+c-r\), giving in order
+
+\[ W_{3j}=\begin{pmatrix}1&j+1\\j+1&\binom{j+2}2\end{pmatrix},\quad  W_{3j+1}=\begin{pmatrix}0&1\\1&j+1\end{pmatrix},\quad  W_{3j+2}=\begin{pmatrix}0&0\\0&1\end{pmatrix}. \]
+These include \(j=0\) by inspection. Insert \(D_i=I\) at a single-leaf support and \(D_i=\operatorname{diag}(0,1)\) otherwise. Multiply in spine order between the two end vectors obtained from the same weight formula. Summing over the shared states in this product counts each optimum once, since the runs are independent conditional on their ends.
+
+\subsection{Periodic classification}
+For a repeating word with \(s>0\) supports per period, let \(l_i\) be their cyclic gaps. Put
+
+\[ M=\prod_{i=1}^s W_{l_i}D_{i+1},\qquad  \Gamma=s+\sum_i\lfloor l_i/3\rfloor,\qquad D_{s+1}=D_1 . \]
+For any fixed truncation phases, \(N\) periods give \(\gamma=N\Gamma+O(1)\) and \(\zeta=u^TM^{N-O(1)}v\) with fixed nonnegative boundary vectors positive at state 1. Taking state one throughout gives \(M_{11}>0\). If a projection or a rank-one gap occurs, the nonzero product has rank one and its powers scale by its trace. Otherwise both off-diagonal entries and the 11 entry are positive, so the product is primitive. In either case \(\zeta=\Theta(\rho(M)^N)\). Thus the limit of \(\zeta^{1/\gamma}\) as \(N\to\infty\) is \(\rho(M)^{1/\Gamma}\). Comparing the larger quadratic root with \(\varphi^\Gamma\) or \(2^\Gamma\), for the golden ratio \(\varphi\), decides Fibonacci or binary growth exactly. In fact if a full period uses a rank-one factor the counts form an eventual geometric progression. Otherwise Cayley--Hamilton gives the exact recurrence \(u_{N+2}=\operatorname{tr}(M)u_{N+1}-\det(M)u_N\) for the counts at fixed phases, once the end pieces have stabilized. For a word of zeros the single run has weight at most quadratic in length by the deficit formula, giving base one.
+
+\subsection{Extremal rate and stability}
+Set \(\lambda=\sqrt{2+\sqrt5}\). Then
+
+\[ \zeta\le 2\lambda^{\gamma-1}. \]
+For a caterpillar with at least one support we give a more precise estimate. A path of order at least two can be represented in this way by taking one endpoint as an additional leaf. The bound is immediate for a single vertex.
+
+Call a gap good if its length is three and each of its two supports has just one extra leaf. Call every other gap bad. Charge \(1+\lfloor l/3\rfloor\) to an internal gap and \(t=\max(0,\lceil(L-1)/3\rceil)\) to an end run of length \(L\). Let \(B\) be the total charge of bad gaps and ends. Total charge is \(\gamma-1\). We claim
+
+\[ 2^{-B-1}\lambda^{\gamma-1-B}\le\zeta\le  (9/4)\lambda^{\gamma-1}(2/\lambda)^B. \]
+Since the projections are idempotent, include both end projections in every gap factor. Its Euclidean operator norm is at most two to the power of its charge for a bad gap. Indeed the last two matrices are bounded entrywise by the first, and absolute values of test vectors show monotonicity of the norm. The norms at lengths zero and six are \(2\) and \((7+\sqrt{61})/2<8\). From \(j=2\) onward each entry grows by at most a factor \(5/3\) per increment. Lengths four and five have norms \(1+\sqrt2\) and one. At length three the norm is \(\lambda^2\), falling to at most \(\sqrt{13}\) with a forced end.
+
+The end vectors at \(L=0,3t+1,3t>0,3t-1\) are respectively
+
+\[ (1,1),\quad(0,1),\quad(1,t+1),\quad(t+1,\tbinom{t+2}2-1) \]
+by the same coefficient extraction. Here the two coordinates correspond to the incident support states 0 and 1. Their norms are bounded both by \(\sqrt2\lambda^t\) and by \(3\cdot 2^{t-1}\), directly through \(t=2\) and then by at most doubling the largest vector. Multiplication gives both upper bounds.
+
+Force state 1 at both ends of every bad gap and of every maximal good chain, and next to each end run. Each good chain of length \(k\) contributes \((W_3^k)_{11}\ge\lambda^{2k}/2\), by the eigenvalues \(2\pm\sqrt5\) and positive eigenvector \((1,\varphi)\). For odd powers the relative negative contribution is largest at one, where the bound holds. Other factors contribute at least one. There are at most \(B+1\) chains, proving the lower bound. As \(\gamma\to\infty\), the two inequalities above and \(2<\lambda\) show that \(\zeta^{1/\gamma}\to\lambda\) exactly when \(B=o(\gamma)\). Arbitrarily many good gaps with at most one extra zero-length gap give every positive domination number and establish sharpness.
+
+\section{The period-three law and loss of leaves}
+Let \(T_h\) be the perfect binary tree of height \(h\). Its domination number and number of minimum dominating sets (dominion) are
+
+\[ g_h=\lfloor(2^{h+2}+3)/7\rfloor,\qquad z_h=1+2\mathbf1_{\{h>0,\ 3\mid h\}}. \]
+These formulas follow from the next table. They are included to fix the normalization used for all edits.
+
+Write \([a]S\) for shifting finite costs by \(a\). For the complete tree, subtract \(g_l\) from all costs. With a slash separating cost and count the normalized triples \(S_l\) for \(l=0,1,2,3,4,5\) are
+
+\[ \begin{array}{ccc} 0/1&\infty/0&-1/1\\0/1&1/1&\infty/0\\1/1&0/1&2/1\\ 0/1&0/2&-1/1\\0/1&1/5&1/4\\1/1&0/1&2/25 \end{array} \]
+and the last three repeat. Substitution into \(S_{l+1}=[d_l]R(S_l,S_l)\) verifies the table since \(d_l=2g_l-g_{l+1}\) cycles through \(1,0,-1\).
+
+The published article~\cite[Remark~2 and Section~5]{ref1} notes the obstruction caused by a parent losing both children and asks for the effect of more general perturbations. Laclair~\cite{lac} examined the earlier preprint, disproved its unrestricted bound at every height \(h\ge2\) except three, and gave a separated family of sibling-pair deletions with a multiplicative increase \(3^k\). The single-leaf formula and the general three-state algorithm are also known~\cite{ref1,lac}. The result below computes the contribution of all bottom branches in a single three-level reduction, allowing arbitrary interactions between the deletions.
+
+We now allow arbitrary deletions from the last level, including deletion of two siblings. First we simplify the optimum by exchanges. We then evaluate the multiplicities by applying the extension rule of Lemma~\ref{pairs} directly to the original branches.
+
+\subsection{Removing the last three levels}
+After deleting any subset of the last level, let \(c_p\) count the surviving children of a penultimate vertex \(p\). For each grandparent \(g\) let \(r_g,s_g\) count its children with \(c_p=0,1\), respectively. For \(h\ge3\) put \(H=T_{h-3}\), let \(E\) be those leaves of \(H\) with a child \(g\) having \(r_g>0\), and put \(t=\#\{g:r_g=2\}\). Write \(\gamma^*(H,E)\) for the minimum cost of dominating only \(V(H)\setminus E\), allowing every vertex as a choice.
+
+\begin{theorem}
+The edited tree has domination number \(2^{h-1}-t+\gamma^*(H,E)\).
+\end{theorem}
+
+Replace any selected bottom leaf by its parent. All parents with surviving leaves can thus be selected. A childless parent can be exchanged for its own parent \(g\), so we can select exactly the grandparents with \(r_g>0\). Indeed if \(r_g=0\) we may move a selection of \(g\) up one level since both its children are selected. Removing redundancies never increases cost. The resulting lower levels cost \(2^{h-1}-t\) and cover exactly \(E\) above them. Conversely any feasible upper solution extends this way. The same reduction computes \(\gamma^*\) recursively by treating a parent as childless precisely when both children are exempt. Exempt leaves need never be selected in an optimum after the first exchange. At heights below three Lemma~\ref{pairs} applies directly. For an exempt leaf allow its undominated state also under an unselected parent, without counting it as a selected child.
+
+\subsection{Counting without making exchanges}
+For an upper leaf \(z\), let \(u,w\) indicate its selection and its parent's selection (zero for an absent parent). Given the selection indicator \(v\) of its child \(g\), the excess cost below \(z\) in this branch, relative to the baseline \(2-r_g+\mathbf1_{r_g>0}\), is
+
+\[ \delta_g(v)=v,\ 0,\ 1-v\quad\text{for }r_g=0,1,2\text{ respectively}. \]
+For given \(v\), a childless \(p\) is selected in a cheapest extension exactly when \(g\) is unselected. A two-leaf parent is forced and a one-leaf parent gives two alternatives. Thus the multiplicity is \(F_g(v,u)=2^{s_g}-\mathbf1_{\{v=u=0,\ s_g=2\}}\), the excluded choice leaving \(g\) undominated. For the two children of \(z\) form
+
+\[ P_z^{u,w}(x)=\sum_{u+w+v_1+v_2>0}  \prod_{i=1}^2 F_{g_i}(v_i,u)x^{\delta_{g_i}(v_i)} \]
+over binary \(v_i\). Its lowest degree is \(q_z=\mathbf1_{\{u=w=0,\ z\notin E\}}\), since a child can be selected at zero excess precisely when some \(r_g>0\). Write \(f_z\) for that coefficient. To count the minimum dominating sets, sum \(\prod_z f_z\) over sets \(A\subseteq V(H)\) dominating all internal vertices with \(|A|+\sum_z q_z=\gamma^*(H,E)\), evaluating boundary states in \(A\). This is the exact dominion. Indeed the extra charges can always be paid by selecting uncovered nonexempt leaves, so the minimum upper cost is exactly the stated one. The lower branches are independent and any excess above a local minimum is removable.
+
+\subsection{Deletions with no sibling pair}
+At height one the undeleted tree has one optimum and removing a single leaf gives two. In greater heights, if no parent loses both children, let \(a,b\) count grandparents with one and two single-leaf children. For \(h=2\) or \(h\ge4\) the answer simplifies to \(z_h2^a3^b\). Restoring each selected leaf to its parent yields an optimum of the complete tree. There the grandparents are absent and their parents, when present, are absent as leaves of the residual tree of positive height. This follows by forcing the penultimate level and observing that a selected grandparent could only substitute for an upper leaf, which is never selected in an optimum of a perfect tree of positive height. Hence at least one parent per pair must remain selected. At height three the three upper choices are the root or one of its two children, giving the following count, where \(s_1,s_2\) are the two values of \(s_g\).
+
+\[ 3\cdot2^{s_1+s_2}-\mathbf1_{s_1=2}2^{s_2}-\mathbf1_{s_2=2}2^{s_1}. \]
+
+\section{An edited edge}
+We use \(S_l,d_l\) from the preceding section to evaluate Lemma~\ref{pairs} up the unique path from a modified branch to the root. We allow any edge, including a pendant one. Deletion retains both components. Contraction identifies the endpoints.
+
+Let the parent have depth \(j\), put \(H=h-j-1\) for the height below the edge and \(p=H\bmod3\). Read the cases in order.
+
+\begin{theorem}
+Deletion gives domination number \(g_h+\mathbf1_{p=0}\) and dominion
+
+\[ \begin{cases}  2z_h&H=0,\\24&p=0,\ j=2,\\6z_h&p=0,\\2&p=2,\ j=0,\\z_h&\text{otherwise}.  \end{cases} \]
+Contraction lowers \(g_h\) by one for \((p,j)\in U=\{(1,1),(2,0)\}\), and leaves it unchanged otherwise. The dominion is
+
+\[ \begin{cases}  2z_h&H=0,\\1&(p,j)\in U\cup\{(1,0)\},\\  8&(p,j)\in\{(0,2),(1,4),(2,3)\},\\2z_h&\text{otherwise}.  \end{cases} \]
+Both maxima occur at \(H=3,j=2\).
+\end{theorem}
+
+\subsection{The path from the edited edge to the root}
+For deletion the detached subtree contributes \((g_H,z_H)\). Normalize the upper component by \(g_l-g_H\) at original height \(l\). For contraction normalize by \(g_l\). At the edited parent the respective initial triples are
+
+\[ D_0=[d_H]R(S_H),\qquad  K_0=[d_H+d_{H-1}]R(S_H,S_{H-1},S_{H-1})\quad(H>0) \]
+with \(K_0=R(S_0)\) at \(H=0\). These list the surviving sibling and, for contraction, the promoted grandchildren. In both cases repeat \(X_{i+1}=[d_l]R(X_i,S_l)\), \(l=H+i+1\). The following table gives indices \(k\) with \(X_k=X_{k+3}\).
+
+\[ \begin{array}{c|rrrrrrr}  H&0&1&2&3&4&5&6\\\hline  D&2&1&3&5&1&3&5\\  K&2&7&6&5&7&6&5 \end{array} \]
+For each column initialize the two triples above and iterate for \(i=0,\ldots,k+2\), recording \(A+B\) before each step. At step \(k\) the deletion triple is \((1/2,1/4,0/2)\) for \(p=0\), otherwise \((0/1,0/2,-1/1)\). The contraction triple is always \((0/2,0/4,-1/2)\). Three further steps reproduce these triples. Reading the recorded costs relative to \(g_h\), and multiplying the count by \(z_H\) for deletion, gives the cases displayed above. Since \(S_l\) and \(d_l\) are then periodic with period three, the identity \(X_k=X_{k+3}\) propagates to all subsequent indices. Since all \(H\ge4\) reduce to columns 4 through 6, the formulas follow for every height.
+
+\subsection{Several prescribed operations}
+With no edits the displayed formulas for \(g_h,z_h\) apply directly. For \(k\ge1\) edits specified by binary paths, retain the trie of edited endpoints and ancestors. Each omitted subtree contributes its complete triple. Delete marked edges, contract connected blocks of contraction edges, and attach the omitted triples to their surviving parent blocks. Evaluate \(R\) in each component and multiply component answers. Keeping a flag for whether a selected child has occurred evaluates \(B\) in linear degree cost. The values of \(g_l\) and the normalized templates for \(0\le l\le h\) can be prepared in \(O(h+1)\) arithmetic operations. The trie has at most \(1+kh\) vertices, hence the procedure takes \(O(1+kh)\) arithmetic operations, where we count arithmetic operations on the costs and multiplicities.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Allagan, K. Pereyra, E. Gray, J. Sawyer and G. Morgan, Dominion in trees: structural forcing, Fibonacci growth, and periodic rigidity, Open J. Discrete Appl. Math. 9 (2026), no. 2, 77–86. \href{https://doi.org/10.30538/psrp-odam2026.0135}{doi:10.30538/psrp-odam2026.0135}.
+\bibitem{lac} J. Laclair, \emph{A counterexample to a leaf-deletion bound for minimum dominating sets of complete binary trees}, December 2026, \href{https://github.com/Burlierbeaver/binary-tree-dominion-counterexample/blob/972ba76ebde7fc36c02a0c8a74c4f27997ee9db4/paper/paper.md}{online manuscript}.
+\end{thebibliography}
+
+\end{document}

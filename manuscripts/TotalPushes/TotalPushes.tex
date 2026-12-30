@@ -1,0 +1,163 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Minimizing Total Vertex Pushes on Trees and Sparse Graphs}}
+\begin{document}
+\paperheading{Minimizing Total Vertex Pushes on Trees and Sparse Graphs}
+\paperabstract{We study the total number of pushes needed to distinguish adjacent weighted degrees. We construct subcubic trees of order \(23m\) with minimum total \(6m\), disproving the bound of one push per four vertices proposed by Bensmail, Marcille and Orenga. Deciding whether a prescribed total suffices is NP-complete on connected planar bipartite subcubic graphs of arbitrarily large fixed girth. On bipartite graphs the total budget is a \(\mathrm{W}[2]\)-hard parameter.}{vertex pushing, weighted degree, subcubic tree, vertex cover, computational complexity}
+
+\section{Introduction}
+A push at a vertex increases the weight of each incident edge by one, starting with all edge weights equal to one. Following Bensmail, Marcille and Orenga~\cite{ref1}, write \(x_v\) for the number of pushes at \(v\) and \(d_v\) for its degree. Its weighted degree is
+
+\[ \sigma_v=d_v(1+x_v)+\sum_{u\sim v}x_u. \]
+A vector \(x\) of nonnegative integers is proper if adjacent vertices have different weighted degrees. We write \(P^t(G)\) for the minimum of \(\sum_v x_v\) over all proper vectors. We exclude isolated edge components, whose ends always have the same weighted degree.
+
+Bensmail, Marcille and Orenga~\cite[Sections~3.4 and 5]{ref1} proposed a quarter bound on \(P^t\) for trees and asked whether total minimization remains hard under planarity or bounded degree. They established hardness for general graphs. We address both questions about the total. The separate problem of bounding the number of pushes at each vertex, their Conjecture~2.6, was answered by He~\cite{he}, who gives a bound by the individual vertex degrees.
+
+\begin{lemma}\label{constraint}
+For an edge \(uv\) with \(d_u=d_v\), every proper vector has a positive coordinate in \(N[u]\cup N[v]\). An edge from a leaf to a vertex of degree at least two is always proper.
+\end{lemma}
+\begin{proof}
+With no push in the indicated union, the weighted degrees at the ends of the edge are their original equal degrees. At a leaf, the other endpoint receives the same incident weight plus at least one further positive weight.
+\end{proof}
+
+We use the first observation to force a minimum cost on each of several disjoint paths or on a collection of constraints. The second allows us to separate those costs without imposing additional leaf constraints.
+
+\section{A lower bound on subcubic trees}
+\begin{theorem}
+For every \(m\ge1\) there is a subcubic tree \(T_m\) on \(23m\) vertices with \(P^t(T_m)=6m\).
+\end{theorem}
+Since \(6/23>1/4\), this disproves the proposed bound \(\lfloor |T|/4\rfloor\) even with an additive constant. We construct a single tree \(T=T_1\) and then join copies at a leaf protected by Lemma~\ref{constraint}.
+
+Let \(T\) have spine
+
+\[ 5,4,3,2,1,6,7,8,9,10,16,17,18,19,20,21 \]
+in that order. Add leaves \(0,22\) at \(1,20\) respectively and the path \(10,11,12,13,14,15\).
+
+Write \(a=1\), \(b=10\) and \(c=20\) for the vertices of degree three. We prove \(P^t(T)=6\) directly.
+
+\subsection{The four paths}
+Removing \(a,b,c\) leaves three single leaves and the following four paths, listed in order from their attached vertex on the left.
+
+\[ a\, (2,3,4,5),\qquad a\, (6,7,8,9)\, b,\qquad b\, (11,12,13,14,15),\qquad b\, (16,17,18,19)\,c . \]
+Call the paths in parentheses \(P,Q,R,S\), respectively. By Lemma~\ref{constraint}, each requires a push within the parentheses. Indeed, otherwise vertices \(3,4\) have equal weighted degrees on \(P\), and the second and third vertices have equal weighted degrees on any of \(Q,R,S\).
+
+For four consecutive degree-two vertices between vertices \(v_0,v_5\), write \(x_j=x_{v_j}\). The weighted degree at \(v_j\), \(1\le j\le4\), is \(2+x_{j-1}+2x_j+x_{j+1}\). We record three consequences for \(Q,S\).
+
+\entry{If neither end is pushed and there is one internal push, it is at \(v_2\) or \(v_3\), since a push at either extreme leaves the opposite two weighted degrees equal. The two internal vertices next to the ends then have weighted degrees two and three.}
+\entry{If neither end is pushed and there are two internal pushes, neither is at \(v_1\) or \(v_4\). Indeed, after a push at \(v_1\), a second push at \(v_1,v_2,v_3,v_4\) gives equality at the pairs \(v_3v_4,v_1v_2,v_2v_3,v_2v_3\), respectively. Reverse the path for \(v_4\).}
+\entry{If \(x_0=1,x_5=0\) and there is one internal push, it must be at \(v_4\). A push at \(v_1,v_2,v_3\) gives equality at \(v_3v_4,v_1v_2,v_1v_2\), respectively. Thus \(v_4\) has weighted degree four.}
+Suppose that at most five pushes suffice. If one of \(a,b,c\) is pushed, each path receives exactly one push and no other vertex is pushed. If the pushed vertex is \(b\), the third observation on \(S\) gives weighted degree four at both \(19\) and \(c\). If it is \(a\) or \(c\), apply the same observation on the path to \(b\). The other connecting path contributes no push next to \(b\) by the first observation. Nor can \(11\) be pushed, since a single push there leaves vertices \(13,14\) equal. Thus \(b\) and its pushed neighbor both have weighted degree four.
+
+Suppose now that none of \(a,b,c\) is pushed. By the first two observations no neighbor of these vertices on \(Q,S\) is pushed. Vertex \(11\) cannot be pushed either. If it is, a second push on \(R\) is needed. The second observation excludes positions \(11\) through \(14\) for that push, and a push at \(15\) gives weighted degree four at both \(11\) and \(b\). Thus \(\sigma_b=3\).
+
+If either connecting path has two pushes, then \(P\) receives only one and the three single leaves receive none. A push at \(2\) would make \(\sigma_2=\sigma_a=4\), so \(\sigma_a=\sigma_c=3\). The other connecting path contradicts the first observation. Finally, if both connecting paths receive one push, each must have an end of weighted degree greater than three by that observation. Since \(\sigma_b=3\), both \(a\) and \(c\) must have this property. This requires a push at \(21\) or \(22\), leaving only one push on \(P\) and none at \(0\). Again a push at \(2\) would make \(\sigma_2=\sigma_a=4\). This proves the lower bound.
+
+Pushing the vertices of the sequence \(A=(0,2,7,13,17,17)\) gives a proper vector by direct substitution. Hence \(P^t(T)=6\).
+
+\subsection{Joining copies of the tree}
+For \(m\ge2\), form \(T_m\) from \(m\) copies of \(T\) by linking their vertices 0 consecutively. Restricting a proper vector to a copy changes only the sum at its former leaf 0. In the original tree its edge is automatically proper since vertex 1 has two further positive incident weights. Hence at least \(6m\) pushes are required. For \(m\ge2\) use \(A\) on odd copies, \(B=(4,7,7,13,17,17)\) on internal even copies and \(B'=(2,2,7,13,17,17)\) on a final even copy. Each is proper in isolation. The new sums at vertex 0 are four or six on odd copies, five on internal even copies and three on a final even copy. At vertex 1 the corresponding sums are five, three and five. All affected edges are proper. Therefore \(P^t=6m\) on these subcubic trees of order \(23m\), excluding even an additive-constant relaxation of the quarter bound.
+
+\section{Minimizing the total}
+The same obstruction on an equal-degree edge can encode a covering constraint. A push at a shared vertex may satisfy many constraints, whereas an unsatisfied constraint requires at least one private push.
+
+\begin{theorem}
+Deciding \(P^t\le k\) is NP-complete on connected planar bipartite subcubic graphs of arbitrarily prescribed fixed minimum girth.
+\end{theorem}
+
+\subsection{A reduction preserving the vertex cover number}
+For a subcubic graph \(F\), retain each vertex as \(s_v\). Replace each edge \(uv\) by a path \(s_u a_e s_v\), add \(a_e b_e\), and give \(b_e\) two leaves. Fill every \(s_v\) to degree three by private leaves. The resulting graph is bipartite, preserves planarity and connectivity, and doubles cycle lengths.
+
+Push each vertex of a vertex cover once at its representative. The sums on representatives are three or six, those at \(a_e\) are four or five, and those at \(b_e\) are three. Leaf edges are proper by Lemma~\ref{constraint}. Conversely take the vertices whose representatives were pushed. Each uncovered edge requires a push in its private set consisting of \(a_e,b_e\) and the two leaves, by Lemma~\ref{constraint} applied to \(a_e b_e\). These sets are disjoint, so adding one endpoint per uncovered edge gives a cover no larger than the cost. Thus the optimum equals the cover number.
+
+Use the hardness of vertex cover on connected cubic planar graphs, for example {Uehara's technical report TWCU-M-0004}~\cite{ref4}. To increase girth first replace each edge by a path of length \(2\ell+1\), \(\ell\ge1\) fixed. Given original chosen vertices, the internal cost per path is \(\ell\) if an endpoint is chosen and \(\ell+1\) otherwise. Alternating vertices attain these values. Disjoint internal edges give the former lower bound, and in the latter case both endmost internal vertices are forced beside \(\ell-1\) disjoint interior edges. Repairing uncovered edges as above shows that the cover optimum increases by exactly \(\ell|E(F)|\). Adjust the budget accordingly. A certificate gives each count in binary. Since no count exceeds \(k\), the certificate has polynomial length and all weighted degrees can be compared in polynomial time.
+
+\subsection{The total number of pushes as parameter}
+Without the degree bound, Set Cover gives W[2]-hardness in the total budget on bipartite graphs. For each element occurring in \(t_e\ge1\) sets join \(a_e\) to the corresponding set vertices and \(b_e\), and give \(b_e\) exactly \(t_e\) leaves. Give each set vertex degree at least \(2\max_e t_e+2\) by adding leaves. A cover pushed once makes each \(a_e\) sum between \(t_e+2\) and \(2t_e+1\) and \(b_e\) sum \(t_e+1\). Each uncovered element again consumes at least one private push. The private sets are disjoint. Selecting one incident set for each uncovered element therefore converts any proper vector to a cover of size at most its cost. The two optima agree, so this reduction preserves the parameter.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} J. Bensmail, C. Marcille and M. Orenga, Pushing vertices to make graphs irregular, Discrete Math. Theor. Comput. Sci. 27 (2025), no. 3, article 7. \href{https://doi.org/10.46298/dmtcs.14963}{doi:10.46298/dmtcs.14963}.
+\bibitem{he} Z. He, Degree-bounded proper vertex pushes from the unsigned incidence matrix, 10 December 2026. \href{https://worldresearchstate.com/research/papers/WRS-P006909/}{WRS-P006909}.
+\bibitem{ref4} R. Uehara, NP-complete problems on a 3-connected cubic planar graph and their applications, Technical Report TWCU-M-0004 (1996). \url{https://www.jaist.ac.jp/~uehara/pub/tech.html}.
+\end{thebibliography}
+
+\end{document}

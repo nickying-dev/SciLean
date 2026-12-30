@@ -1,0 +1,119 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Computing the Integral List Packing Number at Bounded Treewidth}}
+\begin{document}
+\paperheading{Computing the Integral List Packing Number at Bounded Treewidth}
+\paperabstract{In 2024, Cambie and Cames van Batenburg asked whether the integral list packing number can be computed in polynomial time on graphs of bounded treewidth. Kashima, Maezawa and Zhu answered this question affirmatively. We give a direct dynamic programming proof that the integral list packing number of an \(n\)-vertex graph of treewidth \(t\) can be computed in \(f(t)n\) time. For each partition of the list entries on a bag by color, we retain the distinct sets of permutations that extend to packings.}{list coloring, list packing, treewidth, dynamic programming}
+
+\section{Introduction}
+In a \(k\)-list assignment each vertex has \(k\) distinct colors in indexed slots. A packing is a family of \(k\) proper list colorings using every slot once at each vertex. Its local choices are permutations \(\pi_v\in S_k\) assigning slots to coloring indices. The integral list packing number is the least positive \(k\) for which every assignment has a packing.
+
+In 2024, Cambie and Cames van Batenburg~\cite[Question~7.3]{ref2} asked whether this number can be computed in polynomial time on graphs of bounded treewidth. The question also appears as Problem~2.11 of Cambie~\cite{ref1}. Kashima, Maezawa and Zhu~\cite[Theorem~4]{KMZ} answered the integral part of the question by applying Courcelle's theorem. We give a direct proof of their result by dynamic programming. We do not consider the fractional parameter.
+
+\begin{theorem}[\cite{KMZ}]
+The integral list packing number of an \(n\)-vertex graph of treewidth \(t\) can be computed in \(f(t)n\) time.
+\end{theorem}
+
+\section{The range of list sizes}
+An edgeless graph needs one slot. Otherwise it suffices to test each \(k\le2t\), without assuming monotonicity. Treewidth \(t\) implies \(t\)-degeneracy by repeatedly removing a vertex confined to a leaf bag of a reduced decomposition. Indeed, a leaf bag not contained in its parent has a vertex absent from all other bags. All its neighbors lie in that bag. If only one bag remains, any vertex has at most \(t\) neighbors. Process the reverse removal order with \(k=2t\). Each earlier neighbor forbids a partial matching between the slots and the coloring indices at the new vertex. Each of the at most \(t\) forbidden matchings removes at most one edge at each vertex. The remaining bipartite graph has minimum degree at least \(k/2\). Every nonempty left subset of size at most \(k/2\) has at least \(k/2\) neighbors, and a larger subset meets the neighborhood of every right vertex. Hall's theorem yields a permutation.
+
+\section{Boundary data}
+Use a nice tree decomposition with empty root and leaves. For a node let \(B\) be the bag and \(X\) the union of bags in its subtree. For each actual assignment on \(X\) record a pair \((P,R)\). Here \(P\) partitions the bag slots by equality of color names, with no two slots of a vertex in one block. The relation \(R\subseteq(S_k)^B\) consists of all boundary tuples extending to a packing of \(G[X]\). Store the set of all attainable pairs, including empty relations. For example, one empty and one nonempty relation for the same partition must be kept separate, since the empty one witnesses a list assignment admitting no packing.
+
+\Needspace{8\baselineskip}
+An empty leaf gives the empty partition with the singleton relation containing the empty tuple. When introducing \(v\), enumerate every admissible extension of the partition by its slots. Append each possible permutation to each tuple of the child relation, retaining exactly those consistent on edges from \(v\) to the child bag. These are all relevant edges since \(v\) has no neighbor in the forgotten part. A new block can use a fresh global name. Reusing a forgotten name cannot create additional edge restrictions, so every actual assignment is also represented.
+
+When forgetting \(v\), restrict the partition and project the relation, separately for each pair. At a join combine pairs with the same partition and intersect their relations. Indeed the two interiors are disjoint and nonadjacent. Relabel colors injectively in each subtree to agree on the bag and to use disjoint private names elsewhere. This realizes the combined assignment, and two packings glue precisely when their boundary tuples agree. Conversely any actual assignment restricts to such a pair of child assignments.
+
+These transitions establish the stated invariant by induction. A root pair with empty relation witnesses failure, and every failure produces one. There are at most
+
+\[ \operatorname{Bell}(k(t+1))\,2^{(k!)^{t+1}} \]
+pairs per bag. The transition costs thus depend only on \(t,k\). A linear-size decomposition for fixed width can be obtained by Bodlaender's linear-time treewidth algorithm (SIAM J. Comput. 25, 1996, 1305--1317) and converted to nice form in parameter-dependent linear time. As there are at most \(2t\) list sizes to test, the total running time is \(f(t)n\) for a computable function \(f\).
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. Cambie, Open Problem~2.11 in \emph{Open problems of the 32nd Workshop on Cycles and Colourings} (2024). \href{https://arxiv.org/html/2411.10046v1\#S2}{arXiv:2411.10046v1}.
+\bibitem{ref2} S. Cambie and W. Cames van Batenburg, \emph{Fractional list packing for layered graphs}, J. Graph Theory 113 (2026), 19--37, Question~7.3. \href{https://doi.org/10.1002/jgt.70048}{doi:10.1002/jgt.70048}.
+\bibitem{KMZ} M. Kashima, S.-i. Maezawa and X. Zhu, \emph{List packing of graphs with bounded tree-width} (2026). \href{https://arxiv.org/abs/2603.26187}{arXiv:2603.26187}.
+\end{thebibliography}
+
+\end{document}

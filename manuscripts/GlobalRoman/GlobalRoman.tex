@@ -1,0 +1,153 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Algorithms and Parameterized Complexity for Global Roman Domination}}
+\begin{document}
+\paperheading{Algorithms and Parameterized Complexity for Global Roman Domination}
+\paperabstract{In 2026, S.~B. Reddy, Das, Kare and I.~V. Reddy asked about the complexity of global Roman domination on several graph classes. We give a polynomial-time algorithm for weighted global Roman domination on strongly chordal graphs and an \(O(n^4)\)-time algorithm on convex bipartite graphs. For the unweighted problem we prove \(\mathrm W[2]\)-completeness parameterized by the weight, even on connected split graphs and on connected bipartite graphs.}{global Roman domination, strongly chordal graph, split graph, totally balanced matrix}
+
+\section{Introduction}
+A global Roman dominating function of a graph \(G\) assigns each vertex a label in \(\{0,1,2\}\) so that each vertex with label zero has both a neighbor and a nonneighbor with label two. For nonnegative rational weights \(w(v)\), we minimize \(\sum_v w(v)f(v)\) over all such functions \(f\). Write \(w(B)=\sum_{v\in B}w(v)\). In the unweighted problem each weight equals one.
+
+Reddy, Das, Kare and Reddy~\cite[Section~5]{ref1} asked for the complexity of global Roman domination on interval, block and strongly chordal graphs. They also asked whether the known parameterized hardness with respect to the weight persists on split and bipartite graphs. We prove the following theorem.
+
+\begin{theorem}
+The minimum weight is polynomial-time computable on strongly chordal graphs and can be computed in \(O(n^4)\) arithmetic operations on convex bipartite graphs given a convex ordering. For unit weights, deciding whether the optimum is at most \(K\) is \(\mathrm W[2]\)-complete with parameter \(K\) even on connected split graphs and on connected bipartite graphs.
+\end{theorem}
+
+\begin{lemma}\label{lem:two}
+Fix the set \(S\subseteq V(G)\) of vertices labeled two. Write \(U(S)=\bigcup_{s\in S}N[s]\), \(K(S)=\bigcap_{s\in S}N[s]\), taking \(K(\varnothing)=V(G)\). Outside \(S\) the vertices which can be zero are exactly those of \(U(S)\setminus K(S)\). The minimum cost with this choice of \(S\) is
+\[
+ w(K(S))+\sum_{s\in S}(2-\mathbf 1_{s\in K(S)})w(s)
+       +w(V(G)\setminus(K(S)\cup U(S))).
+\]
+For unit weights and budget \(K\), if \(K+1\) vertices have the same open neighborhood \(D\), then \(D\) must meet \(S\).
+\end{lemma}
+\begin{proof}
+For a vertex outside \(S\), a neighbor in \(S\) is equivalent to membership in \(U(S)\), and a nonneighbor in \(S\) to being outside \(K(S)\). All vertices meeting both conditions can be labeled zero simultaneously. All others outside \(S\) must be labeled one. Counting once on \(K(S)\), correcting the charges on \(S\) and counting the remaining ones gives the formula. If \(D\cap S=\varnothing\), all \(K+1\) vertices must be positive, exceeding the budget.
+\end{proof}
+
+\section{Strongly chordal graphs}
+For \(S=\varnothing\) the minimum cost is \(w(V(G))\). For \(S\ne\varnothing\) we first show that two vertices suffice to determine \(K(S)\).
+
+By Farber's characterization~\cite{ref2}, the closed neighborhood matrix is totally balanced. Every nonempty \(S\) has a nonempty subset \(T\) of size at most two with the same intersection. Otherwise take a minimal such subset of size at least three. Each of its members has a witness outside its neighborhood but inside all the other neighborhoods of the subset. Any three members and their witnesses yield a three by three matrix with zero diagonal and ones elsewhere, a forbidden cycle matrix.
+
+Enumerate all such small sets \(T\). Fix \(K=K(T)\) and \(A=\{s:K\subseteq N[s]\}\). Every \(T\subseteq S\subseteq A\) realizes that intersection. We now use Lemma~\ref{lem:two}. First pay \(w(K)+\sum_{s\in T}(2-\mathbf 1_{s\in K})w(s)\). Cover \(V\setminus(K\cup U(T))\) by neighborhood columns from \(A\setminus T\) at their displayed costs and singleton columns at weights \(w(v)\). A singleton pays for an uncovered vertex to receive one. Redundant singletons can be discarded, proving exact equivalence. Submatrices and appended singleton columns preserve total balance. The Hoffman--Kolen--Sakarovitch algorithm~\cite{ref3} gives an integral optimum in polynomial time. The result includes interval and block graphs. For block graphs see also the earlier bounded clique-width approach~\cite{ref4}.
+
+\section{A convex bipartite algorithm}
+Let \(X,Y\) be the two partite sets and fix an ordering of \(X\) in which the neighborhood of each vertex in \(Y\) is an interval. We describe the algorithm for a given convex ordering. We refer to the vertices of \(X\) as points and those of \(Y\) as intervals.
+
+First impose an arbitrary set of allowed labels at each vertex and require only the neighbor condition at zero vertices. Process the points from left to right. Just before a point, process one at a time all intervals starting there. In a partial assignment keep the largest right endpoint of any interval labeled two, the smallest right endpoint of any interval labeled zero still waiting for a point labeled two, and two bits recording whether a two has occurred in each part. Use sentinel values for empty sets. A new interval updates the corresponding extremum. A zero point needs the largest endpoint to reach it. A point labeled two satisfies all pending intervals, since each has started and none has expired. After each point reject any state with an expired pending interval. Empty intervals must receive positive labels and can be processed first without changing either endpoint. Require no pending interval at the end. These data determine all possible continuations, so it suffices to retain the least cost for each state. There are \(O(n^2)\) states at each of \(n\) positions and at most three transitions per state.
+
+\subsection{The nonneighbor condition}
+It remains to exclude labels zero on \(K(S)\) as required by Lemma~\ref{lem:two}. If both parts contain twos, every zero has a nonadjacent two in its own part. If neither contains a two, the only feasible choice is to label every vertex one.
+
+Suppose only \(X\) contains twos. Guess their first and last positions, which may coincide. Force both positions to have label two, forbid twos outside them and on \(Y\), and require every point to have positive label. An interval contains all points labeled two exactly when it contains both extremes. Require each such interval to have label one. The scan now has a constant first coordinate.
+
+If only \(Y\) contains twos, guess one or two of their intervals determining the intersection \(I\) of all intervals labeled two. Take an interval with latest start and one with earliest end, or take a single empty interval if one is selected. Force the guessed intervals to have label two, and allow further twos only on intervals containing \(I\). The intersection is then exactly \(I\). All intervals must be positive, points of \(I\) must have label one, and no point may have label two. The second coordinate is now constant.
+
+In either of the last two cases there are \(O(n^2)\) guesses and \(O(n^2)\) arithmetic operations per guess. Taking the minimum over all cases gives the required optimum in \(O(n^4)\) arithmetic operations.
+
+\section{The weight parameter}
+For unit weights we apply the last assertion of Lemma~\ref{lem:two}. In both constructions \(K+1\) copies of an element force at least one of its incident sets to receive label two.
+
+We reduce from the \(\mathrm{W}[2]\)-complete Set Cover problem with budget \(k\). Assume every element occurs. Put \(K=2k+4,L=K+1\). Take one vertex \(s_i\) per set and \(L\) copies of each element, adjacent precisely to its incident set vertices.
+
+\textit{Split graphs.} Put the set vertices, one additional vertex \(z\) and \(L\) further vertices in a clique. Add \(L\) private leaves at \(z\). The element copies and leaves form the independent part, and the graph is connected. A cover of size at most \(k\) gives label two to the chosen sets, \(z\) and one leaf of \(z\). Give every other vertex label zero. Each zero in the clique has the selected leaf as a nonneighbor, each zero leaf has another leaf labeled two, and the element copies have the required neighbors by coverage and the nonneighbor \(z\).
+
+Conversely, the leaves force \(z\) to have label two, since otherwise all \(L>K\) leaves would be positive. At least one of the \(L\) additional clique vertices has label zero. Its nonneighbor labeled two lies outside the clique. Thus at most \(k\) set vertices have label two. Each element occurs in one of the corresponding sets, since otherwise all its copies would be positive.
+
+\textit{Bipartite graphs.} Put the set vertices and \(z\) on one shore, the copies and an anchor \(a\) on the other. Join \(a\) to \(z\) and every set vertex, and give each anchor \(L\) private leaves. By Lemma~\ref{lem:two}, the private leaves force both \(a\) and \(z\) to have label two, leaving room for at most \(k\) selected sets. The copies again force coverage. Conversely twos on both anchors and the cover suffice, since every zero has a nonadjacent two on its own shore.
+
+\subsection{Membership in the parameterized class}
+For membership use variables \(x_v,y_v\) for positive labels and twos respectively. For each vertex impose the following clauses.
+
+\[ \neg y_v\vee x_v,\qquad x_v\vee\bigvee_{u\in N(v)} y_u,\qquad  x_v\vee\bigvee_{u\notin N[v]} y_u . \]
+The first clause excludes \(y_v=1,x_v=0\). The other two clauses require exactly the two conditions of Lemma~\ref{lem:two} when \(x_v=0\). Consequently \(x_v+y_v\) is the label of \(v\) and the number of true variables equals the label sum. Add \(K\) unconstrained variables to pad to exact weight \(K\). This gives weighted CNF satisfiability, proving membership.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. B. Reddy, A. K. Das, A. S. Kare and I. V. Reddy, On the complexity of global Roman domination problem in graphs, Section 5 (2026). \href{https://arxiv.org/html/2601.09167v1\#S5}{arXiv:2601.09167v1}.
+\bibitem{ref2} M. Farber, Characterizations of strongly chordal graphs, Discrete Math. 43 (1983), 173–189. \href{https://doi.org/10.1016/0012-365X(83)90154-1}{doi:10.1016/0012-365X(83)90154-1}.
+\bibitem{ref3} A. J. Hoffman, A. W. J. Kolen and M. Sakarovitch, Totally-balanced and greedy matrices, SIAM J. Algebraic Discrete Methods 6 (1985), 721–730. \href{https://doi.org/10.1137/0606070}{doi:10.1137/0606070}.
+\bibitem{ref4} N. Baghirova, C. L. Gonzalez, B. Ries and D. Schindl, \emph{Locally checkable problems parameterized by clique-width}, ISAAC 2022, article~31. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2022.31}{doi:10.4230/LIPIcs.ISAAC.2022.31}.
+\end{thebibliography}
+\end{document}

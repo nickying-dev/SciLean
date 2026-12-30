@@ -1,0 +1,165 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Triangles and Connectivity in Locally Dependent Random Graphs}}
+\begin{document}
+\paperheading{Triangles and Connectivity in Locally Dependent Random Graphs}
+\paperabstract{We disprove two conjectures on locally dependent random graphs posed by Brody, Devlin, Dudeja and Rivkin in 2024. For fixed dependency degree \(d\ge2\), the earliest and latest threshold orders for a triangle are \(n^{-2}\) and \(n^{-1}\), respectively. For \(d=O(n/\log n)\), a graph can be connected with high probability at edge probability of order \(\log(n/(d+1))/n\). Under the strong definition of dependence we prove a matching lower bound.}{random graph, local dependence, connectivity, threshold}
+
+\section{Introduction}
+Let each possible edge on a fixed set of \(n\) vertices have probability \(p\). Suppose that the edge indicators admit a dependency graph of maximum degree at most \(d\). In the individual definition each indicator is independent of the joint vector of its nonneighbors. In the strong definition any two disjoint sets of indicators without an edge of the dependency graph between them are independent.
+
+Brody, Devlin, Dudeja and Rivkin~\cite[Section~7]{ref1} asked how much local dependence can change the threshold of a monotone graph property. In Conjecture~10 they proposed that the ratio of the latest to the earliest possible threshold is bounded in terms of \(d\) alone. In Conjecture~11 they proposed that for \(d=O(n/\log n)\) and \(p=o(\log n/n)\) the graph is disconnected with high probability. We disprove both conjectures.
+
+For an increasing property, write \(L\) for a scale below which every admissible distribution fails to have the property with high probability, and above which some distribution has the property with high probability. Similarly write \(U\) for a scale below which some distribution fails to have the property with high probability, and above which every distribution has it with high probability. Below and above a scale \(s\) mean \(p/s\to0\) and \(p/s\to\infty\), respectively. We say that an event occurs with high probability if its probability tends to one as \(n\to\infty\).
+
+\begin{theorem}\label{triangle}
+For the property of containing a triangle, under either definition and for fixed \(d\),
+\[
+ U=\Theta(n^{-1}),\qquad
+ L=\begin{cases}\Theta(n^{-1})&d\le1,\\
+                 \Theta(n^{-2})&d\ge2.
+   \end{cases}
+\]
+\end{theorem}
+\begin{theorem}\label{connect}
+
+Let \(d=O(n/\log n)\) and \(g=n/(d+1)\). For \(pn\ge C\log\lceil g\rceil\) with \(C>8\), there is a distribution satisfying both definitions for which the graph is connected with high probability. If \(pn=o(\log g)\), every distribution satisfying the strong definition has an isolated vertex with high probability.
+\end{theorem}
+The examples for both theorems use the same construction. We group edges so that selecting one group supplies either an entire copy of a graph or a star joining the vertices of a part.
+
+\section{Edge-disjoint subgraphs}
+\begin{lemma}\label{bits}
+Let \(F_1,\ldots,F_m\) be pairwise edge-disjoint nonempty subgraphs of \(K_n\), each with at most \(d+1\) edges. There is a distribution satisfying both definitions in which, independently for each \(i\), all edges of \(F_i\) are present with probability \(p\) and otherwise none are present.
+\end{lemma}
+\begin{proof}
+Assign an independent Bernoulli variable of mean \(p\) to each \(F_i\) and to each remaining edge. Take the indicators of the edges of \(F_i\) equal to its variable. The disjoint union of the cliques on the edge sets \(E(F_i)\), together with isolated vertices for the remaining edges, is a dependency graph under either definition.
+\end{proof}
+
+\begin{corollary}
+For every fixed graph \(F\) with \(1\le e(F)\le d+1\), the earliest threshold for containing \(F\) has order \(n^{-2}\).
+\end{corollary}
+\begin{proof}
+Let \(r=|V(F)|\). There are \(\Theta_F(n^r)\) labeled copies, and a fixed edge belongs to \(O_F(n^{r-2})\) of them. Choosing one copy at a time and discarding all copies sharing any of its edges therefore gives \(m=\Omega_F(n^2)\) edge-disjoint copies. By Lemma~\ref{bits}, the probability that none is selected is \((1-p)^m=o(1)\) if \(pn^2\to\infty\). If \(pn^2\to0\), the expected number of edges tends to zero.
+\end{proof}
+
+\section{Triangles}
+For \(d\ge2\) the corollary applies with \(F=K_3\).
+When \(d\le1\), a triangle has either three independent indicators or one possibly dependent pair and a third indicator independent of that pair. Each dependent pair determines at most one triangle. Thus the expected count is at most
+
+\[ \binom n3 p^3+\frac12\binom n2p^2, \]
+vanishing for \(pn=o(1)\). The converse follows from the next estimate.
+
+We recall the second moment argument of Brody et al.~\cite{ref1}, Theorem~7. A family of indicators inducing no dependency edges is mutually independent, by successively separating one indicator from the others. At fixed \(d\), exclude the \(O_d(n^2)\) triangles with an internal dependency. Each remaining triangle has probability \(p^3\). For a fixed such triangle, a second one with exactly \(t\) edges equal or dependent to an edge of the first has joint probability at most \(p^{6-t}\), by ignoring those \(t\) indicators. There are \(O_d(n)\) choices for \(t=1\), and \(O_d(1)\) for \(t=2,3\). The case \(t=0\) contributes no covariance. Hence for \(pn\to\infty\) the relative variance is
+
+\[ O_d((n^2p)^{-1}+(n^3p^2)^{-1}+(n^3p^3)^{-1})=o(1). \]
+Conversely the independent model has no triangle with high probability for \(pn\to0\). Thus already at \(d=2\) the ratio is of order \(n\), contradicting Conjecture 10. In particular at \(p=n^{-3/2}\) the two constructions have opposite limiting outcomes.
+
+The contradiction also holds if the two conditions in Conjecture~9 of~\cite{ref1} are read separately. Indeed, at \(d=2\) the first condition forces \(L=O(n^{-2})\). Otherwise take a subsequence with \(n^2L\to\infty\), put \(p=\sqrt{L}/n\) there and \(p=L/n\) elsewhere. Then \(p=o(L)\), yet our construction succeeds with high probability along the subsequence. Conjecture~10 would give \(U=O(n^{-2})\), contradicting the second condition for the independent graph at \(p=n^{-3/2}\).
+
+\section{Connectivity}
+
+Let \(d=O(n/\log n)\), \(g=n/(d+1)\), \(h=\lceil g\rceil\). Divide the vertices into \(h\) almost equal parts of sizes between \(n/(2h)\) and \(d+1\). Orient the part pairs as a tournament with minimum indegree at least \((h-2)/2\), using a cyclic regular tournament and deleting one vertex if necessary. For \(i\to j\) and each vertex of part \(i\), take the star from that vertex to the whole of part \(j\). The stars are edge-disjoint and each has at most \(d+1\) edges. Apply Lemma~\ref{bits} to them.
+
+Call a part pair active if it has an edge. Activity events are independent and failure probability per pair is at most \(\exp(-pn/(2h))\). Since each part has at least \(h/4\) incoming pairs, the probability that some part receives no active incoming star is at most \(h\exp(-pn/8)\) for \(h\ge4\). A union bound over cuts of the undirected active graph gives failure probability at most
+
+\[ \sum_{1\le k\le h/2}\binom hk e^{-pnk/4}\le \sum_{k\ge1}(he^{-pn/4})^k. \]
+Both errors vanish for \(pn\ge C\log h\) with \(C>8\). An incoming star puts the entire receiving part in one component. Connectivity of the active graph therefore implies connectivity of the original graph. In particular \(d=\lfloor n/\log n\rfloor\) gives a connected graph with high probability already at \(p=O(\log\log n/n)\), contradicting Conjecture~11.
+
+\section{The converse with strong dependencies}
+Assume \(pn=o(\log g)\). Then \(pd=o(1)\) and \(x=2p\) satisfies \(p\le x(1-x)^d\) eventually. Conditional on any other specified indicators being zero, a given edge has probability at most \(x\). To see this induct on the number conditioned upon. First condition on the non-neighbors, leaving probability \(p\). Requiring the at most \(d\) remaining zeros costs at most the factor \((1-x)^{-d}\) by the induction hypothesis applied sequentially. When there are no neighbors use independence directly. This also gives positivity of the conditioning events.
+
+Let \(q_v\) be the probability of isolation of \(v\), at least \(q_*=(1-x)^{n-1}\). Let \(r_{vw}\) count the edges at \(w\) either belonging to the star at \(v\) or dependent on one of its edges. Removing those edges makes the two star vectors independent. Restoring the required zeros costs a factor at most \((1-x)^{-r_{vw}}\), giving
+
+\[ \Pr(v,w\text{ isolated})\le q_vq_w(1-x)^{-r_{vw}},\qquad  \sum_{v\ne w}r_{vw}\le (1+2d)n(n-1). \]
+The sum counts one overlap per ordered vertex pair and at most four contributions per directed dependency.
+
+Independently retain vertex \(v\) with probability \(q_*/q_v\) and count retained isolates \(Y\). Then \(\mathbb EY=nq_*\). The independent thinning makes each vertex a retained isolate with the same probability \(q_*\). Apply the chord bound to the convex function \((1-x)^{-r}\) on \([0,n-1]\). Summation gives
+
+\[ \frac{\operatorname{Var}Y}{(\mathbb EY)^2}\le\frac1{nq_*}+  \frac{1+2d}{n}(q_*^{-1}-1)=o(1), \]
+since \(q_*^{-1}=g^{o(1)}\). A retained isolate is an actual isolate. Thus the best-case connectivity scale in this model is \(\log(g)/n\). Only the joint independence step for the two star vectors requires the strong convention.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Brody, Devlin, Dudeja and Rivkin, \emph{Evolution of locally dependent random graphs}, Section~7. \href{https://arxiv.org/html/2405.09489v1\#S7}{arXiv:2405.09489v1}.
+\end{thebibliography}
+
+\end{document}

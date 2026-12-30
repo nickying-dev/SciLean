@@ -1,0 +1,133 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={The Sharp Palette Threshold for Random Single Conflicts}}
+\begin{document}
+\paperheading{The Sharp Palette Threshold for Random Single Conflicts}
+\paperabstract{Let \(H\) be a simple \(r\)-uniform hypergraph of order \(n\), where \(r\ge2\) is fixed, and let \(\rho\) be its maximum number of edges per vertex over induced subhypergraphs. If \(\rho=n^{r-1-o(1)}\), we prove that the threshold for a coloring avoiding one independent uniform conflict per edge is \((r\rho/\log\rho)^{1/r}\). In particular the threshold on \(K_n\) is asymptotic to \(\sqrt{n/\log n}\). This disproves the threshold conjecture of Casselgren and Eriksson, who proposed \((\rho/\log\rho)^{1/r}\) in 2026.}{single-conflict coloring, hypergraph, second moment, threshold}
+
+\section{Introduction}
+Let \(H\) be a simple \(r\)-uniform hypergraph on \(n\) vertices, \(r\ge2\) fixed. Each edge independently forbids one uniformly chosen assignment of colors from \([k]\) to its vertices. Set \(\rho=\max_{\varnothing\ne U}e(H[U])/|U|\). All logarithms are natural.
+
+\begin{theorem}
+Assume \(\log\rho/\log n\to r-1\). For each fixed \(0<\epsilon<1\), the probability of a legal coloring tends to zero below \((1-\epsilon)t\) and to one above \((1+\epsilon)t\), where
+
+\[ t=(r\rho/\log\rho)^{1/r}. \]
+\end{theorem}
+
+Casselgren and Eriksson~\cite[after Corollary~3.8]{ref1} conjectured the threshold \((\rho/\log\rho)^{1/r}\) for sufficiently dense hypergraphs. The theorem disproves the conjecture even on complete hypergraphs. Indeed, on the complete \(r\)-uniform hypergraph, \(\rho=\binom nr/n\), so the threshold is asymptotic to
+\[
+ \left(\frac{r n^{r-1}}{r!(r-1)\log n}\right)^{1/r}.
+\]
+For \(r=2\) this gives \(\sqrt{n/\log n}\). The smaller value \(\sqrt{n/(2\log n)}\) stated in Corollary~3.10 of~\cite{ref1} is already ruled out by the following first moment bound.
+
+\section{The first moment}
+On a densest induced subgraph of order \(N\) the expected number of legal colorings is at most
+
+\[ k^N(1-k^{-r})^{N\rho}\le\exp\{N(\log k-\rho/k^r)\}. \]
+Below the stated lower bound the expression in parentheses is at most \(-\Omega_\epsilon(\log\rho)\). Indeed \(\log k\le(\log\rho)/r+O(1)\), whereas \(\rho/k^r\ge (1-\epsilon)^{-r}(\log\rho)/r\). A coloring of \(H\) restricts to this subgraph, so the probability of its existence tends to zero by Markov’s inequality.
+
+\section{Overlaps}
+It suffices for the upper bound to take \(k=\lceil(1+\epsilon)t\rceil\). To couple down from a larger palette, redraw independently any forbidden tuple outside the smaller palette. The resulting forbidden tuples are independent and uniform on the smaller palette. Any coloring avoiding them also avoids all the original tuples, since a replaced tuple uses a color outside that palette.
+
+Put \(m=e(H)\), \(p=1-k^{-r}\), \(q=1-2k^{-r}\), \(a=\log(p/q)=k^{-r}+O(k^{-2r})\). For two independent random colorings the agreement set \(S\) includes vertices independently with probability \(1/k\). On an edge contained in \(S\) the joint success probability is \(p\), and elsewhere \(q\). For the number \(X\) of legal colorings and \(Z=e(H[S])\) this gives
+
+\[ \frac{\mathbb E X^2}{(\mathbb E X)^2}  =(q/p^2)^m\mathbb E\exp(aZ). \]
+Write \(\lambda=n/k=n^{1/r+o(1)}\). Since \(\rho/(k^r\log k)\to(1+\epsilon)^{-r}\), choose fixed \(\delta>0\) with \(a\rho\le(1-\delta)\log k\) eventually.
+
+Fix \(K=4e\) and \(0<\eta<\delta(r-1)/(4r)\). For \(K\lambda<s=|S|\le n^{1-\eta}\), we have \(aZ/s\le as^{r-1}=o(1)\) uniformly. The probability of size \(s\) is at most \((e\lambda/s)^s\), so the weighted sum here is at most \(\sum_{s>K\lambda}2^{-s}=o(1)\). For larger sizes use \(Z\le\rho s\) and \(e\lambda/s\le en^\eta/k\). Each weighted term is at most
+
+\[ \exp\{s(1+\eta\log n-\delta\log k)\}, \]
+again summable to \(o(1)\).
+
+\section{Small overlaps}
+For \(s\le K\lambda\) and \(r\ge3\), \(aZ=O(n^r/k^{2r})=o(1)\). Since \(q/p^2\le1\), the second moment ratio is at most \(1+o(1)\).
+
+For \(r=2\), the bound \(aZ=O(n^2/k^4)=n^{o(1)}\) only bounds the weight by \(\exp(n^{o(1)})\). Set \(\zeta=n^{-1/10}\). The binomial tail outside \(|s-\lambda|\le\zeta\lambda\) is at most \(2\exp(-\Omega(\zeta^2\lambda))\), negligible even with this weight. Conditional on a typical \(s\), expose a uniform ordered sample without replacement. Swapping alternative choices and transposing their future positions changes the final set by at most one replacement. Thus each martingale difference for \(Z\) has absolute value at most \(s-1\). Azuma's inequality gives
+
+\[ \Pr\left(\left|Z-\frac{ms(s-1)}{n(n-1)}\right|>\zeta s^2\mid |S|=s\right)  \le2\exp(-\zeta^2s/2). \]
+The conditional mean here is obtained by observing that each edge has probability \(s(s-1)/(n(n-1))\) of lying in \(S\). Since \(\zeta^2s=n^{3/10+o(1)}\) in this range, the tail remains negligible even after multiplication by the maximum weight. Otherwise \(Z\le m/k^2+O(\zeta\lambda^2+\lambda)\), giving \(aZ\le m/k^4+o(1)\) since \(k=n^{1/2+o(1)}\). Now \(m\log(q/p^2)=-m/k^4+O(m/k^6)\), cancelling the leading contribution. In all cases the ratio tends to one, so Cauchy–Schwarz gives \(\Pr(X>0)\to1\).
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} C. J. Casselgren and K. Eriksson, \emph{Single conflict coloring and palette sparsification of uniform hypergraphs}, version~1 (2026), Corollary~3.10. \href{https://arxiv.org/pdf/2601.06990v1\#page=15}{arXiv:2601.06990v1}.
+\end{thebibliography}
+\end{document}

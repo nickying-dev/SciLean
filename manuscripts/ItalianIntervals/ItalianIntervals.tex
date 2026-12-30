@@ -1,0 +1,115 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Perfect Italian Domination by Two-Sided Interval Summaries}}
+\begin{document}
+\paperheading{Perfect Italian Domination by Two-Sided Interval Summaries}
+\paperabstract{In 2026, Pazhaniappan, Sathi and Malayil asked whether their \(O(n^{11})\)-time algorithm for perfect Italian domination on convex bipartite graphs could be improved. We give algorithms for perfect Italian domination with arbitrary vertex-label costs on convex and circular-convex bipartite graphs. Given the corresponding representations, the algorithms use \(O(n^7)\) and \(O(n^{13})\) arithmetic operations, respectively.}{perfect Italian domination, convex bipartite graph, circular-convex bipartite graph}
+
+\section{Introduction}
+A perfect Italian labeling assigns each vertex \(0,1,2\). Every zero must have neighbor sum exactly two. We minimize the sum of arbitrary costs \(c_v(a)\) of assigning label \(a\) to vertex \(v\), counting arithmetic operations. Pazhaniappan, Sathi and Malayil~\cite[Section~8]{ref1} asked whether the exponent in their \(O(n^{11})\) algorithm on convex bipartite graphs can be reduced. They also proposed the weighted and circular-convex versions.
+
+\begin{theorem}
+For a graph of order \(n\) given by its interval representation, the minimum cost can be found in \(O(n^7)\) arithmetic operations for convex bipartite graphs and \(O(n^{13})\) for circular-convex bipartite graphs.
+\end{theorem}
+
+For a given convex representation take points \(1,\ldots,q\) and rows \([L,R]\). Isolates take a cheapest positive label independently. Process the rows starting at \(j\) immediately before point \(j\), for \(j\) increasing. Every edge between the processed and unprocessed vertices goes from a processed row to a future point. Indeed, when point \(j\) is processed, all its neighbors have already been processed.
+
+\section{The two lists at a cut}
+Represent each positive label by that many units. At a cut with next point \(j\), let \(S\) store the three greatest right endpoints, or all if fewer, among processed row units still reaching \(j\). Let \(P\) store the three smallest positions of future point units, again retaining multiplicities and all if fewer. For each pair keep the minimum processed cost, initially zero for empty \(S\) and any proposed \(P\). At each cut the entries of \(S\) and \(P\) are at least \(j\), and all entries are stored in order. Require both lists empty at the end.
+
+For a row ending at \(R\), label zero requires exactly two positions of \(P\) at most \(R\). The three smallest future positions suffice for this test, since if the true sum exceeds two then the first three positions are all at most \(R\). Label \(a>0\) inserts \(a\) copies of \(R\) into \(S\), retaining the three largest. Leave \(P\) unchanged and charge the label cost.
+
+At a point enumerate the target lists \(S',P'\) and label \(a\). The old \(P\) consists of the three smallest entries after adding \(a\) copies of \(j\) to \(P'\). To recover a possible predecessor, the old \(S\) is \(S'\) with zero to \(3-|S'|\) copies of \(j\) appended. Indeed if a stored endpoint expires, any discarded endpoint is at most that endpoint and expires as well. For \(a=0\) require \(|S|=2\). Minimize over these constant many predecessors and charge the point cost.
+
+Every feasible labeling produces a path of equal cost. Conversely the final empty reverse list forces every earlier \(P\) by backward induction from actual chosen point labels. Forward induction reconstructs the actual \(S\) from row labels. All zero tests therefore have their asserted meaning. With \(O(n^6)\) list pairs, the time is \(O(n^7)\) and two layers take \(O(n^6)\) space. Keeping all predecessor pointers allows reconstruction.
+
+
+\section{Circular intervals}
+Cut the circular order. First process all wrapping rows \([1,R]\cup[L,q]\) with \(R<L\), then process ordinary rows and points as before. A full row may be ordinary. Replace \(S\) by a prefix list of the three largest still active right endpoints and a suffix list of the three smallest wrap starts. A positive wrapping row inserts its units in both lists, a positive ordinary row only in the first. At point \(j\) sum the prefix list length and the number of suffix starts at most \(j\). The two pieces of a wrap are disjoint. Truncating each summand at three preserves the test for two.
+
+Keep both smallest and largest three future point positions. A zero wrapping row counts positions at most \(R\) in the former and at least \(L\) in the latter. Ordinary rows use only the former. Reconstruct both old position lists from the target lists by adjoining the units at \(j\) and taking the appropriate extreme. The suffix list never expires, so allow any final suffix list, requiring the others empty. The two inductions apply without change. For a proposed next state each old list of point positions is determined by the point label and the new lists. Only the number of copies of the expiring endpoint must be guessed. Thus there are constantly many trials per state. Four lists give \(O(n^{13})\) time and \(O(n^{12})\) rolling space.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} R. Pazhaniappan, M. M. Sathi and M. V. Malayil, \emph{Perfect Italian domination on structured bipartite graphs: Algorithms, parameterization, and hardness}, Mathematics 14 (2026), 3380, Section~8. \href{https://doi.org/10.3390/math14183380}{doi:10.3390/math14183380}.
+\end{thebibliography}
+\end{document}

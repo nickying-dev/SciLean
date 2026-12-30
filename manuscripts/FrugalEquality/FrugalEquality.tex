@@ -1,0 +1,166 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Equality in Two Lower Bounds for Frugal Coloring}}
+\begin{document}
+\paperheading{Equality in Two Lower Bounds for Frugal Coloring}
+\paperabstract{We answer two questions on frugal coloring posed by Brešar, Hu and Samadi in 2026. For each fixed \(t\ge2\), we prove that deciding whether the \(t\)-frugal chromatic number attains \(1+\lceil\Delta/t\rceil\) is NP-complete even on connected split graphs. For \(t=2\) we characterize the graphs of order \(n\ge2\) for which the frugal chromatic numbers of the graph and its complement sum to \(n/2+2\). Up to complementation, these graphs are disjoint unions of paths and cycles of even order, together with two exceptional families.}{frugal coloring, complementary graphs, split graph, edge coloring}
+
+\section{Introduction}
+A proper vertex coloring of \(G\) is \(t\)-frugal if no color occurs more than \(t\) times in any open neighborhood. Write \(\chi^f_t(G)\) for the least number of colors in such a coloring. Brešar, Hu and Samadi~\cite[Section~7]{ref1} asked whether deciding equality in the lower bound \(1+\lceil\Delta(G)/2\rceil\) is NP-complete for \(t=2\). They also asked for a characterization of equality in their Nordhaus--Gaddum bound~\cite[Problem~3]{ref2}. We answer both questions.
+
+\begin{theorem}\label{thm:split}
+For each fixed \(t\ge2\), deciding whether \(\chi^f_t(G)=1+\lceil\Delta(G)/t\rceil\) is NP-complete even on connected split graphs with \(\Delta=t(\omega-1)\). On these graphs this also decides whether \(\chi^f_t=\chi\).
+\end{theorem}
+
+For the second result write \(f(G)=\chi^f_2(G)\).
+\begin{theorem}\label{thm:frugal}
+For \(n\ge2\), equality \(f(G)+f(\overline G)=n/2+2\) holds precisely for the following graphs and their complements.
+
+\entry{Each component is a path or a cycle of even order.}
+\entry{Place one vertex in every cell of a \(3\times3\) array except for one corner, or in every off-diagonal cell of a \(4\times4\) array. Rows are independent and columns are cliques. Every vertex has at most two neighbors in each row and at most two nonneighbors other than itself in each column. If the row and column of a vertex both have size three, then the edges between the remaining two vertices of its row and the remaining two vertices of its column form a perfect matching.}
+\end{theorem}
+
+\section{The number of neighbors of each color}
+Fix a \(t\)-frugal coloring of \(G\) with \(k\) colors. For a color class \(A\) and a vertex \(x\notin A\), put \(p_A(x)=t-|N_G(x)\cap A|\). Thus \(p_A(x)\ge0\).
+
+\begin{lemma}\label{lem:frugal}
+For every vertex \(x\) we have
+\[
+ \sum_{A:\,x\notin A}p_A(x)=t(k-1)-d_G(x).
+\]
+Suppose that \(B\) is a color class of a \(t\)-frugal coloring of \(\overline G\), and that \(A\cap B=\{v\}\). Put \(a=|A|\), \(b=|B|\), and define \(\bar p_B\) in the complement in the same way. Then
+\[
+ \sum_{x\in B\setminus\{v\}}p_A(x)
+ +\sum_{y\in A\setminus\{v\}}\bar p_B(y)
+ =(t-1)^2-(a-t)(b-t).
+\]
+\end{lemma}
+\begin{proof}
+The first equality follows since each neighbor of \(x\) belongs to one of the \(k-1\) other classes. For the second, \(A\) is an independent set and \(B\) is a clique in \(G\). Thus \(v\) contributes once at each \(x\) in the first sum and once at each \(y\) in the complement in the second sum. Each pair \(xy\) across the remaining two sets contributes once to the counts of neighbors in the two graphs combined. The sum of the differences is therefore
+\((t-1)(a+b-2)-(a-1)(b-1)\), as claimed.
+\end{proof}
+
+The first identity proves the degree bound. It also shows that at degree \(t(k-1)\) all other colors must occur exactly \(t\) times. The second identity gives \((a-t)(b-t)\le(t-1)^2\) for two intersecting classes. We apply these observations in turn.
+
+\section{Equality in the degree bound}
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+By a theorem of Holyer~\cite{ref3}, deciding whether a simple cubic graph has a proper three-edge-coloring is NP-complete. For an input \(H\) on \(r\) vertices form a clique \(c_1,\ldots,c_k\), \(k=r+3\). All other vertices are independent. For each \(i\le r\) add \(t-1\) vertices adjacent to the entire clique except \(c_i\). For \(r<i\le k\) add \(t-2\) such vertices. For each edge \(uv\) add \(x_{uv}\) adjacent exactly to \(c_u,c_v\).
+
+The graph is connected, with chromatic and clique numbers \(k\) since every outside vertex misses a clique vertex. Each original clique vertex has degree
+
+\[ k-1+(r-1)(t-1)+3(t-2)+3=t(k-1). \]
+Each extra clique vertex has degree two less. All other degrees are at most \(k-1\).
+
+Suppose that the resulting graph has a \(t\)-frugal coloring with \(k\) colors. Name the clique colors \(1,\ldots,k\) in the order of their subscripts. Every vertex missing just \(c_i\) in the clique must have color \(i\). For \(u\le r\), each color in \([r]\setminus\{u\}\) therefore already occurs \(t\) times in \(N(c_u)\), and color \(u\) is forbidden there. Each of the last three colors occurs \(t-1\) times. By Lemma~\ref{lem:frugal} all these counts must reach \(t\). Thus the three vertices corresponding to the edges incident with \(u\) have distinct colors in \(\{r+1,r+2,r+3\}\). This gives a proper three-edge-coloring of \(H\).
+
+Conversely, use a proper three-edge-coloring of \(H\) to assign these last three colors to the edge vertices. Color the other vertices as above. The same counts verify the condition at each \(c_u\) with \(u\le r\). The last three clique vertices see no edge vertices, and the neighbors of an independent-side vertex have distinct colors. The construction has polynomial size for fixed \(t\). Since a proposed coloring can be checked in polynomial time, the result follows.
+\end{proof}
+
+\section{Equality for complementary graphs}
+A vertex of maximum degree gives \(f(G)\ge1+\lceil\Delta(G)/2\rceil\). Since \(\Delta(G)+\Delta(\overline G)\ge n-1\), for even \(n\) we have \(f(G)+f(\overline G)\ge n/2+2\). For odd \(n\), equality with \(n/2+2\) is impossible.
+
+\begin{proof}[Proof of Theorem~\ref{thm:frugal}]
+Write \(r=f(G)\), \(s=f(\overline G)\). Use optimal colorings to give independent rows and clique columns. Each cell holds at most one vertex. At a vertex with row size \(a\) and column size \(b\), Lemma~\ref{lem:frugal} gives \((a-2)(b-2)\le1\). If \(a=b=3\), both sums in the second identity vanish. Each of the other two column members has one neighbor among the remaining two row members, and each of the latter has one nonneighbor among the former. Hence the corresponding edges form a perfect matching.
+
+Suppose equality holds. Give each vertex the charge \(2/a+2/b-1\). Each row and column contributes two to the sum before the subtraction, so the total is \(2r+2s-n=4\). If \(a,b\le3\), the charge is at least \(1/3\), with equality only for \(a=b=3\). If \(a\ge4\), the inequality above gives \(b\le2\). Thus the charge is at least \(2/a\), with equality precisely when \(b=2\). The same argument applies to columns. In particular, all charges are positive, and classes of size at least four are pairwise disjoint and each has charge at least two.
+
+\medskip\noindent\textit{Bounding the exceptional orders.}
+If \(r=1\), equality forces \(n=2\). If \(r=2\), the graph is bipartite with maximum degree at most two. The complementary color classes have size at most two, so \(s=n-\nu(G)\) where \(\nu\) denotes matching number. Indeed a maximum matching gives pairs and singleton classes, automatically frugal. Equality requires a perfect matching, exactly the even component condition. Exchange the two graphs if necessary.
+
+Assume both counts at least three. Two large classes would exhaust the charge and cover the graph. They cannot be on the same side, since both colorings have at least three nonempty classes. If on opposite sides, a vertex in the large row must lie in a column pair. Its partner cannot belong to that row or to the large column, which is impossible.
+
+If there is exactly one large row, of size \(a\), the \(b=n-a\) remaining vertices have charge at least \(1/3\) each, so \(b\le6\). Since \(s\ge a\) we have \(a+3\le(a+b)/2+2\), giving \(b\ge a+2\). Thus \(a=4,b=6\). The large row meets only column pairs while every outside vertex belongs to a column triple, again impossible.
+
+All classes now have size at most three. Since \(r+s=n/2+2\ge6\) and every vertex has charge at least \(1/3\), we have \(8\le n\le12\). If \(n=10\), each coloring needs at least four classes, whereas \(r+s=7\). If \(n=8\), necessarily \(r=s=3\) and the two lists of class sizes are \(3,3,2\). If \(n=12\), then \(r=s=4\) and every class has size three. The four vacant cells in the latter case lie in distinct rows and distinct columns. Permuting the rows and columns gives the two arrays in the statement.
+
+Conversely, for the arrays the row and column colorings attain the lower bound. For paths and cycles of even order the two partite sets give a two-frugal coloring and a perfect matching gives \(n/2\) color classes in the complement. The same lower bound proves equality in this case as well.
+\end{proof}
+
+Both exceptional orders occur. Index the smaller array by \(\mathbb Z_3\) and the larger by \(\mathbb Z_4\) in each coordinate. Join distinct occupied cells \((i,j),(i',j')\) if \(j=j'\) or \(i-j=i'-j'\) in the corresponding group. Each row is independent, and any other row contains at most two neighbors of a given vertex. Each column is a clique. In a full column of the smaller array every difference occurs, and a shortened column has size two. In the larger array every nonzero difference occurs in every column. Hence the complement also satisfies the required condition in the column coloring.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} B. Brešar, W. Hu and B. Samadi, Frugal coloring of graphs revisited, Section 7, Problems 1 and 4 (2026). \href{https://arxiv.org/html/2602.02876v1\#S7}{arXiv:2602.02876v1}.
+\bibitem{ref2} B. Brešar, W. Hu and B. Samadi, Frugal coloring of graphs revisited, Discrete Math. 350 (2027), 115581, Problem 3. \href{https://doi.org/10.1016/j.disc.2026.115581}{doi:10.1016/j.disc.2026.115581}.
+\bibitem{ref3} I. Holyer, \emph{The NP-completeness of edge-coloring}, SIAM J. Comput. 10 (1981), 718--720.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,array,booktabs,longtable,graphicx}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Graph theory},pdfauthor={},bookmarksopen=false,pageanchor=false}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{2pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\definecolor{teal}{HTML}{175162}
+\definecolor{slate}{HTML}{4A6270}
+\newcommand{\paperheading}[1]{%
+  \begin{center}
+
+    {\Large\bfseries\boldmath #1\par}
+  \end{center}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+}
+\renewcommand{\bibsection}{\par\bigskip\noindent{\large\bfseries\refname}\par\nobreak\smallskip}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{observation}[theorem]{Observation}
+\newcommand{\entry}[1]{\par\hangindent=1.2em\noindent\makebox[1.2em][l]{\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\smallskip\centering #1\par\smallskip\endgroup}
+\newcommand{\mathtext}[1]{#1}
+\newcommand{\listingline}[1]{\par\noindent\begingroup\ttfamily\footnotesize\raggedright #1\par\endgroup}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{5\baselineskip}}
+\setlength{\emergencystretch}{5em}
+
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newcommand{\msid}{}
+\makeatletter
+\def\ps@ms{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\color{slate}\sffamily\small\rlap{\msid}\hfil\thepage\hfil}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{ms}
+\hypersetup{pdftitle={Sharpness of Station Bounds and a Polynomial-Time Approximation Scheme for Discrete Emergency Vertex Cover}}
+\begin{document}
+\paperheading{Sharpness of Station Bounds and a Polynomial-Time Approximation Scheme for Discrete Emergency Vertex Cover}
+\paperabstract{In 2026, Niu and Jia asked whether their finite-station approximation bounds for emergency vertex cover are sharp. We prove that only the first bound is sharp, with equality on a path. We reduce the two-station bound from \(5/4\) to \(16/13\), which gives a strict improvement for every larger station limit. Moreover, the worst-case ratio to the unrestricted optimum tends to one. A compression argument yields a polynomial-time approximation scheme.}{emergency vertex cover, metric graph, approximation scheme}
+
+\section{The finite-station question}
+In the discrete model of {Angel et al.}~\cite{ref1}, a vertex \(u\) with budget \(p_u\) covers \(e=xy\) if \(c_u(e)=\min(d(u,x),d(u,y))+w_e\le p_u\), where \(d\) is shortest-path distance in the connected positively weighted graph. Minimize \(S=\sum p_u\) subject to covering every edge.
+Write \(A_k\) for the least cost with at most \(k\) positive budgets, called stations, and let \(\mathrm{OPT}\) be the unrestricted optimum. Niu and Jia~\cite[Theorem~1 and Section~8]{ref2} proved \(A_k\le\alpha_k\mathrm{OPT}\), where
+\[
+ \alpha_1=4/3,\qquad \alpha_k=f(\alpha_{k-1}),\qquad
+ f(a)=1+\frac{a}{4+a}.
+\]
+They asked whether these estimates are sharp. We consider ordinary coverage, where each edge must be served by at least one station.
+
+\begin{theorem}\label{finite}
+The bound is sharp precisely at \(k=1\). For every \(k\ge2\), \(A_k\le\beta_k\mathrm{OPT}\), where
+\[
+ \beta_2=16/13,\qquad \beta_k=f(\beta_{k-1})\quad(k\ge3).
+\]
+Furthermore \(\sup A_k/\mathrm{OPT}\to1\) as \(k\to\infty\), with the supremum over connected instances with at least one edge.
+\end{theorem}
+
+The improvement for two stations uses a contact vertex serving as a center for the two largest pieces together. A separate compression argument proves the limit, since the recurrence by itself has a fixed point \(\sqrt5-1>1\).
+
+\section{Connected groups of stations}
+Fix a feasible solution. We can assume it has at least one station. Join two positive stations \(u,v\) if there is a vertex \(w\) of the original graph with \(d(u,w)\le p_u\) and \(d(v,w)\le p_v\). Call \(w\) a contact vertex. The resulting graph of stations is connected. Consecutive edges of a walk have covering stations in contact at their common endpoint. Every other station meets a station covering one of its incident edges. We will use
+\[
+ c_a(e)\le d(a,b)+c_b(e)
+\]
+to cover all the edges served by an original station \(b\), even if a shortest path uses vertices outside the group under consideration.
+
+\begin{lemma}\label{groups}
+Let a connected group have total budget \(R\) and largest budget \(P\), at a station \(u\).
+\begin{enumerate}
+\item One station at a vertex of the original graph can serve the group at cost at most \(R+P/2\).
+\item The station at \(u\) can serve it at cost at most \(2R-P\).
+\item From any vertex in the reach of at least one group member, cost \(2R\) suffices.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take a spanning tree of the contact graph on this group. Subdivide each tree edge at a chosen contact vertex, assigning to each half the distance in the original graph between its endpoints. Use a separate copy for each occurrence of a contact vertex. Zero lengths are allowed. Give each station \(v\) a private tip at distance \(p_v\). Between two tips each station on the path contributes at most twice its budget to the length. Hence the tree diameter is at most \(2R\), and the midpoint of a diameter is within \(R\) of every tip. Indeed a more distant tip, joined through its branch point to the farther diameter end, would give a longer path.
+
+If the midpoint lies on a private edge, move to its station. Its own tip costs at most \(R\) and the other distances decrease. Otherwise move to the nearer endpoint of the subdivided edge containing it, a move of length at most \(P/2\). The endpoint corresponds to an allowed center \(a\) in the original graph. Tree path lengths dominate the corresponding graph distances, so \(d(a,v)+p_v\le R+P/2\) for each member. A group of one station is immediate.
+
+For the second bound start the tree path at \(u\) instead of its tip, saving \(P\). For the third start at the specified vertex and go first to a station covering that vertex. This initial step costs at most that station's budget, just as if starting at its tip.
+\end{proof}
+
+The first two bounds give the one-station guarantee \(\min(R+P/2,2R-P)\le4R/3\). A path with successive lengths \(1,1,2,2\) attains the ratio. Stations at distances one and four from the left endpoint with budgets one and two cover the whole path, so \(\mathrm{OPT}\le3\). One station must reach both ends, and the nearest vertex to the midpoint has eccentricity four. Thus \(A_1=4\) and the guarantee forces \(\mathrm{OPT}=3\).
+
+\section{Sharpness of the recurrence}
+We prove the claimed guarantees for compressing any connected group by induction on the station limit, allowing new centers at any original graph vertex. Denote the total budget by \(S\), retain a largest station \(u\) of budget \(P\), and remove it temporarily from the contact graph. Write \(x,y\) for the two largest remaining component totals in decreasing order, filling missing entries by zero, and \(z\) for the sum of the other totals. Thus \(S=P+x+y+z\). If \(x=0\), the claim is immediate. Each component touches \(u\). A budget increase of twice the largest total of any family of components at \(u\) absorbs that entire family, by the third part of Lemma~\ref{groups} at a contact vertex.
+
+\subsection{Two stations}
+Let \(C\) be the least cost of serving this group with at most two stations. Absorbing all components, or all but the largest and serving that one separately, gives
+\[
+ C\le P+2x,\qquad C\le P+2y+\tfrac43x.
+\]
+Now choose a contact vertex between \(u\) and the largest component. From this vertex the largest component costs at most \(2x\), and the edges of \(u\) and of all components counted by \(z\) cost at most \(2P+2z\) together. Indeed the contact vertex reaches \(u\) within \(P\), and \(u\) could serve those edges with \(P+2z\). The second largest component can be covered separately. Hence
+\[
+ C\le \max(2x,2P+2z)+\tfrac43y .
+\]
+If \(2x\) is the maximum, this gives \(C\le2(S-P)\). Combining with \(C\le S+P/2\) yields \(C\le6S/5\). Otherwise adding the three bounds with weights \(4,6,3\), respectively, yields
+\[
+ 13C\le16P+16x+16y+6z\le16S.
+\]
+
+\subsection{More stations}
+For \(k\ge3\) use the argument of~\cite[Theorem~1]{ref2} with the improved base. Let \(a=\beta_{k-1}\), \(Y=y+z\), and \(C_k\) be the minimum cost for this group with at most \(k\) stations. Using the one-station bound from Lemma~\ref{groups}, absorbing all components, or applying induction to the largest and absorbing the others, gives
+\[
+ C_k-S\le \min\{P/2,\ x-Y,\ (a-1)x+Y\}.
+\]
+The weights \(2a,2-a,2\) yield \((4+a)(C_k-S)\le aS\). This proves the asserted recurrence. Since \(16/13<5/4\) and \(f\) is strictly increasing, all bounds for \(k\ge2\) strictly improve the respective \(\alpha_k\).
+
+\section{An approximation scheme}
+\begin{proposition}
+For every integer \(T\ge1\), any cover of cost \(S\) can be replaced by one using at most \(2^{T+1}\) stations at cost at most \((1+2\sqrt{3/T})S\).
+\end{proposition}
+
+\subsection{Choosing the budget threshold}
+For \(\delta_i=S/2^i\), \(1\le i\le T\), let \(N_i\) count budgets strictly above \(\delta_i\). For each budget \(p\) the sum of smaller dyadic scales is below \(2p\), so \(\sum_i\delta_i(N_i+1)\le3S\). Choose \(\delta,N\) with \(\delta(N+1)\le3S/T\). If \(N=0\), compress the entire graph at extra cost at most \(\min(S,3S/T)\).
+
+Suppose \(N>0\). We retain the \(N\) large stations and take the components after removing them. Put \(\eta=\sqrt{\delta S/N}\ge\delta\). By Lemma~\ref{groups} compress each component of total budget above \(\eta\) into a single station at extra cost at most \(\delta\). Assign each remaining component to a neighboring retained station. At each retained station twice the largest assigned component budget suffices as an increment, so after deducting the original costs the net increase is at most \(\eta\). If centers coincide, keep their maximum budget. Total extra cost is at most
+
+\[ \delta S/\eta+N\eta=2\sqrt{\delta NS}\le2S\sqrt{3/T}. \]
+The number of stations is at most \(N+S/\eta\le2S/\delta\le2^{T+1}\).
+
+\subsection{Approximating the optimum}
+Applying this to an optimum proves the limit in Theorem~\ref{finite}, since the allowed number of stations increases with \(T\) and the ratio is always at least one. For fixed \(\varepsilon>0\), take \(T=\max(1,\lceil12/\varepsilon^2\rceil)\). Enumerate at most \(2^{T+1}\) vertices and for each its possible budgets \(c_u(e)\). Each positive budget can be rounded down to its largest served threshold. The cited bounded-station enumeration thus yields a polynomial-time approximation scheme for binary rational lengths. Its exponent depends on the accuracy.
+
+\Needspace{6\baselineskip}
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps. ChatGPT also contributed to the development and drafting of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} Angel et al., Emergency vertex cover, ISAAC 2026. \href{https://arxiv.org/abs/2609.20061}{arXiv:2609.20061}.
+\bibitem{ref2} Q. Niu and R. Jia, Approximation algorithms for emergency vertex cover with few stations and fault-tolerant coverage, Section 8 (2026). \href{https://arxiv.org/abs/2610.19537}{arXiv:2610.19537}.
+\end{thebibliography}
+
+\end{document}
